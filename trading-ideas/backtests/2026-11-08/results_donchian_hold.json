@@ -1,0 +1,40 @@
+{
+ "id": "r12-qqq-btc-donchian-hold",
+ "window": "2014-09-17->2026-11-06",
+ "legs": 192,
+ "n_native": 3052,
+ "screen": {
+  "n": 2441,
+  "strat_sharpe": 1.062997771177581,
+  "spy_sharpe": 0.7517611099659428,
+  "gate": 1.2517611099659427,
+  "pass": false
+ },
+ "holdout": {
+  "n": 611,
+  "strat_sharpe": 0.5329150626024057,
+  "spy_sharpe": 1.1234018003024973,
+  "gate": 1.6234018003024973,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 56,
+  "strat_sharpe": -2.18390983070871,
+  "spy_sharpe": -1.0788191832151912,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": 0.979094818084313,
+  "spy_sharpe": 0.8198446588109358,
+  "strat_cum": 35.0768489526467,
+  "spy_cum": 3.683150404007651,
+  "strat_maxdd": -0.5845867028160026,
+  "spy_maxdd": -0.33717252250853613
+ },
+ "compliant": false,
+ "blocked": false,
+ "switches": 179,
+ "days_qqq": 1074,
+ "days_btc": 888,
+ "days_cash": 1090
+}

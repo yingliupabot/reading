@@ -1,0 +1,38 @@
+{
+ "id": "r12-amihud-illiq",
+ "window": "2006-06-01->2026-10-31",
+ "legs": 9748,
+ "n_native": 245,
+ "screen": {
+  "n": 196,
+  "strat_sharpe": 1.3335458283701642,
+  "spy_sharpe": 0.6125262646898463,
+  "gate": 1.1125262646898464,
+  "pass": true
+ },
+ "holdout": {
+  "n": 49,
+  "strat_sharpe": 0.28550375060420485,
+  "spy_sharpe": 1.5676651741021677,
+  "gate": 2.0676651741021677,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": 0.6107055267838439,
+  "spy_sharpe": -0.4375316804003617,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 1.0486168100179694,
+  "spy_sharpe": 0.7760722100897768,
+  "strat_cum": 3.2358109564810773,
+  "spy_cum": 7.618322813081717,
+  "strat_maxdd": -0.10668140136473125,
+  "spy_maxdd": -0.5078482240648948
+ },
+ "compliant": false,
+ "blocked": false,
+ "avg_long_n": 91.30204081632652,
+ "avg_short_n": 91.30204081632652
+}

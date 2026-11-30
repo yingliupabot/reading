@@ -1,0 +1,38 @@
+{
+ "id": "r12-corr-accel-overlay",
+ "window": "2006-01->2026-10",
+ "legs": 1748,
+ "n_native": 250,
+ "screen": {
+  "n": 200,
+  "strat_sharpe": 0.37823906727203654,
+  "spy_sharpe": 0.653863341766419,
+  "gate": 1.153863341766419,
+  "pass": false
+ },
+ "holdout": {
+  "n": 50,
+  "strat_sharpe": 1.0490156427798631,
+  "spy_sharpe": 1.2773516159471092,
+  "gate": 1.7773516159471092,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.052779502763803526,
+  "spy_sharpe": -0.4375316804003617,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.49670351562699666,
+  "spy_sharpe": 0.7704662368290228,
+  "strat_cum": 2.453677404825896,
+  "spy_cum": 7.707915166208505,
+  "strat_maxdd": -0.36869999876295656,
+  "spy_maxdd": -0.5078482240648949
+ },
+ "compliant": false,
+ "blocked": false,
+ "trigger_days": 874,
+ "hedge_days": 874
+}

@@ -1,0 +1,38 @@
+{
+ "id": "r12-halfback",
+ "window": "2007-01-03->2026-10-30",
+ "legs": 1351,
+ "n_native": 238,
+ "screen": {
+  "n": 190,
+  "strat_sharpe": 0.9796353292619256,
+  "spy_sharpe": 0.6039175853450433,
+  "gate": 1.1039175853450431,
+  "pass": false
+ },
+ "holdout": {
+  "n": 48,
+  "strat_sharpe": 1.5559586191309462,
+  "spy_sharpe": 1.4761266927972676,
+  "gate": 1.9761266927972676,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.14791452998959015,
+  "spy_sharpe": -0.4375316804003617,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 1.1003520039601884,
+  "spy_sharpe": 0.7492118447829234,
+  "strat_cum": 51.98370853876752,
+  "spy_cum": 6.662591914765146,
+  "strat_maxdd": -0.4322891662720145,
+  "spy_maxdd": -0.5078482240648949
+ },
+ "compliant": false,
+ "blocked": false,
+ "buys": 704,
+ "exits": 647
+}

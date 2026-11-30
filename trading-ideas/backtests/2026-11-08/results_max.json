@@ -1,0 +1,38 @@
+{
+ "id": "r12-max-lottery",
+ "window": "2006-02-01->2026-10-31",
+ "legs": 33608,
+ "n_native": 249,
+ "screen": {
+  "n": 199,
+  "strat_sharpe": -0.7560386171675404,
+  "spy_sharpe": 0.6530063045282285,
+  "gate": 1.1530063045282284,
+  "pass": false
+ },
+ "holdout": {
+  "n": 50,
+  "strat_sharpe": -1.339904852448773,
+  "spy_sharpe": 1.2773516159471092,
+  "gate": 1.7773516159471092,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.6885783739533596,
+  "spy_sharpe": -0.4375316804003617,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": -0.8908419356700681,
+  "spy_sharpe": 0.7699918568713643,
+  "strat_cum": -0.9852774799267507,
+  "spy_cum": 7.653277319630911,
+  "strat_maxdd": -0.9892164939193482,
+  "spy_maxdd": -0.5078482240648947
+ },
+ "compliant": false,
+ "blocked": false,
+ "avg_long_n": 46.31325301204819,
+ "avg_short_n": 46.31325301204819
+}

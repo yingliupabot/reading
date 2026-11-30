@@ -1,0 +1,38 @@
+{
+ "id": "r12-ivol",
+ "window": "2006-02-01->2026-10-31",
+ "legs": 48770,
+ "n_native": 249,
+ "screen": {
+  "n": 199,
+  "strat_sharpe": -0.8092430482217793,
+  "spy_sharpe": 0.6530063045282285,
+  "gate": 1.1530063045282284,
+  "pass": false
+ },
+ "holdout": {
+  "n": 50,
+  "strat_sharpe": -1.0893892084501022,
+  "spy_sharpe": 1.2773516159471092,
+  "gate": 1.7773516159471092,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.5962080960828836,
+  "spy_sharpe": -0.4375316804003617,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": -0.8702334924741645,
+  "spy_sharpe": 0.7699918568713643,
+  "strat_cum": -0.9498708784230376,
+  "spy_cum": 7.653277319630911,
+  "strat_maxdd": -0.9586620211570972,
+  "spy_maxdd": -0.5078482240648947
+ },
+ "compliant": false,
+ "blocked": false,
+ "avg_long_n": 91.92771084337349,
+ "avg_short_n": 91.92771084337349
+}

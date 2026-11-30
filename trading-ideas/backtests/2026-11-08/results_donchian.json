@@ -1,0 +1,40 @@
+{
+ "id": "r12-qqq-btc-donchian",
+ "window": "2014-09-17->2026-11-06",
+ "legs": 914,
+ "n_native": 3052,
+ "screen": {
+  "n": 2441,
+  "strat_sharpe": 1.2964360870997373,
+  "spy_sharpe": 0.7517611099659428,
+  "gate": 1.2517611099659427,
+  "pass": true
+ },
+ "holdout": {
+  "n": 611,
+  "strat_sharpe": 0.7567112070393132,
+  "spy_sharpe": 1.1234018003024973,
+  "gate": 1.6234018003024973,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 56,
+  "strat_sharpe": null,
+  "spy_sharpe": -1.0788191832151912,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": 1.2070063549355838,
+  "spy_sharpe": 0.8198446588109358,
+  "strat_cum": 25.913223818508886,
+  "spy_cum": 3.683150404007651,
+  "strat_maxdd": -0.2137315214145462,
+  "spy_maxdd": -0.33717252250853613
+ },
+ "compliant": false,
+ "blocked": false,
+ "switches": 803,
+ "days_qqq": 669,
+ "days_btc": 302,
+ "days_cash": 2081
+}
