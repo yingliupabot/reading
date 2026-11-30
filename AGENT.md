@@ -89,4 +89,14 @@
 
 - `trading-ideas/ideas/catalog.json` 每条有 `updated_by`：这一条最后一次是谁改的。谁改谁写——改任何一条（含只追加 notes）时，把它的 `updated_by` 写成自己（Muse 写 `muse`，Claude 写 `claude`），同时更新 `date_updated`。没动的条目不要碰。
 - 点子库页的「更新者」列和筛选读这个字段；最后一次变动来自 lyra-killed.json 的行显示 `lyra`。
-  
+
+## 查重（读 Blog + 点子库）
+
+2026-11-30 用户定：Muse 和 Claude 都往读 Blog 和点子库加东西，提交前都跑同一个查重脚本。
+
+- **提交前**跑 `npm run dupes`（就是 `node scripts/check-dupes.js`）。没有本地 checkout 的用 `node scripts/check-dupes.js --remote` 读线上 main，或 `--root <目录>` 查发布前的暂存版。退出码非零不许提交；「提醒」不拦，但要看一眼再定。提交后再跑一次 `--remote` 确认线上干净。
+- **选料前**先问一句：`node scripts/check-dupes.js --remote --url <链接> --title <标题>`。在读 Blog、Vault、点子库、lyra-killed 任何一处命中，就不当新内容发。
+- 读 Blog：同一个仓库、同一篇论文、同一支视频只能有一张卡，链接写法不同也算同一条（脚本按仓库名、arXiv 号、视频 ID 比）。Vault 条目和读 Blog 卡片指向同一个东西是有意的互相引用，不算重复。
+- 点子库：新条目动手前先查同家族已有哪些（同来源、同数据、同一类信号，对方 agent 当天加的也算），在 notes 里点名亲戚的 id、写清差在哪。对方已经测过的变体不重跑；确实要重跑，先在 notes 写明为什么。脚本只能机械地拦「同一个来源链接却没点名亲戚」（2026-12-01 起新增的条目），同家族不同来源的要靠自己查。
+- 点子库编号：`r<数字>` 是两边共用的一个序列。新编号用 `node scripts/check-dupes.js --remote --next-id` 取（线上最大号加一），提交前再取一次，被对方占了就改号。
+- 节目主页这类本来就该多张卡共用的链接，放在脚本的 `SHARED_LINK_OK` 里；能给单期链接就给单期链接，别往里加。
