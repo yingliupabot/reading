@@ -77,3 +77,10 @@
 - 一次提交只改一个文件，只改要改的那几行；提交信息写清日期和改了什么。
 - 每轮开始前先看线上读 Blog 页今天日期那一节是否已经存在，已经存在只补缺的类别，绝不重复加已经在位的那几篇。
 - 绝不 local git push，只走 yingliupabot 专用账号网页端。
+
+## Knowledge Vault(读blog/vault/)
+
+- 页面 `读blog/vault/index.html`,数据 `读blog/vault/vault.json`。vault.json 由 `读blog/_vault/` 里的 `npm run page` 生成,别手改。
+- 归档(技能原文和许可、分类备注、待提炼清单)和维护脚本在 `读blog/_vault/`。下划线开头是故意的:SKILL.md 带 YAML front matter,放在别处会被 Jekyll 当页面渲染,内容里的 Liquid 语法还可能让整站构建失败。
+- 每周维护照 `读blog/_vault/WEEKLY.md`,意外之喜扫描照 `读blog/_vault/SCOUT.md`。这两个目录只有 vault 的任务改;读 Blog 的卡片它们不删不改。
+- 公开仓库:技能必须带许可原文才收;不放本机路径和个人信息。
