@@ -1,0 +1,329 @@
+{
+ "weight_mismatches": [],
+ "n_closes": 898,
+ "n_decisions": 42,
+ "E_mismatches": [],
+ "variants": {
+  "main_pm12.5": {
+   "strat_sharpe_daily": {
+    "mine": 0.7205886038355547,
+    "orig": 0.7205886038355547,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_sharpe_daily": {
+    "mine": 1.1519416458275173,
+    "orig": 1.1519416458275173,
+    "diff": 0.0,
+    "ok": true
+   },
+   "tlt_sharpe_daily": {
+    "mine": -0.1574081697695623,
+    "orig": -0.1574081697695623,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_sharpe_monthly": {
+    "mine": 0.7649640499564403,
+    "orig": 0.7649640499564403,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_sharpe_monthly": {
+    "mine": 1.3429524005999378,
+    "orig": 1.3429524005999378,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_cum": {
+    "mine": 0.446032599296065,
+    "orig": 0.446032599296065,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_cum": {
+    "mine": 0.7996933027080502,
+    "orig": 0.7996933027080502,
+    "diff": 0.0,
+    "ok": true
+   },
+   "tlt_cum": {
+    "mine": -0.10349246148822544,
+    "orig": -0.10349246148822544,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_maxdd": {
+    "mine": -0.18882255374435197,
+    "orig": -0.18882255374435197,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_maxdd": {
+    "mine": -0.1875524241069514,
+    "orig": -0.1875524241069514,
+    "diff": 0.0,
+    "ok": true
+   },
+   "n_days": {
+    "mine": 898,
+    "orig": 898,
+    "diff": 0,
+    "ok": true
+   },
+   "months_in_TLT_trading_days": {
+    "mine": 354,
+    "orig": 354,
+    "diff": 0,
+    "ok": true
+   },
+   "switches": {
+    "mine": 3,
+    "orig": 3,
+    "diff": 0,
+    "ok": true
+   }
+  },
+  "sens_0bp": {
+   "strat_sharpe_daily": {
+    "mine": 0.682504155351062,
+    "orig": 0.682504155351062,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_sharpe_daily": {
+    "mine": 1.1519416458275173,
+    "orig": 1.1519416458275173,
+    "diff": 0.0,
+    "ok": true
+   },
+   "tlt_sharpe_daily": {
+    "mine": -0.1574081697695623,
+    "orig": -0.1574081697695623,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_sharpe_monthly": {
+    "mine": 0.733215386834947,
+    "orig": 0.733215386834947,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_sharpe_monthly": {
+    "mine": 1.3429524005999378,
+    "orig": 1.3429524005999378,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_cum": {
+    "mine": 0.40229630732188437,
+    "orig": 0.40229630732188437,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_cum": {
+    "mine": 0.7996933027080502,
+    "orig": 0.7996933027080502,
+    "diff": 0.0,
+    "ok": true
+   },
+   "tlt_cum": {
+    "mine": -0.10349246148822544,
+    "orig": -0.10349246148822544,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_maxdd": {
+    "mine": -0.1918071208332609,
+    "orig": -0.1918071208332609,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_maxdd": {
+    "mine": -0.1875524241069514,
+    "orig": -0.1875524241069514,
+    "diff": 0.0,
+    "ok": true
+   },
+   "n_days": {
+    "mine": 898,
+    "orig": 898,
+    "diff": 0,
+    "ok": true
+   },
+   "months_in_TLT_trading_days": {
+    "mine": 274,
+    "orig": 274,
+    "diff": 0,
+    "ok": true
+   },
+   "switches": {
+    "mine": 7,
+    "orig": 7,
+    "diff": 0,
+    "ok": true
+   }
+  },
+  "sens_pm25": {
+   "strat_sharpe_daily": {
+    "mine": 1.1519416458275173,
+    "orig": 1.1519416458275173,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_sharpe_daily": {
+    "mine": 1.1519416458275173,
+    "orig": 1.1519416458275173,
+    "diff": 0.0,
+    "ok": true
+   },
+   "tlt_sharpe_daily": {
+    "mine": -0.1574081697695623,
+    "orig": -0.1574081697695623,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_sharpe_monthly": {
+    "mine": 1.3429524005999378,
+    "orig": 1.3429524005999378,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_sharpe_monthly": {
+    "mine": 1.3429524005999378,
+    "orig": 1.3429524005999378,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_cum": {
+    "mine": 0.7996933027080502,
+    "orig": 0.7996933027080502,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_cum": {
+    "mine": 0.7996933027080502,
+    "orig": 0.7996933027080502,
+    "diff": 0.0,
+    "ok": true
+   },
+   "tlt_cum": {
+    "mine": -0.10349246148822544,
+    "orig": -0.10349246148822544,
+    "diff": 0.0,
+    "ok": true
+   },
+   "strat_maxdd": {
+    "mine": -0.1875524241069514,
+    "orig": -0.1875524241069514,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_maxdd": {
+    "mine": -0.1875524241069514,
+    "orig": -0.1875524241069514,
+    "diff": 0.0,
+    "ok": true
+   },
+   "n_days": {
+    "mine": 898,
+    "orig": 898,
+    "diff": 0,
+    "ok": true
+   },
+   "months_in_TLT_trading_days": {
+    "mine": 0,
+    "orig": 0,
+    "diff": 0,
+    "ok": true
+   },
+   "switches": {
+    "mine": 0,
+    "orig": 0,
+    "diff": 0,
+    "ok": true
+   }
+  },
+  "variant_50pct_tlt": {
+   "strat_sharpe_daily": {
+    "mine": 0.9938753780747787,
+    "orig": 0.9938753780747787,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_sharpe_daily": {
+    "mine": 1.1519416458275173,
+    "orig": 1.1519416458275173,
+    "diff": 0.0,
+    "ok": true
+   },
+   "tlt_sharpe_daily": {
+    "mine": -0.1574081697695623,
+    "orig": null,
+    "diff": null,
+    "ok": null
+   },
+   "strat_sharpe_monthly": {
+    "mine": 1.0889238930895468,
+    "orig": null,
+    "diff": null,
+    "ok": null
+   },
+   "spy_sharpe_monthly": {
+    "mine": 1.3429524005999378,
+    "orig": null,
+    "diff": null,
+    "ok": null
+   },
+   "strat_cum": {
+    "mine": 0.6210635484439966,
+    "orig": 0.6210635484439966,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_cum": {
+    "mine": 0.7996933027080502,
+    "orig": 0.7996933027080502,
+    "diff": 0.0,
+    "ok": true
+   },
+   "tlt_cum": {
+    "mine": -0.10349246148822544,
+    "orig": null,
+    "diff": null,
+    "ok": null
+   },
+   "strat_maxdd": {
+    "mine": -0.18755242410695094,
+    "orig": -0.18755242410695094,
+    "diff": 0.0,
+    "ok": true
+   },
+   "spy_maxdd": {
+    "mine": -0.1875524241069514,
+    "orig": -0.1875524241069514,
+    "diff": 0.0,
+    "ok": true
+   },
+   "n_days": {
+    "mine": 898,
+    "orig": 898,
+    "diff": 0,
+    "ok": true
+   },
+   "months_in_TLT_trading_days": {
+    "mine": 354,
+    "orig": 354,
+    "diff": 0,
+    "ok": true
+   },
+   "switches": {
+    "mine": 3,
+    "orig": 3,
+    "diff": 0,
+    "ok": true
+   }
+  }
+ },
+ "ALL_MATCH": true
+}

@@ -1,0 +1,47 @@
+{
+ "mine": {
+  "main_total_30td": {
+   "events": 348,
+   "windows": 16,
+   "pct_invested": 0.8200557103064067,
+   "strat_sharpe_daily": 0.8629293067495604,
+   "spy_sharpe_daily": 0.8000685239067293,
+   "strat_sharpe_monthly": 0.9924653965542225,
+   "spy_sharpe_monthly": 0.9193759017524563,
+   "strat_cum": 1.801107751090075,
+   "spy_cum": 1.6910050213368413,
+   "strat_maxdd": -0.33717270361192975,
+   "spy_maxdd": -0.33717270361192975,
+   "n_days": 1795
+  },
+  "sensA_equity_30td": {
+   "events": 30,
+   "windows": 6,
+   "pct_invested": 0.20334261838440112,
+   "strat_sharpe_daily": 0.6749166358456109,
+   "spy_sharpe_daily": 0.8000685239067293,
+   "strat_sharpe_monthly": 0.7657254187130672,
+   "spy_sharpe_monthly": 0.9193759017524563,
+   "strat_cum": 0.7457440768547186,
+   "spy_cum": 1.6910050213368413,
+   "strat_maxdd": -0.22285860242824218,
+   "spy_maxdd": -0.33717270361192975,
+   "n_days": 1795
+  },
+  "sensB_total_30cal": {
+   "events": 348,
+   "windows": 19,
+   "pct_invested": 0.7314763231197772,
+   "strat_sharpe_daily": 0.7710080038642566,
+   "spy_sharpe_daily": 0.8000685239067293,
+   "strat_sharpe_monthly": 0.8823348406199794,
+   "spy_sharpe_monthly": 0.9193759017524563,
+   "strat_cum": 1.4460808577342825,
+   "spy_cum": 1.6910050213368413,
+   "strat_maxdd": -0.33717270361192975,
+   "spy_maxdd": -0.33717270361192975,
+   "n_days": 1795
+  }
+ },
+ "all_ok": true
+}
