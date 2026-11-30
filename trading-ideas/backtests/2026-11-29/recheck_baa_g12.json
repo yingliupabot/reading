@@ -1,0 +1,37 @@
+{
+  "id": "r20-baa-g12",
+  "window": "2008-09->2026-10",
+  "legs": 363,
+  "n_native": 218,
+  "screen": {
+    "n": 174,
+    "strat_sharpe": 0.7984624739013334,
+    "spy_sharpe": 0.6838610309481996,
+    "gate": 1.1838610309481996,
+    "pass": false
+  },
+  "holdout": {
+    "n": 44,
+    "strat_sharpe": 1.266254629739714,
+    "spy_sharpe": 1.608893063163819,
+    "gate": 2.108893063163819,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 571,
+    "strat_sharpe": 0.5255874902968235,
+    "spy_sharpe": -0.41128754537902074,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.8899893438841676,
+    "spy_sharpe": 0.8273976509121946,
+    "strat_cum": 2.5742706663294,
+    "spy_cum": 7.228185537811459,
+    "strat_maxdd": -0.14989862317369607,
+    "spy_maxdd": -0.3574437240984857
+  },
+  "defensive_months": 119,
+  "compliant": false,
+  "blocked": false
+}
