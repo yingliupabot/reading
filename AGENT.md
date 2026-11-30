@@ -80,7 +80,7 @@
 
 ## Knowledge Vault(读blog/vault/)
 
-- 2026-11-30 起页面并进读 Blog:`读blog/index.html`(`?view=vault` 那一栏,渲染 Vault 的脚本和样式都在这个文件里);`读blog/vault/index.html` 只剩跳转,别删(`npm run page` 要读它)。数据 `读blog/vault/vault/vault.json`。vault.json 由 `读blog/_vault/` 里的 `npm run page` 生成,别手改。
+- 2026-11-30 起页面并进读 Blog:`读blog/index.html`(`?view=vault` 那一栏,渲染 Vault 的脚本和样式都在这个文件里);`读blog/vault/index.html` 只剩跳转,别删(`npm run page` 要读它)。数据 `读blog/vault/vault.json`。vault.json 由 `读blog/_vault/` 里的 `npm run page` 生成,别手改。
 - 归档(技能原文和许可、分类备注、待提炼清单)和维护脚本在 `读blog/_vault/`。下划线开头是故意的:SKILL.md 带 YAML front matter,放在别处会被 Jekyll 当页面渲染,内容里的 Liquid 语法还可能让整站构建失败。
 - 2026-11-30 起没有定时任务:要更新 Vault 就手动照 `读blog/_vault/WEEKLY.md` 做,要额外找意外之喜就照 `读blog/_vault/SCOUT.md`。这两个目录只有 vault 的任务改;读 Blog 的卡片它们不删不改。
 - 公开仓库:技能必须带许可原文才收;不放本机路径和个人信息。
