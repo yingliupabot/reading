@@ -1,0 +1,72 @@
+[
+  {
+    "id": "anthropics/skills:skills/mcp-builder",
+    "name": "mcp-builder",
+    "date": "2026-10-26"
+  },
+  {
+    "id": "anthropics/skills:skills/webapp-testing",
+    "name": "webapp-testing",
+    "date": "2026-10-26"
+  },
+  {
+    "id": "comfyanonymous/ComfyUI",
+    "name": "ComfyUI",
+    "date": "2026-10-26"
+  },
+  {
+    "id": "openai/skills:skills/.curated/hatch-pet",
+    "name": "hatch-pet",
+    "date": "2026-11-05"
+  },
+  {
+    "id": "Lightricks/LTX-Video",
+    "name": "LTX-Video",
+    "date": "2026-11-05"
+  },
+  {
+    "id": "QuantJourneyOrg/quantjourney-bt",
+    "name": "quantjourney-bt",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "0xdeadf1sh/T1DMAI",
+    "name": "T1DMAI",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "Linum-AI/pjit-21k",
+    "name": "pjit-21k",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "anteloc/ldraw-mecha",
+    "name": "ldraw-mecha",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "bennyjo/phil",
+    "name": "phil",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "0dte-expected-move-fattail",
+    "name": "0dte-expected-move-fattail",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "satellite-wealth-foundation-model-2026",
+    "name": "satellite-wealth-foundation-model-2026",
+    "date": "2026-11-12"
+  },
+  {
+    "id": "HKUDS/Vibe-Trading",
+    "name": "Vibe-Trading",
+    "date": "2026-11-19"
+  },
+  {
+    "id": "toyxyz/toyxyz_RGBMocap",
+    "name": "toyxyz_RGBMocap",
+    "date": "2026-11-19"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "name": "knowledge-vault",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Knowledge Vault 的归档和维护脚本;页面在 ../vault/",
+  "scripts": {
+    "import": "tsx scripts/import.ts",
+    "check-updates": "tsx scripts/check-updates.ts",
+    "freshness": "tsx scripts/freshness.ts",
+    "page": "tsx scripts/page.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.9"
+  }
+}

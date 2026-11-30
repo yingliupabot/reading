@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/kepano/obsidian-skills",
+  "skillPath": "plugins/obsidian/skills/obsidian-markdown",
+  "commit": "398127736bd4ba42d767b1419fee1a927508370b",
+  "license": "MIT",
+  "importedAt": "2026-11-13T01:49:32.011Z"
+}

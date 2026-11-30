@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/anthropics/financial-services-plugins",
+  "skillPath": "plugins/agent-plugins/model-builder/skills/dcf-model",
+  "commit": "60565064557ca77b12f62aa7877f365d111c129d",
+  "license": "Apache-2.0",
+  "importedAt": "2026-10-30T00:52:58.759Z"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/tradermonty/claude-trading-skills",
+  "skillPath": "skills/pre-trade-discipline-gate",
+  "commit": "f95e770591b56fd83b9917175f5a7e8fe9ac47dc",
+  "license": "MIT",
+  "importedAt": "2026-11-20T01:49:15.334Z"
+}

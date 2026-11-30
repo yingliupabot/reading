@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/anthropics/skills",
+  "skillPath": "skills/web-artifacts-builder",
+  "commit": "ca45fc496a3436251f191354091d557da31c15b5",
+  "license": "Apache-2.0",
+  "importedAt": "2026-10-30T00:53:13.026Z"
+}

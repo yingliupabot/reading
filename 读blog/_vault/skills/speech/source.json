@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/openai/skills",
+  "skillPath": "skills/.curated/speech",
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
+  "license": "Apache-2.0",
+  "importedAt": "2026-11-06T01:52:40.181Z"
+}

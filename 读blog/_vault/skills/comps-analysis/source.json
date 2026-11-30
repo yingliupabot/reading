@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/anthropics/financial-services-plugins",
+  "skillPath": "plugins/agent-plugins/model-builder/skills/comps-analysis",
+  "commit": "60565064557ca77b12f62aa7877f365d111c129d",
+  "license": "Apache-2.0",
+  "importedAt": "2026-11-06T01:52:26.220Z"
+}

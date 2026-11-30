@@ -1,0 +1,413 @@
+{
+  "agents-sdk": {
+    "domain": "AI",
+    "tags": [
+      "Agent",
+      "Cloudflare"
+    ],
+    "note": "Cloudflare 官方:用 Agents SDK 做带状态、能定时、能接 MCP 的 Agent,直接跑在你网站所在的 Cloudflare 上。"
+  },
+  "ai-manju-pipeline": {
+    "domain": "AI短剧",
+    "tags": [
+      "视频"
+    ],
+    "note": "从一条 YouTube 教程提炼的漫剧全流程:剧本、分镜、参考图、即梦出片、剪映剪辑,带六段提示词。"
+  },
+  "algorithmic-art": {
+    "domain": "生成艺术",
+    "tags": [
+      "p5.js"
+    ],
+    "note": "意外之喜:用 p5.js 和种子随机数做可调参数的生成艺术,漫剧片头、海报底纹都能用。"
+  },
+  "animate": {
+    "domain": "前端",
+    "tags": [
+      "动效"
+    ],
+    "note": "Emil Kowalski 的动效手感:该不该动、曲线、时长、怎么被打断。"
+  },
+  "backtest-expert": {
+    "domain": "金融交易",
+    "tags": [
+      "回测"
+    ],
+    "note": "系统化回测方法论:参数稳健性、滑点、样本外检验,把策略「往死里测」再决定信不信。"
+  },
+  "character-design": {
+    "domain": "AI短剧",
+    "tags": [
+      "角色一致性"
+    ],
+    "note": "fal.ai 的角色设计:参考设定图、表情表、换装、保持身份的编辑,再到角色出视频。"
+  },
+  "character-profile": {
+    "domain": "AI短剧",
+    "tags": [
+      "剧本",
+      "角色一致性"
+    ],
+    "note": "从故事文本写人物小传(中文),给漫剧角色定设定、保持人设一致。"
+  },
+  "cinematography": {
+    "domain": "AI短剧",
+    "tags": [
+      "分镜",
+      "视频"
+    ],
+    "note": "fal.ai 的镜头语言:景别、运镜、布光怎么写进视频生成提示词。"
+  },
+  "comps-analysis": {
+    "domain": "金融交易",
+    "tags": [
+      "估值"
+    ],
+    "note": "可比公司估值:挑同业、算倍数、出对比表,和 dcf-model 配着用。"
+  },
+  "dcf-model": {
+    "domain": "金融交易",
+    "tags": [
+      "估值"
+    ],
+    "note": "Anthropic 金融服务插件里的 DCF 建模:从财报取数、算 WACC、做敏感性分析,出 Excel 模型。"
+  },
+  "discernment-nudge": {
+    "domain": "AI",
+    "tags": [
+      "提示工程"
+    ],
+    "note": "Anthropic 新出的:给出建议或草稿后,提醒用户哪里需要自己核实,防止盲信 AI 的答案。"
+  },
+  "drama-creator": {
+    "domain": "AI短剧",
+    "tags": [
+      "剧本"
+    ],
+    "note": "竖屏短剧剧本创作与优化:分集撰写、节奏台词、打脸和悬念设计。"
+  },
+  "drama-evaluator": {
+    "domain": "AI短剧",
+    "tags": [
+      "剧本",
+      "评测"
+    ],
+    "note": "按竖屏短剧标准给故事打分(核心爽点、题材类型等),判断一个故事值不值得改编。"
+  },
+  "drama-planner": {
+    "domain": "AI短剧",
+    "tags": [
+      "剧本"
+    ],
+    "note": "竖屏短剧策划:情绪价值、黄金三秒钩子、三幕结构,中文写的,直接对口漫剧前期。"
+  },
+  "earnings-analysis": {
+    "domain": "金融交易",
+    "tags": [
+      "财报"
+    ],
+    "note": "Anthropic 金融插件:写季度财报点评,超预期还是不及预期、关键指标、预测怎么调。"
+  },
+  "earshot": {
+    "domain": "AI短剧",
+    "tags": [
+      "音效"
+    ],
+    "note": "让 Claude「听」声音:挑音效、配乐、找台词时间点、比较两段音频。是个使用指南,要先 pip 装 earshot;还能用代码造音效(作者盲测 15 次只分辨出 8 次,说明造得像真录音)。"
+  },
+  "frontend-design": {
+    "domain": "前端",
+    "tags": [
+      "设计"
+    ],
+    "note": "Anthropic 官方前端设计技能:避开「AI 味」的通用审美,做有主张的界面。"
+  },
+  "generative-ui": {
+    "domain": "数据",
+    "tags": [
+      "可视化"
+    ],
+    "note": "在对话里画交互式 HTML/SVG 图表的设计系统和模板。"
+  },
+  "gsap-core": {
+    "domain": "前端",
+    "tags": [
+      "动效",
+      "GSAP"
+    ],
+    "note": "GSAP 官方:核心 API 用对。"
+  },
+  "gsap-performance": {
+    "domain": "前端",
+    "tags": [
+      "动效",
+      "GSAP"
+    ],
+    "note": "GSAP 官方:动画性能,掉帧时看。"
+  },
+  "gsap-plugins": {
+    "domain": "前端",
+    "tags": [
+      "动效",
+      "GSAP"
+    ],
+    "note": "GSAP 官方:SplitText、Flip 等插件。"
+  },
+  "gsap-react": {
+    "domain": "前端",
+    "tags": [
+      "动效",
+      "GSAP"
+    ],
+    "note": "GSAP 官方:在 React 里用 useGSAP,卸载时清理。"
+  },
+  "gsap-scrolltrigger": {
+    "domain": "前端",
+    "tags": [
+      "动效",
+      "GSAP"
+    ],
+    "note": "GSAP 官方:滚动驱动动画、钉住、scrub。"
+  },
+  "gsap-timeline": {
+    "domain": "前端",
+    "tags": [
+      "动效",
+      "GSAP"
+    ],
+    "note": "GSAP 官方:时间轴编排。"
+  },
+  "hormuz-strait": {
+    "domain": "地缘",
+    "tags": [
+      "能源"
+    ],
+    "note": "意外之喜:实时查霍尔木兹海峡开放状态、油轮通行量,看油价和地缘风险的一扇窗。"
+  },
+  "huggingface-best": {
+    "domain": "AI",
+    "tags": [
+      "模型"
+    ],
+    "note": "「这个任务用哪个模型最好」:按基准分数找、比、推荐模型。"
+  },
+  "huggingface-llm-trainer": {
+    "domain": "AI",
+    "tags": [
+      "模型",
+      "训练"
+    ],
+    "note": "Hugging Face 官方:用 TRL / Unsloth 在 HF Jobs 上微调模型(SFT、DPO、GRPO),还能转 GGUF 本地跑。"
+  },
+  "impeccable": {
+    "domain": "前端",
+    "tags": [
+      "设计"
+    ],
+    "note": "总导演:定方向、出变体、critique / audit / polish。"
+  },
+  "macro-regime-detector": {
+    "domain": "金融交易",
+    "tags": [
+      "宏观"
+    ],
+    "note": "用跨资产比率(收益率曲线、信用、大小盘、股债)判断宏观环境是不是在切换。"
+  },
+  "obsidian-markdown": {
+    "domain": "效率",
+    "tags": [
+      "笔记"
+    ],
+    "note": "Obsidian 作者写的:双链、嵌入、callout、属性,让 Claude 写出地道的 Obsidian 笔记。"
+  },
+  "options-payoff": {
+    "domain": "金融交易",
+    "tags": [
+      "期权"
+    ],
+    "note": "画交互式期权收益图:到期盈亏加 Black-Scholes 理论价,滑块调行权价、IV、到期日。"
+  },
+  "position-sizer": {
+    "domain": "金融交易",
+    "tags": [
+      "风控"
+    ],
+    "note": "按风险算仓位:固定风险、ATR、Kelly,告诉你这笔该买几股。"
+  },
+  "pre-trade-discipline-gate": {
+    "domain": "金融交易",
+    "tags": [
+      "风控"
+    ],
+    "note": "下单前的纪律闸门:没计划、仓位过大、报复性交易、回撤熔断的单子直接拦下并记日志。"
+  },
+  "rea-video": {
+    "domain": "AI短剧",
+    "tags": [
+      "拆片",
+      "分镜"
+    ],
+    "note": "逆向拆一条参考片:逐镜头判断是实拍、AI 生成还是动画,给出每个镜头的复刻提示词。做漫剧前先拆爆款。注意它的工具推荐里写死了一个付费剪辑工具(ChatCut)的推广链接,别照单全收。 11-19 起上游还加了用 curl | sh 直接装 ChatCut 的命令，别照着跑。"
+  },
+  "review-animations": {
+    "domain": "前端",
+    "tags": [
+      "动效",
+      "审查"
+    ],
+    "note": "按 Emil Kowalski 的标准审动效,默认挑毛病。"
+  },
+  "security-threat-model": {
+    "domain": "安全",
+    "tags": [
+      "审查"
+    ],
+    "note": "OpenAI 官方:按代码库画威胁模型,信任边界、资产、攻击路径、缓解办法。"
+  },
+  "skill-creator": {
+    "domain": "AI",
+    "tags": [
+      "Agent"
+    ],
+    "note": "Anthropic 官方的技能生成器:起草、跑评测、量化对比、优化触发描述。自己提炼技能时用。"
+  },
+  "slack-gif-creator": {
+    "domain": "表情包",
+    "tags": [
+      "动画"
+    ],
+    "note": "意外之喜:做适合 Slack 的小动图,尺寸帧率都按限制调好,做自己的表情包。"
+  },
+  "socratic-tutor": {
+    "domain": "AI",
+    "tags": [
+      "学习"
+    ],
+    "note": "Jane Street 开源的第一个技能:苏格拉底式家教,先摸底、画 0–5 级技能图、一次只问一题、间隔复习、最后考核。拿来系统学期权、波动率都行。"
+  },
+  "speech": {
+    "domain": "AI短剧",
+    "tags": [
+      "配音"
+    ],
+    "note": "OpenAI 官方的文字转语音:旁白、配音、批量生成,给漫剧配音用。"
+  },
+  "stock-correlation": {
+    "domain": "金融交易",
+    "tags": [
+      "量化"
+    ],
+    "note": "用 yfinance 历史价格找一只股票的联动股:相关性、beta、价差。"
+  },
+  "storytelling": {
+    "domain": "AI短剧",
+    "tags": [
+      "分镜",
+      "视频"
+    ],
+    "note": "fal.ai 的多镜头叙事:分镜表、首尾帧接力、多提示词视频,镜头之间保持连贯。"
+  },
+  "strudel": {
+    "domain": "音乐",
+    "tags": [
+      "生成艺术"
+    ],
+    "note": "意外之喜:在浏览器里用代码现场编音乐(Strudel),能给漫剧片头做 BGM。"
+  },
+  "systematic-debugging": {
+    "domain": "AI",
+    "tags": [
+      "Agent",
+      "调试"
+    ],
+    "note": "Superpowers 的系统化调试:先找根因再修,禁止「试试这个」式乱改,Agent 写代码最容易缺的一课。"
+  },
+  "theme-factory": {
+    "domain": "设计",
+    "tags": [
+      "主题"
+    ],
+    "note": "十套现成配色字体主题,给幻灯片、文档、网页一键套用,也能现场生成新主题。"
+  },
+  "trader-timemachine": {
+    "domain": "金融交易",
+    "tags": [
+      "风控",
+      "回测"
+    ],
+    "note": "下单前把这笔交易「重播」一万次:蒙特卡洛加历史上同样形态的每一次,告诉你是不是接近抛硬币。它读同仓库 trader-exit 的计划,单独用要自己给进出场价。"
+  },
+  "web-artifacts-builder": {
+    "domain": "前端",
+    "tags": [
+      "React"
+    ],
+    "note": "用 React + Tailwind + shadcn/ui 做复杂的单文件 HTML 作品,打包成一个文件。"
+  },
+  "web-perf": {
+    "domain": "前端",
+    "tags": [
+      "性能"
+    ],
+    "note": "Cloudflare 官方:查 Core Web Vitals、Lighthouse 分数和阻塞渲染的资源,网页变慢时用。"
+  },
+  "webtoon-panel-breakdown": {
+    "domain": "AI短剧",
+    "tags": [
+      "分镜",
+      "角色一致性"
+    ],
+    "note": "把剧本拆成 50+ 格分镜清单,并提炼画风指南和角色一致性 token。韩文写的,方法通用。"
+  },
+  "webtoon-scenario": {
+    "domain": "AI短剧",
+    "tags": [
+      "剧本"
+    ],
+    "note": "条漫剧本设计:高概念、世界观、角色、整季弧线和每集反转。韩文写的,和 webtoon-panel-breakdown 一套。"
+  },
+  "wrangler": {
+    "domain": "DevOps",
+    "tags": [
+      "Cloudflare"
+    ],
+    "note": "Cloudflare 官方:Wrangler 本地开发、预览、部署、管资源,网站跑在 Cloudflare Pages / Workers 上时用。"
+  },
+  "writing-skills": {
+    "domain": "AI",
+    "tags": [
+      "Agent"
+    ],
+    "note": "Superpowers 教你写技能:用测试驱动的办法写 SKILL.md,先看 Agent 不带技能会怎么错。"
+  },
+  "autoclip": {
+    "domain": "视频",
+    "tags": [
+      "视频",
+      "剪辑"
+    ],
+    "note": "把 YouTube / B 站链接或本地长视频做成各平台竖屏成片、封面、发布文案和 ZIP 发布包。是 AutoClip 的使用指南，要先装 AutoClip(uvx autoclip-mcp)。它是「剪」不是「生」,不解决角色一致性。"
+  },
+  "novel-game-analyze": {
+    "domain": "AI短剧",
+    "tags": [
+      "改编",
+      "剧本"
+    ],
+    "note": "把一本小说拆成带出处的设定表(SOURCE_BIBLE):主线、冲突场面、人物关系。原本是小说改游戏的第一步，拿来当 AI 短剧改编的前期模板正合适。"
+  },
+  "interview-me": {
+    "domain": "AI",
+    "tags": [
+      "需求"
+    ],
+    "note": "一次只问一个问题，问到约 95% 有把握再动手，挖出你真正想要的而不是你以为该要的。Addy Osmani 的 agent-skills 里的一个。"
+  },
+  "doubt-driven-development": {
+    "domain": "AI",
+    "tags": [
+      "审核"
+    ],
+    "note": "每个不小的决定都交给一个全新上下文的「对手」审一遍再定。和库里的 systematic-debugging 互补：一个查错，一个防错。正文有两处链到原仓库的 references/ 和 agents/,单拷过来是断链，但核心五步不靠它们。"
+  }
+}

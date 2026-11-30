@@ -1,0 +1,242 @@
+{
+  "https://github.com/a16z-infra/ai-town": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/addyosmani/agent-skills": {
+    "lastCommit": "2026-11-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/ag-ui-protocol/ag-ui": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/AI4Finance-Foundation/FinRL": {
+    "lastCommit": "2026-11-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/anthropics/financial-services-plugins": {
+    "lastCommit": "2026-11-12",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/anthropics/skills": {
+    "lastCommit": "2026-11-16",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/ArcReel/ArcReel": {
+    "lastCommit": "2026-11-20",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/bilawalsidhu/gods-eye-view": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/browser-use/browser-use": {
+    "lastCommit": "2026-11-17",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/cloudflare/skills": {
+    "lastCommit": "2026-11-17",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/emilkowalski/skills": {
+    "lastCommit": "2026-11-15",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/fal-ai-community/skills": {
+    "lastCommit": "2026-11-06",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/freqtrade/freqtrade": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/FunAudioLLM/CosyVoice": {
+    "lastCommit": "2026-05-26",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/GongLingRui/screen-creative-skills": {
+    "lastCommit": "2026-10-20",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/greensock/gsap-skills": {
+    "lastCommit": "2026-04-21",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/HBAI-Ltd/Toonflow-app": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/HeyChengC/wallstreet-explainer": {
+    "lastCommit": "2026-11-05",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/himself65/finance-skills": {
+    "lastCommit": "2026-10-25",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/HKUDS/Vibe-Trading": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/HKUDS/ViMax": {
+    "lastCommit": "2026-09-30",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/huggingface/skills": {
+    "lastCommit": "2026-11-17",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/huggingface/smolagents": {
+    "lastCommit": "2026-11-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/Jakeschincariol/day-trader-skill": {
+    "lastCommit": "2026-10-20",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/Jakeschincariol/trader-skill": {
+    "lastCommit": "2026-10-14",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/janestreet/agent_skills": {
+    "lastCommit": "2026-11-17",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/JuneYaooo/rea-video": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/kahst/BirdNET-Analyzer": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/kajisho5/ffmpeg-skill": {
+    "lastCommit": "2026-11-20",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/karpathy/nanochat": {
+    "lastCommit": "2026-07-03",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/kepano/obsidian-skills": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/Leonxlnx/earshot": {
+    "lastCommit": "2026-11-06",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/mem0ai/mem0": {
+    "lastCommit": "2026-11-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/meta/astryx": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/microsoft/qlib": {
+    "lastCommit": "2026-10-08",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/mvanhorn/last30days-skill": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/nautechsystems/nautilus_trader": {
+    "lastCommit": "2026-11-20",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/obra/superpowers": {
+    "lastCommit": "2026-11-03",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/official-stockfish/Stockfish": {
+    "lastCommit": "2026-11-15",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/Oldcircle/geo-sleuth": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/openai/skills": {
+    "lastCommit": "2026-06-23",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/OpenBB-finance/OpenBB": {
+    "lastCommit": "2026-11-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/pbakaus/impeccable": {
+    "lastCommit": "2026-11-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/piemonte/skills": {
+    "lastCommit": "2026-08-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/remotion-dev/skills": {
+    "lastCommit": "2026-11-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/revfactory/webtoon-harness": {
+    "lastCommit": "2026-06-28",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/SakanaAI/AI-Scientist": {
+    "lastCommit": "2025-12-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/skyfielders/python-skyfield": {
+    "lastCommit": "2026-09-28",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/storytold/craft-anything": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/TauricResearch/TradingAgents": {
+    "lastCommit": "2026-11-04",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/thedotmack/claude-mem": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/toyxyz/toyxyz_RGBMocap": {
+    "lastCommit": "2026-11-20",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/tradermonty/claude-trading-skills": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/vercel-labs/agent-skills": {
+    "lastCommit": "2026-10-27",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/virattt/ai-hedge-fund": {
+    "lastCommit": "2026-11-09",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/Wan-Video/Wan2.2": {
+    "lastCommit": "2026-09-21",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/wheresryan22/anatomy": {
+    "lastCommit": "2026-10-18",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/zenstory-ai/novel-to-game": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/zhouxiaoka/autoclip": {
+    "lastCommit": "2026-11-03",
+    "checkedAt": "2026-11-20"
+  },
+  "https://github.com/ZhuLinsen/daily_stock_analysis": {
+    "lastCommit": "2026-11-19",
+    "checkedAt": "2026-11-20"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "git",
+  "location": "https://github.com/Jakeschincariol/day-trader-skill",
+  "skillPath": "trader-timemachine",
+  "commit": "3d0f4ef6986f4984b7c6bd46f7ff4f87744c3abd",
+  "license": "MIT",
+  "importedAt": "2026-11-13T01:53:02.484Z",
+  "foundBy": "reading-daily",
+  "reading": "https://yingliupabot.github.io/reading/读blog/"
+}

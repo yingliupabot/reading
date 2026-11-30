@@ -1,0 +1,10 @@
+{
+  "type": "git",
+  "location": "https://github.com/janestreet/agent_skills",
+  "skillPath": "socratic-tutor",
+  "commit": "7c6715c29548a3b39d4a9545c698ee4fd17a7213",
+  "license": "MIT",
+  "importedAt": "2026-11-13T01:52:54.155Z",
+  "foundBy": "reading-daily",
+  "reading": "https://yingliupabot.github.io/reading/读blog/"
+}

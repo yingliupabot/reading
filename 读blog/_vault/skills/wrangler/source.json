@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/cloudflare/skills",
+  "skillPath": "skills/wrangler",
+  "commit": "1f2cd0a19588e2c6197c91dd7c71729df1fb6156",
+  "license": "Apache-2.0",
+  "importedAt": "2026-11-06T01:52:41.453Z"
+}

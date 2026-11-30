@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/pbakaus/impeccable",
+  "skillPath": ".claude/skills/impeccable",
+  "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+  "license": "Apache 2.0",
+  "importedAt": "2026-11-20T01:49:06.663Z"
+}

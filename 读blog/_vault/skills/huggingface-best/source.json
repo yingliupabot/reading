@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/huggingface/skills",
+  "skillPath": "skills/huggingface-best",
+  "commit": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
+  "license": "Apache-2.0",
+  "importedAt": "2026-11-06T01:52:33.725Z"
+}

@@ -1,0 +1,616 @@
+{
+  "microsoft/qlib": {
+    "domain": "金融交易",
+    "tags": [
+      "量化",
+      "回测"
+    ],
+    "note": "微软开源的 AI 量化投资平台:数据处理、因子挖掘、模型训练、回测一条龙。",
+    "idea": "「用 Qlib 从因子到回测」的流程技能:数据准备、因子定义、模型选择、回测报告怎么读。",
+    "license": "MIT",
+    "addedAt": "2026-10-26",
+    "foundBy": "vault-weekly"
+  },
+  "TauricResearch/TradingAgents": {
+    "domain": "金融交易",
+    "tags": [
+      "Agent",
+      "量化"
+    ],
+    "note": "多 Agent 交易公司模拟:基本面、情绪、技术分析师 + 多空辩论 + 交易员 + 风控经理。",
+    "idea": "「多空辩论再下决定」的分析技能:让 Claude 分别扮演多头和空头辩一轮再给结论。",
+    "license": "Apache-2.0",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "virattt/ai-hedge-fund": {
+    "domain": "金融交易",
+    "tags": [
+      "Agent"
+    ],
+    "note": "一群模仿巴菲特、芒格、木头姐等投资大师的 Agent 组成的对冲基金,教育用途。",
+    "idea": "「请几位投资大师看这只股票」的技能:每位按自己的框架打分,再汇总。",
+    "license": "MIT",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "karpathy/nanochat": {
+    "domain": "AI",
+    "tags": [
+      "模型"
+    ],
+    "note": "Karpathy 的「百元自训 ChatGPT」:分词、预训练、微调、推理、网页聊天全流程,一个小仓库。",
+    "idea": "「从零训练一个小 LLM」的学习技能:按 nanochat 的步骤讲清每一环在干什么。",
+    "license": "MIT",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "HBAI-Ltd/Toonflow-app": {
+    "domain": "AI短剧",
+    "tags": [
+      "视频"
+    ],
+    "note": "小说一键变短剧的开源工厂:拆剧本、角色设定、分镜、出图出视频,中文社区很火。",
+    "idea": "「小说章节 → 漫剧分镜表」的技能,和 ai-manju-pipeline 接上。",
+    "license": "MIT",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "HKUDS/ViMax": {
+    "domain": "AI短剧",
+    "tags": [
+      "视频",
+      "Agent"
+    ],
+    "note": "港大的多 Agent 视频生成:导演、编剧、分镜、摄影一体,一句想法出完整视频,注重角色和场景一致。",
+    "idea": "「一句话 → 分镜 → 镜头提示词」的导演技能,借它的角色一致性做法。",
+    "license": "MIT",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "ArcReel/ArcReel": {
+    "domain": "AI短剧",
+    "tags": [
+      "视频"
+    ],
+    "note": "开源 AI 漫剧/短剧制作工作台,每天都在更新。",
+    "idea": "参考它的分镜和资产管理流程,补进漫剧技能。注意 AGPL,只学思路不拷代码。",
+    "license": "AGPL-3.0",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "remotion-dev/skills": {
+    "domain": "视频",
+    "tags": [
+      "React"
+    ],
+    "note": "Remotion 官方技能合集:用 React 写视频,字幕、渲染、地图动画都有。",
+    "idea": "仓库没写许可,先记着;想用时按 Remotion 文档自己提炼「漫剧字幕 + 片头」技能。",
+    "license": "未声明",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "a16z-infra/ai-town": {
+    "domain": "AI小镇",
+    "tags": [
+      "Agent"
+    ],
+    "note": "意外之喜:可部署的 AI 小镇,一群 Agent 在像素小镇里生活、聊天、记忆,源自斯坦福「生成式智能体」论文。",
+    "idea": "「给漫剧角色做一个会自己生活的小镇」:让角色先在小镇里互动,再从对话里挖剧情。",
+    "license": "MIT",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "SakanaAI/AI-Scientist": {
+    "domain": "AI",
+    "tags": [
+      "研究"
+    ],
+    "note": "意外之喜:全自动 AI 科学家,自己提想法、写代码做实验、写论文、再自己审稿。",
+    "idea": "「想法 → 实验 → 论文草稿」的研究技能,用来快速验证交易或模型点子。",
+    "license": "AI Scientist Source Code License(非标准,带使用限制)",
+    "addedAt": "2026-10-29",
+    "foundBy": "vault-weekly"
+  },
+  "freqtrade/freqtrade": {
+    "domain": "金融交易",
+    "tags": [
+      "交易机器人",
+      "回测"
+    ],
+    "note": "最流行的开源加密货币交易机器人:策略、回测、超参优化、实盘,支持主流交易所。",
+    "idea": "「写一个 freqtrade 策略并回测」的技能:策略模板、回测命令、怎么读报告、防过拟合。",
+    "license": "GPL-3.0",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "OpenBB-finance/OpenBB": {
+    "domain": "金融交易",
+    "tags": [
+      "市场数据"
+    ],
+    "note": "开源的金融数据平台:股票、宏观、期权、加密货币数据一个接口拿,还带 AI 和 MCP。",
+    "idea": "「用 OpenBB 拉数据做研究」的技能:常用数据怎么取、怎么接到 Claude 里分析。",
+    "license": "Apache-2.0",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "AI4Finance-Foundation/FinRL": {
+    "domain": "金融交易",
+    "tags": [
+      "量化",
+      "强化学习"
+    ],
+    "note": "金融强化学习框架:用 RL 训练交易 Agent,带股票、加密货币环境和基准。",
+    "idea": "「用强化学习训练一个交易 Agent」的入门技能,讲清楚环境、奖励、回测的坑。",
+    "license": "MIT",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "huggingface/smolagents": {
+    "domain": "AI",
+    "tags": [
+      "Agent"
+    ],
+    "note": "Hugging Face 的极简 Agent 库:代码即行动(CodeAgent),几百行核心,接任何模型。",
+    "idea": "「用 smolagents 搭一个会写代码干活的 Agent」的技能。",
+    "license": "Apache-2.0",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "mem0ai/mem0": {
+    "domain": "AI",
+    "tags": [
+      "Agent",
+      "记忆"
+    ],
+    "note": "给 AI 应用加长期记忆的层:记住用户偏好和历史,跨会话可用。",
+    "idea": "「给自己的 Agent 加记忆」的技能:什么该记、怎么取、怎么防记错。",
+    "license": "Apache-2.0",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "browser-use/browser-use": {
+    "domain": "AI",
+    "tags": [
+      "Agent",
+      "浏览器"
+    ],
+    "note": "让 AI Agent 操作浏览器的热门库:点、填、翻页,自动完成网页任务。",
+    "idea": "「让 Agent 帮我在网页上办事」的技能:任务怎么描述、怎么防误操作。",
+    "license": "MIT",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "Wan-Video/Wan2.2": {
+    "domain": "AI短剧",
+    "tags": [
+      "视频",
+      "模型"
+    ],
+    "note": "阿里开源的视频生成模型 Wan2.2:文生视频、图生视频,画质在开源里靠前,能本地跑。",
+    "idea": "「用 Wan2.2 本地出漫剧镜头」的技能:参数、显存、首帧图怎么喂。",
+    "license": "Apache-2.0",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "FunAudioLLM/CosyVoice": {
+    "domain": "AI短剧",
+    "tags": [
+      "配音"
+    ],
+    "note": "阿里开源的语音合成 CosyVoice:中文自然、能克隆音色、带情绪和方言。",
+    "idea": "「给漫剧角色配音」的技能:每个角色一个固定音色,台词批量合成。",
+    "license": "Apache-2.0",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "kahst/BirdNET-Analyzer": {
+    "domain": "自然",
+    "tags": [
+      "音频"
+    ],
+    "note": "意外之喜:康奈尔鸟类实验室的 BirdNET,听录音认出是哪种鸟,支持几千种。代码 MIT,模型非商用。",
+    "idea": "「录一段窗外的声音,告诉我是什么鸟」的技能。",
+    "license": "MIT(模型 CC BY-NC-SA)",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "skyfielders/python-skyfield": {
+    "domain": "天文",
+    "tags": [
+      "数据"
+    ],
+    "note": "意外之喜:精确算星星、行星、卫星位置的 Python 库,NASA 级星历。",
+    "idea": "「今晚几点能看到空间站飞过、月亮在哪」的技能,也能给漫剧算真实星空。",
+    "license": "MIT",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "official-stockfish/Stockfish": {
+    "domain": "棋类",
+    "tags": [
+      "引擎"
+    ],
+    "note": "意外之喜:最强的开源国际象棋引擎,全世界棋手拿它复盘。",
+    "idea": "「把我的棋局贴进来,用 Stockfish 复盘讲哪步下错了」的技能。",
+    "license": "GPL-3.0",
+    "addedAt": "2026-11-05",
+    "foundBy": "vault-weekly"
+  },
+  "momentum-jegadeesh-titman-1993": {
+    "type": "paper",
+    "url": "https://doi.org/10.1111/j.1540-6261.1993.tb04702.x",
+    "reading": "https://yingliupabot.github.io/reading/trading-ideas/papers/momentum-jegadeesh-titman-1993/",
+    "domain": "金融交易",
+    "tags": [
+      "动量"
+    ],
+    "note": "Jegadeesh & Titman 1993:买过去 3–12 个月的赢家、卖输家,持有 3–12 个月有超额收益。动量因子的开山论文,后来几乎所有动量策略都从这里出发。",
+    "addedAt": "2026-11-07",
+    "foundBy": "reading-daily"
+  },
+  "ml-asset-pricing-gu-kelly-xiu-2020": {
+    "type": "paper",
+    "url": "https://doi.org/10.1093/rfs/hhaa009",
+    "reading": "https://yingliupabot.github.io/reading/trading-ideas/papers/ml-asset-pricing-gu-kelly-xiu-2020/",
+    "domain": "金融交易",
+    "tags": [
+      "机器学习"
+    ],
+    "note": "Gu, Kelly & Xiu 2020:拿树模型和神经网络预测个股收益,系统比较各种机器学习方法,结论是非线性模型明显胜过线性回归。用 ML 做选股的标准参照。",
+    "addedAt": "2026-11-07",
+    "foundBy": "reading-daily"
+  },
+  "meta/astryx": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "reading-daily",
+    "domain": "前端",
+    "tags": [
+      "设计系统"
+    ],
+    "license": "MIT",
+    "note": "Meta 内部用了 8 年的设计系统开源,带命令行和给 coding agent 用的技能。还是 Beta。",
+    "idea": "「用 Astryx 组件和规范出界面」的技能,reading 站和漫剧工具站做 UI 时用。"
+  },
+  "storytold/craft-anything": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "reading-daily",
+    "domain": "AI",
+    "tags": [
+      "Agent"
+    ],
+    "license": "MIT / Apache-2.0",
+    "note": "让 agent 照着一个现成软件拆解、学做法、再造一个的工具,early alpha,只有 Claude Code 路径跑通过。",
+    "idea": "「看懂一个软件怎么做的再仿一个」的技能。"
+  },
+  "nautechsystems/nautilus_trader": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "reading-daily",
+    "domain": "金融交易",
+    "tags": [
+      "回测",
+      "实盘"
+    ],
+    "license": "LGPL-3.0",
+    "note": "高性能的回测加实盘交易平台,Rust 内核、Python 接口,回测和实盘同一套代码。",
+    "idea": "「用 Nautilus 把一个策略从回测搬到纸面交易」的技能。"
+  },
+  "thedotmack/claude-mem": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "reading-daily",
+    "domain": "AI",
+    "tags": [
+      "记忆",
+      "Claude Code"
+    ],
+    "license": "Apache-2.0",
+    "note": "给 Claude Code 加跨会话记忆的插件,很火。默认走它家的托管记忆服务(试用要绑支付方式),遥测默认开着。",
+    "idea": "对照 mem0,提炼「Claude Code 里什么该记、怎么记」的技能;先看它的本地模式。"
+  },
+  "HeyChengC/wallstreet-explainer": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "vault-weekly",
+    "domain": "AI短剧",
+    "tags": [
+      "视频"
+    ],
+    "license": "MIT",
+    "note": "做「小Lin说」式 1–3 分钟财经科技解读短片的整套管线,有没有真人口播都能出片。仓库带素材,体积太大,不整个收。",
+    "idea": "把它的分镜和口播流程提炼成「财经解读短片」技能,素材版权照它的 CREDITS 处理。"
+  },
+  "wheresryan22/anatomy": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "vault-weekly",
+    "domain": "设计",
+    "tags": [
+      "讲解图"
+    ],
+    "license": "MIT",
+    "note": "把一个技术概念画成可交互的等距 SVG「实物」(测试台、表盘、抽屉柜)来讲解。仓库带大量示例,体积太大。",
+    "idea": "提炼成「把概念画成实物图」的技能,给 reading 站和漫剧做讲解配图。"
+  },
+  "Oldcircle/geo-sleuth": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "vault-weekly",
+    "domain": "研究",
+    "tags": [
+      "Agent"
+    ],
+    "license": "MIT",
+    "note": "意外之喜:给一张照片推断在哪、什么时候拍的,每一步推理都用工具验证、可审计。技能目录带参考数据,超过 1MB。",
+    "idea": "学它「推理过程可审计」的写法,提炼一个精简版看图定位技能。"
+  },
+  "bilawalsidhu/gods-eye-view": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "vault-weekly",
+    "domain": "数据",
+    "tags": [
+      "可视化"
+    ],
+    "license": "MIT",
+    "note": "意外之喜:把卫星、航班、船舶等公开数据叠在一个 3D 地球上的「上帝视角」可视化,DATA_SOURCES.md 列了一大串数据源。",
+    "idea": "把它的数据源清单整理成「公开实时数据去哪找」的技能,给另类数据和意外之喜用。"
+  },
+  "position-sizing-tested-hard-numbers": {
+    "type": "video",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "foundBy": "reading-daily",
+    "addedAt": "2026-11-12",
+    "url": "https://www.youtube.com/watch?v=oni0VRkiqpo",
+    "domain": "金融交易",
+    "tags": [
+      "仓位"
+    ],
+    "note": "同一套 SPY 200 日均线信号只换仓位:固定份额、15% 波动率目标(2 倍封顶)、实时 Kelly。实时 Kelly 在 18 个市场全部腰斩。数字作者自报。",
+    "idea": "「仓位口径」打法:为什么不用实时 Kelly、波动率目标怎么设上限。"
+  },
+  "backtest-how-many-trades-quantstackdev": {
+    "type": "video",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "foundBy": "reading-daily",
+    "addedAt": "2026-11-12",
+    "url": "https://www.youtube.com/watch?v=5tQb8HBw1i8",
+    "domain": "金融交易",
+    "tags": [
+      "回测"
+    ],
+    "note": "回测要多少笔交易才有意义:以 100 笔为分水岭,讲样本量和置信度。",
+    "idea": "回测体检清单的一条:交易数不到 100 先别信。"
+  },
+  "spx-butterfly-optionsmith": {
+    "type": "video",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "foundBy": "reading-daily",
+    "addedAt": "2026-11-12",
+    "url": "https://www.youtube.com/watch?v=yOgTUPGQU-c",
+    "domain": "金融交易",
+    "tags": [
+      "期权"
+    ],
+    "note": "SPX 蝴蝶双层打法,进场、调整、出场规则讲全了,但全片没有胜率、盈亏和回测数字。",
+    "idea": "提炼成「SPX 蝴蝶」打法 SKILL.md,标明未经回测。"
+  },
+  "nasdaq-reversals-capstone": {
+    "type": "video",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "foundBy": "reading-daily",
+    "addedAt": "2026-11-12",
+    "url": "https://www.youtube.com/watch?v=aq1dw5E5MBE",
+    "domain": "金融交易",
+    "tags": [
+      "均值回归"
+    ],
+    "note": "纳指反转系统 2022 vs 2026 对比,讨论是不是过拟合,规则完整。数字为作者回测。",
+    "idea": "提炼成打法,同时当「怎么判断过拟合」的教学例子。"
+  },
+  "options-spread-3pm-findbettertrades": {
+    "type": "video",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "foundBy": "reading-daily",
+    "addedAt": "2026-11-12",
+    "url": "https://www.youtube.com/watch?v=JYdQ-BZppzw",
+    "domain": "金融交易",
+    "tags": [
+      "期权"
+    ],
+    "note": "下午 3 点两分钟挑一个期权价差的规则(进场、出场、仓位都有),样本只有 8 笔 3 周,视频带引流。",
+    "idea": "提炼成打法前先补足回测样本。"
+  },
+  "pit-encoders-earnings-calls-brini-2026": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "reading-daily",
+    "url": "https://arxiv.org/abs/2611.14325",
+    "domain": "金融交易",
+    "tags": [
+      "前视偏差",
+      "文本"
+    ],
+    "note": "Brini 2026:按年份切出只读「当时以前」文本的财报电话会编码器,把不用未来信息做进模型本身,并老实报告文本信号预测不了收益。用 LLM 做回测前该先读。"
+  },
+  "hard-to-fool-llm-research-loop-2026": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "reading-daily",
+    "url": "https://arxiv.org/abs/2611.06607",
+    "domain": "AI",
+    "tags": [
+      "量化研究",
+      "Agent"
+    ],
+    "note": "Zhang 2026:给 LLM 量化研究循环加边界,防它自己骗自己(过拟合、数据窥探)。和让 agent 做回测的工作流直接相关。"
+  },
+  "rl-options-market-maker-hull-2026": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "reading-daily",
+    "url": "https://arxiv.org/abs/2611.10956",
+    "domain": "金融交易",
+    "tags": [
+      "期权",
+      "强化学习"
+    ],
+    "note": "Chen、Cheng、Hull 等 2026:用真实 S&P 500 期权数据训练风险敏感的强化学习做市商。作者含 John Hull;证据只建立在一条测试路径上。"
+  },
+  "sound-of-risk-acoustic-volatility-2025": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-12",
+    "foundBy": "vault-weekly",
+    "url": "https://arxiv.org/abs/2508.18653",
+    "domain": "金融交易",
+    "tags": [
+      "波动率",
+      "另类数据"
+    ],
+    "note": "Chen 等 2025:从财报电话会高管的声音特征预测波动率,结论是方向难测、波动可测,对期权卖方有意思。没有公开数据。"
+  },
+  "kajisho5/ffmpeg-skill": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "domain": "AI短剧",
+    "tags": [
+      "剪辑"
+    ],
+    "license": "MIT",
+    "note": "给 coding agent 的本地 FFmpeg 剪辑器：剪切、拼接、改画幅、字幕、响度、各平台导出。技能文件依赖仓库根的脚本，单拷技能目录跑不起来，整仓 54MB。",
+    "idea": "整仓装好后，提炼一份「短剧成片导出」技能：竖屏画幅、字幕烧录、响度标准一步到位。"
+  },
+  "mvanhorn/last30days-skill": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "domain": "研究",
+    "tags": [
+      "调研"
+    ],
+    "license": "MIT",
+    "note": "让 agent 一次并查过去 30 天 Reddit、X、YouTube、HN、Polymarket 上真人在说什么，按热度打分出简报。技能目录 19MB,超过 1MB 不收。",
+    "idea": "提炼出它的「多渠道找料 + 按互动打分」流程，给读 Blog 当找料助手。"
+  },
+  "Jakeschincariol/trader-skill": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "domain": "金融交易",
+    "tags": [
+      "组合"
+    ],
+    "license": "MIT",
+    "note": "11 个互相串联的技能：按预算定仓位、再平衡、税务批次、下单前风控、抄 13F、盯国会交易。和库里 trader-timemachine 同一作者。单个技能离不开整包，所以记 lead。",
+    "idea": "提炼库里还没有的两块:copycat(从 13F 还原投资人持仓权重，注意滞后 45 天)和 pelosi(解析国会议员交易披露)。"
+  },
+  "ag-ui-protocol/ag-ui": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "domain": "前端",
+    "tags": [
+      "Agent"
+    ],
+    "license": "MIT",
+    "note": "把 AI agent 接进前端应用的开放协议：流式事件、工具调用、等人确认再继续。",
+    "idea": "提炼成「agent 在网页里干活、停下来等人看一眼」的前端接入技能。"
+  },
+  "ZhuLinsen/daily_stock_analysis": {
+    "type": "repo",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "domain": "金融交易",
+    "tags": [
+      "数据"
+    ],
+    "license": "MIT",
+    "note": "LLM 驱动的多市场股票分析系统。README 顶部挂了模型中转的赞助链接；它给的买卖点位别当信号用。",
+    "idea": "提炼它的数据源优先级和降级规则(一个源挂了换哪个)。"
+  },
+  "global-seasonality-factor-butler-2026": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "url": "https://arxiv.org/abs/2611.15657",
+    "domain": "金融交易",
+    "tags": [
+      "季节性",
+      "因子"
+    ],
+    "note": "Butler、Butler、Zawadzki 2026:全球期货的季节性因子，规则明确可回测。扣成本后季频仍为负，别读成「日历效应稳赚」。"
+  },
+  "llm-agents-beta-not-alpha-wang-2026": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "url": "https://arxiv.org/abs/2611.19530",
+    "domain": "金融交易",
+    "tags": [
+      "Agent",
+      "回测"
+    ],
+    "note": "Wang 2026:没有前视偏差的基准下，LLM 交易 agent 赚的是 beta 不是 alpha。点名单次回测、前视新闻、收益不拆 alpha 三个毛病。"
+  },
+  "tsfm-index-futures-preregistered-upadhyay-2026": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "url": "https://arxiv.org/abs/2611.12141",
+    "domain": "金融交易",
+    "tags": [
+      "预测"
+    ],
+    "note": "Upadhyay 2026:预注册评估时间序列基础模型预测股指期货收益。以后拿 TSFM 预测收益的点子，先过它的基准(不变预测 + SPA 检验)。"
+  },
+  "price-charts-rhyme-chen-2026": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7653398",
+    "domain": "金融交易",
+    "tags": [
+      "图形",
+      "检索"
+    ],
+    "note": "Chen(MIT Sloan)等 2026:用历史相似 K 线图检索预测收益，周调仓十分位多空。毛 Sharpe 6.37 好得可疑，集中在难交易的股票上，CXO Advisory 已质疑。"
+  },
+  "microstructure-invariance-execution-2026": {
+    "type": "paper",
+    "reading": "https://yingliupabot.github.io/reading/读blog/",
+    "addedAt": "2026-11-19",
+    "foundBy": "reading-daily",
+    "url": "https://arxiv.org/abs/2611.08701",
+    "domain": "金融交易",
+    "tags": [
+      "执行"
+    ],
+    "note": "Tran、Yu 2026:问执行策略能不能不看品种、零样本迁移。作者自己拆掉了强版主张：不变单位只比原始单位好不到 1bp,收益大头来自信息和统一的成本尺度。执行方向的方法论。"
+  }
+}

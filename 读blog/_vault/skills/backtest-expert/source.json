@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/tradermonty/claude-trading-skills",
+  "skillPath": "skills/backtest-expert",
+  "commit": "c9b84196a44a56a553293114fdae1f30bdd08c58",
+  "license": "MIT",
+  "importedAt": "2026-10-30T00:52:50.703Z"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "git",
+  "location": "https://github.com/zenstory-ai/novel-to-game",
+  "skillPath": "skills/novel-game-analyze",
+  "commit": "fdefe300a96d495ed77996cdfaf295ce625dfa9a",
+  "license": "MIT",
+  "importedAt": "2026-11-20T01:52:01.433Z",
+  "foundBy": "vault-weekly",
+  "reading": "https://yingliupabot.github.io/reading/读blog/"
+}

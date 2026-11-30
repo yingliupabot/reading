@@ -1,0 +1,10 @@
+{
+  "type": "git",
+  "location": "https://github.com/addyosmani/agent-skills",
+  "skillPath": "skills/interview-me",
+  "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+  "license": "MIT",
+  "importedAt": "2026-11-20T01:52:02.758Z",
+  "foundBy": "reading-daily",
+  "reading": "https://yingliupabot.github.io/reading/读blog/"
+}

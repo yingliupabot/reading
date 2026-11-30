@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/revfactory/webtoon-harness",
+  "skillPath": ".claude/skills/webtoon-scenario",
+  "commit": "c05f30d0e1e3845ca19c3fe2345fc071dc8e3668",
+  "license": "MIT",
+  "importedAt": "2026-11-06T01:52:37.673Z"
+}

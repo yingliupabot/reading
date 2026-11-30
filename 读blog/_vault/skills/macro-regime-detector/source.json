@@ -1,0 +1,8 @@
+{
+  "type": "git",
+  "location": "https://github.com/tradermonty/claude-trading-skills",
+  "skillPath": "skills/macro-regime-detector",
+  "commit": "4251eaaeb05d720f5ffe8e899e3b6ec1cf48e96f",
+  "license": "MIT",
+  "importedAt": "2026-11-13T01:48:27.696Z"
+}
