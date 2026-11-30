@@ -1,0 +1,36 @@
+{
+  "id": "r21-neff-lowpe-yield",
+  "window": "2010-05-03->2026-11",
+  "legs": 219,
+  "n_native": 199,
+  "screen": {
+    "n": 159,
+    "strat_sharpe": 0.8992838968191909,
+    "spy_sharpe": 0.9035990220234178,
+    "gate": 1.4035990220234178,
+    "pass": false
+  },
+  "holdout": {
+    "n": 40,
+    "strat_sharpe": 0.8073340378872101,
+    "spy_sharpe": 1.3692779808239364,
+    "gate": 1.8692779808239364,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 180,
+    "strat_sharpe": -1.0367130544672776,
+    "spy_sharpe": -1.2508941799250863,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.8832279621440416,
+    "spy_sharpe": 0.9854180861370397,
+    "strat_cum": 7.945305975388472,
+    "spy_cum": 7.618472740410295,
+    "strat_maxdd": -0.37707438778487357,
+    "spy_maxdd": -0.2392717955107263
+  },
+  "compliant": false,
+  "blocked": false
+}

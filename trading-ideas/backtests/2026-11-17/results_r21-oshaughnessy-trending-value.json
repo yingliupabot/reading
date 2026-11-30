@@ -1,0 +1,36 @@
+{
+  "id": "r21-oshaughnessy-trending-value",
+  "window": "2012-05-01->2026-11",
+  "legs": 113,
+  "n_native": 175,
+  "screen": {
+    "n": 140,
+    "strat_sharpe": 1.3412404371250282,
+    "spy_sharpe": 0.9254554848992957,
+    "gate": 1.4254554848992957,
+    "pass": false
+  },
+  "holdout": {
+    "n": 35,
+    "strat_sharpe": 1.2364200171129363,
+    "spy_sharpe": 1.5394588196666479,
+    "gate": 2.039458819666648,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": -1.2197845128591414,
+    "spy_sharpe": -1.0788243029658566,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 1.3224170340137378,
+    "spy_sharpe": 1.0254193566232843,
+    "strat_cum": 21.91843866725504,
+    "spy_cum": 5.931832633064114,
+    "strat_maxdd": -0.20155864590452288,
+    "spy_maxdd": -0.23927179551072641
+  },
+  "compliant": false,
+  "blocked": false
+}

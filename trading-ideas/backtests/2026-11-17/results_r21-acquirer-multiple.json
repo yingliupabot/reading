@@ -1,0 +1,36 @@
+{
+  "id": "r21-acquirer-multiple",
+  "window": "2011-05-02->2026-11",
+  "legs": 200,
+  "n_native": 187,
+  "screen": {
+    "n": 149,
+    "strat_sharpe": 1.2832986810507714,
+    "spy_sharpe": 0.8413457652554954,
+    "gate": 1.3413457652554954,
+    "pass": false
+  },
+  "holdout": {
+    "n": 38,
+    "strat_sharpe": 1.8421921023624548,
+    "spy_sharpe": 1.6423925745673909,
+    "gate": 2.142392574567391,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 67,
+    "strat_sharpe": -1.5567724549132431,
+    "spy_sharpe": -2.3423039972152075,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 1.3826234265045212,
+    "spy_sharpe": 0.9805647950677584,
+    "strat_cum": 33.55952488369817,
+    "spy_cum": 6.3168733989284584,
+    "strat_maxdd": -0.25591245911168625,
+    "spy_maxdd": -0.23927179551072641
+  },
+  "compliant": false,
+  "blocked": false
+}

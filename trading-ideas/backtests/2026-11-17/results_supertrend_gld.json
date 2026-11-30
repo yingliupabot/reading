@@ -1,0 +1,39 @@
+{
+  "id": "r21-supertrend-gld-daily",
+  "window": "2006-01->2026-11",
+  "legs": 383,
+  "n_native": 5250,
+  "screen": {
+    "n": 4200,
+    "strat_sharpe": 0.035815200766034186,
+    "spy_sharpe": 0.5484844935723345,
+    "gate": 1.0484844935723345,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1050,
+    "strat_sharpe": -0.38217918811451057,
+    "spy_sharpe": 1.058494241743717,
+    "gate": 1.558494241743717,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.5426597089218677,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": -0.05347101103318276,
+    "spy_sharpe": 0.6321117555108405,
+    "strat_cum": -0.42701947628257175,
+    "spy_cum": 7.526203069026774,
+    "strat_maxdd": -0.6027167375717919,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false,
+  "flips": 192,
+  "legs_simple": 192,
+  "legs_r6": 383
+}

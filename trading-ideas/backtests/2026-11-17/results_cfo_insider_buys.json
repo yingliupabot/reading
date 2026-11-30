@@ -1,0 +1,44 @@
+{
+  "id": "r21-cfo-insider-buys",
+  "window": "2006-02-15->2026-06-18",
+  "legs": 276,
+  "screen": {
+    "strat_sharpe": 0.4653105962258333,
+    "spy_sharpe": 0.5520821205815422,
+    "n_days": 4360,
+    "strat_cum": 3.546793235725125,
+    "spy_cum": 3.7610628464816367,
+    "strat_maxdd": -0.44334597553360644,
+    "spy_maxdd": -0.5518944892696117,
+    "gate": 1.052082120581542,
+    "pass": false
+  },
+  "holdout": {
+    "strat_sharpe": 1.2143841485469427,
+    "spy_sharpe": 1.4711445377008454,
+    "n_days": 883,
+    "strat_cum": 1.1958623286923045,
+    "spy_cum": 1.0701850707317302,
+    "strat_maxdd": -0.24316907569901058,
+    "spy_maxdd": -0.18755237333914365,
+    "gate": 1.9711445377008454,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.3237858341323688,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.5668650940854191,
+    "spy_sharpe": 0.6463037334050192,
+    "n_days": 5180,
+    "strat_cum": 8.927350740107311,
+    "spy_cum": 7.808503425208867,
+    "strat_maxdd": -0.44334597553360644,
+    "spy_maxdd": -0.5518944892696117
+  },
+  "compliant": false,
+  "blocked": false
+}
