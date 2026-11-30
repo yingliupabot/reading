@@ -1,0 +1,36 @@
+{
+ "id": "r26-wput",
+ "window": "2006-02->2026-11",
+ "legs": 250,
+ "n_native": 250,
+ "screen": {
+  "n": 200,
+  "strat_sharpe": 0.12684914956278184,
+  "spy_sharpe": 0.6070571575461718,
+  "gate": 1.1070571575461718,
+  "pass": false
+ },
+ "holdout": {
+  "n": 50,
+  "strat_sharpe": 0.8039097285809196,
+  "spy_sharpe": 1.295070743618735,
+  "gate": 1.795070743618735,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.6059554679718359,
+  "spy_sharpe": -0.43753622895119415,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": 0.23077319081863878,
+  "spy_sharpe": 0.7332802047292177,
+  "strat_cum": 0.4436119738900226,
+  "spy_cum": 6.898583388202283,
+  "strat_maxdd": -0.2566860064847495,
+  "spy_maxdd": -0.5078481553582123
+ },
+ "compliant": false,
+ "blocked": false
+}

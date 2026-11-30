@@ -1,0 +1,36 @@
+{
+ "id": "r26-vrp-trend-put",
+ "window": "2006-11->2026-11",
+ "legs": 241,
+ "n_native": 241,
+ "screen": {
+  "n": 192,
+  "strat_sharpe": 0.7729602337992243,
+  "spy_sharpe": 0.6131147533705473,
+  "gate": 1.1131147533705472,
+  "pass": false
+ },
+ "holdout": {
+  "n": 49,
+  "strat_sharpe": 1.2012104900518603,
+  "spy_sharpe": 1.2011821666688913,
+  "gate": 1.7011821666688913,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.02015606866495768,
+  "spy_sharpe": -0.43753622895119415,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.8352513034748849,
+  "spy_sharpe": 0.7190834782428268,
+  "strat_cum": 4.6827571959983185,
+  "spy_cum": 6.216003373728339,
+  "strat_maxdd": -0.20772573817545137,
+  "spy_maxdd": -0.5078481553582119
+ },
+ "compliant": false,
+ "blocked": false
+}

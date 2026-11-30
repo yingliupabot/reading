@@ -1,0 +1,36 @@
+{
+ "id": "r25-collar-cll",
+ "window": "2008-08->2026-11",
+ "legs": 220,
+ "n_native": 220,
+ "screen": {
+  "n": 176,
+  "strat_sharpe": 0.43000838802950764,
+  "spy_sharpe": 0.6979589114012995,
+  "gate": 1.1979589114012996,
+  "pass": false
+ },
+ "holdout": {
+  "n": 44,
+  "strat_sharpe": 1.041223264622806,
+  "spy_sharpe": 1.2249079292775833,
+  "gate": 1.7249079292775833,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 562,
+  "strat_sharpe": -0.6621151017962277,
+  "spy_sharpe": -0.5920584676649046,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": 0.5394532050742366,
+  "spy_sharpe": 0.7867996421113281,
+  "strat_cum": 1.9262247789268572,
+  "spy_cum": 6.57925828959063,
+  "strat_maxdd": -0.2537898885430996,
+  "spy_maxdd": -0.41795518536334486
+ },
+ "compliant": false,
+ "blocked": false
+}
