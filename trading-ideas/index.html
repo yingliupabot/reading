@@ -10,23 +10,35 @@
 <style>
 :root, :root[data-theme="dark"] { --neutral-bg: rgba(139, 148, 158, 0.28); }
 :root[data-theme="light"] { --neutral-bg: rgba(89, 99, 110, 0.20); }
-/* 这一页的表有 11 列：版心从全站的 1120px 放宽到 1840px，顶栏跟着对齐，窄屏照旧横滑 */
+/* 这一页的表有 12 列：版心从全站的 1120px 放宽到 1840px，顶栏跟着对齐，窄屏照旧横滑 */
 .layout, .nav-inner { max-width: 1840px; }
-.table-scroll { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; }
-table.ideas { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 1180px; } /* 笔记列钉在右侧：横滑时也看得见，不用一路拖到底 */ table.ideas th:last-child, table.ideas td:last-child { position: sticky; right: 0; } table.ideas tbody td:last-child { box-shadow: -12px 0 16px -12px rgba(0,0,0,.45); }
-table.ideas th, table.ideas td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-table.ideas th { background: var(--panel); color: var(--muted); font-weight: 600; white-space: nowrap; position: sticky; top: 0; }
+/* 表装在一个不超过一屏高的框里，框内上下左右都能滚：横向滚动条一直在屏幕里，不用先拖到整张表的最底下；表头钉在框顶 */
+.table-scroll { overflow: auto; max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); overscroll-behavior-x: contain; margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; }
+table.ideas { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 1080px; } /* 笔记列钉在右侧：横滑时也看得见，不用一路拖到底 */ table.ideas th:last-child, table.ideas td:last-child { position: sticky; right: 0; } table.ideas tbody td:last-child { box-shadow: -12px 0 16px -12px rgba(0,0,0,.45); }
+table.ideas th, table.ideas td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.ideas th { background: var(--panel); color: var(--muted); font-weight: 600; white-space: nowrap; position: sticky; top: -1px; z-index: 2; }
+table.ideas th:last-child { z-index: 3; }
+table.ideas tbody td:last-child { z-index: 1; }
 table.ideas tr:last-child td { border-bottom: none; }
 /* 来源和 Sharpe 两列给个宽度上限，多出来的宽度留给「点子」 */
-table.ideas th:nth-child(4) { width: 8em; }
-table.ideas th:nth-child(9) { width: 9em; }
+table.ideas th:nth-child(5) { width: 8em; }
+table.ideas th:nth-child(10) { width: 9em; }
+table.ideas th small { display: block; font-weight: 400; font-size: 11.5px; }
+/* 来源名和回测窗口都可能很长：让它们在格子里换行，别把整张表撑到两倍宽 */
+table.ideas td:nth-child(1) { min-width: 240px; }
+table.ideas td:nth-child(5) { min-width: 6.5em; max-width: 9em; font-size: 13px; }
+.src-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; } /* 来源名太长的只露 4 行，全文悬停或搜索可见 */
+table.ideas td.sample-cell { white-space: normal; min-width: 7.6em; max-width: 10.5em; overflow-wrap: anywhere; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 .idea-date { white-space: nowrap; color: var(--muted); font-size: 13px; }
 table.ideas tbody tr.row-win td { background: var(--win-bg); }
 table.ideas tbody tr.row-fail td { background: var(--fail-bg); }
 table.ideas tbody tr.row-neutral td { background: var(--neutral-bg); }
 table.ideas tbody tr:hover td { filter: brightness(0.97); }
+/* 钉住的「笔记」格要不透明，不然横滑时底下的字会透上来 */
+table.ideas tbody tr.row-win { --row-bg: var(--win-bg); } table.ideas tbody tr.row-fail { --row-bg: var(--fail-bg); } table.ideas tbody tr.row-neutral { --row-bg: var(--neutral-bg); }
+table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, transparent), var(--row-bg, transparent)), var(--bg); }
 .idea-title { font-weight: 600; overflow-wrap: anywhere; }
-.idea-claim { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.idea-claim { color: var(--muted); font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }
 .idea-claim details { margin-top: 4px; }
 .idea-claim summary { cursor: pointer; color: var(--accent); font-size: 13px; }
 .idea-claim details p { margin: 6px 0 0; }
@@ -49,8 +61,9 @@ table.ideas tbody tr:hover td { filter: brightness(0.97); }
 .stats-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 2; }
 .stats-box b { font-size: 18px; }
 .rule-box { font-size: 13px; color: var(--muted); margin-top: 14px; line-height: 1.9; }
+.pill.by-muse { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .pill.who-lyra { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.kill-cell { min-width: 200px; max-width: 300px; }
+.kill-cell { min-width: 150px; max-width: 280px; }
 .kill { font-size: 13px; line-height: 1.55; }
 .kill + .kill { margin-top: 8px; }
 .kill-meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
@@ -161,22 +174,30 @@ table.ideas tbody tr:hover td { filter: brightness(0.97); }
         <option value="lyra">lyra 杀的</option>
         <option value="trading-ideas">trading-ideas 杀的</option>
       </select>
+      <select id="f-by">
+        <option value="">更新者：全部</option>
+        <option value="muse">muse</option>
+        <option value="claude">claude</option>
+        <option value="lyra">lyra</option>
+        <option value="none">没写</option>
+      </select>
     </div>
     <p class="legend"><span class="dot dot-win"></span>跑赢 baseline&ensp;·&ensp;<span class="dot dot-fail"></span>没跑赢&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型</p>
 
     <div class="table-scroll">
       <table class="ideas">
         <thead>
-          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>来源</th><th>类型</th><th>状态</th><th>结论</th><th>谁杀的 · 死因</th><th>Sharpe（策略/基准）</th><th>回测窗口</th><th>笔记</th></tr>
+          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>状态</th><th>结论</th><th>谁杀的 · 死因</th><th>Sharpe<small>策略 / 基准</small></th><th>回测窗口</th><th>笔记</th></tr>
         </thead>
         <tbody id="idea-body">
-          <tr><td colspan="11" style="color:var(--muted)">加载中…</td></tr>
+          <tr><td colspan="12" style="color:var(--muted)">加载中…</td></tr>
         </tbody>
       </table>
     </div>
     <p id="lyra-error" class="load-error" hidden>lyra-killed.json 没加载出来：这次表里没有 lyra 杀的点子。</p>
     <p id="no-result" class="no-result" hidden>没有匹配的点子，换个关键词试试。</p> <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-10-31 起）：策略 Sharpe ≥ 同期 SPY buy-and-hold Sharpe + 0.5 且绝对值 > 0.6，筛选段（前 80%）与留出段（后 20%）两段都过，熊市段不低于同期 SPY 熊市段；累计/超额只报告、不作过关条件。表中已发布的 win 是按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的。<br>
       最后更新：这一行最后一次变动的日期。取 catalog.json 的 <code>date_updated</code>，没有就是加入日期；lyra 杀的点子取 lyra-killed.json 里它的 <code>date_updated</code>，两个都有取较晚的。表按它从新到旧排。<br>
+      更新者：这一行最后一次变动是谁写进来的。取 catalog.json 的 <code>updated_by</code>（<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude）；最后一次变动来自 lyra-killed.json 的写 <b>lyra</b>；没写的显示「—」。2026-11-30 之前的行按 git 提交历史回填。<br>
       谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的，死因是备注的第一句，全文在「备注 / 死因」里；<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
 
     <footer>Reading · 内容仅作学习交流，不构成投资建议</footer>
@@ -218,6 +239,21 @@ table.ideas tbody tr:hover td { filter: brightness(0.97); }
     var own = it.date_updated || it.date_added || "";
     var lyra = it.lyra ? it.lyra.date_updated : "";
     return own > lyra ? own : lyra;
+  }
+
+  // 更新者：最后一次变动来自 lyra-killed.json 的算 lyra，否则取 catalog.json 的 updated_by
+  function updatedBy(it) {
+    var own = it.date_updated || it.date_added || "";
+    var lyra = it.lyra ? it.lyra.date_updated : "";
+    if (it.lyraOnly || (lyra && lyra > own)) return "lyra";
+    return it.updated_by || "";
+  }
+
+  function byCell(it) {
+    var who = updatedBy(it);
+    if (!who) return '<span class="num-na">—</span>';
+    var cls = who === "muse" ? " by-muse" : who === "lyra" ? " who-lyra" : "";
+    return '<span class="pill' + cls + '">' + esc(who) + "</span>";
   }
 
   function killerCell(it) {
@@ -263,6 +299,7 @@ table.ideas tbody tr:hover td { filter: brightness(0.97); }
     var fv = document.getElementById("f-verdict").value;
     var fk = document.getElementById("f-kind").value;
     var fw = document.getElementById("f-killer").value;
+    var fb = document.getElementById("f-by").value;
     var body = document.getElementById("idea-body");
     var n = 0;
     var html = ideas.map(function (it) {
@@ -273,6 +310,8 @@ table.ideas tbody tr:hover td { filter: brightness(0.97); }
       if (fv && fv !== "none" && it.verdict !== fv) return "";
       if (fw === "lyra" && !it.lyra) return "";
       if (fw === "trading-ideas" && !killedHere(it)) return "";
+      if (fb === "none" && updatedBy(it)) return "";
+      if (fb && fb !== "none" && updatedBy(it) !== fb) return "";
       var lyraText = it.lyra ? [it.lyra.id, it.lyra.title, it.lyra.why, causeName(it.lyra.cause)].join(" ") : "";
       var hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.aliases || []).join(" ") + " " + lyraText).toLowerCase();
       if (q && hay.indexOf(q) < 0) return "";
@@ -295,16 +334,17 @@ table.ideas tbody tr:hover td { filter: brightness(0.97); }
         "<td>" + title + '<div class="idea-claim">' + esc(it.claim) + detail + "</div></td>" +
         '<td class="idea-date">' + esc(it.date_added || "—") + "</td>" +
         '<td class="idea-date">' + esc(lastUpdate(it) || "—") + "</td>" +
-        "<td>" + esc(it.source_name) + "</td>" +
+        "<td>" + byCell(it) + "</td>" +
+        '<td><span class="src-name" title="' + esc(it.source_name) + '">' + esc(it.source_name) + "</span></td>" +
         "<td>" + esc(KIND[it.kind] || it.kind) + "</td>" +
         '<td><span class="pill ' + st[1] + '">' + st[0] + "</span></td>" +
         (v ? '<td><span class="pill ' + v[1] + '">' + v[0] + "</span></td>" : '<td><span class="num-na">—</span></td>') +
         '<td class="kill-cell">' + killerCell(it) + "</td>" +
-        "<td>" + sharpe + "</td>" + '<td class="idea-date">' + esc((it.result && it.result.sample) || "—") + "</td>" +
+        "<td>" + sharpe + "</td>" + '<td class="sample-cell">' + esc((it.result && it.result.sample) || "—") + "</td>" +
         "<td>" + noteLink + "</td>" +
         "</tr>";
     }).join("");
-    body.innerHTML = html || '<tr><td colspan="11" style="color:var(--muted)">暂无</td></tr>';
+    body.innerHTML = html || '<tr><td colspan="12" style="color:var(--muted)">暂无</td></tr>';
     document.getElementById("no-result").hidden = n > 0;
   }
 
@@ -324,7 +364,7 @@ table.ideas tbody tr:hover td { filter: brightness(0.97); }
       "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 跑赢 baseline <b>" + c.win + "</b>";
   }
 
-  ["search", "f-status", "f-source", "f-verdict", "f-kind", "f-killer"].forEach(function (id) {
+  ["search", "f-status", "f-source", "f-verdict", "f-kind", "f-killer", "f-by"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", render);
     document.getElementById(id).addEventListener("change", render);
   });
@@ -352,7 +392,7 @@ table.ideas tbody tr:hover td { filter: brightness(0.97); }
     stats();
     render();
   }).catch(function () {
-    document.getElementById("idea-body").innerHTML = '<tr><td colspan="11" style="color:var(--muted)">catalog.json 加载失败</td></tr>';
+    document.getElementById("idea-body").innerHTML = '<tr><td colspan="12" style="color:var(--muted)">catalog.json 加载失败</td></tr>';
   });
 })();
 </script>
