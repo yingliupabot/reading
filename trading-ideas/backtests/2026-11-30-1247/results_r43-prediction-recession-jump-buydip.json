@@ -1,0 +1,67 @@
+{
+ "catalog_result": {
+  "sample": "2025-07->2026-11",
+  "sharpe": 0.536,
+  "baseline_sharpe": 0.858,
+  "strategy": "+5.99%",
+  "baseline": "+16.48%",
+  "excess_pp": -10.49,
+  "max_dd": "-9.21%",
+  "trades": 3
+ },
+ "report": {
+  "id": "r43-prediction-recession-jump-buydip",
+  "window": "2025-07->2026-11",
+  "legs": 3,
+  "n_native": 347,
+  "screen": {
+   "n": 277,
+   "strat_sharpe": 1.1814136756793714,
+   "spy_sharpe": 1.6413407579107953,
+   "gate": 2.141340757910795,
+   "pass": false
+  },
+  "holdout": {
+   "n": 70,
+   "strat_sharpe": -0.6156416195141512,
+   "spy_sharpe": -1.1748495535572567,
+   "gate": 0.6,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 0,
+   "strat_sharpe": null,
+   "spy_sharpe": null,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.5355451881836394,
+   "spy_sharpe": 0.8584644397251663,
+   "strat_cum": 0.05991528445264871,
+   "spy_cum": 0.16484208110218201,
+   "strat_maxdd": -0.0921282955277275,
+   "spy_maxdd": -0.11459526655375529
+  },
+  "compliant": false,
+  "blocked": true,
+  "non_bear": {
+   "n_days": 347,
+   "strat_sharpe": 0.5355451881836394,
+   "spy_sharpe": 0.8584644397251663
+  }
+ },
+ "extra": {
+  "signal_days": 7,
+  "invested_days_pct": 17.3,
+  "jump_dates": [
+   "2026-03-11",
+   "2026-03-12",
+   "2026-03-13",
+   "2026-03-16",
+   "2026-03-18",
+   "2026-06-10",
+   "2026-11-05"
+  ],
+  "data_start": "2025-07-14"
+ }
+}

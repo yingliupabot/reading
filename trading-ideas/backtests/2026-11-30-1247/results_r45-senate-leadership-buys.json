@@ -1,0 +1,77 @@
+{
+ "catalog_result": {
+  "sample": "2015-01->2026-11",
+  "sharpe": 0.632,
+  "baseline_sharpe": 0.778,
+  "strategy": "+216.53%",
+  "baseline": "+323.55%",
+  "excess_pp": -107.02,
+  "max_dd": "-18.61%",
+  "trades": 36
+ },
+ "report": {
+  "id": "r45-senate-leadership-buys",
+  "window": "2015-01->2026-11",
+  "legs": 36,
+  "n_native": 2993,
+  "screen": {
+   "n": 2394,
+   "strat_sharpe": 0.6036302037963243,
+   "spy_sharpe": 0.7788447052779731,
+   "gate": 1.2788447052779732,
+   "pass": false
+  },
+  "holdout": {
+   "n": 599,
+   "strat_sharpe": 0.7391713807075413,
+   "spy_sharpe": 0.775672275424091,
+   "gate": 1.275672275424091,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": 0.963613341772902,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.6322757811275992,
+   "spy_sharpe": 0.7782528587540796,
+   "strat_cum": 2.1652872326878967,
+   "spy_cum": 3.2355261921312186,
+   "strat_maxdd": -0.18608844731729168,
+   "spy_maxdd": -0.3369981365621447
+  },
+  "compliant": false,
+  "blocked": true,
+  "non_bear": {
+   "n_days": 2937,
+   "strat_sharpe": 0.6761578702443151,
+   "spy_sharpe": 0.9432971920570475
+  }
+ },
+ "extra": {
+  "invested_days_pct": 24.5,
+  "trades_long": 36,
+  "trades_short": 0,
+  "screen_dates": [
+   "2015-01-02",
+   "2024-07-09"
+  ],
+  "holdout_dates": [
+   "2024-07-10",
+   "2026-11-25"
+  ],
+  "members": 2,
+  "top_member_share": 0.974
+ },
+ "meta": {
+  "events_mapped": 31906,
+  "events_total_after_filters": 52785,
+  "H": 21,
+  "window": [
+   "2015-01-02",
+   "2026-11-25"
+  ]
+ }
+}

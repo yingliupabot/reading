@@ -1,0 +1,77 @@
+{
+ "catalog_result": {
+  "sample": "2015-01->2026-11",
+  "sharpe": 0.306,
+  "baseline_sharpe": 0.778,
+  "strategy": "+67.11%",
+  "baseline": "+323.55%",
+  "excess_pp": -256.45,
+  "max_dd": "-41.38%",
+  "trades": 1279
+ },
+ "report": {
+  "id": "r40-congress-fast-disclosure",
+  "window": "2015-01->2026-11",
+  "legs": 1279,
+  "n_native": 2993,
+  "screen": {
+   "n": 2394,
+   "strat_sharpe": 0.21984078332155937,
+   "spy_sharpe": 0.7788447052779731,
+   "gate": 1.2788447052779732,
+   "pass": false
+  },
+  "holdout": {
+   "n": 599,
+   "strat_sharpe": 0.6526583244048181,
+   "spy_sharpe": 0.775672275424091,
+   "gate": 1.275672275424091,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -1.8778406983888014,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.30609408831001433,
+   "spy_sharpe": 0.7782528587540796,
+   "strat_cum": 0.6710574381761156,
+   "spy_cum": 3.2355261921312186,
+   "strat_maxdd": -0.4138234840272169,
+   "spy_maxdd": -0.3369981365621447
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2937,
+   "strat_sharpe": 0.4531676639200732,
+   "spy_sharpe": 0.9432971920570475
+  }
+ },
+ "extra": {
+  "invested_days_pct": 93.9,
+  "trades_long": 1279,
+  "trades_short": 0,
+  "screen_dates": [
+   "2015-01-02",
+   "2024-07-09"
+  ],
+  "holdout_dates": [
+   "2024-07-10",
+   "2026-11-25"
+  ],
+  "members": 100,
+  "top_member_share": 0.139
+ },
+ "meta": {
+  "events_mapped": 31906,
+  "events_total_after_filters": 52785,
+  "H": 21,
+  "window": [
+   "2015-01-02",
+   "2026-11-25"
+  ]
+ }
+}

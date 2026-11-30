@@ -1,25 +1,31 @@
-"""国会披露跟单变体回测（r34 r35 r36 r38 r38b r39 r40 r41 r45）。规则见 PRE_REGISTER.md。
-用法：bash fetch_data.sh DATA && python backtest.py DATA  -> results.json
+"""国会披露跟单变体回测（r34 r35 r36 r38 r38b r39 r40 r41 r45）。规则见 PRE_REGISTER_congress.md。
+门、80/20 分段、熊市段、成本用本目录 lib.py 的 report()（照抄 muse 2026-11-23/lib.py，只换了 load_daily）。
+用法：bash download_data.sh DATA && python backtest_congress.py DATA  -> results_<id>.json
 """
-import json, re, sys
-import os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import json, re, sys, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "_work", "data")
+os.environ["DATA"] = D
+sys.path.insert(0, HERE)
 import numpy as np, pandas as pd
-from common import clean, load_prices, window, report, COST, START, END
+import lib
+from lib import COST
 
-D = sys.argv[1] if len(sys.argv) > 1 else "data"
+START, END = "2015-01-02", "2026-11-25"
 H = 21
 
-px, ret = load_prices(D)
+panel = lib.load_panel()
+spy_close = panel["SPY"].loc["2006-01-03":END].dropna()     # 熊市段前高从 2006 年起算
+ret = panel.loc["2014-06-01":].pct_change(fill_method=None)
 dates = ret.index
 spy = ret["SPY"]
-idx = window(ret)
+idx = ret.loc[START:END].index
 
 # ---------- 股票池映射：披露 ticker + 日期 -> 价格表里的 label ----------
-mem = pd.read_parquet(f"{D}/sp/membership_intervals.parquet")
+mem = pd.read_parquet(os.path.join(D, "sp", "membership_intervals.parquet"))
 mem["base"] = mem.ticker.str.replace(r"-\d{6}$", "", regex=True)
 mem["end"] = mem["end"].fillna(pd.Timestamp("2100-01-01"))
-ren = pd.read_csv(f"{D}/sp/renames.csv")
+ren = pd.read_csv(os.path.join(D, "sp", "renames.csv"))
 ren = dict(zip(ren.old, ren.new))
 by_base = {k: g[["ticker", "start", "end"]].values for k, g in mem.groupby("base")}
 
@@ -36,7 +42,7 @@ def label(t, d):
 def load_events():
     out = []
     for ch, f in [("house", "house_ptr_transactions.csv"), ("senate", "senate_ptr_transactions.csv")]:
-        d = pd.read_csv(f"{D}/cta/data/{f}", low_memory=False)
+        d = pd.read_csv(os.path.join(D, "cta", "data", f), low_memory=False)
         d = d[d.transaction_type.isin(["P", "S"]) & (~d.option.astype(bool)) & d.ticker.notna()]
         d = d[d.asset_type.isna() | d.asset_type.isin(["ST", "CS"])]
         d["filing_date"] = pd.to_datetime(d.filing_date, errors="coerce")
@@ -142,19 +148,29 @@ specs = {
     "r45-senate-leadership-buys": dict(long=sb[sb.filer_name.str.contains(LEADERS)]),
 }
 
-res = {}
+def to_catalog(rep, trades):
+    f = rep["full"]
+    return {"sample": rep["window"], "sharpe": lib.fmt(f["strat_sharpe"]), "baseline_sharpe": lib.fmt(f["spy_sharpe"]),
+            "strategy": f"{f['strat_cum']*100:+.2f}%", "baseline": f"{f['spy_cum']*100:+.2f}%",
+            "excess_pp": round((f["strat_cum"] - f["spy_cum"]) * 100, 2), "max_dd": f"{f['strat_maxdd']*100:.2f}%",
+            "trades": int(trades)}
+
+sample = f"{idx[0]:%Y-%m}->{idx[-1]:%Y-%m}"
 for k, sp in specs.items():
     Wl, nl = book(sp["long"])
     Ws, ns = (book(sp["short"]) if "short" in sp else (None, 0))
     r, inv = run(Wl, Ws, sp.get("hedge", False))
-    out, seg = report(r, spy, idx, nl + ns)
-    seg["invested_days_pct"] = round(float(inv.loc[idx].mean() * 100), 1)
-    seg["trades_long"], seg["trades_short"] = nl, ns
-    if "long" in sp and "filer_name" in sp["long"]:
-        seg["members"] = int(sp["long"].filer_name.nunique())
-        seg["top_member_share"] = round(float(sp["long"].filer_name.value_counts(normalize=True).iloc[0]), 3)
-    res[k] = {"result": out, "segments": seg}
-    print(k, json.dumps(out, ensure_ascii=False), json.dumps(seg, ensure_ascii=False))
-
-meta = {"events_mapped": int(len(ev)), "events_total_after_filters": int(n_all), "H": H, "window": [START, END]}
-json.dump(clean({"meta": meta, "results": res}), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json"), "w"), ensure_ascii=False, indent=1)
+    r = r.loc[idx]
+    rep = lib.report(k, r, r, 252, spy_close, spy.loc[idx], nl + ns, sample)
+    bm = lib.bear_mask(spy_close); nb = idx.difference(bm[bm].index)   # 非熊市段（RULES 要求并列）
+    rep["non_bear"] = {"n_days": int(len(nb)), "strat_sharpe": lib.sharpe(r.loc[nb], 252), "spy_sharpe": lib.sharpe(spy.loc[nb], 252)}
+    extra = {"invested_days_pct": round(float(inv.loc[idx].mean() * 100), 1), "trades_long": nl, "trades_short": ns,
+             "screen_dates": [str(idx[0].date()), str(idx[int(len(idx) * 0.8) - 1].date())],
+             "holdout_dates": [str(idx[int(len(idx) * 0.8)].date()), str(idx[-1].date())]}
+    if "filer_name" in sp["long"]:
+        extra["members"] = int(sp["long"].filer_name.nunique())
+        extra["top_member_share"] = round(float(sp["long"].filer_name.value_counts(normalize=True).iloc[0]), 3)
+    out = {"catalog_result": to_catalog(rep, nl + ns), "report": rep, "extra": extra,
+           "meta": {"events_mapped": int(len(ev)), "events_total_after_filters": int(n_all), "H": H, "window": [START, END]}}
+    json.dump(out, open(os.path.join(HERE, f"results_{k}.json"), "w"), ensure_ascii=False, indent=1)
+    print(k, json.dumps(out["catalog_result"], ensure_ascii=False), json.dumps({x: rep[x] for x in ("screen", "holdout", "bear")}))

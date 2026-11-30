@@ -1,0 +1,75 @@
+{
+ "catalog_result": {
+  "sample": "2015-01->2026-11",
+  "sharpe": 0.12,
+  "baseline_sharpe": 0.778,
+  "strategy": "+8.68%",
+  "baseline": "+323.55%",
+  "excess_pp": -314.87,
+  "max_dd": "-32.40%",
+  "trades": 1171
+ },
+ "report": {
+  "id": "r38b-congress-cluster-buys-hedged",
+  "window": "2015-01->2026-11",
+  "legs": 1171,
+  "n_native": 2993,
+  "screen": {
+   "n": 2394,
+   "strat_sharpe": 0.2577350152164188,
+   "spy_sharpe": 0.7788447052779731,
+   "gate": 1.2788447052779732,
+   "pass": false
+  },
+  "holdout": {
+   "n": 599,
+   "strat_sharpe": -0.2827063379797174,
+   "spy_sharpe": 0.775672275424091,
+   "gate": 1.275672275424091,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": 0.4155726664761191,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.12025723362300382,
+   "spy_sharpe": 0.7782528587540796,
+   "strat_cum": 0.08683458281224676,
+   "spy_cum": 3.2355261921312186,
+   "strat_maxdd": -0.3240005419218086,
+   "spy_maxdd": -0.3369981365621447
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2937,
+   "strat_sharpe": 0.11115960836732267,
+   "spy_sharpe": 0.9432971920570475
+  }
+ },
+ "extra": {
+  "invested_days_pct": 89.0,
+  "trades_long": 1171,
+  "trades_short": 0,
+  "screen_dates": [
+   "2015-01-02",
+   "2024-07-09"
+  ],
+  "holdout_dates": [
+   "2024-07-10",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "events_mapped": 31906,
+  "events_total_after_filters": 52785,
+  "H": 21,
+  "window": [
+   "2015-01-02",
+   "2026-11-25"
+  ]
+ }
+}
