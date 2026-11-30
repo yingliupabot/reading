@@ -1,0 +1,36 @@
+{
+  "id": "r19-industry-momentum",
+  "window": "2006-07->2026-10",
+  "legs": 2440,
+  "n_native": 244,
+  "screen": {
+    "n": 195,
+    "strat_sharpe": -0.06821740332229238,
+    "spy_sharpe": 0.6130807065582118,
+    "gate": 1.1130807065582118,
+    "pass": false
+  },
+  "holdout": {
+    "n": 49,
+    "strat_sharpe": -1.2910027477907247,
+    "spy_sharpe": 1.567664216659231,
+    "gate": 2.0676642166592307,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.5391725556347654,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.34443323809637694,
+    "spy_sharpe": 0.7768524141498512,
+    "strat_cum": -0.11641333649466357,
+    "spy_cum": 7.5959060034654176,
+    "strat_maxdd": -0.15311966726017157,
+    "spy_maxdd": -0.5078481553582121
+  },
+  "compliant": false,
+  "blocked": false
+}

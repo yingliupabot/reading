@@ -1,0 +1,36 @@
+{
+  "id": "r19-inventory-growth",
+  "window": "2011-06->2026-11",
+  "legs": 493,
+  "n_native": 185,
+  "screen": {
+    "n": 148,
+    "strat_sharpe": -0.11801724526994746,
+    "spy_sharpe": 0.835211619886558,
+    "gate": 1.335211619886558,
+    "pass": false
+  },
+  "holdout": {
+    "n": 37,
+    "strat_sharpe": 0.35876605334426986,
+    "spy_sharpe": 1.7497684702645397,
+    "gate": 2.2497684702645397,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 67,
+    "strat_sharpe": -0.2752076000192174,
+    "spy_sharpe": -2.3423039972152058,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.025511773192423936,
+    "spy_sharpe": 0.9898404144266553,
+    "strat_cum": -0.04910365798533012,
+    "spy_cum": 6.3791809088929385,
+    "strat_maxdd": -0.1897332502977459,
+    "spy_maxdd": -0.23927179551072653
+  },
+  "compliant": false,
+  "blocked": false
+}

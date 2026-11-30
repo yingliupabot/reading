@@ -1,0 +1,37 @@
+{
+  "id": "r19-monday-short",
+  "window": "2006-01->2026-10",
+  "legs": 1050,
+  "n_native": 5250,
+  "screen": {
+    "n": 4200,
+    "strat_sharpe": 0.10636557785182135,
+    "spy_sharpe": 0.5439592909694742,
+    "gate": 1.0439592909694742,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1050,
+    "strat_sharpe": -0.8284460112057586,
+    "spy_sharpe": 1.111158879019494,
+    "gate": 1.611158879019494,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.2825828145700508,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.015198765890301313,
+    "spy_sharpe": 0.6371123715907846,
+    "strat_cum": -0.11780938883159253,
+    "spy_cum": 7.692359837072733,
+    "strat_maxdd": -0.39404722917106383,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false,
+  "n_shorts": 1050
+}

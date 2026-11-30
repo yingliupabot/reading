@@ -1,0 +1,36 @@
+{
+  "id": "r19-bac",
+  "window": "2007-01->2026-10",
+  "legs": 5527,
+  "n_native": 238,
+  "screen": {
+    "n": 190,
+    "strat_sharpe": 0.8029703127665614,
+    "spy_sharpe": 0.615047571945026,
+    "gate": 1.1150475719450261,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 0.32301253249685985,
+    "spy_sharpe": 1.3873354598967937,
+    "gate": 1.8873354598967937,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.2772024467290033,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.5981901826167304,
+    "spy_sharpe": 0.7420693527201232,
+    "strat_cum": 5.715390152712947,
+    "spy_cum": 6.504788141498945,
+    "strat_maxdd": -0.3198688719173264,
+    "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false
+}

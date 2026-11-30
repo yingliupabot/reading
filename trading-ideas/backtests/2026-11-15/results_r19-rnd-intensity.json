@@ -1,0 +1,36 @@
+{
+  "id": "r19-rnd-intensity",
+  "window": "2010-06->2026-11",
+  "legs": 252,
+  "n_native": 197,
+  "screen": {
+    "n": 157,
+    "strat_sharpe": 1.1321287414774857,
+    "spy_sharpe": 0.9917708406467777,
+    "gate": 1.4917708406467778,
+    "pass": false
+  },
+  "holdout": {
+    "n": 40,
+    "strat_sharpe": 1.8835085791812247,
+    "spy_sharpe": 1.3692779808239364,
+    "gate": 1.8692779808239364,
+    "pass": true
+  },
+  "bear": {
+    "n_days": 139,
+    "strat_sharpe": 0.8609586990387561,
+    "spy_sharpe": -0.9667116148810218,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 1.3035594553714103,
+    "spy_sharpe": 1.0599096182691692,
+    "strat_cum": 2.2603466578583564,
+    "spy_cum": 8.809719544315698,
+    "strat_maxdd": -0.07353467830216831,
+    "spy_maxdd": -0.23927179551072653
+  },
+  "compliant": false,
+  "blocked": false
+}

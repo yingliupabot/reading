@@ -1,0 +1,39 @@
+{
+  "id": "r19-minvar",
+  "window": "2009-01->2026-10",
+  "legs": 149,
+  "n_native": 215,
+  "screen": {
+    "n": 172,
+    "strat_sharpe": 0.41100205382951177,
+    "spy_sharpe": 0.8806084383973203,
+    "gate": 1.3806084383973203,
+    "pass": false
+  },
+  "holdout": {
+    "n": 43,
+    "strat_sharpe": 1.1858267640619402,
+    "spy_sharpe": 1.5057194065120003,
+    "gate": 2.005719406512,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 494,
+    "strat_sharpe": -0.2861381836479352,
+    "spy_sharpe": -0.102231836134452,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.579478807904243,
+    "spy_sharpe": 0.9827494750424782,
+    "strat_cum": 1.4456159358139504,
+    "spy_cum": 10.152950523978944,
+    "strat_maxdd": -0.17719827374016828,
+    "spy_maxdd": -0.23927179551072653
+  },
+  "compliant": false,
+  "blocked": false,
+  "max_weight_mean": 0.599,
+  "max_weight_max": 0.979,
+  "n_decisions": 215
+}

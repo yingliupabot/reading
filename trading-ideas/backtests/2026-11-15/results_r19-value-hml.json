@@ -1,0 +1,36 @@
+{
+  "id": "r19-value-hml",
+  "window": "2009-06->2026-11",
+  "legs": 337,
+  "n_native": 209,
+  "screen": {
+    "n": 167,
+    "strat_sharpe": 0.4198674598428901,
+    "spy_sharpe": 0.9463645545025883,
+    "gate": 1.4463645545025883,
+    "pass": false
+  },
+  "holdout": {
+    "n": 42,
+    "strat_sharpe": 0.02539724000682633,
+    "spy_sharpe": 1.5242570799061312,
+    "gate": 2.024257079906131,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 370,
+    "strat_sharpe": 0.4126999112714429,
+    "spy_sharpe": -0.22225419806524008,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.337361515696774,
+    "spy_sharpe": 1.0480289687312094,
+    "strat_cum": 0.303805284468609,
+    "spy_cum": 10.127036537704221,
+    "strat_maxdd": -0.12420759012097693,
+    "spy_maxdd": -0.23927179551072664
+  },
+  "compliant": false,
+  "blocked": false
+}
