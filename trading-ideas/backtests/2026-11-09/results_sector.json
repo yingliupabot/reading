@@ -1,0 +1,36 @@
+{
+ "id": "r13-sector-intramonth",
+ "window": "2007-01->2026-10 daily",
+ "legs": 8604,
+ "n_native": 4989,
+ "screen": {
+  "n": 3991,
+  "strat_sharpe": 0.42769680547219857,
+  "spy_sharpe": 0.5023560028764216,
+  "gate": 1.0023560028764216,
+  "pass": false
+ },
+ "holdout": {
+  "n": 998,
+  "strat_sharpe": -0.42917651979936705,
+  "spy_sharpe": 1.3001378318093453,
+  "gate": 1.8001378318093453,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": 1.003969933925846,
+  "spy_sharpe": -0.43753447100354637,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.28170643753989777,
+  "spy_sharpe": 0.6242314877540505,
+  "strat_cum": 0.5859013099872052,
+  "spy_cum": 6.649065879955786,
+  "strat_maxdd": -0.24577272266517736,
+  "spy_maxdd": -0.5518944655165963
+ },
+ "compliant": false,
+ "blocked": false
+}
