@@ -1,0 +1,36 @@
+{
+  "id": "r14-verdad",
+  "window": "2006-02->2026-10",
+  "legs": 233,
+  "n_native": 5220,
+  "screen": {
+    "n": 4176,
+    "strat_sharpe": 0.6871015114058653,
+    "spy_sharpe": 0.5408444633196624,
+    "gate": 1.0408444633196625,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1044,
+    "strat_sharpe": 1.4438853602662793,
+    "spy_sharpe": 1.1437199255361772,
+    "gate": 1.6437199255361772,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.07037671175953594,
+    "spy_sharpe": -0.43753334377976605,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.8131880092452789,
+    "spy_sharpe": 0.6388252423256038,
+    "strat_cum": 5.113359545510396,
+    "spy_cum": 7.653277319630931,
+    "strat_maxdd": -0.2501114477903845,
+    "spy_maxdd": -0.5518944001105984
+  },
+  "compliant": false,
+  "blocked": false
+}

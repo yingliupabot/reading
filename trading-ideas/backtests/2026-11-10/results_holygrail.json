@@ -1,0 +1,36 @@
+{
+  "id": "r14-holy-grail",
+  "window": "2007-09->2026-10",
+  "legs": 553,
+  "n_native": 230,
+  "screen": {
+    "n": 184,
+    "strat_sharpe": 1.1630836889873029,
+    "spy_sharpe": 0.5898061600234541,
+    "gate": 1.089806160023454,
+    "pass": true
+  },
+  "holdout": {
+    "n": 46,
+    "strat_sharpe": 0.8956520315024109,
+    "spy_sharpe": 1.5998492238212978,
+    "gate": 2.099849223821298,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.9704294264942651,
+    "spy_sharpe": -0.437535507710683,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 1.1146719000349536,
+    "spy_sharpe": 0.748064378045646,
+    "strat_cum": 6.922141359201029,
+    "spy_cum": 6.279290767289177,
+    "strat_maxdd": -0.15017994013530045,
+    "spy_maxdd": -0.5078481537147539
+  },
+  "compliant": false,
+  "blocked": false
+}

@@ -1,0 +1,36 @@
+{
+  "id": "r14-stride",
+  "window": "2006-01-03->2026-10-30",
+  "legs": 1147,
+  "n_native": 5240,
+  "screen": {
+    "n": 4192,
+    "strat_sharpe": 0.38652854815516785,
+    "spy_sharpe": 0.5534920923706363,
+    "gate": 1.0534920923706363,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1048,
+    "strat_sharpe": 0.3841834663116073,
+    "spy_sharpe": 1.1067127355409627,
+    "gate": 1.6067127355409627,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.4318459927252403,
+    "spy_sharpe": -0.4375342177655789,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.3852572283180484,
+    "spy_sharpe": 0.6432763887176223,
+    "strat_cum": 0.592175310146311,
+    "spy_cum": 7.861076344536096,
+    "strat_maxdd": -0.19228850464783853,
+    "spy_maxdd": -0.5518942836184912
+  },
+  "compliant": false,
+  "blocked": false
+}

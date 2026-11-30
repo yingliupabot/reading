@@ -1,0 +1,36 @@
+{
+  "id": "r14-cc-btceth",
+  "window": "2020-01->2026-10",
+  "legs": 142,
+  "n_native": 2496,
+  "screen": {
+    "n": 1996,
+    "strat_sharpe": 10.883964672218896,
+    "spy_sharpe": 0.7021545790478018,
+    "gate": 1.2021545790478019,
+    "pass": true
+  },
+  "holdout": {
+    "n": 500,
+    "strat_sharpe": 16.254138740198485,
+    "spy_sharpe": 1.5730904921774456,
+    "gate": 2.0730904921774456,
+    "pass": true
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": -1.9101895156212312,
+    "spy_sharpe": -1.0788195792781676,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 10.103155645225563,
+    "spy_sharpe": 0.7961432633414954,
+    "strat_cum": 0.9421174185846317,
+    "spy_cum": 1.5822907145832779,
+    "strat_maxdd": -0.005839068251354607,
+    "spy_maxdd": -0.3371726874596006
+  },
+  "compliant": false,
+  "blocked": false
+}

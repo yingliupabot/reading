@@ -1,0 +1,36 @@
+{
+  "id": "r14-vol-edge",
+  "window": "2011-10-04->2026-10-30",
+  "legs": 1210,
+  "n_native": 3781,
+  "screen": {
+    "n": 3024,
+    "strat_sharpe": 0.7414007910377167,
+    "spy_sharpe": 0.8139347870261031,
+    "gate": 1.3139347870261031,
+    "pass": false
+  },
+  "holdout": {
+    "n": 757,
+    "strat_sharpe": 0.5552504707863082,
+    "spy_sharpe": 1.4194338646884117,
+    "gate": 1.9194338646884117,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": 0.5854135977832163,
+    "spy_sharpe": -1.0788218423466518,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.7076321629681577,
+    "spy_sharpe": 0.9242802600959344,
+    "strat_cum": 3.2997939018826354,
+    "spy_cum": 7.161984366165251,
+    "strat_maxdd": -0.296587032016831,
+    "spy_maxdd": -0.3371725386608829
+  },
+  "compliant": false,
+  "blocked": false
+}

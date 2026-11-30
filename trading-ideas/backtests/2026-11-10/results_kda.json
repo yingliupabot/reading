@@ -1,0 +1,36 @@
+{
+  "id": "r14-kda",
+  "window": "2008-02->2026-10",
+  "legs": 1015,
+  "n_native": 225,
+  "screen": {
+    "n": 180,
+    "strat_sharpe": 0.6585537539546386,
+    "spy_sharpe": 0.6008589621751089,
+    "gate": 1.100858962175109,
+    "pass": false
+  },
+  "holdout": {
+    "n": 45,
+    "strat_sharpe": 1.1299141706585902,
+    "spy_sharpe": 1.7093566942092813,
+    "gate": 2.2093566942092813,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 351,
+    "strat_sharpe": 0.8070409444849123,
+    "spy_sharpe": -0.18319117661866888,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.7482459612668216,
+    "spy_sharpe": 0.7818119656609325,
+    "strat_cum": 1.6069226960698124,
+    "spy_cum": 4.9560010973497075,
+    "strat_maxdd": -0.10530768424468406,
+    "spy_maxdd": -0.28707341021682653
+  },
+  "compliant": false,
+  "blocked": false
+}
