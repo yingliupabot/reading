@@ -1,0 +1,41 @@
+{
+ "r11-cape-alloc-band": {
+  "id": "r11-cape-alloc-band",
+  "window": "2006-01-31\u21922026-10-31",
+  "legs": 468,
+  "n_native": 250,
+  "screen": {
+   "n": 200,
+   "strat_sharpe": 0.6634838513617394,
+   "spy_sharpe": 0.6482931640301103,
+   "gate": 1.1482931640301102,
+   "pass": false
+  },
+  "holdout": {
+   "n": 50,
+   "strat_sharpe": 1.3876531536048826,
+   "spy_sharpe": 1.2773523783623302,
+   "gate": 1.7773523783623302,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 573,
+   "strat_sharpe": -0.34963757437808574,
+   "spy_sharpe": -0.43753529111931516,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.7532998063869284,
+   "spy_sharpe": 0.7658819816287861,
+   "strat_cum": 4.282358871739004,
+   "spy_cum": 7.5899469750085835,
+   "strat_maxdd": -0.4758099059645594,
+   "spy_maxdd": -0.5078482251605426
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "n_months": 250
+  }
+ }
+}

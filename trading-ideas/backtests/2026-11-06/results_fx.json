@@ -1,0 +1,122 @@
+{
+ "r11-fx-mom-12m": {
+  "id": "r11-fx-mom-12m",
+  "window": "2006-01-31\u21922026-10-31",
+  "legs": 602,
+  "n_native": 250,
+  "screen": {
+   "n": 200,
+   "strat_sharpe": -0.40963421596118516,
+   "spy_sharpe": 0.6482931640301103,
+   "gate": 1.1482931640301102,
+   "pass": false
+  },
+  "holdout": {
+   "n": 50,
+   "strat_sharpe": 0.2740917554079212,
+   "spy_sharpe": 1.2773523783623302,
+   "gate": 1.7773523783623302,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 567,
+   "strat_sharpe": -0.4523612633329104,
+   "spy_sharpe": -0.598603938744333,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": -0.3078105236243073,
+   "spy_sharpe": 0.7658819816287861,
+   "strat_cum": -0.3752188798098257,
+   "spy_cum": 7.5899469750085835,
+   "strat_maxdd": -0.4577162269122662,
+   "spy_maxdd": -0.5078482251605426
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "n_months": 250,
+   "skipped": []
+  }
+ },
+ "r11-fx-carry-g10-2006": {
+  "id": "r11-fx-carry-g10-2006",
+  "window": "2006-01-31\u21922026-10-31",
+  "legs": 64,
+  "n_native": 250,
+  "screen": {
+   "n": 200,
+   "strat_sharpe": 0.20067875632014784,
+   "spy_sharpe": 0.6482931640301103,
+   "gate": 1.1482931640301102,
+   "pass": false
+  },
+  "holdout": {
+   "n": 50,
+   "strat_sharpe": 0.6366799970547247,
+   "spy_sharpe": 1.2773523783623302,
+   "gate": 1.7773523783623302,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 567,
+   "strat_sharpe": -0.5217627868543792,
+   "spy_sharpe": -0.598603938744333,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.26368711792812877,
+   "spy_sharpe": 0.7658819816287861,
+   "strat_cum": 0.41281356255917667,
+   "spy_cum": 7.5899469750085835,
+   "strat_maxdd": -0.28094159330851043,
+   "spy_maxdd": -0.5078482251605426
+  },
+  "compliant": false,
+  "blocked": true,
+  "detail": {
+   "n_months": 250,
+   "skipped": []
+  }
+ },
+ "r11-fx-carry-mom": {
+  "id": "r11-fx-carry-mom",
+  "window": "2006-01-31\u21922026-10-31",
+  "legs": 666,
+  "n_native": 250,
+  "screen": {
+   "n": 200,
+   "strat_sharpe": -0.11271460747746653,
+   "spy_sharpe": 0.6482931640301103,
+   "gate": 1.1482931640301102,
+   "pass": false
+  },
+  "holdout": {
+   "n": 50,
+   "strat_sharpe": 0.5705780372146066,
+   "spy_sharpe": 1.2773523783623302,
+   "gate": 1.7773523783623302,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 567,
+   "strat_sharpe": -0.6896673068094303,
+   "spy_sharpe": -0.598603938744333,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": -0.009670862486433035,
+   "spy_sharpe": 0.7658819816287861,
+   "strat_cum": -0.042619308133365785,
+   "spy_cum": 7.5899469750085835,
+   "strat_maxdd": -0.23626934567899216,
+   "spy_maxdd": -0.5078482251605426
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "mom_legs": 602,
+   "carry_legs": 64
+  }
+ }
+}
