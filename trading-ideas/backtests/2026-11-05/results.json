@@ -1,0 +1,217 @@
+{
+ "r10-hfea-quarterly": {
+  "id": "r10-hfea-quarterly",
+  "window": "2009-07-01\u21922026-10-31",
+  "legs": 102,
+  "n_native": 208,
+  "screen": {
+   "n": 166,
+   "strat_sharpe": 0.929637364249038,
+   "spy_sharpe": 0.9483177080601707,
+   "gate": 1.4483177080601708,
+   "pass": false
+  },
+  "holdout": {
+   "n": 42,
+   "strat_sharpe": 0.5571112885850702,
+   "spy_sharpe": 1.5315563750855945,
+   "gate": 2.0315563750855947,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -1.9502686218464467,
+   "spy_sharpe": -1.0788191832151912,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.8413842646430097,
+   "spy_sharpe": 1.0509483772115398,
+   "strat_cum": 31.692046879041428,
+   "spy_cum": 10.152359364246008,
+   "strat_maxdd": -0.6953121328873175,
+   "spy_maxdd": -0.2392718118905569
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "rebalances": 50,
+   "screen_range": [
+    "2009-07-31",
+    "2023-04-30"
+   ],
+   "holdout_range": [
+    "2023-05-31",
+    "2026-10-31"
+   ]
+  }
+ },
+ "r10-halloween": {
+  "id": "r10-halloween",
+  "window": "1993-11-01\u21922026-10-31",
+  "legs": 131,
+  "n_native": 396,
+  "screen": {
+   "n": 316,
+   "strat_sharpe": 0.8005394993027535,
+   "spy_sharpe": 0.6914370339939516,
+   "gate": 1.1914370339939517,
+   "pass": false
+  },
+  "holdout": {
+   "n": 80,
+   "strat_sharpe": 0.6581015785709545,
+   "spy_sharpe": 1.0211648921680865,
+   "gate": 1.5211648921680865,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 1428,
+   "strat_sharpe": 0.1913634642797093,
+   "spy_sharpe": -0.23791769954655936,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.7601018531876995,
+   "spy_sharpe": 0.7645985116394711,
+   "strat_cum": 10.590356458671838,
+   "spy_cum": 27.943744449066045,
+   "strat_maxdd": -0.3022458101084926,
+   "spy_maxdd": -0.5078482251605427
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "switches": 65
+  }
+ },
+ "r10-sector-strev-1w": {
+  "id": "r10-sector-strev-1w",
+  "window": "1999-01-11\u21922026-10-30",
+  "legs": 11500,
+  "n_native": 1451,
+  "screen": {
+   "n": 1160,
+   "strat_sharpe": -0.10206693685403878,
+   "spy_sharpe": 0.47473133639311266,
+   "gate": 0.9747313363931127,
+   "pass": false
+  },
+  "holdout": {
+   "n": 291,
+   "strat_sharpe": -0.4059627686616213,
+   "spy_sharpe": 0.8870714064486092,
+   "gate": 1.3870714064486092,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 1428,
+   "strat_sharpe": -0.08152713089463293,
+   "spy_sharpe": -0.23791769954655936,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": -0.16176160323746902,
+   "spy_sharpe": 0.5472467026009571,
+   "strat_cum": -0.6331396987018534,
+   "spy_cum": 8.56591113781666,
+   "strat_maxdd": -0.8119360334042219,
+   "spy_maxdd": -0.5461302526108976
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "n_weeks": 1451
+  }
+ },
+ "r10-bab-splv-sphb": {
+  "id": "r10-bab-splv-sphb",
+  "window": "2011-10-03\u21922026-10-30",
+  "legs": 341,
+  "n_native": 181,
+  "screen": {
+   "n": 144,
+   "strat_sharpe": 0.12811821211605107,
+   "spy_sharpe": 0.974240088473937,
+   "gate": 1.474240088473937,
+   "pass": false
+  },
+  "holdout": {
+   "n": 37,
+   "strat_sharpe": 0.3453667860246853,
+   "spy_sharpe": 1.6630878925885317,
+   "gate": 2.163087892588532,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -1.0680764940012242,
+   "spy_sharpe": -1.0788191832151912,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.18794363483217513,
+   "spy_sharpe": 1.0974243693432262,
+   "strat_cum": 0.2493087062922772,
+   "spy_cum": 7.672692640571345,
+   "strat_maxdd": -0.7495957672792052,
+   "spy_maxdd": -0.23927181189055668
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "beta_log_first3": [
+    [
+     "2011-09-30",
+     0.7,
+     1.421,
+     1.428,
+     0.704
+    ],
+    [
+     "2011-10-31",
+     0.681,
+     1.523,
+     1.467,
+     0.657
+    ],
+    [
+     "2011-11-30",
+     0.684,
+     1.516,
+     1.461,
+     0.66
+    ]
+   ],
+   "beta_log_last3": [
+    [
+     "2026-07-31",
+     0.1,
+     1.774,
+     10.0,
+     0.564
+    ],
+    [
+     "2026-08-31",
+     0.1,
+     1.818,
+     10.0,
+     0.55
+    ],
+    [
+     "2026-09-30",
+     0.1,
+     1.828,
+     10.0,
+     0.547
+    ]
+   ]
+  },
+  "robustness_dollar_neutral": {
+   "full_sharpe": -0.35102883176857647,
+   "screen_sharpe": -0.28730901083002686,
+   "holdout_sharpe": -0.5482663963185838,
+   "cum": -0.7650973995158471
+  }
+ }
+}
