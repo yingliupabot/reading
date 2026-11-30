@@ -1,0 +1,101 @@
+{
+  "n_match": 19,
+  "n_total": 19,
+  "detail": {
+    "legs": {
+      "mine": 11567,
+      "theirs": 11567,
+      "match": true
+    },
+    "screen_strat": {
+      "mine": -0.7327748198887826,
+      "theirs": -0.7327748198887826,
+      "match": true
+    },
+    "screen_spy": {
+      "mine": 0.6100486834796148,
+      "theirs": 0.6100486834796148,
+      "match": true
+    },
+    "screen_gate": {
+      "mine": 1.1100486834796148,
+      "theirs": 1.1100486834796148,
+      "match": true
+    },
+    "screen_pass": {
+      "mine": false,
+      "theirs": false,
+      "match": true
+    },
+    "holdout_strat": {
+      "mine": -0.9473707753842109,
+      "theirs": -0.9473707753842109,
+      "match": true
+    },
+    "holdout_spy": {
+      "mine": 1.4761257340431162,
+      "theirs": 1.4761257340431162,
+      "match": true
+    },
+    "holdout_gate": {
+      "mine": 1.9761257340431162,
+      "theirs": 1.9761257340431162,
+      "match": true
+    },
+    "holdout_pass": {
+      "mine": false,
+      "theirs": false,
+      "match": true
+    },
+    "bear_n": {
+      "mine": 573,
+      "theirs": 573,
+      "match": true
+    },
+    "bear_strat": {
+      "mine": -0.998148068016028,
+      "theirs": -0.998148068016028,
+      "match": true
+    },
+    "bear_spy": {
+      "mine": -0.43753622895119415,
+      "theirs": -0.43753622895119415,
+      "match": true
+    },
+    "bear_pass": {
+      "mine": false,
+      "theirs": false,
+      "match": true
+    },
+    "full_strat": {
+      "mine": -0.7692137403483448,
+      "theirs": -0.7692137403483448,
+      "match": true
+    },
+    "full_spy": {
+      "mine": 0.7550029493050274,
+      "theirs": 0.7550029493050274,
+      "match": true
+    },
+    "full_strat_cum": {
+      "mine": -0.8656339203110011,
+      "theirs": -0.8656339203110011,
+      "match": true
+    },
+    "full_spy_cum": {
+      "mine": 6.709494455210223,
+      "theirs": 6.709494455210223,
+      "match": true
+    },
+    "full_strat_mdd": {
+      "mine": -0.8725215745052228,
+      "theirs": -0.8725215745052228,
+      "match": true
+    },
+    "full_spy_mdd": {
+      "mine": -0.5078481553582121,
+      "theirs": -0.5078481553582121,
+      "match": true
+    }
+  }
+}

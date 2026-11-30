@@ -1,0 +1,43 @@
+{
+  "id": "r22-inflation-compass",
+  "window": "2006-12->2026-11",
+  "legs": 240,
+  "n_native": 240,
+  "screen": {
+    "n": 192,
+    "strat_sharpe": 1.0123396543052705,
+    "spy_sharpe": 0.6264363653003926,
+    "gate": 1.1264363653003926,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 0.8315456935347688,
+    "spy_sharpe": 1.30404552344699,
+    "gate": 1.80404552344699,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.49920011712970846,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.9746384158300417,
+    "spy_sharpe": 0.7392353240999869,
+    "strat_cum": 18.920316790001067,
+    "spy_cum": 6.529170578862764,
+    "strat_maxdd": -0.19444949644359288,
+    "spy_maxdd": -0.5078481553582121
+  },
+  "compliant": false,
+  "blocked": false,
+  "switches": 64,
+  "quadrant_counts": {
+    "True,True": 71,
+    "True,False": 119,
+    "False,True": 15,
+    "False,False": 35
+  }
+}

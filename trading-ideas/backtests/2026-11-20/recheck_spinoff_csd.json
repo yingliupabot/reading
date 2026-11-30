@@ -1,0 +1,39 @@
+{
+  "mine": {
+    "legs": 239,
+    "screen_strat_sharpe": 0.3944073769174963,
+    "screen_spy_sharpe": 0.6219351554999428,
+    "screen_gate": 1.1219351554999428,
+    "holdout_strat_sharpe": 1.0799708257944984,
+    "holdout_spy_sharpe": 1.30404552344699,
+    "holdout_gate": 1.80404552344699,
+    "bear_n_days": 573,
+    "bear_strat_sharpe": -0.4356716445382002,
+    "bear_spy_sharpe": -0.43753622895119415,
+    "full_strat_sharpe": 0.5249960101623704,
+    "full_spy_sharpe": 0.7356932003843785,
+    "strat_cum": 5.1241472588003,
+    "spy_cum": 6.413434540684198,
+    "strat_maxdd": -0.6452446719221117,
+    "spy_maxdd": -0.507848155358212
+  },
+  "theirs": {
+    "legs": 239,
+    "screen_strat_sharpe": 0.3944073769174963,
+    "screen_spy_sharpe": 0.6219351554999428,
+    "screen_gate": 1.1219351554999428,
+    "holdout_strat_sharpe": 1.0799708257944984,
+    "holdout_spy_sharpe": 1.30404552344699,
+    "holdout_gate": 1.80404552344699,
+    "bear_n_days": 573,
+    "bear_strat_sharpe": -0.4356716445382002,
+    "bear_spy_sharpe": -0.43753622895119415,
+    "full_strat_sharpe": 0.5249960101623704,
+    "full_spy_sharpe": 0.7356932003843785,
+    "strat_cum": 5.1241472588003,
+    "spy_cum": 6.413434540684198,
+    "strat_maxdd": -0.6452446719221117,
+    "spy_maxdd": -0.507848155358212
+  },
+  "n_match": 16
+}
