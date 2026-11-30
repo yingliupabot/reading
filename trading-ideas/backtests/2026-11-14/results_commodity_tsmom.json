@@ -1,0 +1,36 @@
+{
+  "id": "r18-commodity-tsmom",
+  "window": "2008-05->2026-11",
+  "legs": 224,
+  "n_native": 222,
+  "screen": {
+    "n": 177,
+    "strat_sharpe": -0.16397211646266738,
+    "spy_sharpe": 0.6403220057157848,
+    "gate": 1.1403220057157848,
+    "pass": false
+  },
+  "holdout": {
+    "n": 45,
+    "strat_sharpe": 0.40592309152502487,
+    "spy_sharpe": 1.582644259143912,
+    "gate": 2.082644259143912,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -1.0633620982285148,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": -0.058841765307092384,
+    "spy_sharpe": 0.78575978213244,
+    "strat_cum": -0.31804801493961343,
+    "spy_cum": 6.606211295083397,
+    "strat_maxdd": -0.5185713321371421,
+    "spy_maxdd": -0.41795518536334486
+  },
+  "compliant": false,
+  "blocked": false
+}

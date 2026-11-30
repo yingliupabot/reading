@@ -1,0 +1,36 @@
+{
+  "id": "r18-daa",
+  "window": "2008-07->2026-11",
+  "legs": 943,
+  "n_native": 220,
+  "screen": {
+    "n": 176,
+    "strat_sharpe": 0.8536277938920968,
+    "spy_sharpe": 0.7001398863709977,
+    "gate": 1.2001398863709976,
+    "pass": false
+  },
+  "holdout": {
+    "n": 44,
+    "strat_sharpe": 1.2907805989456693,
+    "spy_sharpe": 1.5244055081157621,
+    "gate": 2.024405508115762,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 571,
+    "strat_sharpe": 1.0755508993061602,
+    "spy_sharpe": -0.41128754537902157,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.9282358988569682,
+    "spy_sharpe": 0.8270290187318359,
+    "strat_cum": 2.9749362119391822,
+    "spy_cum": 7.332629008891324,
+    "strat_maxdd": -0.19180863339396537,
+    "spy_maxdd": -0.41795518536334486
+  },
+  "compliant": false,
+  "blocked": false
+}

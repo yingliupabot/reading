@@ -1,0 +1,36 @@
+{
+  "id": "r18-crash-loser",
+  "window": "2007-03->2026-11",
+  "legs": 3539,
+  "n_native": 4955,
+  "screen": {
+    "n": 3964,
+    "strat_sharpe": 0.24908960986407447,
+    "spy_sharpe": 0.522981543806899,
+    "gate": 1.022981543806899,
+    "pass": false
+  },
+  "holdout": {
+    "n": 991,
+    "strat_sharpe": 0.6927397704793897,
+    "spy_sharpe": 1.1729963991162617,
+    "gate": 1.6729963991162617,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.21356265226801102,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.2796313880945082,
+    "spy_sharpe": 0.6205505471193812,
+    "strat_cum": 1.0046952173966828,
+    "spy_cum": 6.478716263457461,
+    "strat_maxdd": -0.47762510527575164,
+    "spy_maxdd": -0.5518944892696109
+  },
+  "compliant": false,
+  "blocked": false
+}

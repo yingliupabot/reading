@@ -1,0 +1,36 @@
+{
+  "id": "r18-sloan",
+  "window": "2009-06->2026-11",
+  "legs": 494,
+  "n_native": 197,
+  "screen": {
+    "n": 157,
+    "strat_sharpe": 0.6347064231020713,
+    "spy_sharpe": 0.9917708406467777,
+    "gate": 1.4917708406467778,
+    "pass": false
+  },
+  "holdout": {
+    "n": 40,
+    "strat_sharpe": 0.39345123661721754,
+    "spy_sharpe": 1.3692779808239364,
+    "gate": 1.8692779808239364,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 139,
+    "strat_sharpe": 1.076183187307384,
+    "spy_sharpe": -0.9667116148810218,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.582355754456727,
+    "spy_sharpe": 1.0599096182691692,
+    "strat_cum": 0.6782745018783658,
+    "spy_cum": 8.809719544315698,
+    "strat_maxdd": -0.14733538602520146,
+    "spy_maxdd": -0.23927179551072653
+  },
+  "compliant": false,
+  "blocked": false
+}

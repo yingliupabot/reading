@@ -1,0 +1,36 @@
+{
+  "id": "r18-fomc-drift",
+  "window": "2006-01->2026-11",
+  "legs": 166,
+  "n_native": 5232,
+  "screen": {
+    "n": 4185,
+    "strat_sharpe": 0.7525823222081273,
+    "spy_sharpe": 0.5345554594468994,
+    "gate": 1.0345554594468993,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1047,
+    "strat_sharpe": 0.42091717102249065,
+    "spy_sharpe": 1.150771826295587,
+    "gate": 1.650771826295587,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.951845378179894,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.691690383564661,
+    "spy_sharpe": 0.6347100467187469,
+    "strat_cum": 0.6573850695606875,
+    "spy_cum": 7.567932361044701,
+    "strat_maxdd": -0.045993704686993264,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false
+}

@@ -1,0 +1,36 @@
+{
+  "id": "r18-sector-daily-reversal",
+  "window": "2006-01->2026-11",
+  "legs": 5246,
+  "n_native": 5247,
+  "screen": {
+    "n": 4197,
+    "strat_sharpe": -1.188162850106464,
+    "spy_sharpe": 0.5424783984696022,
+    "gate": 1.0424783984696022,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1050,
+    "strat_sharpe": -2.124866891791752,
+    "spy_sharpe": 1.111158879019494,
+    "gate": 1.611158879019494,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.5583340710451121,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": -1.3343174177252115,
+    "spy_sharpe": 0.6358990985481702,
+    "strat_cum": -0.9996478610650829,
+    "spy_cum": 7.645958014323991,
+    "strat_maxdd": -0.999692523535041,
+    "spy_maxdd": -0.5518944892696118
+  },
+  "compliant": false,
+  "blocked": false
+}

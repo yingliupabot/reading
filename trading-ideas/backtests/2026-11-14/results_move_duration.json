@@ -1,0 +1,36 @@
+{
+  "id": "r18-move-duration",
+  "window": "2007-01->2026-11",
+  "legs": 95,
+  "n_native": 238,
+  "screen": {
+    "n": 190,
+    "strat_sharpe": 0.41439264268146075,
+    "spy_sharpe": 0.615047571945026,
+    "gate": 1.1150475719450261,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 0.002068571983713346,
+    "spy_sharpe": 1.3790373018695896,
+    "gate": 1.8790373018695896,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.7216995371482374,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.3152443067745213,
+    "spy_sharpe": 0.7408192162556708,
+    "strat_cum": 0.6636126236590512,
+    "spy_cum": 6.477529361487557,
+    "strat_maxdd": -0.3120590722290437,
+    "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": true
+}

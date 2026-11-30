@@ -1,0 +1,36 @@
+{
+  "id": "r18-piotroski-f8",
+  "window": "2015-05->2026-11",
+  "legs": 22,
+  "n_native": 139,
+  "screen": {
+    "n": 111,
+    "strat_sharpe": 0.5911064874252071,
+    "spy_sharpe": 0.6673375367858493,
+    "gate": 1.1673375367858494,
+    "pass": false
+  },
+  "holdout": {
+    "n": 28,
+    "strat_sharpe": 0.24810148243626814,
+    "spy_sharpe": 0.5757715197325617,
+    "gate": 1.0757715197325617,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": -1.6613101033913666,
+    "spy_sharpe": -1.0788243029658544,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.5350916395709835,
+    "spy_sharpe": 0.6415464963270711,
+    "strat_cum": 1.7497186412807637,
+    "spy_cum": 1.5440506562020104,
+    "strat_maxdd": -0.39496920178153716,
+    "spy_maxdd": -0.23927179551072664
+  },
+  "compliant": false,
+  "blocked": true
+}

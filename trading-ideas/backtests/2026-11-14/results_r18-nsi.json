@@ -1,0 +1,36 @@
+{
+  "id": "r18-nsi",
+  "window": "2009-05->2026-11",
+  "legs": 963,
+  "n_native": 199,
+  "screen": {
+    "n": 159,
+    "strat_sharpe": 0.0019227649467459253,
+    "spy_sharpe": 0.9035990220234172,
+    "gate": 1.4035990220234171,
+    "pass": false
+  },
+  "holdout": {
+    "n": 40,
+    "strat_sharpe": -0.5841275641023956,
+    "spy_sharpe": 1.3692779808239364,
+    "gate": 1.8692779808239364,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 180,
+    "strat_sharpe": 1.772037021568515,
+    "spy_sharpe": -1.2508941799250852,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.10189616191087804,
+    "spy_sharpe": 0.9854180861370394,
+    "strat_cum": -0.06797802076876236,
+    "spy_cum": 7.618472740410294,
+    "strat_maxdd": -0.16898374293762908,
+    "spy_maxdd": -0.23927179551072641
+  },
+  "compliant": false,
+  "blocked": false
+}

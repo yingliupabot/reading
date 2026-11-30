@@ -1,0 +1,36 @@
+{
+  "id": "r18-gpa",
+  "window": "2009-06->2026-11",
+  "legs": 143,
+  "n_native": 197,
+  "screen": {
+    "n": 157,
+    "strat_sharpe": 0.1171164015371309,
+    "spy_sharpe": 0.9917708406467777,
+    "gate": 1.4917708406467778,
+    "pass": false
+  },
+  "holdout": {
+    "n": 40,
+    "strat_sharpe": -0.48409285251405293,
+    "spy_sharpe": 1.3692779808239364,
+    "gate": 1.8692779808239364,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 139,
+    "strat_sharpe": 2.63724880571718,
+    "spy_sharpe": -0.9667116148810218,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.04149520680466552,
+    "spy_sharpe": 1.0599096182691692,
+    "strat_cum": -0.08550198674738152,
+    "spy_cum": 8.809719544315698,
+    "strat_maxdd": -0.3996363746634435,
+    "spy_maxdd": -0.23927179551072653
+  },
+  "compliant": false,
+  "blocked": false
+}
