@@ -84,3 +84,9 @@
 - 归档(技能原文和许可、分类备注、待提炼清单)和维护脚本在 `读blog/_vault/`。下划线开头是故意的:SKILL.md 带 YAML front matter,放在别处会被 Jekyll 当页面渲染,内容里的 Liquid 语法还可能让整站构建失败。
 - 2026-11-30 起没有定时任务:要更新 Vault 就手动照 `读blog/_vault/WEEKLY.md` 做,要额外找意外之喜就照 `读blog/_vault/SCOUT.md`。这两个目录只有 vault 的任务改;读 Blog 的卡片它们不删不改。
 - 公开仓库:技能必须带许可原文才收;不放本机路径和个人信息。
+
+## 点子库 updated_by
+
+- `trading-ideas/ideas/catalog.json` 每条有 `updated_by`：这一条最后一次是谁改的。谁改谁写——改任何一条（含只追加 notes）时，把它的 `updated_by` 写成自己（Muse 写 `muse`，Claude 写 `claude`），同时更新 `date_updated`。没动的条目不要碰。
+- - 点子库页的「更新者」列和筛选读这个字段；最后一次变动来自 lyra-killed.json 的行显示 `lyra`。
+  - 
