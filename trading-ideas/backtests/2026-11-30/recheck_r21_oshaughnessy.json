@@ -1,0 +1,290 @@
+{
+  "out": {
+    "id": "r21-oshaughnessy-trending-value",
+    "window": "2012-05-01->2026-11",
+    "legs": 113,
+    "n_native": 175,
+    "screen": {
+      "n": 140,
+      "strat_sharpe": 1.3412404371250282,
+      "spy_sharpe": 0.9254554848992957,
+      "gate": 1.4254554848992957,
+      "pass": false
+    },
+    "holdout": {
+      "n": 35,
+      "strat_sharpe": 1.2364200171129363,
+      "spy_sharpe": 1.4249500209713442,
+      "gate": 1.9249500209713442,
+      "pass": false
+    },
+    "bear": {
+      "n_days": 56,
+      "strat_sharpe": -1.2197845128591414,
+      "spy_sharpe": -1.0788243029658566,
+      "pass": false
+    },
+    "full": {
+      "strat_sharpe": 1.3224170340137378,
+      "spy_sharpe": 1.008720749970727,
+      "strat_cum": 21.91843866725504,
+      "spy_cum": 5.7319673200098675,
+      "strat_maxdd": -0.20155864590452288,
+      "spy_maxdd": -0.23927179551072641
+    },
+    "compliant": false,
+    "blocked": false,
+    "cohort": [
+      [
+        2012,
+        113,
+        12,
+        12
+      ],
+      [
+        2013,
+        116,
+        12,
+        12
+      ],
+      [
+        2014,
+        124,
+        13,
+        13
+      ],
+      [
+        2015,
+        116,
+        12,
+        12
+      ],
+      [
+        2016,
+        120,
+        12,
+        12
+      ],
+      [
+        2017,
+        146,
+        15,
+        15
+      ],
+      [
+        2018,
+        163,
+        17,
+        17
+      ],
+      [
+        2019,
+        172,
+        18,
+        18
+      ],
+      [
+        2020,
+        158,
+        16,
+        16
+      ],
+      [
+        2021,
+        137,
+        14,
+        14
+      ],
+      [
+        2022,
+        155,
+        16,
+        16
+      ],
+      [
+        2023,
+        148,
+        15,
+        15
+      ],
+      [
+        2024,
+        153,
+        16,
+        16
+      ],
+      [
+        2025,
+        145,
+        15,
+        15
+      ],
+      [
+        2026,
+        139,
+        16,
+        16
+      ]
+    ]
+  },
+  "checks": [
+    {
+      "name": "legs",
+      "recheck": 113,
+      "published": 113,
+      "ok": true
+    },
+    {
+      "name": "n_native",
+      "recheck": 175,
+      "published": 175,
+      "ok": true
+    },
+    {
+      "name": "window",
+      "recheck": 1,
+      "published": 1,
+      "ok": true
+    },
+    {
+      "name": "screen.n",
+      "recheck": 140,
+      "published": 140,
+      "ok": true
+    },
+    {
+      "name": "screen.strat_sharpe",
+      "recheck": 1.3412404371250282,
+      "published": 1.3412404371250282,
+      "ok": true
+    },
+    {
+      "name": "screen.spy_sharpe",
+      "recheck": 0.9254554848992957,
+      "published": 0.9254554848992957,
+      "ok": true
+    },
+    {
+      "name": "screen.gate",
+      "recheck": 1.4254554848992957,
+      "published": 1.4254554848992957,
+      "ok": true
+    },
+    {
+      "name": "screen.pass",
+      "recheck": 1,
+      "published": 1,
+      "ok": true
+    },
+    {
+      "name": "holdout.n",
+      "recheck": 35,
+      "published": 35,
+      "ok": true
+    },
+    {
+      "name": "holdout.strat_sharpe",
+      "recheck": 1.2364200171129363,
+      "published": 1.2364200171129363,
+      "ok": true
+    },
+    {
+      "name": "holdout.spy_sharpe",
+      "recheck": 1.4249500209713442,
+      "published": 1.5394588196666479,
+      "ok": false
+    },
+    {
+      "name": "holdout.gate",
+      "recheck": 1.9249500209713442,
+      "published": 2.039458819666648,
+      "ok": false
+    },
+    {
+      "name": "holdout.pass",
+      "recheck": 1,
+      "published": 1,
+      "ok": true
+    },
+    {
+      "name": "bear.n_days",
+      "recheck": 56,
+      "published": 56,
+      "ok": true
+    },
+    {
+      "name": "bear.strat_sharpe",
+      "recheck": -1.2197845128591414,
+      "published": -1.2197845128591414,
+      "ok": true
+    },
+    {
+      "name": "bear.spy_sharpe",
+      "recheck": -1.0788243029658566,
+      "published": -1.0788243029658566,
+      "ok": true
+    },
+    {
+      "name": "bear.pass",
+      "recheck": 1,
+      "published": 1,
+      "ok": true
+    },
+    {
+      "name": "full.strat_sharpe",
+      "recheck": 1.3224170340137378,
+      "published": 1.3224170340137378,
+      "ok": true
+    },
+    {
+      "name": "full.spy_sharpe",
+      "recheck": 1.008720749970727,
+      "published": 1.0254193566232843,
+      "ok": false
+    },
+    {
+      "name": "full.strat_cum",
+      "recheck": 21.91843866725504,
+      "published": 21.91843866725504,
+      "ok": true
+    },
+    {
+      "name": "full.spy_cum",
+      "recheck": 5.7319673200098675,
+      "published": 5.931832633064114,
+      "ok": false
+    },
+    {
+      "name": "full.strat_maxdd",
+      "recheck": -0.20155864590452288,
+      "published": -0.20155864590452288,
+      "ok": true
+    },
+    {
+      "name": "full.spy_maxdd",
+      "recheck": -0.23927179551072641,
+      "published": -0.23927179551072641,
+      "ok": true
+    },
+    {
+      "name": "compliant",
+      "recheck": 1,
+      "published": 1,
+      "ok": true
+    },
+    {
+      "name": "blocked",
+      "recheck": 1,
+      "published": 1,
+      "ok": true
+    },
+    {
+      "name": "cohort",
+      "recheck": 1,
+      "published": 1,
+      "ok": true
+    }
+  ],
+  "npass": 22,
+  "ntotal": 26
+}
