@@ -1,0 +1,153 @@
+{
+  "id": "r23-jan-barometer-ffd",
+  "window": "2006-01->2026-11",
+  "legs": 164,
+  "n_native": 251,
+  "screen": {
+    "n": 200,
+    "strat_sharpe": 0.959231645921838,
+    "spy_sharpe": 0.6538637195435119,
+    "gate": 1.1538637195435117,
+    "pass": false
+  },
+  "holdout": {
+    "n": 51,
+    "strat_sharpe": 0.9532981561484678,
+    "spy_sharpe": 1.1910018651706866,
+    "gate": 1.6910018651706866,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.44186549305434686,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.9587722045888105,
+    "spy_sharpe": 0.7566440270516829,
+    "strat_cum": 8.291922204118814,
+    "spy_cum": 7.413856993546492,
+    "strat_maxdd": -0.19455161056073556,
+    "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false,
+  "switches": 29,
+  "decisions": [
+    {
+      "year": 2006,
+      "ffd_ret": 0.0163,
+      "hold": "SPY"
+    },
+    {
+      "year": 2007,
+      "ffd_ret": -0.0039,
+      "hold": "SHY"
+    },
+    {
+      "year": 2008,
+      "ffd_ret": -0.0499,
+      "hold": "SHY"
+    },
+    {
+      "year": 2009,
+      "ffd_ret": 0.0089,
+      "hold": "SPY"
+    },
+    {
+      "year": 2010,
+      "ffd_ret": 0.0281,
+      "hold": "SPY"
+    },
+    {
+      "year": 2011,
+      "ffd_ret": 0.0111,
+      "hold": "SPY"
+    },
+    {
+      "year": 2012,
+      "ffd_ret": 0.0201,
+      "hold": "SPY"
+    },
+    {
+      "year": 2013,
+      "ffd_ret": 0.022,
+      "hold": "SPY"
+    },
+    {
+      "year": 2014,
+      "ffd_ret": -0.0063,
+      "hold": "SHY"
+    },
+    {
+      "year": 2015,
+      "ffd_ret": 0.0018,
+      "hold": "SPY"
+    },
+    {
+      "year": 2016,
+      "ffd_ret": -0.0586,
+      "hold": "SHY"
+    },
+    {
+      "year": 2017,
+      "ffd_ret": 0.0131,
+      "hold": "SPY"
+    },
+    {
+      "year": 2018,
+      "ffd_ret": 0.0265,
+      "hold": "SPY"
+    },
+    {
+      "year": 2019,
+      "ffd_ret": 0.0274,
+      "hold": "SPY"
+    },
+    {
+      "year": 2020,
+      "ffd_ret": 0.008,
+      "hold": "SPY"
+    },
+    {
+      "year": 2021,
+      "ffd_ret": 0.0197,
+      "hold": "SPY"
+    },
+    {
+      "year": 2022,
+      "ffd_ret": -0.0187,
+      "hold": "SHY"
+    },
+    {
+      "year": 2023,
+      "ffd_ret": 0.0142,
+      "hold": "SPY"
+    },
+    {
+      "year": 2024,
+      "ffd_ret": -0.0015,
+      "hold": "SHY"
+    },
+    {
+      "year": 2025,
+      "ffd_ret": 0.0058,
+      "hold": "SPY"
+    },
+    {
+      "year": 2026,
+      "ffd_ret": 0.0111,
+      "hold": "SPY"
+    }
+  ],
+  "up_ffd": 15,
+  "screen_dates": [
+    "2006-01-31",
+    "2022-08-31"
+  ],
+  "holdout_dates": [
+    "2022-09-30",
+    "2026-11-30"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "r22-noa-ls",
+  "window": "2009-05->2026-11",
+  "legs": 319,
+  "n_native": 211,
+  "screen": {
+    "n": 168,
+    "strat_sharpe": 0.3175737418119287,
+    "spy_sharpe": 0.9509313139046526,
+    "gate": 1.4509313139046527,
+    "pass": false
+  },
+  "holdout": {
+    "n": 43,
+    "strat_sharpe": 1.1042149373218197,
+    "spy_sharpe": 1.5154896349806797,
+    "gate": 2.0154896349806797,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 411,
+    "strat_sharpe": 0.2500775849265523,
+    "spy_sharpe": -0.14905638280514708,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.4949953040231914,
+    "spy_sharpe": 1.0507756334474108,
+    "strat_cum": 0.5342042477127054,
+    "spy_cum": 10.36842360908483,
+    "strat_maxdd": -0.11512807337848285,
+    "spy_maxdd": -0.23927179551072653
+  },
+  "compliant": false,
+  "blocked": false
+}
