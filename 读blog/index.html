@@ -21,6 +21,45 @@
 .article-card .meta{color:var(--muted);font-size:13px;margin:8px 0 0}
 @media(max-width:900px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.cat-grid{grid-template-columns:1fr}}
+/* 2026-11-30：和点子库同宽；顶部一个搜索框同时搜已读笔记和 Knowledge Vault（Vault 并进这一页，数据还是 vault/vault.json） */
+.layout,.nav-inner{max-width:1840px}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.filter-row select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:14px;max-width:100%}
+.view-tabs{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.view-tab{background:var(--panel);color:var(--muted);border:0;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.view-tab+.view-tab{border-left:1px solid var(--border)}
+.view-tab.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tab-count{margin-left:6px;font-size:12.5px;font-weight:400}
+.other-hint{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.other-hint button{background:none;border:0;color:var(--accent);cursor:pointer;font-size:14px;padding:0;font-family:inherit}
+.load-error{color:var(--red);font-size:13.5px}
+main.view-vault section{display:none}
+.vault-intro{margin-top:18px}
+.v-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;margin:12px 0;transition:border-color .15s,background-color .25s ease}
+.v-card:hover{border-color:var(--accent)}
+.v-card>summary{list-style:none;cursor:pointer;padding:15px 18px}
+.v-card>summary::-webkit-details-marker{display:none}
+.v-card[open]>summary{border-bottom:1px solid var(--border)}
+.v-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v-head h3{margin:0;font-size:16.5px;overflow-wrap:anywhere}
+.v-head .when{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.v-note{margin:6px 0 0;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.chip.src{color:var(--accent);background:var(--accent-soft)}
+.chip.stale-chip{color:var(--red);border-color:var(--fail-border);background:var(--fail-bg)}
+.v-card.stale>summary{opacity:.62}
+.v-detail{padding:6px 18px 16px}
+.v-detail .desc{color:var(--muted);font-size:14px;margin:10px 0}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:10px 0 12px;font-size:13.5px}
+dl.meta dt{color:var(--muted)}
+dl.meta dd{margin:0;overflow-wrap:anywhere}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:12.5px}
+.raw{margin-top:8px}
+.raw>summary{cursor:pointer;color:var(--accent);font-size:13.5px}
+.raw pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:70vh;overflow:auto;margin:8px 0 0}
+.sec-count{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+.vault-rule{font-size:12.5px;color:var(--muted);margin:22px 0 4px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -49,14 +88,29 @@
 <a href="../index.html">🏠 首页</a>
 <a href="../trading-ideas/">📈 Trading Ideas</a>
 <a href="index.html">📖 读 Blog</a>
-<a href="vault/">🧩 Knowledge Vault</a>
 <a href="../notes.html">📚 读书笔记</a>
 <a href="../世界地图/" target="_blank" rel="noopener">🗺 世界地图</a>
+<h4>读 Blog</h4>
+<a href="?view=notes" data-view="notes">📖 已读笔记</a>
+<a href="?view=vault" data-view="vault">🧩 Knowledge Vault</a>
+<a href="?view=vault#skills" data-view="vault">· 技能</a>
+<a href="?view=vault#papers" data-view="vault">· 论文</a>
+<a href="?view=vault#repos" data-view="vault">· 待提炼的仓库</a>
+<a href="?view=vault#videos" data-view="vault">· 待提炼的视频</a>
+<a href="setup.html">⚙️ Setup</a>
 </aside>
 <main class="content">
 <h1>读 Blog</h1>
 <p class="sub">每日阅读记录：精选值得一读的文章与视频，详见 <a href="setup.html">Setup</a>。</p>
 <p class="sub">Daily Notes：每晚整理的学习笔记，按日期归档在私有仓库，需登录后查看。<a href="https://github.com/yingliupabot/daily-notes" target="_blank" rel="noopener">打开 Daily Notes →</a></p>
+<div class="search-wrap"><input id="rb-search" type="search" placeholder="搜已读笔记和 Knowledge Vault：标题、内容、标签…" autocomplete="off"></div>
+<div class="filter-row">
+<div class="view-tabs"><button type="button" class="view-tab active" data-view="notes">📖 已读笔记<span class="tab-count" id="count-notes"></span></button><button type="button" class="view-tab" data-view="vault">🧩 Knowledge Vault<span class="tab-count" id="count-vault"></span></button></div>
+<select id="f-cat" aria-label="按分类筛选"><option value="">全部分类</option></select>
+<select id="f-domain" aria-label="按领域筛选" hidden><option value="">全部领域</option></select>
+</div>
+<p id="other-hint" class="other-hint" hidden></p>
+<p id="load-error" class="load-error" hidden></p>
 <section class="cat-grid">
 <article class="cat-card"><span class="cat-icon">📈</span><h2>GitHub 交易 / AI 短剧热门</h2><p>已读 27 篇</p></article>
 <article class="cat-card"><span class="cat-icon">⭐</span><h2>GitHub 其他热门</h2><p>已读 28 篇</p></article>
@@ -401,9 +455,277 @@
 <h3><a href="https://github.com/nautechsystems/nautilus_trader" target="_blank" rel="noopener">NautilusTrader</a></h3>
 <p>生产级 Rust 交易引擎，Python 写策略，同一份代码可跑回测与实盘，但它本身不是策略。</p>
 <p class="meta">来源：GitHub · 31,289 stars / 4,222 forks · LGPL-3.0 · 2026-11-06 · 判断：基础设施，不是点子库 · 发现：读 Blog 每日</p></article><article class="article-card" data-found-by="reading-daily"><span class="tag-pill">GitHub 其他热门</span><h3><a href="https://github.com/morluto/rea" target="_blank" rel="noopener">morluto/rea</a></h3><p>一个 MCP 服务器，让 AI 智能体无需源码即可逆向工程软件，并给出带证据与局限的结论。</p><p class="meta">来源：GitHub · 435,910 stars / 108,138 forks · MIT · 创建于 2026-04-14 · 判断：智能体工具，值得了解；不是交易内容，不是点子库 · 注意：星标增速极快 · 发现：读 Blog 每日</p></article><article class="article-card" data-found-by="reading-daily"><span class="tag-pill">YouTube 教育</span><h3><a href="https://www.youtube.com/watch?v=aq1dw5E5MBE" target="_blank" rel="noopener">Is This Curve Fitting? Capturing Nasdaq Reversals | 2022 vs. 2026</a></h3><p>NQ 日内动量反转策略，仅改两条规则（每天最多 1 笔，14:30 ET 后不开新仓），回测净利润约 $117,000 升至 $201,840，最大回撤约 $46,000 降至约 $19,000，胜率 37.63%。</p><p class="meta">来源：YouTube · Capstone Trading Systems，David Bean · 判断：规则完整，进点子库 backlog（待查重）；数字为作者自有回测，不可直接采信 · 发现：读 Blog 每日</p></article><article class="article-card" data-found-by="reading-daily"><span class="tag-pill">炒股 Podcast / 教育</span><h3><a href="https://www.morningstar.com/podcasts/the-morning-filter/3-stocks-sell-3-stocks-buy-november-2" target="_blank" rel="noopener">3 Stocks to Sell and 3 Stocks to Buy for November</a></h3><p>AI 抛售的关键在于 AI 支出何时回本，而非财报不佳；卖出 VLO 与 HOOD，减持 JNJ，买入 AMAT、SARO 与 CCI。</p><p class="meta">来源：Morningstar · The Morning Filter，2026-11-02 · AMAT 4★（折价 25%）、SARO 5★（折价 45%）、CCI 4★（折价 22%，股息率 4.8%）· 判断：观点文章，记录估值框架与观察名单；无可回测规则，不是点子库 · 发现：读 Blog 每日</p></article><article class="article-card" data-found-by="reading-daily"><span class="tag-pill">GitHub 交易 / AI 短剧热门</span><h3><a href="https://github.com/QuantJourneyOrg/quantjourney-bt" target="_blank" rel="noopener">QuantJourney Backtester</a></h3><p>开源 Python 回测框架，50 条可直接跑的策略（动量、均值回归、配对、风险平价、多空、日内、期货、外汇），带 walk-forward 与 Optuna 优化、80+ 指标，与 VectorBT / Backtrader / Zipline / bt / LEAN 做了五策略横向对比。</p><p class="meta">来源：GitHub · 约 600 stars / 240+ forks · Apache-2.0 · 2026-11-04 发布 · 判断：框架不是单条策略，不直接进点子库；50 条策略库可作后续挖掘来源 · 发现：读 Blog 每日</p></article><article class="article-card" data-found-by="reading-daily"><span class="tag-pill">GitHub 其他热门</span><h3><a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener">thedotmack/claude-mem</a></h3><p>给 Claude Code 等智能体加跨会话长期记忆：自动记录工具调用、AI 压缩摘要，下次会话再注入，支持 Claude Code / OpenClaw / Codex / Gemini 等，本周 trending 第一。</p><p class="meta">来源：GitHub · 113,862 stars / 9,878 forks · Apache-2.0 · 创建于 2025-08-31 · 判断：智能体工具，不是交易内容，不是点子库 · 注意：默认走托管记忆服务，有 30 天免费试用 · 发现：读 Blog 每日</p></article><article class="article-card" data-found-by="reading-daily"><span class="tag-pill">YouTube 教育</span><h3><a href="https://www.youtube.com/watch?v=JYdQ-BZppzw" target="_blank" rel="noopener">How We Pick an Options Spread in 2 Minutes at 3:00 PM</a></h3><p>板块 ETF 看涨价差规则：价差成本 ÷ 宽度 ≤ 43¢ 才做，16:00 前限价进场，+40% GTC 止盈或第 10 天离场；10 月 19 日以来 8 笔全胜（平均 +47.5%），样本极小。</p><p class="meta">来源：YouTube · Find Better Trades · 判断：规则完整（进场/出场/仓位），进点子库 backlog（待查重）；样本仅 8 笔、3 周，不可直接采信；视频带 First Batch 引流 · 发现：读 Blog 每日</p></article><article class="article-card" data-found-by="reading-daily"><span class="tag-pill">炒股 Podcast / 教育</span><h3><a href="https://open.spotify.com/episode/6XxDdPwZDL4Dlqj13lNJDq" target="_blank" rel="noopener">TIP858: McDonald's ($MCD): Generational Compounder in Historical Drawdown</a></h3><p>麦当劳本质是房东：约 46,000 家店、95% 加盟，去年收租约 $104 亿 + 特许费约 $60 亿，门店利润约 91% 来自租金与特许费；聊 GLP-1 风险、85 亿美元门店改造计划与估值，决定是否进 Intrinsic Value Portfolio。</p><p class="meta">来源：Podcast · The Investor's Podcast (We Study Billionaires)，2026-11-05 · 1 小时 22 分 · 判断：观点/教育类，记商业模式与估值框架；无可回测规则，不是点子库 · 发现：读 Blog 每日</p></article></section>
+<div id="vault-view" hidden>
+<p class="sub vault-intro">Knowledge Vault：从读 Blog 读过的东西里挑出来、能直接拿来用的——现成的 Agent 技能、值得留着的论文，还有等着提炼成技能的仓库和视频。点开一张卡片看详情。<span id="vault-stats"></span></p>
+<h2 class="sec" id="skills">🧩 技能<span class="sec-count" data-count="skills"></span></h2>
+<div data-list="skills"></div>
+<h2 class="sec" id="papers">📄 论文<span class="sec-count" data-count="papers"></span></h2>
+<div data-list="papers"></div>
+<h2 class="sec" id="repos">💡 待提炼的仓库<span class="sec-count" data-count="repos"></span></h2>
+<div data-list="repos"></div>
+<h2 class="sec" id="videos">🎯 待提炼的视频<span class="sec-count" data-count="videos"></span></h2>
+<div data-list="videos"></div>
+<p class="vault-rule">只收能拿来用的。技能是上游原文，钉在收录时那一版，附许可原文。标「自己提炼」的是从教程、视频里提炼的，链到材料出处。已经在点子库里的论文，直接链到那边的研读。灰掉的是上游久未维护或已经过时的，留着不删。</p>
+</div>
+<p id="no-result" class="no-result" hidden>没有匹配的条目，换个关键词试试。</p>
 <footer>Reading · 内容仅作学习交流，不构成投资建议</footer>
 </main>
 </div>
 <script src="../theme.js"></script>
+<script>
+// 一个搜索框同时筛「已读笔记」和「Knowledge Vault」。Vault 的数据是 vault/vault.json（在 _vault/ 里跑 npm run page 生成，别手改）；
+// 已经在点子库里的论文从 trading-ideas/ideas/catalog.json 读。已读笔记的卡片还是照旧直接写在本页的 <section> 里。
+(function () {
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function $(id) { return document.getElementById(id); }
+  // 数据里的链接只放行 http(s) 和站内相对路径
+  function safeUrl(u) { u = String(u || ""); return /^(https?:\/\/|\.\.?\/)/.test(u) ? u : ""; }
+  function link(u, text) { var s = safeUrl(u); return s ? '<a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(text) + "</a>" : esc(text); }
+  // 带时刻的 ISO 时间按看的人的本地日期显示;纯日期原样
+  function day(iso) {
+    var s = String(iso || ""), d = new Date(s);
+    if (s.indexOf("T") < 0 || isNaN(d)) return s.slice(0, 10);
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function row(label, html) { return html ? "<dt>" + esc(label) + "</dt><dd>" + html + "</dd>" : ""; }
+  function chips(list) { return list.map(function (c) { return '<span class="chip' + (c.cls ? " " + c.cls : "") + '"' + (c.title ? ' title="' + esc(c.title) + '"' : "") + ">" + esc(c.text) + "</span>"; }).join(""); }
+  function tagChips(tags) { return (tags || []).map(function (t) { return { text: t }; }); }
+  function staleChip(it) { return it.stale ? [{ text: /^上游一年/.test(it.stale) ? "久未维护" : "已过时", cls: "stale-chip", title: it.stale }] : []; }
+
+  function card(opts) {
+    return '<details class="v-card' + (opts.stale ? " stale" : "") + '" data-domain="' + esc(opts.domain) + '" data-search="' + esc((opts.search + " " + opts.domain).toLowerCase()) + '">' +
+      '<summary><div class="v-head"><h3>' + esc(opts.title) + "</h3>" + (opts.when ? '<span class="when">' + esc(opts.when) + "</span>" : "") + "</div>" +
+      (opts.note ? '<p class="v-note">' + esc(opts.note) + "</p>" : "") +
+      '<div class="chips">' + chips(opts.chips) + "</div></summary>" +
+      '<div class="v-detail">' + (opts.desc ? '<p class="desc">' + esc(opts.desc) + "</p>" : "") +
+      '<dl class="meta">' + opts.meta + "</dl>" + (opts.raw || "") + "</div></details>";
+  }
+
+  // 原文只在点开时才塞进页面:全部 SKILL.md 加许可原文有一两 MB
+  var rawText = {};
+  function raw(key, label, text) {
+    if (!text) return "";
+    rawText[key] = text;
+    return '<details class="raw" data-raw="' + esc(key) + '"><summary>' + esc(label) + "</summary><pre></pre></details>";
+  }
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (!d.open || !d.matches || !d.matches("details.raw")) return;
+    var pre = d.querySelector("pre");
+    if (pre && !pre.textContent) pre.textContent = rawText[d.getAttribute("data-raw")] || "";
+  }, true);
+
+  function hostPath(u) { return String(u || "").replace(/^https?:\/\/(www\.)?/, ""); }
+  // 「读后笔记」原来链到本页;现在就在同一页,点了切回已读笔记
+  function readingLink(u) { return u ? '<a href="?view=notes" data-view="notes">读 Blog</a>' : ""; }
+
+  function skillCard(s) {
+    // 自己提炼的没有上游仓库和许可,url 指向提炼用的材料的出处
+    var distilled = s.kind === "distilled";
+    var versionUrl = !distilled && s.commit ? s.url + "/tree/" + s.commit + (s.path ? "/" + s.path : "") : "";
+    var origin = distilled
+      ? "自己提炼" + (s.url ? "，材料出处 " + link(s.url, hostPath(s.url)) : "")
+      : link(s.url, s.repo) + (s.path ? ' <span class="mono">/ ' + esc(s.path) + "</span>" : "");
+    var meta =
+      row("出处", origin) +
+      row("版本", versionUrl ? '<span class="mono">' + link(versionUrl, s.commit.slice(0, 10)) + "</span>" : "") +
+      row("许可", esc(s.license || "")) +
+      row("读后笔记", readingLink(s.reading)) +
+      row("上游最后更新", esc(s.lastCommit || "")) +
+      row("状态", s.stale ? esc(s.stale) + "。先留着，用之前看看有没有更好的替代。" : "") +
+      row("收录于", esc(day(s.importedAt)));
+    return card({
+      title: s.name, when: day(s.importedAt), note: s.note || s.description, desc: s.note ? s.description : "", stale: s.stale, domain: s.domain,
+      chips: staleChip(s).concat(distilled ? [{ text: "自己提炼", cls: "src" }] : [{ text: "GitHub · " + s.repo, cls: "src" }, { text: s.license }])
+        .concat([{ text: s.domain }]).concat(tagChips(s.tags)),
+      meta: meta,
+      raw: raw(s.name + ":body", "查看 SKILL.md 原文", s.body) + raw(s.name + ":license", "许可原文(" + s.license + ")", s.licenseText) + raw(s.name + ":notice", "NOTICE", s.notice),
+      search: [s.name, s.description, s.note, (s.tags || []).join(" "), s.repo || "", distilled ? "自己提炼" : ""].join(" ")
+    });
+  }
+
+  var KIND = { repo: "仓库", paper: "论文", video: "视频", podcast: "播客" };
+  function leadCard(l) {
+    var meta =
+      row(l.type === "repo" ? "仓库" : l.type === "paper" ? "论文" : "原址", link(l.url, l.type === "repo" ? l.id : hostPath(l.url))) +
+      row("可以提炼成", esc(l.idea || "")) +
+      row("读后笔记", readingLink(l.reading)) +
+      row("许可", esc(l.license || "")) +
+      row("状态", l.stale ? esc(l.stale) : "") +
+      row("收录于", esc(l.addedAt));
+    return card({
+      title: l.id, when: l.addedAt, note: l.note, stale: l.stale, domain: l.domain,
+      chips: staleChip(l).concat([{ text: KIND[l.type] || l.type, cls: "src" }]).concat(l.license ? [{ text: l.license }] : [])
+        .concat([{ text: l.domain }]).concat(tagChips(l.tags)),
+      meta: meta,
+      search: [l.id, l.note, l.idea, (l.tags || []).join(" ")].join(" ")
+    });
+  }
+
+  var CATALOG = "../trading-ideas/ideas/catalog.json";
+  // 点子库里已有的论文:标题、claim、研读链接都以 catalog.json 为准;领域跟着 vault.json 里那一条
+  function catalogPaperCard(p) {
+    // note_url 是相对 catalog.json 写的(../cef/…),按它解析,不能按本页
+    var it = p.it, note = it.note_url ? safeUrl(new URL(it.note_url, new URL(CATALOG, location.href)).href) : "";
+    return card({
+      title: it.title, when: it.date_added, note: it.claim, domain: p.domain,
+      chips: [{ text: "在点子库 · 研读", cls: "src" }, { text: p.domain }].concat(tagChips((it.tags || []).filter(function (t) { return t !== "paper"; }))),
+      meta: row("研读笔记", note ? '<a href="' + esc(note) + '">' + esc(it.title) + "</a>" : "") + row("原文", it.source_url ? link(it.source_url, it.source_name || it.source_url) : "") + row("收录于", esc(it.date_added)),
+      search: [it.id, it.title, it.claim, (it.tags || []).join(" ")].join(" ")
+    });
+  }
+
+  function load(path) {
+    return fetch(path).then(function (r) { if (!r.ok) throw new Error(path + " " + r.status); return r.json(); });
+  }
+
+  var main = document.querySelector("main.content");
+  var input = $("rb-search"), catSel = $("f-cat"), domainSel = $("f-domain");
+  var vaultView = $("vault-view"), hint = $("other-hint"), noResult = $("no-result");
+  var NAMES = { notes: "已读笔记", vault: "Knowledge Vault" };
+  var VAULT_ANCHORS = { "#vault": 1, "#skills": 1, "#papers": 1, "#repos": 1, "#videos": 1 };
+  var params = new URLSearchParams(location.search);
+  var view = params.get("view") === "vault" || (params.get("view") !== "notes" && (params.get("domain") || VAULT_ANCHORS[location.hash])) ? "vault" : "notes";
+  var vaultReady = false, vaultFailed = false;
+
+  // 已读笔记:每张卡片的分类取它的第一个 tag-pill;搜索用整张卡片的文字
+  var noteSections = [].slice.call(main.querySelectorAll("section")).filter(function (s) { return !s.classList.contains("cat-grid"); });
+  var notes = [].slice.call(main.querySelectorAll("article.article-card")).map(function (el) {
+    var pill = el.querySelector(".tag-pill");
+    return { el: el, cat: pill ? pill.textContent.trim() : "", text: el.textContent.toLowerCase() };
+  });
+  (function () {
+    var counts = {}, order = [];
+    notes.forEach(function (n) { if (!n.cat) return; if (!counts[n.cat]) { counts[n.cat] = 0; order.push(n.cat); } counts[n.cat]++; });
+    order.sort(function (a, b) { return counts[b] - counts[a]; });
+    catSel.innerHTML = '<option value="">全部分类 · ' + notes.length + "</option>" +
+      order.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + " · " + counts[c] + "</option>"; }).join("");
+  })();
+
+  function syncUrl() {
+    var url = new URL(location.href);
+    if (view === "vault") url.searchParams.set("view", "vault"); else url.searchParams.delete("view");
+    // Vault 数据到之前下拉框还是空的,别把网址里带来的 ?domain= 抹掉
+    if (view !== "vault") url.searchParams.delete("domain");
+    else if (vaultReady) { if (domainSel.value) url.searchParams.set("domain", domainSel.value); else url.searchParams.delete("domain"); }
+    if (view !== "vault" && VAULT_ANCHORS[url.hash]) url.hash = "";
+    history.replaceState(null, "", url);
+  }
+
+  function setView(v, anchor) {
+    view = v === "vault" ? "vault" : "notes";
+    main.classList.toggle("view-vault", view === "vault");
+    vaultView.hidden = view !== "vault";
+    catSel.hidden = view !== "notes";
+    domainSel.hidden = view !== "vault";
+    document.querySelectorAll(".view-tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-view") === view); });
+    syncUrl();
+    filter();
+    if (anchor && $(anchor.slice(1))) $(anchor.slice(1)).scrollIntoView();
+  }
+
+  // 搜索词对两边同时生效;分类只管已读笔记,领域只管 Vault。标签上的数字是各自的命中数
+  function filter() {
+    var q = input.value.trim().toLowerCase(), cat = catSel.value, dom = domainSel.value;
+    var nHits = 0, vHits = 0;
+    notes.forEach(function (n) {
+      var hit = (!q || n.text.indexOf(q) !== -1) && (!cat || n.cat === cat);
+      n.el.style.display = hit ? "" : "none";
+      if (hit) nHits++;
+    });
+    noteSections.forEach(function (s) {
+      var any = [].some.call(s.querySelectorAll("article.article-card"), function (a) { return a.style.display !== "none"; });
+      s.style.display = any || !(q || cat) ? "" : "none";
+    });
+    document.querySelectorAll("[data-list]").forEach(function (list) {
+      var n = 0;
+      list.querySelectorAll(".v-card").forEach(function (c) {
+        var hit = (!q || c.getAttribute("data-search").indexOf(q) !== -1) && (!dom || c.getAttribute("data-domain") === dom);
+        c.style.display = hit ? "" : "none";
+        if (hit) n++;
+      });
+      var sec = list.previousElementSibling;
+      if (sec) {
+        sec.style.display = n || !(q || dom) ? "" : "none";
+        sec.querySelector(".sec-count").textContent = n;
+      }
+      vHits += n;
+    });
+    $("count-notes").textContent = nHits;
+    $("count-vault").textContent = vaultReady ? vHits : vaultFailed ? "!" : "…";
+    var here = view === "vault" ? vHits : nHits, there = view === "vault" ? nHits : vHits, other = view === "vault" ? "notes" : "vault";
+    var waiting = view === "vault" && !vaultReady;
+    if (!waiting && here === 0 && there > 0) {
+      hint.innerHTML = NAMES[view] + " 里没有匹配的；" + '<button type="button" data-view="' + other + '">' + NAMES[other] + " 里有 " + there + " 条 →</button>";
+      hint.hidden = false;
+    } else hint.hidden = true;
+    noResult.hidden = waiting || here > 0 || there > 0;
+  }
+
+  input.addEventListener("input", filter);
+  catSel.addEventListener("change", filter);
+  domainSel.addEventListener("change", function () { syncUrl(); filter(); });
+  // 标签、侧栏、卡片里带 data-view 的都在本页切换,不重新加载
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-view]") : null;
+    if (!t) return;
+    e.preventDefault();
+    var href = t.getAttribute("href") || "", i = href.indexOf("#");
+    setView(t.getAttribute("data-view"), i >= 0 ? href.slice(i) : "");
+    if (i < 0) window.scrollTo(0, 0);
+    var sb = $("sidebar"), scrim = $("scrim");
+    if (sb) sb.classList.remove("open");
+    if (scrim) scrim.classList.remove("show");
+  });
+
+  var firstAnchor = VAULT_ANCHORS[location.hash] && location.hash !== "#vault" ? location.hash : "";
+  setView(view);
+
+  var catalogLoad = load(CATALOG).catch(function () { return null; });
+  Promise.all([load("vault/vault.json"), catalogLoad]).then(function (got) {
+    var vault = got[0], catalog = got[1];
+    var byId = {};
+    ((catalog && catalog.ideas) || []).forEach(function (it) { byId[it.id] = it; });
+    var fromCatalog = (vault.catalogPapers || []).map(function (p) { return byId[p.id] && { it: byId[p.id], domain: p.domain }; }).filter(Boolean);
+    if (vault.catalogPapers && vault.catalogPapers.length && fromCatalog.length < vault.catalogPapers.length) {
+      var err = $("load-error");
+      err.textContent = "点子库的 catalog.json 没加载全：Knowledge Vault 有 " + (vault.catalogPapers.length - fromCatalog.length) + " 篇论文这次没显示出来。";
+      err.hidden = false;
+    }
+    var leadsOf = function (t) { return vault.leads.filter(function (l) { return l.type === t; }); };
+    var lists = {
+      skills: vault.skills.map(skillCard),
+      papers: fromCatalog.map(catalogPaperCard).concat(leadsOf("paper").map(leadCard)),
+      repos: leadsOf("repo").map(leadCard),
+      videos: leadsOf("video").concat(leadsOf("podcast")).map(leadCard)
+    };
+    Object.keys(lists).forEach(function (k) {
+      document.querySelector('[data-list="' + k + '"]').innerHTML = lists[k].join("");
+    });
+
+    // 领域下拉:顺序跟 vault.domains(条数从多到少),网址里的 ?domain= 可以直接收藏
+    var counts = {}, total = 0;
+    document.querySelectorAll(".v-card").forEach(function (c) { var d = c.getAttribute("data-domain"); counts[d] = (counts[d] || 0) + 1; total++; });
+    var domains = (vault.domains || []).filter(function (d) { return counts[d]; });
+    domainSel.innerHTML = '<option value="">全部领域 · ' + total + "</option>" +
+      domains.map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + " · " + counts[d] + "</option>"; }).join("");
+    var wanted = params.get("domain");
+    if (wanted && counts[wanted]) domainSel.value = wanted;
+
+    $("vault-stats").textContent = " 现有技能 " + lists.skills.length + " · 论文 " + lists.papers.length + " · 仓库 " + lists.repos.length + " · 视频 " + lists.videos.length +
+      "，" + domains.length + " 个领域，更新于 " + day(vault.generatedAt) + "。";
+    vaultReady = true;
+    filter();
+    if (view === "vault" && firstAnchor && $(firstAnchor.slice(1))) $(firstAnchor.slice(1)).scrollIntoView();
+  }).catch(function (e) {
+    vaultFailed = true;
+    var err = $("load-error");
+    err.textContent = "Knowledge Vault 的数据（vault/vault.json）加载失败：" + e.message;
+    err.hidden = false;
+    filter();
+  });
+})();
+</script>
 </body>
 </html>
