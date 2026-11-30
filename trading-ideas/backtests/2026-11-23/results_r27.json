@@ -1,0 +1,150 @@
+{
+ "r27-cald": {
+  "id": "r27-cald",
+  "window": "2006-01->2026-11",
+  "legs": 251,
+  "n_native": 251,
+  "screen": {
+   "n": 200,
+   "strat_sharpe": 0.503457119409229,
+   "spy_sharpe": 0.6538637195435119,
+   "gate": 1.1538637195435117,
+   "pass": false
+  },
+  "holdout": {
+   "n": 51,
+   "strat_sharpe": 0.9756347323326096,
+   "spy_sharpe": 1.0531947992730286,
+   "gate": 1.5531947992730286,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 573,
+   "strat_sharpe": -0.44797325112657477,
+   "spy_sharpe": -0.43753622895119415,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.5917343200369768,
+   "spy_sharpe": 0.7338122212453989,
+   "strat_cum": 3.2352498593503576,
+   "spy_cum": 6.9484560054089455,
+   "strat_maxdd": -0.4517159324521639,
+   "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false,
+  "roll_events": 1255
+ },
+ "r27-putd": {
+  "id": "r27-putd",
+  "window": "2006-01->2026-11",
+  "legs": 251,
+  "n_native": 251,
+  "screen": {
+   "n": 200,
+   "strat_sharpe": 0.45687747381232374,
+   "spy_sharpe": 0.6538637195435119,
+   "gate": 1.1538637195435117,
+   "pass": false
+  },
+  "holdout": {
+   "n": 51,
+   "strat_sharpe": 0.9177857419154234,
+   "spy_sharpe": 1.0531947992730286,
+   "gate": 1.5531947992730286,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 573,
+   "strat_sharpe": -0.46132327346791263,
+   "spy_sharpe": -0.43753622895119415,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.536362298847604,
+   "spy_sharpe": 0.7338122212453989,
+   "strat_cum": 2.3101239239532294,
+   "spy_cum": 6.9484560054089455,
+   "strat_maxdd": -0.42741526813528474,
+   "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false,
+  "roll_events": 1255
+ },
+ "r27-pput3m": {
+  "id": "r27-pput3m",
+  "window": "2006-01->2026-11",
+  "legs": 251,
+  "n_native": 251,
+  "screen": {
+   "n": 200,
+   "strat_sharpe": 0.6444792374697265,
+   "spy_sharpe": 0.6538637195435119,
+   "gate": 1.1538637195435117,
+   "pass": false
+  },
+  "holdout": {
+   "n": 51,
+   "strat_sharpe": 0.9365236755590091,
+   "spy_sharpe": 1.0531947992730286,
+   "gate": 1.5531947992730286,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 573,
+   "strat_sharpe": -0.4747346499573415,
+   "spy_sharpe": -0.43753622895119415,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.7094308520926548,
+   "spy_sharpe": 0.7338122212453989,
+   "strat_cum": 4.152805435185564,
+   "spy_cum": 6.9484560054089455,
+   "strat_maxdd": -0.3810275483281491,
+   "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false,
+  "roll_events": 90
+ },
+ "r27-vpd": {
+  "id": "r27-vpd",
+  "window": "2007-11->2026-11",
+  "legs": 229,
+  "n_native": 229,
+  "screen": {
+   "n": 183,
+   "strat_sharpe": 0.4888815770307532,
+   "spy_sharpe": 0.5941788167719548,
+   "gate": 1.0941788167719548,
+   "pass": false
+  },
+  "holdout": {
+   "n": 46,
+   "strat_sharpe": 1.0285982219445016,
+   "spy_sharpe": 1.2033240413422375,
+   "gate": 1.7033240413422375,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 573,
+   "strat_sharpe": -0.3966528660824729,
+   "spy_sharpe": -0.43753622895119415,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.547557380023247,
+   "spy_sharpe": 0.6963328233331172,
+   "strat_cum": 4.492927923828841,
+   "spy_cum": 5.311162181599258,
+   "strat_maxdd": -0.5640448271533923,
+   "spy_maxdd": -0.48801785483733495
+  },
+  "compliant": false,
+  "blocked": false,
+  "roll_events": 229
+ }
+}

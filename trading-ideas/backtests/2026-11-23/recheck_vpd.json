@@ -1,0 +1,23 @@
+{
+ "got": {
+  "screen_n": 183,
+  "screen_strat": 0.4889,
+  "screen_spy": 0.5942,
+  "screen_gate": 1.0942,
+  "holdout_n": 46,
+  "holdout_strat": 1.0286,
+  "holdout_spy": 1.2033,
+  "holdout_gate": 1.7033,
+  "bear_n": 573,
+  "bear_strat": -0.3967,
+  "bear_spy": -0.4375,
+  "full_strat": 0.5476,
+  "full_spy": 0.6963,
+  "full_strat_cum": 4.4929,
+  "full_spy_cum": 5.3112,
+  "full_strat_mdd": -0.564,
+  "full_spy_mdd": -0.488,
+  "roll_events": 229
+ },
+ "match": "18/18"
+}

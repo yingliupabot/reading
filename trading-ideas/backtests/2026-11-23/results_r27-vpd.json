@@ -1,0 +1,37 @@
+{
+ "id": "r27-vpd",
+ "window": "2007-11->2026-11",
+ "legs": 229,
+ "n_native": 229,
+ "screen": {
+  "n": 183,
+  "strat_sharpe": 0.4888815770307532,
+  "spy_sharpe": 0.5941788167719548,
+  "gate": 1.0941788167719548,
+  "pass": false
+ },
+ "holdout": {
+  "n": 46,
+  "strat_sharpe": 1.0285982219445016,
+  "spy_sharpe": 1.2033240413422375,
+  "gate": 1.7033240413422375,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.3966528660824729,
+  "spy_sharpe": -0.43753622895119415,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.547557380023247,
+  "spy_sharpe": 0.6963328233331172,
+  "strat_cum": 4.492927923828841,
+  "spy_cum": 5.311162181599258,
+  "strat_maxdd": -0.5640448271533923,
+  "spy_maxdd": -0.48801785483733495
+ },
+ "compliant": false,
+ "blocked": false,
+ "roll_events": 229
+}
