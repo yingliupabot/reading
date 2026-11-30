@@ -1,0 +1,226 @@
+{
+ "got": {
+  "legs": 251,
+  "n_native": 251,
+  "window": "2006-01->2026-11",
+  "screen": {
+   "n": 200,
+   "strat_sharpe": 0.4399008690054633,
+   "spy_sharpe": 0.6538637195435119,
+   "gate": 1.1538637195435117,
+   "pass": false
+  },
+  "holdout": {
+   "n": 51,
+   "strat_sharpe": 1.4493277897800165,
+   "spy_sharpe": 1.0531947992730286,
+   "gate": 1.5531947992730286,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 573,
+   "strat_sharpe": -0.6344159415120927,
+   "spy_sharpe": -0.43753622895119415,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.5711420939497049,
+   "spy_sharpe": 0.7338122212453989,
+   "strat_cum": 1.632978346506352,
+   "spy_cum": 6.9484560054089455,
+   "strat_maxdd": -0.2908710521634904,
+   "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false
+ },
+ "orig": {
+  "id": "r26-puty",
+  "window": "2006-01->2026-11",
+  "legs": 251,
+  "n_native": 251,
+  "screen": {
+   "n": 200,
+   "strat_sharpe": 0.4399008690054633,
+   "spy_sharpe": 0.6538637195435119,
+   "gate": 1.1538637195435117,
+   "pass": false
+  },
+  "holdout": {
+   "n": 51,
+   "strat_sharpe": 1.4493277897800165,
+   "spy_sharpe": 1.0531947992730286,
+   "gate": 1.5531947992730286,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 573,
+   "strat_sharpe": -0.6344159415120927,
+   "spy_sharpe": -0.43753622895119415,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.5711420939497049,
+   "spy_sharpe": 0.7338122212453989,
+   "strat_cum": 1.632978346506352,
+   "spy_cum": 6.9484560054089455,
+   "strat_maxdd": -0.2908710521634904,
+   "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false
+ },
+ "checks": [
+  {
+   "path": "legs",
+   "ok": true,
+   "got": 251,
+   "orig": 251
+  },
+  {
+   "path": "n_native",
+   "ok": true,
+   "got": 251,
+   "orig": 251
+  },
+  {
+   "path": "2006-01->2026-11",
+   "ok": true,
+   "got": "2006-01->2026-11",
+   "orig": true
+  },
+  {
+   "path": "screen.n",
+   "ok": true,
+   "got": 200,
+   "orig": 200
+  },
+  {
+   "path": "screen.strat_sharpe",
+   "ok": true,
+   "got": 0.4399008690054633,
+   "orig": 0.4399008690054633
+  },
+  {
+   "path": "screen.spy_sharpe",
+   "ok": true,
+   "got": 0.6538637195435119,
+   "orig": 0.6538637195435119
+  },
+  {
+   "path": "screen.gate",
+   "ok": true,
+   "got": 1.1538637195435117,
+   "orig": 1.1538637195435117
+  },
+  {
+   "path": false,
+   "ok": true,
+   "got": false,
+   "orig": true
+  },
+  {
+   "path": "holdout.n",
+   "ok": true,
+   "got": 51,
+   "orig": 51
+  },
+  {
+   "path": "holdout.strat_sharpe",
+   "ok": true,
+   "got": 1.4493277897800165,
+   "orig": 1.4493277897800165
+  },
+  {
+   "path": "holdout.spy_sharpe",
+   "ok": true,
+   "got": 1.0531947992730286,
+   "orig": 1.0531947992730286
+  },
+  {
+   "path": "holdout.gate",
+   "ok": true,
+   "got": 1.5531947992730286,
+   "orig": 1.5531947992730286
+  },
+  {
+   "path": false,
+   "ok": true,
+   "got": false,
+   "orig": true
+  },
+  {
+   "path": "bear.n_days",
+   "ok": true,
+   "got": 573,
+   "orig": 573
+  },
+  {
+   "path": "bear.strat_sharpe",
+   "ok": true,
+   "got": -0.6344159415120927,
+   "orig": -0.6344159415120927
+  },
+  {
+   "path": "bear.spy_sharpe",
+   "ok": true,
+   "got": -0.43753622895119415,
+   "orig": -0.43753622895119415
+  },
+  {
+   "path": false,
+   "ok": true,
+   "got": false,
+   "orig": true
+  },
+  {
+   "path": "full.strat_sharpe",
+   "ok": true,
+   "got": 0.5711420939497049,
+   "orig": 0.5711420939497049
+  },
+  {
+   "path": "full.spy_sharpe",
+   "ok": true,
+   "got": 0.7338122212453989,
+   "orig": 0.7338122212453989
+  },
+  {
+   "path": "full.strat_cum",
+   "ok": true,
+   "got": 1.632978346506352,
+   "orig": 1.632978346506352
+  },
+  {
+   "path": "full.spy_cum",
+   "ok": true,
+   "got": 6.9484560054089455,
+   "orig": 6.9484560054089455
+  },
+  {
+   "path": "full.strat_maxdd",
+   "ok": true,
+   "got": -0.2908710521634904,
+   "orig": -0.2908710521634904
+  },
+  {
+   "path": "full.spy_maxdd",
+   "ok": true,
+   "got": -0.5078481553582119,
+   "orig": -0.5078481553582119
+  },
+  {
+   "path": false,
+   "ok": true,
+   "got": false,
+   "orig": true
+  },
+  {
+   "path": false,
+   "ok": true,
+   "got": false,
+   "orig": true
+  }
+ ],
+ "mismatches": 0
+}
