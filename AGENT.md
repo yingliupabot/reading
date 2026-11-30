@@ -88,5 +88,5 @@
 ## 点子库 updated_by
 
 - `trading-ideas/ideas/catalog.json` 每条有 `updated_by`：这一条最后一次是谁改的。谁改谁写——改任何一条（含只追加 notes）时，把它的 `updated_by` 写成自己（Muse 写 `muse`，Claude 写 `claude`），同时更新 `date_updated`。没动的条目不要碰。
-- - 点子库页的「更新者」列和筛选读这个字段；最后一次变动来自 lyra-killed.json 的行显示 `lyra`。
-  - 
+- 点子库页的「更新者」列和筛选读这个字段；最后一次变动来自 lyra-killed.json 的行显示 `lyra`。
+  
