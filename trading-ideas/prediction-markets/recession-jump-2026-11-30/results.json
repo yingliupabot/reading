@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "data_start": "2025-07-14",
+  "jump_dates": [
+   "2026-03-11",
+   "2026-03-12",
+   "2026-03-13",
+   "2026-03-16",
+   "2026-03-18",
+   "2026-06-10",
+   "2026-11-05"
+  ]
+ },
+ "results": {
+  "r42-prediction-recession-jump-derisk": {
+   "result": {
+    "sample": "2025-07->2026-11",
+    "sharpe": 0.635,
+    "baseline_sharpe": 0.858,
+    "strategy": "+9.30%",
+    "baseline": "+16.48%",
+    "excess_pp": -7.19,
+    "max_dd": "-5.92%",
+    "trades": 3
+   },
+   "segments": {
+    "screen": {
+     "from": "2025-07-14",
+     "to": "2026-08-19",
+     "sharpe": 1.17,
+     "spy": 1.653,
+     "gate": 2.153,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2026-08-20",
+     "to": "2026-11-25",
+     "sharpe": -1.162,
+     "spy": -1.224,
+     "gate": 0.6,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [],
+     "sharpe": null,
+     "spy": null,
+     "pass": false
+    },
+    "non_bear": {
+     "sharpe": 0.635,
+     "spy": 0.858
+    },
+    "invested_days_pct": 82.7,
+    "signal_days": 7
+   }
+  },
+  "r43-prediction-recession-jump-buydip": {
+   "result": {
+    "sample": "2025-07->2026-11",
+    "sharpe": 0.536,
+    "baseline_sharpe": 0.858,
+    "strategy": "+5.99%",
+    "baseline": "+16.48%",
+    "excess_pp": -10.49,
+    "max_dd": "-9.21%",
+    "trades": 3
+   },
+   "segments": {
+    "screen": {
+     "from": "2025-07-14",
+     "to": "2026-08-19",
+     "sharpe": 1.179,
+     "spy": 1.653,
+     "gate": 2.153,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2026-08-20",
+     "to": "2026-11-25",
+     "sharpe": -0.62,
+     "spy": -1.224,
+     "gate": 0.6,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [],
+     "sharpe": null,
+     "spy": null,
+     "pass": false
+    },
+    "non_bear": {
+     "sharpe": 0.536,
+     "spy": 0.858
+    },
+    "invested_days_pct": 17.3,
+    "signal_days": 7
+   }
+  }
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "meta": {
+  "events_mapped": 31906,
+  "events_total_after_filters": 52785,
+  "H": 21,
+  "window": [
+   "2015-01-02",
+   "2026-11-25"
+  ]
+ },
+ "results": {
+  "r34-quantconnect-senate-buys": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": 0.646,
+    "baseline_sharpe": 0.778,
+    "strategy": "+314.57%",
+    "baseline": "+323.55%",
+    "excess_pp": -8.99,
+    "max_dd": "-41.49%",
+    "trades": 2432
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": 0.526,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": 1.139,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": -1.512,
+     "spy": -2.156,
+     "pass": true
+    },
+    "non_bear": {
+     "sharpe": 1.038,
+     "spy": 1.329
+    },
+    "invested_days_pct": 97.3,
+    "trades_long": 2432,
+    "trades_short": 0,
+    "members": 32,
+    "top_member_share": 0.2
+   }
+  },
+  "r35-senate-buy-minus-sell-ls": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": 0.043,
+    "baseline_sharpe": 0.778,
+    "strategy": "-6.77%",
+    "baseline": "+323.55%",
+    "excess_pp": -330.32,
+    "max_dd": "-57.56%",
+    "trades": 4838
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": -0.168,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": 0.699,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": 0.372,
+     "spy": -2.156,
+     "pass": true
+    },
+    "non_bear": {
+     "sharpe": 0.01,
+     "spy": 1.329
+    },
+    "invested_days_pct": 98.3,
+    "trades_long": 2432,
+    "trades_short": 2406,
+    "members": 32,
+    "top_member_share": 0.2
+   }
+  },
+  "r36-senate-late-filing-ls": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": -0.265,
+    "baseline_sharpe": 0.778,
+    "strategy": "-59.00%",
+    "baseline": "+323.55%",
+    "excess_pp": -382.55,
+    "max_dd": "-70.32%",
+    "trades": 752
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": -0.36,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": 0.335,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": -1.252,
+     "spy": -2.156,
+     "pass": true
+    },
+    "non_bear": {
+     "sharpe": -0.074,
+     "spy": 1.329
+    },
+    "invested_days_pct": 33.9,
+    "trades_long": 496,
+    "trades_short": 256,
+    "members": 18,
+    "top_member_share": 0.443
+   }
+  },
+  "r38-congress-cluster-buys": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": 0.707,
+    "baseline_sharpe": 0.778,
+    "strategy": "+389.62%",
+    "baseline": "+323.55%",
+    "excess_pp": 66.07,
+    "max_dd": "-46.12%",
+    "trades": 1171
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": 0.788,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": 0.401,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": -2.198,
+     "spy": -2.156,
+     "pass": false
+    },
+    "non_bear": {
+     "sharpe": 1.175,
+     "spy": 1.329
+    },
+    "invested_days_pct": 89.0,
+    "trades_long": 1171,
+    "trades_short": 0
+   }
+  },
+  "r38b-congress-cluster-buys-hedged": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": 0.12,
+    "baseline_sharpe": 0.778,
+    "strategy": "+8.68%",
+    "baseline": "+323.55%",
+    "excess_pp": -314.87,
+    "max_dd": "-32.40%",
+    "trades": 1171
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": 0.258,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": -0.283,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": -0.97,
+     "spy": -2.156,
+     "pass": true
+    },
+    "non_bear": {
+     "sharpe": 0.244,
+     "spy": 1.329
+    },
+    "invested_days_pct": 89.0,
+    "trades_long": 1171,
+    "trades_short": 0
+   }
+  },
+  "r39-congress-large-buys": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": 0.238,
+    "baseline_sharpe": 0.778,
+    "strategy": "+38.96%",
+    "baseline": "+323.55%",
+    "excess_pp": -284.59,
+    "max_dd": "-57.56%",
+    "trades": 349
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": 0.276,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": 0.095,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": -1.402,
+     "spy": -2.156,
+     "pass": true
+    },
+    "non_bear": {
+     "sharpe": 0.499,
+     "spy": 1.329
+    },
+    "invested_days_pct": 72.5,
+    "trades_long": 349,
+    "trades_short": 0,
+    "members": 35,
+    "top_member_share": 0.145
+   }
+  },
+  "r40-congress-fast-disclosure": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": 0.306,
+    "baseline_sharpe": 0.778,
+    "strategy": "+67.11%",
+    "baseline": "+323.55%",
+    "excess_pp": -256.45,
+    "max_dd": "-41.38%",
+    "trades": 1279
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": 0.22,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": 0.653,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": -1.44,
+     "spy": -2.156,
+     "pass": true
+    },
+    "non_bear": {
+     "sharpe": 0.598,
+     "spy": 1.329
+    },
+    "invested_days_pct": 93.9,
+    "trades_long": 1279,
+    "trades_short": 0,
+    "members": 100,
+    "top_member_share": 0.139
+   }
+  },
+  "r41-congress-hitrate-filter": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": 0.454,
+    "baseline_sharpe": 0.778,
+    "strategy": "+140.58%",
+    "baseline": "+323.55%",
+    "excess_pp": -182.97,
+    "max_dd": "-40.70%",
+    "trades": 1633
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": 0.372,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": 0.752,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": -2.516,
+     "spy": -2.156,
+     "pass": false
+    },
+    "non_bear": {
+     "sharpe": 0.894,
+     "spy": 1.329
+    },
+    "invested_days_pct": 91.8,
+    "trades_long": 1633,
+    "trades_short": 0
+   }
+  },
+  "r45-senate-leadership-buys": {
+   "result": {
+    "sample": "2015-01->2026-11",
+    "sharpe": 0.632,
+    "baseline_sharpe": 0.778,
+    "strategy": "+216.53%",
+    "baseline": "+323.55%",
+    "excess_pp": -107.02,
+    "max_dd": "-18.61%",
+    "trades": 36
+   },
+   "segments": {
+    "screen": {
+     "from": "2015-01-02",
+     "to": "2024-07-09",
+     "sharpe": 0.604,
+     "spy": 0.779,
+     "gate": 1.279,
+     "pass": false
+    },
+    "holdout": {
+     "from": "2024-07-10",
+     "to": "2026-11-25",
+     "sharpe": 0.739,
+     "spy": 0.776,
+     "gate": 1.276,
+     "pass": false
+    },
+    "bear": {
+     "episodes": [
+      [
+       "2020-02-19",
+       "2020-03-23"
+      ],
+      [
+       "2022-01-03",
+       "2022-10-12"
+      ]
+     ],
+     "sharpe": 0.471,
+     "spy": -2.156,
+     "pass": true
+    },
+    "non_bear": {
+     "sharpe": 0.681,
+     "spy": 1.329
+    },
+    "invested_days_pct": 24.5,
+    "trades_long": 36,
+    "trades_short": 0,
+    "members": 2,
+    "top_member_share": 0.974
+   }
+  }
+ }
+}
