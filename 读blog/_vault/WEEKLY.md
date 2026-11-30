@@ -1,11 +1,12 @@
-# 每周维护(给定时任务看的说明)
+# 更新 Vault(手动跑的说明)
 
-每周四晚上一次的 Claude 定时任务照这份文件做:检查上游更新,再从 reading 这一周新增的「读 Blog」卡片和 trading-ideas 论文里挑出值得收的,
+想更新 Knowledge Vault 时,让 agent 照这份文件做:检查上游更新,再从 reading 上次更新以来新增的「读 Blog」卡片和 trading-ideas 论文里挑出值得收的,
 **交给一个独立的审核 Agent 审一遍,删掉不过关的,然后直接推到 reading 的 `main`**(用户授权自动维护,不等审批)。
 用户事后想删哪个,在 thread 里说「不要 X」,下次运行时删掉。
 
 > 2026-11-30 起 Knowledge Vault 整个在 reading 里:`读blog/_vault/` 是归档和脚本,`读blog/vault/` 是页面。
 > 以前它在另一个仓库,每周开 PR;现在没有 PR,也没有别的仓库要碰。
+> 也没有定时任务了:每周维护和意外之喜扫描 2026-11-30 都删了,要更新就让 agent 手动照这份做。下文的「本周」「这一周」指上次更新以来。
 
 ## 0. 准备、拒收
 
@@ -41,8 +42,8 @@ npm run freshness
 候选只有一个来源:reading 自己这一周读过的东西。读 Blog 每天读 GitHub trending、YouTube 教育、炒股播客,trading-ideas 里读论文。
 Vault 不自己网页搜索、翻 awesome 合集找候选,只在这些里挑。
 
-「意外之喜」不在这里找:每两天一次的[意外之喜扫描](./SCOUT.md)全网找,先写进读 Blog(卡片标 `data-found-by="vault-weekly"`),
-周四这里再和别的卡片一起读。读 Blog 是唯一入口,这里只萃取。
+「意外之喜」不在这里找:[意外之喜扫描](./SCOUT.md)全网找,先写进读 Blog(卡片标 `data-found-by="vault-weekly"`),
+这里再和别的卡片一起读。读 Blog 是唯一入口,这里只萃取。
 
 **provenance**:收进来的每一条都记 `foundBy`,照抄卡片上的 `data-found-by`(`reading-daily` 或 `vault-weekly`);论文没有卡片的记 `reading-daily`。
 技能写进 `source.json`(`npm run import` 不会写这个字段,收完手动加),leads 写进 `leads.json`。

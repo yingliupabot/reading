@@ -24,8 +24,8 @@
     upstream.json    上游已消失的技能(npm run check-updates 维护)
     freshness.json   上游最后一次提交的日期(npm run freshness 维护)
     lib/ scripts/    维护脚本和测试
-    WEEKLY.md        每周维护的说明(定时任务照做)
-    SCOUT.md         意外之喜扫描的说明(定时任务照做)
+    WEEKLY.md        更新 Vault 的步骤和收录标准(手动跑,没有定时任务)
+    SCOUT.md         全网找意外之喜的步骤(手动跑)
 ```
 
 **为什么归档放在下划线目录里:** SKILL.md 开头是 YAML front matter,放在别处 Jekyll 会把它当页面渲染,
