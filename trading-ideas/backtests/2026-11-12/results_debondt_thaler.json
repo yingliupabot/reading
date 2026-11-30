@@ -1,0 +1,36 @@
+{
+  "id": "r16-debondt-thaler-3y",
+  "window": "2009-02->2026-11",
+  "legs": 27440,
+  "n_native": 214,
+  "screen": {
+    "n": 171,
+    "strat_sharpe": 0.25359553339559254,
+    "spy_sharpe": 0.9529784299305376,
+    "gate": 1.4529784299305377,
+    "pass": false
+  },
+  "holdout": {
+    "n": 43,
+    "strat_sharpe": -0.023613921290951342,
+    "spy_sharpe": 1.5247145273664522,
+    "gate": 2.024714527366452,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 475,
+    "strat_sharpe": 0.9147320067228687,
+    "spy_sharpe": 0.08809289752304067,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.21482909939652203,
+    "spy_sharpe": 1.0485782971474038,
+    "strat_cum": 0.3491641752282362,
+    "spy_cum": 11.607198699705355,
+    "strat_maxdd": -0.3425567391986628,
+    "spy_maxdd": -0.23927167497654822
+  },
+  "compliant": false,
+  "blocked": false
+}

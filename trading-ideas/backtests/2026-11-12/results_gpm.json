@@ -1,0 +1,36 @@
+{
+  "id": "r16-gpm",
+  "window": "2009-01->2026-11",
+  "legs": 775,
+  "n_native": 215,
+  "screen": {
+    "n": 172,
+    "strat_sharpe": 0.7939977798277164,
+    "spy_sharpe": 0.8806082817231204,
+    "gate": 1.3806082817231204,
+    "pass": false
+  },
+  "holdout": {
+    "n": 43,
+    "strat_sharpe": 0.9853412890052945,
+    "spy_sharpe": 1.5247145273664522,
+    "gate": 2.024714527366452,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 494,
+    "strat_sharpe": 0.8612724321085595,
+    "spy_sharpe": -0.10222917371483349,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.836611673626815,
+    "spy_sharpe": 0.9856321893128117,
+    "strat_cum": 2.01199533820222,
+    "spy_cum": 10.233378004488614,
+    "strat_maxdd": -0.1077299014080374,
+    "spy_maxdd": -0.239271674976548
+  },
+  "compliant": false,
+  "blocked": false
+}

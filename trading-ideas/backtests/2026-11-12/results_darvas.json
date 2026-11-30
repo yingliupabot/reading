@@ -1,0 +1,36 @@
+{
+  "id": "r16-darvas",
+  "window": "2006-01->2026-11",
+  "legs": 974,
+  "n_native": 4981,
+  "screen": {
+    "n": 3984,
+    "strat_sharpe": 0.37183439610210145,
+    "spy_sharpe": 0.5134247722709444,
+    "gate": 1.0134247722709444,
+    "pass": false
+  },
+  "holdout": {
+    "n": 997,
+    "strat_sharpe": 0.7275227087545327,
+    "spy_sharpe": 1.2455629348588617,
+    "gate": 1.7455629348588617,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.6935640828922703,
+    "spy_sharpe": -0.43753325948578303,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.4569975780680904,
+    "spy_sharpe": 0.6242361504401611,
+    "strat_cum": 2.2806619355561506,
+    "spy_cum": 6.655865334625215,
+    "strat_maxdd": -0.5502658547641701,
+    "spy_maxdd": -0.5518943418645557
+  },
+  "compliant": false,
+  "blocked": false
+}

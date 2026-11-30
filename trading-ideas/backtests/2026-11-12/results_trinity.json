@@ -1,0 +1,36 @@
+{
+  "id": "r16-trinity",
+  "window": "2008-11->2026-11",
+  "legs": 448,
+  "n_native": 217,
+  "screen": {
+    "n": 173,
+    "strat_sharpe": 0.8680384398997489,
+    "spy_sharpe": 0.8533617996215894,
+    "gate": 1.3533617996215894,
+    "pass": false
+  },
+  "holdout": {
+    "n": 44,
+    "strat_sharpe": 1.2753250174573858,
+    "spy_sharpe": 1.5432563319702686,
+    "gate": 2.0432563319702686,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 535,
+    "strat_sharpe": 0.6346180279992532,
+    "spy_sharpe": -0.09728380875576326,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.9526926110950837,
+    "spy_sharpe": 0.9661716457226499,
+    "strat_cum": 2.7609350096624166,
+    "spy_cum": 9.840609330669777,
+    "strat_maxdd": -0.1496205680232412,
+    "spy_maxdd": -0.2392716749765481
+  },
+  "compliant": false,
+  "blocked": false
+}

@@ -1,0 +1,36 @@
+{
+  "id": "r16-ocrp",
+  "window": "2008-05->2026-11",
+  "legs": 2676,
+  "n_native": 223,
+  "screen": {
+    "n": 178,
+    "strat_sharpe": 0.4303793308215994,
+    "spy_sharpe": 0.6307938615675331,
+    "gate": 1.130793861567533,
+    "pass": false
+  },
+  "holdout": {
+    "n": 45,
+    "strat_sharpe": 1.5346615550771392,
+    "spy_sharpe": 1.6014382183374414,
+    "gate": 2.1014382183374414,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.18527838919234918,
+    "spy_sharpe": -0.43753325948578303,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.6229134441533997,
+    "spy_sharpe": 0.7797022106946739,
+    "strat_cum": 1.2523924086278804,
+    "spy_cum": 6.540542015979256,
+    "strat_maxdd": -0.16592287264458494,
+    "spy_maxdd": -0.46322436422888646
+  },
+  "compliant": false,
+  "blocked": false
+}

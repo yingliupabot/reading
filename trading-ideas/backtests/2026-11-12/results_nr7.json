@@ -1,0 +1,36 @@
+{
+  "id": "r16-nr7",
+  "window": "2006-01->2026-11",
+  "legs": 4498,
+  "n_native": 5046,
+  "screen": {
+    "n": 4036,
+    "strat_sharpe": 0.38452667024243364,
+    "spy_sharpe": 0.5155363712573247,
+    "gate": 1.0155363712573247,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1010,
+    "strat_sharpe": -0.05507679095691588,
+    "spy_sharpe": 1.2575898152232095,
+    "gate": 1.7575898152232095,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -1.1743845023229937,
+    "spy_sharpe": -0.43753325948578303,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.3024579398472521,
+    "spy_sharpe": 0.6312415052976441,
+    "strat_cum": 0.8984271763631617,
+    "spy_cum": 7.005203592903451,
+    "strat_maxdd": -0.6400735019247064,
+    "spy_maxdd": -0.5518943418645562
+  },
+  "compliant": false,
+  "blocked": false
+}

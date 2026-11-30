@@ -1,0 +1,36 @@
+{
+  "id": "r16-paa",
+  "window": "2009-05->2026-11",
+  "legs": 173,
+  "n_native": 211,
+  "screen": {
+    "n": 168,
+    "strat_sharpe": 0.7471297139949941,
+    "spy_sharpe": 0.9671367306734303,
+    "gate": 1.4671367306734302,
+    "pass": false
+  },
+  "holdout": {
+    "n": 43,
+    "strat_sharpe": 1.3658561508200682,
+    "spy_sharpe": 1.5247145273664522,
+    "gate": 2.024714527366452,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 413,
+    "strat_sharpe": -0.33537683976346155,
+    "spy_sharpe": -0.06322493260352553,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.8504010521291558,
+    "spy_sharpe": 1.0653166822888918,
+    "strat_cum": 3.2612896348521883,
+    "spy_cum": 10.860366818159818,
+    "strat_maxdd": -0.17634143382194578,
+    "spy_maxdd": -0.2392716749765481
+  },
+  "compliant": false,
+  "blocked": false
+}

@@ -1,0 +1,36 @@
+{
+  "id": "r16-gtaa-weekly",
+  "window": "2007-08->2026-11",
+  "legs": 1753,
+  "n_native": 1002,
+  "screen": {
+    "n": 801,
+    "strat_sharpe": 0.7226168603207465,
+    "spy_sharpe": 0.5576146978116318,
+    "gate": 1.0576146978116316,
+    "pass": false
+  },
+  "holdout": {
+    "n": 201,
+    "strat_sharpe": 1.2592559231964842,
+    "spy_sharpe": 1.532505006957768,
+    "gate": 2.032505006957768,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.28183087964120135,
+    "spy_sharpe": -0.43753325948578303,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.8334298828141543,
+    "spy_sharpe": 0.7040773715387041,
+    "strat_cum": 5.291809005135004,
+    "spy_cum": 6.390797664387867,
+    "strat_maxdd": -0.17483940835227874,
+    "spy_maxdd": -0.527292471259244
+  },
+  "compliant": false,
+  "blocked": false
+}

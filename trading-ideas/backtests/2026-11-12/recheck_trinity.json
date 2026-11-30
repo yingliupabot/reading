@@ -1,0 +1,33 @@
+{
+  "recheck": {
+    "trades": 448,
+    "screen_sharpe": 0.868,
+    "screen_spy": 0.853,
+    "screen_gate": 1.353,
+    "hold_sharpe": 1.275,
+    "hold_spy": 1.543,
+    "hold_gate": 2.043,
+    "full_sharpe": 0.953,
+    "full_spy": 0.966,
+    "strat_cum": 2.761,
+    "spy_cum": 9.841,
+    "bear_sharpe": 0.635,
+    "bear_spy": -0.097
+  },
+  "main": {
+    "trades": 448,
+    "screen_sharpe": 0.868,
+    "screen_spy": 0.853,
+    "screen_gate": 1.353,
+    "hold_sharpe": 1.275,
+    "hold_spy": 1.543,
+    "hold_gate": 2.043,
+    "full_sharpe": 0.953,
+    "full_spy": 0.966,
+    "strat_cum": 2.761,
+    "spy_cum": 9.841,
+    "bear_sharpe": 0.635,
+    "bear_spy": -0.097
+  },
+  "match": true
+}

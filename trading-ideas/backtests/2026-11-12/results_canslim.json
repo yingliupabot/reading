@@ -1,0 +1,36 @@
+{
+  "id": "r16-canslim",
+  "window": "2009-02->2026-11",
+  "legs": 187,
+  "n_native": 112,
+  "screen": {
+    "n": 89,
+    "strat_sharpe": -0.1570164301113751,
+    "spy_sharpe": 0.8846073349613115,
+    "gate": 1.3846073349613115,
+    "pass": false
+  },
+  "holdout": {
+    "n": 23,
+    "strat_sharpe": 0.8920902151486717,
+    "spy_sharpe": 1.2603591731874013,
+    "gate": 1.7603591731874013,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": null,
+    "spy_sharpe": -1.0788199853741893,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.12318172398618203,
+    "spy_sharpe": 0.940954372524622,
+    "strat_cum": 0.07129577501562001,
+    "spy_cum": 2.5435616578732874,
+    "strat_maxdd": -0.4277307619588476,
+    "spy_maxdd": -0.2392716749765481
+  },
+  "compliant": false,
+  "blocked": false
+}
