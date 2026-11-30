@@ -1,0 +1,69 @@
+{
+ "strategy": "tom-spy",
+ "window": "1993-02-01 -> 2026-10-30",
+ "selection": "1993-02-01 -> 2020-01-27",
+ "holdout": "2020-01-28 -> 2026-10-30",
+ "n_trading_days": 8496,
+ "split_idx": 6796,
+ "trades_position_changes": 811,
+ "tom_days": 1620,
+ "tom_share_pct": 19.07,
+ "bear_days_in_window": 1428,
+ "segments": {
+  "full": {
+   "n": 8496,
+   "strategy_cumret_pct": 115.53,
+   "spy_cumret_pct": 3041.83,
+   "strategy_sharpe": 0.328,
+   "spy_sharpe": 0.645,
+   "gate": 1.145,
+   "pass": false,
+   "strategy_maxdd_pct": -19.27,
+   "spy_maxdd_pct": -55.19
+  },
+  "selection": {
+   "n": 6796,
+   "strategy_cumret_pct": 77.45,
+   "spy_cumret_pct": 1122.88,
+   "strategy_sharpe": 0.311,
+   "spy_sharpe": 0.603,
+   "gate": 1.103,
+   "pass": false,
+   "strategy_maxdd_pct": -19.27,
+   "spy_maxdd_pct": -55.19
+  },
+  "holdout": {
+   "n": 1700,
+   "strategy_cumret_pct": 21.46,
+   "spy_cumret_pct": 156.92,
+   "strategy_sharpe": 0.397,
+   "spy_sharpe": 0.799,
+   "gate": 1.299,
+   "pass": false,
+   "strategy_maxdd_pct": -10.59,
+   "spy_maxdd_pct": -33.72
+  },
+  "bear": {
+   "n": 1428,
+   "strategy_cumret_pct": 4.01,
+   "spy_cumret_pct": -45.89,
+   "strategy_sharpe": 0.119,
+   "spy_sharpe": -0.238,
+   "gate": -0.238,
+   "pass": true,
+   "strategy_maxdd_pct": -18.85,
+   "spy_maxdd_pct": -52.67
+  },
+  "nonbear": {
+   "n": 7068,
+   "strategy_cumret_pct": 107.21,
+   "spy_cumret_pct": 5706.85,
+   "strategy_sharpe": 0.399,
+   "spy_sharpe": 0.999,
+   "gate": 1.499,
+   "pass": false,
+   "strategy_maxdd_pct": -17.67,
+   "spy_maxdd_pct": -19.65
+  }
+ }
+}
