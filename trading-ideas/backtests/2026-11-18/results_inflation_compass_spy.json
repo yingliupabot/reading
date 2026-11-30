@@ -1,0 +1,37 @@
+{
+  "id": "r22-inflation-compass-spy",
+  "window": "2006-12->2026-11",
+  "legs": 240,
+  "n_native": 240,
+  "screen": {
+    "n": 192,
+    "strat_sharpe": 0.8643259199531458,
+    "spy_sharpe": 0.6264363653003926,
+    "gate": 1.1264363653003926,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 0.8909713257120692,
+    "spy_sharpe": 1.30404552344699,
+    "gate": 1.80404552344699,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.42773051211872476,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.869858623376245,
+    "spy_sharpe": 0.7392353240999869,
+    "strat_cum": 6.011052685954034,
+    "spy_cum": 6.529170578862764,
+    "strat_maxdd": -0.19141973560193482,
+    "spy_maxdd": -0.5078481553582121
+  },
+  "compliant": false,
+  "blocked": false,
+  "switches": 36
+}

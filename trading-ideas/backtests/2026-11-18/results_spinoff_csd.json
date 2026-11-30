@@ -1,0 +1,37 @@
+{
+  "id": "r22-spinoff-csd",
+  "window": "2007-01->2026-11",
+  "legs": 239,
+  "n_native": 239,
+  "screen": {
+    "n": 191,
+    "strat_sharpe": 0.3944073769174963,
+    "spy_sharpe": 0.6219351554999428,
+    "gate": 1.1219351554999428,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 1.0799708257944984,
+    "spy_sharpe": 1.30404552344699,
+    "gate": 1.80404552344699,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.4356716445382002,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.5249960101623704,
+    "spy_sharpe": 0.7356932003843785,
+    "strat_cum": 5.1241472588003,
+    "spy_cum": 6.413434540684198,
+    "strat_maxdd": -0.6452446719221117,
+    "spy_maxdd": -0.507848155358212
+  },
+  "compliant": false,
+  "blocked": false,
+  "entry_cost_note": "5bps deducted once on first holding day 2007-01-03; no further turnover (always 100% CSD)"
+}

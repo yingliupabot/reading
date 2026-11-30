@@ -1,0 +1,36 @@
+{
+  "id": "r22-div-init",
+  "window": "2006-03->2026-11",
+  "legs": 123,
+  "n_native": 249,
+  "screen": {
+    "n": 199,
+    "strat_sharpe": 1.0873340416522417,
+    "spy_sharpe": 0.6029115069187176,
+    "gate": 1.1029115069187176,
+    "pass": false
+  },
+  "holdout": {
+    "n": 50,
+    "strat_sharpe": 1.0328276659250435,
+    "spy_sharpe": 1.5530648432456604,
+    "gate": 2.0530648432456604,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.03967404931559644,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 1.0760597670121375,
+    "spy_sharpe": 0.7658798413958896,
+    "strat_cum": 72.60609228186702,
+    "spy_cum": 7.54399674072382,
+    "strat_maxdd": -0.5297734008439652,
+    "spy_maxdd": -0.5078481553582124
+  },
+  "compliant": false,
+  "blocked": false
+}
