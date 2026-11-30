@@ -1,0 +1,53 @@
+{
+ "r10-fx-carry-g10": {
+  "id": "r10-fx-carry-g10",
+  "window": "1999-03-31\u21922026-10-31",
+  "legs": 108,
+  "n_native": 332,
+  "screen": {
+   "n": 265,
+   "strat_sharpe": 0.4322748799864668,
+   "spy_sharpe": 0.5343190009703418,
+   "gate": 1.0343190009703418,
+   "pass": false
+  },
+  "holdout": {
+   "n": 67,
+   "strat_sharpe": 0.5865644194941109,
+   "spy_sharpe": 0.9270065995190093,
+   "gate": 1.4270065995190093,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 1415,
+   "strat_sharpe": 0.1982320339249338,
+   "spy_sharpe": -0.30956195287955357,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.45197895906797286,
+   "spy_sharpe": 0.6145872128267464,
+   "strat_cum": 1.2191926278685963,
+   "spy_cum": 8.34391119232025,
+   "strat_maxdd": -0.28094159330851054,
+   "spy_maxdd": -0.507848225160543
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "n_months": 332,
+   "skipped": [],
+   "currencies": [
+    "EUR",
+    "JPY",
+    "GBP",
+    "CHF",
+    "CAD",
+    "AUD",
+    "NZD",
+    "SEK",
+    "NOK"
+   ]
+  }
+ }
+}

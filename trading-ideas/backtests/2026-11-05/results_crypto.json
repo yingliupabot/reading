@@ -1,0 +1,94 @@
+{
+ "r10-btc-eth-relmom": {
+  "id": "r10-btc-eth-relmom",
+  "window": "2018-01-11\u21922026-10-31",
+  "legs": 287,
+  "n_native": 3216,
+  "screen": {
+   "n": 2572,
+   "strat_sharpe": 1.1295954008380928,
+   "spy_sharpe": 0.753347987046233,
+   "gate": 1.253347987046233,
+   "pass": false
+  },
+  "holdout": {
+   "n": 644,
+   "strat_sharpe": 0.44262144939186665,
+   "spy_sharpe": 0.9295025527509994,
+   "gate": 1.4295025527509995,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -0.20132162358851197,
+   "spy_sharpe": -1.0788191832151912,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 1.0185825517458114,
+   "spy_sharpe": 0.7838241514572091,
+   "strat_cum": 66.14666599761736,
+   "spy_cum": 2.1481128655622435,
+   "strat_maxdd": -0.831691658457622,
+   "spy_maxdd": -0.337172522508536
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "switches": 143,
+   "lookback_days": 63,
+   "pct_days_btc": 0.5643656716417911
+  },
+  "reference_btc_buyhold": {
+   "sharpe": 0.6149369028945035,
+   "cum": 4.171522043241165,
+   "maxdd": -0.7746019084186199
+  }
+ },
+ "r10-btc-eth-relmom-126d": {
+  "id": "r10-btc-eth-relmom-126d",
+  "window": "2018-03-15\u21922026-10-31",
+  "legs": 257,
+  "n_native": 3153,
+  "screen": {
+   "n": 2522,
+   "strat_sharpe": 1.201630921259857,
+   "spy_sharpe": 0.766303380235885,
+   "gate": 1.266303380235885,
+   "pass": false
+  },
+  "holdout": {
+   "n": 631,
+   "strat_sharpe": 0.44106962652578435,
+   "spy_sharpe": 0.9338387744634951,
+   "gate": 1.433838774463495,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -0.16120847325094192,
+   "spy_sharpe": -1.0788191832151912,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 1.0778477298985085,
+   "spy_sharpe": 0.7955831090583757,
+   "strat_cum": 83.08351723991755,
+   "spy_cum": 2.1346179941630177,
+   "strat_maxdd": -0.6856727278618561,
+   "spy_maxdd": -0.3371725225085366
+  },
+  "compliant": false,
+  "blocked": false,
+  "detail": {
+   "switches": 128,
+   "lookback_days": 126,
+   "pct_days_btc": 0.5984776403425309
+  },
+  "reference_btc_buyhold": {
+   "sharpe": 0.7328805172082874,
+   "cum": 8.363546928333188,
+   "maxdd": -0.7663456370856905
+  }
+ }
+}
