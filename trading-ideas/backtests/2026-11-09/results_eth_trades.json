@@ -1,0 +1,11 @@
+{
+ "n_trades": 481,
+ "reasons": {
+  "weekend_rsi_tp": 430,
+  "stop_loss": 45,
+  "take_profit": 6
+ },
+ "mean_ret": 0.0012402465735788634,
+ "win_rate": 0.5862785862785863,
+ "total_ret": 0.5538326577963908
+}

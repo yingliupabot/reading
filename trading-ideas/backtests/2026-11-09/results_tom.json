@@ -1,0 +1,36 @@
+{
+ "id": "r13-tom-day1",
+ "window": "2006-01->2026-10 daily",
+ "legs": 500,
+ "n_native": 5240,
+ "screen": {
+  "n": 4191,
+  "strat_sharpe": 0.09747325872032264,
+  "spy_sharpe": 0.5483689040612928,
+  "gate": 1.048368904061293,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1048,
+  "strat_sharpe": -0.20062987636816862,
+  "spy_sharpe": 1.1067120794530676,
+  "gate": 1.6067120794530676,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.23545101532818202,
+  "spy_sharpe": -0.43753447100354637,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.05814354134153494,
+  "spy_sharpe": 0.6390475544280239,
+  "strat_cum": 0.0334955688651255,
+  "spy_cum": 7.707915931730371,
+  "strat_maxdd": -0.12855642551588375,
+  "spy_maxdd": -0.5518944655165968
+ },
+ "compliant": false,
+ "blocked": false
+}

@@ -1,0 +1,113 @@
+{
+ "0.0": {
+  "id": "r13-short-letf-pair",
+  "window": "2010-02->2026-10 daily",
+  "legs": 8410,
+  "n_native": 4204,
+  "screen": {
+   "n": 3363,
+   "strat_sharpe": 1.052573357044114,
+   "spy_sharpe": 0.7898798913184377,
+   "gate": 1.2898798913184377,
+   "pass": false
+  },
+  "holdout": {
+   "n": 841,
+   "strat_sharpe": -3.8169226343582903,
+   "spy_sharpe": 1.2814548655849454,
+   "gate": 1.7814548655849454,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": 4.340263408270351,
+   "spy_sharpe": -1.0788218423466518,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.5613295177327335,
+   "spy_sharpe": 0.8745632667338868,
+   "strat_cum": 0.10178910601475133,
+   "spy_cum": 8.395899861405017,
+   "strat_maxdd": -0.06806154347209437,
+   "spy_maxdd": -0.3371725386608826
+  },
+  "compliant": false,
+  "blocked": false,
+  "borrow_fee_annual": 0.0
+ },
+ "0.02": {
+  "id": "r13-short-letf-pair",
+  "window": "2010-02->2026-10 daily",
+  "legs": 8410,
+  "n_native": 4204,
+  "screen": {
+   "n": 3363,
+   "strat_sharpe": -0.4018624557356267,
+   "spy_sharpe": 0.7898798913184377,
+   "gate": 1.2898798913184377,
+   "pass": false
+  },
+  "holdout": {
+   "n": 841,
+   "strat_sharpe": -6.874647462248526,
+   "spy_sharpe": 1.2814548655849454,
+   "gate": 1.7814548655849454,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": 3.9266182134174525,
+   "spy_sharpe": -1.0788218423466518,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": -1.104922722550595,
+   "spy_sharpe": 0.8745632667338868,
+   "strat_cum": -0.192243421495922,
+   "spy_cum": 8.395899861405017,
+   "strat_maxdd": -0.19778710219096363,
+   "spy_maxdd": -0.3371725386608826
+  },
+  "compliant": false,
+  "blocked": false,
+  "borrow_fee_annual": 0.02
+ },
+ "0.05": {
+  "id": "r13-short-letf-pair",
+  "window": "2010-02->2026-10 daily",
+  "legs": 8410,
+  "n_native": 4204,
+  "screen": {
+   "n": 3363,
+   "strat_sharpe": -2.7013214571343234,
+   "spy_sharpe": 0.7898798913184377,
+   "gate": 1.2898798913184377,
+   "pass": false
+  },
+  "holdout": {
+   "n": 841,
+   "strat_sharpe": -11.574774453749441,
+   "spy_sharpe": 1.2814548655849454,
+   "gate": 1.7814548655849454,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": 3.2441996957173598,
+   "spy_sharpe": -1.0788218423466518,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": -4.066814284081097,
+   "spy_sharpe": 0.8745632667338868,
+   "strat_cum": -0.6333795555284527,
+   "spy_cum": 8.395899861405017,
+   "strat_maxdd": -0.6338243641024164,
+   "spy_maxdd": -0.3371725386608826
+  },
+  "compliant": false,
+  "blocked": false,
+  "borrow_fee_annual": 0.05
+ }
+}

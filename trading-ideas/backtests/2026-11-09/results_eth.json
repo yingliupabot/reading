@@ -1,0 +1,36 @@
+{
+ "id": "r13-weekend-eth-v6",
+ "window": "2017-08->2026-10 5min bars, daily P&L",
+ "legs": 962,
+ "n_native": 3363,
+ "screen": {
+  "n": 2690,
+  "strat_sharpe": 0.7993435715234448,
+  "spy_sharpe": 0.8209948822644617,
+  "gate": 1.3209948822644617,
+  "pass": false
+ },
+ "holdout": {
+  "n": 673,
+  "strat_sharpe": -1.728001026601464,
+  "spy_sharpe": 0.8871101740719701,
+  "gate": 1.38711017407197,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 56,
+  "strat_sharpe": -3.0111676894762915,
+  "spy_sharpe": -1.0788146976302413,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": 0.3523668411457676,
+  "spy_sharpe": 0.8321564728590768,
+  "strat_cum": 0.5538326577963908,
+  "spy_cum": 2.5299104551905507,
+  "strat_maxdd": -0.42951429901124716,
+  "spy_maxdd": -0.33717275321149764
+ },
+ "compliant": false,
+ "blocked": false
+}

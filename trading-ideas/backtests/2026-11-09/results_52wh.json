@@ -1,0 +1,36 @@
+{
+ "id": "r13-52wh-gh",
+ "window": "2007-03->2026-10 monthly",
+ "legs": 42368,
+ "n_native": 236,
+ "screen": {
+  "n": 188,
+  "strat_sharpe": -0.5729437881321395,
+  "spy_sharpe": 0.6088616835022292,
+  "gate": 1.1088616835022291,
+  "pass": false
+ },
+ "holdout": {
+  "n": 48,
+  "strat_sharpe": -0.6788348959852604,
+  "spy_sharpe": 1.4761266927972676,
+  "gate": 1.9761266927972676,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.9635178473783024,
+  "spy_sharpe": -0.4375316804003617,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": -0.5944598258580176,
+  "spy_sharpe": 0.7540204541273796,
+  "strat_cum": -0.9254971709931462,
+  "spy_cum": 6.686514976810526,
+  "strat_maxdd": -0.932642506370466,
+  "spy_maxdd": -0.5078482240648949
+ },
+ "compliant": false,
+ "blocked": false
+}

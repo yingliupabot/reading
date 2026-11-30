@@ -1,0 +1,36 @@
+{
+ "id": "r13-p3a-sol-1h",
+ "window": "2020-08->2026-10 1h bars, daily P&L",
+ "legs": 342,
+ "n_native": 2273,
+ "screen": {
+  "n": 1818,
+  "strat_sharpe": 0.8014937160151566,
+  "spy_sharpe": 0.8948880954753062,
+  "gate": 1.3948880954753062,
+  "pass": false
+ },
+ "holdout": {
+  "n": 455,
+  "strat_sharpe": -0.028999237834616335,
+  "spy_sharpe": 1.3223365571080636,
+  "gate": 1.8223365571080636,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 37,
+  "strat_sharpe": -2.6097530172050405,
+  "spy_sharpe": -3.3627716510955508,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.7007546268685003,
+  "spy_sharpe": 0.9516999460113712,
+  "strat_cum": 2.713328086749948,
+  "spy_cum": 1.4515213016684734,
+  "strat_maxdd": -0.43136526728444236,
+  "spy_maxdd": -0.24496390521094524
+ },
+ "compliant": false,
+ "blocked": false
+}

@@ -1,0 +1,10 @@
+{
+ "n_trades": 171,
+ "reasons": {
+  "stop_loss": 101,
+  "take_profit": 70
+ },
+ "mean_ret": 0.010722394303936473,
+ "win_rate": 0.4093567251461988,
+ "total_ret": 2.6928267501521383
+}
