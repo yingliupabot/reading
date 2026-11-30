@@ -1,0 +1,64 @@
+{
+  "id": "r24-crypto-mom14-t5",
+  "window": "2018-01->2026-11",
+  "legs": 22208,
+  "n_native": 3244,
+  "screen": {
+    "n": 2595,
+    "strat_sharpe": 0.38163058811349015,
+    "spy_sharpe": 0.5376583795997951,
+    "gate": 1.0376583795997951,
+    "pass": false
+  },
+  "holdout": {
+    "n": 649,
+    "strat_sharpe": -0.24257125654896533,
+    "spy_sharpe": 1.0653520697639642,
+    "gate": 1.5653520697639642,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": 2.122419254548734,
+    "spy_sharpe": -1.0788243029658566,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.3410481285128481,
+    "spy_sharpe": 0.6235075283706925,
+    "strat_cum": 340.66062224188624,
+    "spy_cum": 7.248736872355913,
+    "strat_maxdd": -0.43686333835776914,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false,
+  "n_cohorts": 3245,
+  "universe": [
+    "BTC",
+    "ETH",
+    "XRP",
+    "SOL",
+    "DOGE",
+    "ADA",
+    "LTC",
+    "LINK",
+    "AVAX",
+    "DOT",
+    "ATOM",
+    "XLM",
+    "ALGO",
+    "FIL",
+    "NEAR",
+    "OP",
+    "AAVE"
+  ],
+  "screen_dates": [
+    "2018-01-02",
+    "2025-02-08"
+  ],
+  "holdout_dates": [
+    "2025-02-09",
+    "2026-11-19"
+  ]
+}

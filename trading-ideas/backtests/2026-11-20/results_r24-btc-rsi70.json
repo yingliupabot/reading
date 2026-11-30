@@ -1,0 +1,48 @@
+{
+  "id": "r24-btc-rsi70",
+  "window": "2014-09->2026-11",
+  "legs": 109,
+  "n_native": 4446,
+  "screen": {
+    "n": 3556,
+    "strat_sharpe": 1.3659619917459676,
+    "spy_sharpe": 0.5376583795997951,
+    "gate": 1.0376583795997951,
+    "pass": true
+  },
+  "holdout": {
+    "n": 890,
+    "strat_sharpe": 0.6454470361438661,
+    "spy_sharpe": 1.0653520697639642,
+    "gate": 1.5653520697639642,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": null,
+    "spy_sharpe": -1.0788243029658566,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 1.2548119635835315,
+    "spy_sharpe": 0.6235075283706925,
+    "strat_cum": 36.64089699752493,
+    "spy_cum": 7.248736872355913,
+    "strat_maxdd": -0.23713543651762314,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false,
+  "exits": 109,
+  "cross_ups": 109,
+  "cross_downs": 109,
+  "days_long_pct": 0.121,
+  "screen_dates": [
+    "2014-09-18",
+    "2024-06-12"
+  ],
+  "holdout_dates": [
+    "2024-06-13",
+    "2026-11-19"
+  ]
+}

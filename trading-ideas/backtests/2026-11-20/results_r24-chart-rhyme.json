@@ -1,0 +1,47 @@
+{
+  "id": "r24-chart-rhyme",
+  "window": "2008-01->2026-11",
+  "legs": 91119,
+  "n_native": 981,
+  "screen": {
+    "n": 784,
+    "strat_sharpe": -0.719003484113268,
+    "spy_sharpe": 0.5928612992374526,
+    "gate": 1.0928612992374527,
+    "pass": false
+  },
+  "holdout": {
+    "n": 197,
+    "strat_sharpe": -0.9733102790877255,
+    "spy_sharpe": 1.283290060578256,
+    "gate": 1.783290060578256,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.5917635746777563,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": -0.7663936498238683,
+    "spy_sharpe": 0.6958766970445596,
+    "strat_cum": -0.5699179121114509,
+    "spy_cum": 6.9167566902419,
+    "strat_maxdd": -0.5891037826643617,
+    "spy_maxdd": -0.5077025365391046
+  },
+  "compliant": false,
+  "blocked": false,
+  "n_formations": 946,
+  "avg_longs": 48.2,
+  "avg_shorts": 48.2,
+  "screen_dates": [
+    "2008-01-25",
+    "2023-01-27"
+  ],
+  "holdout_dates": [
+    "2023-02-03",
+    "2026-11-06"
+  ]
+}

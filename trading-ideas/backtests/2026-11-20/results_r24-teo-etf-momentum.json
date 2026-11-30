@@ -1,0 +1,52 @@
+{
+  "id": "r24-teo-etf-momentum",
+  "window": "2007-03->2026-11",
+  "legs": 468,
+  "n_native": 237,
+  "screen": {
+    "n": 189,
+    "strat_sharpe": 0.8501089510855161,
+    "spy_sharpe": 0.6288472987399302,
+    "gate": 1.12884729873993,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 1.1631137587139317,
+    "spy_sharpe": 1.2387793801968001,
+    "gate": 1.7387793801968001,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.6217040323824202,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.9170298434645588,
+    "spy_sharpe": 0.7329754008851112,
+    "strat_cum": 6.3554194665239105,
+    "spy_cum": 6.3029640236613425,
+    "strat_maxdd": -0.2025674035369801,
+    "spy_maxdd": -0.5078481553582121
+  },
+  "compliant": false,
+  "blocked": false,
+  "switches": 76,
+  "universe": [
+    "GLD",
+    "SPY",
+    "TLT",
+    "DBC"
+  ],
+  "n_signals": 237,
+  "screen_dates": [
+    "2007-03-31",
+    "2022-11-30"
+  ],
+  "holdout_dates": [
+    "2022-12-31",
+    "2026-11-30"
+  ]
+}

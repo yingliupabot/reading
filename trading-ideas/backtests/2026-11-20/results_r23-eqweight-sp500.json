@@ -1,0 +1,44 @@
+{
+  "id": "r23-eqweight-sp500",
+  "window": "2006-01->2026-11",
+  "legs": 251,
+  "n_native": 251,
+  "screen": {
+    "n": 200,
+    "strat_sharpe": 0.5930494488302102,
+    "spy_sharpe": 0.6538637195435119,
+    "gate": 1.1538637195435117,
+    "pass": false
+  },
+  "holdout": {
+    "n": 51,
+    "strat_sharpe": 0.8546235046121539,
+    "spy_sharpe": 1.1910018651706866,
+    "gate": 1.6910018651706866,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.35521564902418395,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.639936670428744,
+    "spy_sharpe": 0.7566440270516829,
+    "strat_cum": 6.1159328799694075,
+    "spy_cum": 7.413856993546492,
+    "strat_maxdd": -0.5556464174532891,
+    "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false,
+  "screen_dates": [
+    "2006-01-31",
+    "2022-08-31"
+  ],
+  "holdout_dates": [
+    "2022-09-30",
+    "2026-11-30"
+  ]
+}

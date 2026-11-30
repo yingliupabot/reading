@@ -1,0 +1,66 @@
+{
+  "id": "r24-crypto-mom14",
+  "window": "2019-07->2026-11",
+  "legs": 20008,
+  "n_native": 2694,
+  "screen": {
+    "n": 2155,
+    "strat_sharpe": 0.41526439597030423,
+    "spy_sharpe": 0.5376583795997951,
+    "gate": 1.0376583795997951,
+    "pass": false
+  },
+  "holdout": {
+    "n": 539,
+    "strat_sharpe": 0.16041034152187703,
+    "spy_sharpe": 1.0653520697639642,
+    "gate": 1.5653520697639642,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": 2.122419254548734,
+    "spy_sharpe": -1.0788243029658566,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.37157286224166214,
+    "spy_sharpe": 0.6235075283706925,
+    "strat_cum": 183.05869449894485,
+    "spy_cum": 7.248736872355913,
+    "strat_maxdd": -0.436863338357769,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false,
+  "n_cohorts": 2695,
+  "min_coins_per_cohort": 10,
+  "sensitivity_min5": "threshold>=5 (starts 2018-01-02): screen 0.382 vs gate 1.038, holdout -0.243 vs 1.565, bear 2.122 pass — same verdict KILLED (results_r24-crypto-mom14-t5.json)",
+  "universe": [
+    "BTC",
+    "ETH",
+    "XRP",
+    "SOL",
+    "DOGE",
+    "ADA",
+    "LTC",
+    "LINK",
+    "AVAX",
+    "DOT",
+    "ATOM",
+    "XLM",
+    "ALGO",
+    "FIL",
+    "NEAR",
+    "OP",
+    "AAVE"
+  ],
+  "screen_dates": [
+    "2019-07-06",
+    "2025-05-29"
+  ],
+  "holdout_dates": [
+    "2025-05-30",
+    "2026-11-19"
+  ]
+}

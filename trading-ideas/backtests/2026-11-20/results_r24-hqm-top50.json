@@ -1,0 +1,47 @@
+{
+  "id": "r24-hqm-top50",
+  "window": "2007-02->2026-10",
+  "legs": 11850,
+  "n_native": 237,
+  "screen": {
+    "n": 189,
+    "strat_sharpe": 0.9162863821630077,
+    "spy_sharpe": 0.5962633154088021,
+    "gate": 1.0962633154088022,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 1.3533117503217176,
+    "spy_sharpe": 1.4761257340431162,
+    "gate": 1.9761257340431162,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.5681157568060958,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 1.0171359669076323,
+    "spy_sharpe": 0.7430635810411841,
+    "strat_cum": 23.642653823181263,
+    "spy_cum": 6.490910702403144,
+    "strat_maxdd": -0.4669791811961167,
+    "spy_maxdd": -0.5078481553582119
+  },
+  "compliant": false,
+  "blocked": false,
+  "n_signals": 237,
+  "avg_eligible": 468.6,
+  "avg_turnover": 1.228,
+  "screen_dates": [
+    "2007-02-28",
+    "2022-10-31"
+  ],
+  "holdout_dates": [
+    "2022-11-30",
+    "2026-10-31"
+  ]
+}

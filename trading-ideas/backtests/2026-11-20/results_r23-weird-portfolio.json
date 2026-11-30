@@ -1,0 +1,45 @@
+{
+  "id": "r23-weird-portfolio",
+  "window": "2010-11->2026-11",
+  "legs": 1158,
+  "n_native": 193,
+  "screen": {
+    "n": 154,
+    "strat_sharpe": 0.5302119877253348,
+    "spy_sharpe": 0.9321177892641794,
+    "gate": 1.4321177892641794,
+    "pass": false
+  },
+  "holdout": {
+    "n": 39,
+    "strat_sharpe": 0.8650698409617749,
+    "spy_sharpe": 1.3235247700397583,
+    "gate": 1.8235247700397583,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 67,
+    "strat_sharpe": -3.3212483345148307,
+    "spy_sharpe": -2.3423039972152075,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.6046111958638885,
+    "spy_sharpe": 1.005371077168858,
+    "strat_cum": 1.74332607992574,
+    "spy_cum": 7.1585084374854056,
+    "strat_maxdd": -0.24525155435729906,
+    "spy_maxdd": -0.23927179551072641
+  },
+  "compliant": false,
+  "blocked": false,
+  "rebalances": 16,
+  "screen_dates": [
+    "2010-11-30",
+    "2023-08-31"
+  ],
+  "holdout_dates": [
+    "2023-09-30",
+    "2026-11-30"
+  ]
+}

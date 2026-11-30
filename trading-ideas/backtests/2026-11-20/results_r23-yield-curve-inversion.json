@@ -1,0 +1,47 @@
+{
+  "id": "r23-yield-curve-inversion",
+  "window": "2006-12->2026-11",
+  "legs": 240,
+  "n_native": 240,
+  "screen": {
+    "n": 192,
+    "strat_sharpe": 0.6497803418623345,
+    "spy_sharpe": 0.6264363653003926,
+    "gate": 1.1264363653003926,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 0.9411107850274749,
+    "spy_sharpe": 1.2955986630570877,
+    "gate": 1.7955986630570877,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.3212829855855272,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.6666375499530808,
+    "spy_sharpe": 0.7380714352414242,
+    "strat_cum": 4.418020039509292,
+    "spy_cum": 6.506144435406125,
+    "strat_maxdd": -0.5078481553582121,
+    "spy_maxdd": -0.5078481553582121
+  },
+  "compliant": false,
+  "blocked": false,
+  "switches": 13,
+  "shy_months": 45,
+  "shy_episodes": 7,
+  "screen_dates": [
+    "2006-12-31",
+    "2022-11-30"
+  ],
+  "holdout_dates": [
+    "2022-12-31",
+    "2026-11-30"
+  ]
+}

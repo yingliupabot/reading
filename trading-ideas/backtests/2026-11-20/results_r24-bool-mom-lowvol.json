@@ -1,0 +1,49 @@
+{
+  "id": "r24-bool-mom-lowvol",
+  "window": "2007-03->2026-10",
+  "legs": 11567,
+  "n_native": 236,
+  "screen": {
+    "n": 188,
+    "strat_sharpe": -0.7327748198887826,
+    "spy_sharpe": 0.6100486834796148,
+    "gate": 1.1100486834796148,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": -0.9473707753842109,
+    "spy_sharpe": 1.4761257340431162,
+    "gate": 1.9761257340431162,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.998148068016028,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": -0.7692137403483448,
+    "spy_sharpe": 0.7550029493050274,
+    "strat_cum": -0.8656339203110011,
+    "spy_cum": 6.709494455210223,
+    "strat_maxdd": -0.8725215745052228,
+    "spy_maxdd": -0.5078481553582121
+  },
+  "compliant": false,
+  "blocked": false,
+  "n_signals": 236,
+  "avg_longs": 11.4,
+  "avg_shorts": 37.6,
+  "avg_eligible": 468.5,
+  "avg_turnover": 0.815,
+  "screen_dates": [
+    "2007-03-31",
+    "2022-10-31"
+  ],
+  "holdout_dates": [
+    "2022-11-30",
+    "2026-10-31"
+  ]
+}

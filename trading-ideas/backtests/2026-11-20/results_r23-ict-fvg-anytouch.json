@@ -1,0 +1,50 @@
+{
+  "id": "r23-ict-fvg-anytouch",
+  "window": "2006-01->2026-11",
+  "legs": 239,
+  "n_native": 5253,
+  "screen": {
+    "n": 4202,
+    "strat_sharpe": -0.5624183688994462,
+    "spy_sharpe": 0.5516147960463503,
+    "gate": 1.0516147960463504,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1051,
+    "strat_sharpe": -0.0987928937009483,
+    "spy_sharpe": 1.0220762412726845,
+    "gate": 1.5220762412726845,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.39038445807651423,
+    "spy_sharpe": -0.43753622895119415,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.48165429740394555,
+    "spy_sharpe": 0.6286375799588013,
+    "strat_cum": -0.358186742968132,
+    "spy_cum": 7.41385699354654,
+    "strat_maxdd": -0.3879753606356854,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false,
+  "fvgs_formed": {
+    "bull": 279,
+    "bear": 174
+  },
+  "fvgs_entered": 239,
+  "fvgs_voided": 178,
+  "screen_dates": [
+    "2006-01-03",
+    "2022-09-12"
+  ],
+  "holdout_dates": [
+    "2022-09-13",
+    "2026-11-18"
+  ]
+}
