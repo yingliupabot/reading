@@ -1,0 +1,40 @@
+{
+  "id": "r20-rsi2-short-vix",
+  "window": "2011-01->2026-11",
+  "legs": 1783,
+  "n_native": 3990,
+  "screen": {
+    "n": 3192,
+    "strat_sharpe": 0.7145067529994003,
+    "spy_sharpe": 0.7671201505790721,
+    "gate": 1.2671201505790721,
+    "pass": false
+  },
+  "holdout": {
+    "n": 798,
+    "strat_sharpe": 1.2542990949387942,
+    "spy_sharpe": 1.2261835684537676,
+    "gate": 1.7261835684537676,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 67,
+    "strat_sharpe": -0.8880025376269874,
+    "spy_sharpe": -2.3423039972152058,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.8221945769211572,
+    "spy_sharpe": 0.8493706654297188,
+    "strat_cum": 42.08981443560422,
+    "spy_cum": 6.822198678916783,
+    "strat_maxdd": -0.5561563932222762,
+    "spy_maxdd": -0.33717252250853624
+  },
+  "compliant": false,
+  "blocked": false,
+  "n_short_vix": 1051,
+  "n_long_vix": 732,
+  "short_leg_gross_mean_bps": 51.68093731552348,
+  "long_leg_gross_mean_bps": 14.978969024083685
+}

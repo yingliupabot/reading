@@ -1,0 +1,36 @@
+{
+  "id": "r20-payday-16th",
+  "window": "2006-01->2026-10",
+  "legs": 250,
+  "n_native": 5230,
+  "screen": {
+    "n": 4184,
+    "strat_sharpe": 0.15896314023588556,
+    "spy_sharpe": 0.5671463529666289,
+    "gate": 1.067146352966629,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1046,
+    "strat_sharpe": 1.0451519427865537,
+    "spy_sharpe": 1.028266885119958,
+    "gate": 1.528266885119958,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.20033071476960881,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.27094300952976674,
+    "spy_sharpe": 0.6423434987832893,
+    "strat_cum": 0.24860673799888966,
+    "spy_cum": 7.794681242080863,
+    "strat_maxdd": -0.13413597149829293,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false
+}

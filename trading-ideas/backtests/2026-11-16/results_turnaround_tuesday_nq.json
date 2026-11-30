@@ -1,0 +1,37 @@
+{
+  "id": "r20-turnaround-tuesday-nq",
+  "window": "2006-01->2026-11",
+  "legs": 416,
+  "n_native": 5250,
+  "screen": {
+    "n": 4200,
+    "strat_sharpe": 0.4296108703889191,
+    "spy_sharpe": 0.5439592909694742,
+    "gate": 1.0439592909694742,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1050,
+    "strat_sharpe": 0.8322402473322023,
+    "spy_sharpe": 1.111158879019494,
+    "gate": 1.611158879019494,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.8975531920471409,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.47516540911331756,
+    "spy_sharpe": 0.6371123715907846,
+    "strat_cum": 0.9913277355484957,
+    "spy_cum": 7.692359837072733,
+    "strat_maxdd": -0.24397331974196634,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": false,
+  "stopped_trades": 11
+}

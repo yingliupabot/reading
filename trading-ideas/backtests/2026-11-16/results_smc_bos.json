@@ -1,0 +1,37 @@
+{
+  "id": "r20-smc-bos",
+  "window": "2006-01->2026-11",
+  "legs": 69,
+  "n_native": 5250,
+  "screen": {
+    "n": 4200,
+    "strat_sharpe": 0.6212599412611164,
+    "spy_sharpe": 0.5439592909694742,
+    "gate": 1.0439592909694742,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1050,
+    "strat_sharpe": 0.9713874983903058,
+    "spy_sharpe": 1.111158879019494,
+    "gate": 1.611158879019494,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.8411521076588523,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.6987628037547163,
+    "spy_sharpe": 0.6371123715907846,
+    "strat_cum": 4.382604806418331,
+    "spy_cum": 7.692359837072733,
+    "strat_maxdd": -0.26641458356764847,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": true,
+  "flips": 69
+}

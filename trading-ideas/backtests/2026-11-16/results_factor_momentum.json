@@ -1,0 +1,39 @@
+{
+  "id": "r20-factor-momentum",
+  "window": "2006-10->2026-09",
+  "legs": 180,
+  "n_native": 240,
+  "screen": {
+    "n": 192,
+    "strat_sharpe": 0.32074364102886865,
+    "spy_sharpe": 0.5970704860215639,
+    "gate": 1.0970704860215639,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 0.5483605280145573,
+    "spy_sharpe": 1.6088021909555308,
+    "gate": 2.108802190955531,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.9134346563387298,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.37008158861858326,
+    "spy_sharpe": 0.7694910228932933,
+    "strat_cum": 0.4931139002179059,
+    "spy_cum": 7.2291977787956725,
+    "strat_maxdd": -0.1762078865271023,
+    "spy_maxdd": -0.507848155358212
+  },
+  "compliant": false,
+  "blocked": false,
+  "flips": 174,
+  "formation": "12-1 (t-12..t-2), sign long/short, equal weight within each side",
+  "bear_note": "factor returns are monthly only; strat daily = monthly net return spread evenly over the month trading days (cost kept on exec day); bear Sharpe (daily, sqrt252) is mathematically identical to monthly bear Sharpe (sqrt12)"
+}

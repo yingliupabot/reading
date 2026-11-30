@@ -1,0 +1,55 @@
+{
+  "id": "r20-ibs-country",
+  "window": "2008-03-31->2026-11-13",
+  "legs": 9376,
+  "n_native": 4688,
+  "screen": {
+    "n": 3750,
+    "strat_sharpe": 0.03636347690425793,
+    "spy_sharpe": 0.5651609916945789,
+    "gate": 1.065160991694579,
+    "pass": false
+  },
+  "holdout": {
+    "n": 938,
+    "strat_sharpe": -0.8080917401719966,
+    "spy_sharpe": 1.2632840063078858,
+    "gate": 1.7632840063078858,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 1.46965274933172,
+    "spy_sharpe": -0.43753412138324643,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.14387278322671074,
+    "spy_sharpe": 0.6679883591045264,
+    "strat_cum": -0.36378959525675736,
+    "spy_cum": 7.0336292418015915,
+    "strat_maxdd": -0.6898854614208638,
+    "spy_maxdd": -0.5148143024661215
+  },
+  "compliant": false,
+  "blocked": false,
+  "holding_days": 4688,
+  "skipped_days": 0,
+  "universe": [
+    "SPY",
+    "EWC",
+    "EWW",
+    "EWZ",
+    "EWU",
+    "EZU",
+    "EIS",
+    "EZA",
+    "EPI",
+    "FXI",
+    "EWJ",
+    "EWY",
+    "EWT",
+    "EWS",
+    "EWA"
+  ]
+}

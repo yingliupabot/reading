@@ -1,0 +1,39 @@
+{
+  "id": "r20-dual-thrust",
+  "window": "2006-01->2026-11",
+  "legs": 4462,
+  "n_native": 5250,
+  "screen": {
+    "n": 4200,
+    "strat_sharpe": 2.180678967328828,
+    "spy_sharpe": 0.5439592909694742,
+    "gate": 1.0439592909694742,
+    "pass": true
+  },
+  "holdout": {
+    "n": 1050,
+    "strat_sharpe": 2.8598205090542765,
+    "spy_sharpe": 1.111158879019494,
+    "gate": 1.611158879019494,
+    "pass": true
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 2.6998708042918387,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 2.2999631417962814,
+    "spy_sharpe": 0.6371123715907846,
+    "strat_cum": 96.44309736394865,
+    "spy_cum": 7.692359837072733,
+    "strat_maxdd": -0.17919017216704025,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": true,
+  "blocked": false,
+  "n_long": 2276,
+  "n_short": 2186,
+  "n_both": 1157
+}

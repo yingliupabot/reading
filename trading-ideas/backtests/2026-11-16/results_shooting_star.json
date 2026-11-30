@@ -1,0 +1,36 @@
+{
+  "id": "r20-shooting-star",
+  "window": "2006-01->2026-11",
+  "legs": 16,
+  "n_native": 5250,
+  "screen": {
+    "n": 4200,
+    "strat_sharpe": 0.17024655467474453,
+    "spy_sharpe": 0.5439592909694742,
+    "gate": 1.0439592909694742,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1050,
+    "strat_sharpe": 2.398089151487813,
+    "spy_sharpe": 1.111158879019494,
+    "gate": 1.611158879019494,
+    "pass": true
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.33160215261249815,
+    "spy_sharpe": -0.43753622895119393,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.6121123251088352,
+    "spy_sharpe": 0.6371123715907846,
+    "strat_cum": 0.23747063744084884,
+    "spy_cum": 7.692359837072733,
+    "strat_maxdd": -0.06686960432502587,
+    "spy_maxdd": -0.5518944892696114
+  },
+  "compliant": false,
+  "blocked": true
+}
