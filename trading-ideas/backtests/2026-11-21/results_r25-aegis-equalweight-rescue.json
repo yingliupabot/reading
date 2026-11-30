@@ -1,0 +1,36 @@
+{
+ "id": "r25-aegis-equalweight-rescue",
+ "window": "2008-01->2026-10",
+ "legs": 10928,
+ "n_native": 226,
+ "screen": {
+  "n": 180,
+  "strat_sharpe": 1.0735613633177516,
+  "spy_sharpe": 0.6022171005641171,
+  "gate": 1.102217100564117,
+  "pass": false
+ },
+ "holdout": {
+  "n": 46,
+  "strat_sharpe": 1.7438154988326244,
+  "spy_sharpe": 1.5998475650242634,
+  "gate": 2.0998475650242634,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.19007864599765953,
+  "spy_sharpe": -0.43753622895119415,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 1.182985518472665,
+  "spy_sharpe": 0.7605966840010058,
+  "strat_cum": 24.814553357247725,
+  "spy_cum": 6.338939167929686,
+  "strat_maxdd": -0.3792816650369303,
+  "spy_maxdd": -0.46322424163247655
+ },
+ "compliant": false,
+ "blocked": false
+}

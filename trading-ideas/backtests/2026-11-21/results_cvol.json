@@ -1,0 +1,45 @@
+{
+ "id": "r25-dynamic-momentum-cvol-diag",
+ "window": "2007-03->2026-10",
+ "legs": 22118,
+ "n_native": 236,
+ "screen": {
+  "n": 188,
+  "strat_sharpe": 0.14554336759318204,
+  "spy_sharpe": 0.6100486834796148,
+  "gate": 1.1100486834796148,
+  "pass": false
+ },
+ "holdout": {
+  "n": 48,
+  "strat_sharpe": 0.4165435320311885,
+  "spy_sharpe": 1.4761257340431162,
+  "gate": 1.9761257340431162,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.9603151116057619,
+  "spy_sharpe": -0.43753622895119415,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": 0.20018076841878887,
+  "spy_sharpe": 0.7550029493050274,
+  "strat_cum": 0.4848239439423234,
+  "spy_cum": 6.709494455210223,
+  "strat_maxdd": -0.4855246609424807,
+  "spy_maxdd": -0.5078481553582121
+ },
+ "compliant": false,
+ "blocked": false,
+ "screen_dates": [
+  "2007-03-31",
+  "2022-10-31"
+ ],
+ "holdout_dates": [
+  "2022-11-30",
+  "2026-10-31"
+ ],
+ "scale": 0.1917
+}

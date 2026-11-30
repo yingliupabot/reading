@@ -1,0 +1,139 @@
+{
+ "item": "r25-cppi-floor80-rescue",
+ "n_ok": 22,
+ "n_total": 22,
+ "checks": [
+  {
+   "path": "legs",
+   "mine": 5255,
+   "orig": 5255,
+   "ok": true
+  },
+  {
+   "path": "screen.n",
+   "mine": 4204,
+   "orig": 4204,
+   "ok": true
+  },
+  {
+   "path": "screen.strat_sharpe",
+   "mine": 0.5617526750370542,
+   "orig": 0.5617526750370542,
+   "ok": true
+  },
+  {
+   "path": "screen.spy_sharpe",
+   "mine": 0.5386739525676305,
+   "orig": 0.5387380894011519,
+   "ok": true
+  },
+  {
+   "path": "screen.gate",
+   "mine": 1.0386739525676305,
+   "orig": 1.0387380894011518,
+   "ok": true
+  },
+  {
+   "path": "screen.pass",
+   "mine": 0.0,
+   "orig": 0.0,
+   "ok": true
+  },
+  {
+   "path": "holdout.n",
+   "mine": 1051,
+   "orig": 1051,
+   "ok": true
+  },
+  {
+   "path": "holdout.strat_sharpe",
+   "mine": 1.0655323533013905,
+   "orig": 1.0655323533013905,
+   "ok": true
+  },
+  {
+   "path": "holdout.spy_sharpe",
+   "mine": 0.9984520754459127,
+   "orig": 0.9984520754459127,
+   "ok": true
+  },
+  {
+   "path": "holdout.gate",
+   "mine": 1.4984520754459127,
+   "orig": 1.4984520754459127,
+   "ok": true
+  },
+  {
+   "path": "holdout.pass",
+   "mine": 0.0,
+   "orig": 0.0,
+   "ok": true
+  },
+  {
+   "path": "bear.n_days",
+   "mine": 573,
+   "orig": 573,
+   "ok": true
+  },
+  {
+   "path": "bear.strat_sharpe",
+   "mine": -0.6960560448468415,
+   "orig": -0.6960560448468415,
+   "ok": true
+  },
+  {
+   "path": "bear.spy_sharpe",
+   "mine": -0.43753622895119415,
+   "orig": -0.43753622895119415,
+   "ok": true
+  },
+  {
+   "path": "bear.pass",
+   "mine": 0.0,
+   "orig": 0.0,
+   "ok": true
+  },
+  {
+   "path": "full.strat_sharpe",
+   "mine": 0.6637667620076757,
+   "orig": 0.6637667620076757,
+   "ok": true
+  },
+  {
+   "path": "full.spy_sharpe",
+   "mine": 0.6137491034581822,
+   "orig": 0.6138075846882847,
+   "ok": true
+  },
+  {
+   "path": "full.strat_cum",
+   "mine": 4.033209211579127,
+   "orig": 4.033209211579127,
+   "ok": true
+  },
+  {
+   "path": "full.spy_cum",
+   "mine": 6.948456005408992,
+   "orig": 6.948456005408992,
+   "ok": true
+  },
+  {
+   "path": "full.strat_maxdd",
+   "mine": -0.34998245980906073,
+   "orig": -0.34998245980906073,
+   "ok": true
+  },
+  {
+   "path": "full.spy_maxdd",
+   "mine": -0.5518944892696114,
+   "orig": -0.5518944892696114,
+   "ok": true
+  },
+  {
+   "path": "compliant",
+   "mine": 0.0,
+   "orig": 0.0,
+   "ok": true
+  }
+ ]
+}

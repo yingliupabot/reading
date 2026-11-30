@@ -1,0 +1,38 @@
+{
+ "id": "r25-gap-go-daily-08pct-rescue",
+ "window": "2006-01-03->2026-11-20",
+ "legs": 795,
+ "n_native": 5255,
+ "screen": {
+  "n": 4204,
+  "strat_sharpe": 0.17838808060228248,
+  "spy_sharpe": 0.5387380894011519,
+  "gate": 1.0387380894011518,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1051,
+  "strat_sharpe": -1.1660848976043248,
+  "spy_sharpe": 0.9984520754459127,
+  "gate": 1.4984520754459127,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": 0.8562790345257582,
+  "spy_sharpe": -0.43753622895119415,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": -0.01299680987215238,
+  "spy_sharpe": 0.6138075846882847,
+  "strat_cum": -0.12027308257470748,
+  "spy_cum": 6.948456005408992,
+  "strat_maxdd": -0.38160951128241694,
+  "spy_maxdd": -0.5518944892696114
+ },
+ "compliant": false,
+ "blocked": false,
+ "gap_threshold": 0.008,
+ "n_trade_days": 795
+}

@@ -1,0 +1,37 @@
+{
+ "id": "r25-dynamic-momentum-cgh-rescue",
+ "window": "2007-03->2026-10",
+ "legs": 22118,
+ "n_native": 236,
+ "screen": {
+  "n": 188,
+  "strat_sharpe": 0.27320050946827773,
+  "spy_sharpe": 0.6100486834796148,
+  "gate": 1.1100486834796148,
+  "pass": false
+ },
+ "holdout": {
+  "n": 48,
+  "strat_sharpe": 0.36900178429587177,
+  "spy_sharpe": 1.4761257340431162,
+  "gate": 1.9761257340431162,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.045246897006297554,
+  "spy_sharpe": -0.43753622895119415,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.29484306155420986,
+  "spy_sharpe": 0.7550029493050274,
+  "strat_cum": 1.052896657662452,
+  "spy_cum": 6.709494455210223,
+  "strat_maxdd": -0.3702042816477047,
+  "spy_maxdd": -0.5078481553582121
+ },
+ "compliant": false,
+ "blocked": false,
+ "bull_months": 197
+}

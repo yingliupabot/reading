@@ -1,0 +1,40 @@
+{
+ "id": "r25-crypto-rev24h",
+ "window": "2022-01-02->2026-11-19",
+ "legs": 57072,
+ "n_native": 1783,
+ "screen": {
+  "n": 1426,
+  "strat_sharpe": -1.5829631270975475,
+  "spy_sharpe": 0.5387380894011519,
+  "gate": 1.0387380894011518,
+  "pass": false
+ },
+ "holdout": {
+  "n": 357,
+  "strat_sharpe": 0.042282077867085495,
+  "spy_sharpe": 0.9984520754459127,
+  "gate": 1.4984520754459127,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 37,
+  "strat_sharpe": -1.9009484129155791,
+  "spy_sharpe": -3.3627859586578897,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": -1.302575093742775,
+  "spy_sharpe": 0.6138075846882847,
+  "strat_cum": -0.9679866711571347,
+  "spy_cum": 6.948456005408992,
+  "strat_maxdd": -0.9762678281660758,
+  "spy_maxdd": -0.5518944892696114
+ },
+ "compliant": false,
+ "blocked": false,
+ "skipped_rebalances": 3,
+ "mean_turnover_per_rebalance": 2.111438183347351,
+ "total_cost_drag": 3.765750000000049,
+ "gross_daily_cum": 0.3837168446651038
+}

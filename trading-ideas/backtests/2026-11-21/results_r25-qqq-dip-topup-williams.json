@@ -1,0 +1,48 @@
+{
+ "id": "r25-qqq-dip-topup-williams",
+ "window": "2013-01-09->2026-11-20",
+ "legs": 342,
+ "n_native": 3489,
+ "screen": {
+  "n": 2791,
+  "strat_sharpe": 1.025633470016702,
+  "spy_sharpe": 0.8493761787189483,
+  "gate": 1.3493761787189484,
+  "pass": false
+ },
+ "holdout": {
+  "n": 698,
+  "strat_sharpe": 0.7066369456265436,
+  "spy_sharpe": 0.8713413619214894,
+  "gate": 1.3713413619214894,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 56,
+  "strat_sharpe": -0.33277395517746544,
+  "spy_sharpe": -1.0788243029658566,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.9579941808346131,
+  "spy_sharpe": 0.8534688807753597,
+  "strat_cum": 29.373186625114318,
+  "spy_cum": 4.982658155564718,
+  "strat_maxdd": -0.4127738711515979,
+  "spy_maxdd": -0.337172522508536
+ },
+ "compliant": false,
+ "blocked": false,
+ "episodes": 342,
+ "frac_days_2x": 0.231,
+ "steady_lev": {
+  "sharpe_full": 0.838,
+  "cum": 11.627,
+  "maxdd": -0.431
+ },
+ "qqq_only": {
+  "sharpe_full": 0.867,
+  "cum": 8.147,
+  "maxdd": -0.356
+ }
+}

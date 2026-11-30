@@ -1,0 +1,59 @@
+{
+ "id": "r25-dynamic-momentum",
+ "window": "2007-03->2026-10",
+ "legs": 22118,
+ "n_native": 236,
+ "screen": {
+  "n": 188,
+  "strat_sharpe": 0.2706251598509909,
+  "spy_sharpe": 0.6100486834796148,
+  "gate": 1.1100486834796148,
+  "pass": false
+ },
+ "holdout": {
+  "n": 48,
+  "strat_sharpe": 0.3690982798160672,
+  "spy_sharpe": 1.4761257340431162,
+  "gate": 1.9761257340431162,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 573,
+  "strat_sharpe": -0.5164456322336626,
+  "spy_sharpe": -0.43753622895119415,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": 0.2934147786547551,
+  "spy_sharpe": 0.7550029493050274,
+  "strat_cum": 1.248942695444145,
+  "spy_cum": 6.709494455210223,
+  "strat_maxdd": -0.5139459231270731,
+  "spy_maxdd": -0.5078481553582121
+ },
+ "compliant": false,
+ "blocked": false,
+ "screen_dates": [
+  "2007-03-31",
+  "2022-10-31"
+ ],
+ "holdout_dates": [
+  "2022-11-30",
+  "2026-10-31"
+ ],
+ "lambda": 3.0859,
+ "garch": {
+  "mu": 0.00167,
+  "omega": 0.000189,
+  "alpha": 0.273353,
+  "gamma": 0.0,
+  "beta": 0.711192,
+  "persistence": 0.984546,
+  "nll": -279.925866
+ },
+ "vbar": 0.000474,
+ "w_mean": 1.246,
+ "w_min": 0.035,
+ "w_max": 3.902,
+ "w_negative": 0
+}
