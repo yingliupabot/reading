@@ -1,0 +1,36 @@
+{
+  "id": "r17-btc-gld-dualmom",
+  "window": "2015-01->2026-11",
+  "legs": 107,
+  "n_native": 618,
+  "screen": {
+    "n": 494,
+    "strat_sharpe": 1.168728263064964,
+    "spy_sharpe": 0.8348917433468201,
+    "gate": 1.3348917433468201,
+    "pass": false
+  },
+  "holdout": {
+    "n": 124,
+    "strat_sharpe": 1.5249951836107867,
+    "spy_sharpe": 1.17994333151678,
+    "gate": 1.67994333151678,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": -3.5783200235349963,
+    "spy_sharpe": -1.0788199853741893,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 1.2418829585019278,
+    "spy_sharpe": 0.8939385435492982,
+    "strat_cum": 10.929271242240468,
+    "spy_cum": 3.4785650865009226,
+    "strat_maxdd": -0.23240984129189046,
+    "spy_maxdd": -0.29065443858640416
+  },
+  "compliant": false,
+  "blocked": false
+}

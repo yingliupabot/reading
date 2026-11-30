@@ -1,0 +1,36 @@
+{
+  "id": "r17-shareholder-yield",
+  "window": "2009-05->2026-11",
+  "legs": 215,
+  "n_native": 175,
+  "screen": {
+    "n": 140,
+    "strat_sharpe": 1.033878302067461,
+    "spy_sharpe": 0.9254558635418327,
+    "gate": 1.4254558635418326,
+    "pass": false
+  },
+  "holdout": {
+    "n": 35,
+    "strat_sharpe": 1.775033767906396,
+    "spy_sharpe": 1.551638481182634,
+    "gate": 2.051638481182634,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": -1.0746359195927015,
+    "spy_sharpe": -1.0788199853741893,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 1.1615879130417732,
+    "spy_sharpe": 1.0272750975984826,
+    "strat_cum": 11.57948363025592,
+    "spy_cum": 5.956461509231522,
+    "strat_maxdd": -0.19844726053881545,
+    "spy_maxdd": -0.23927167497654822
+  },
+  "compliant": false,
+  "blocked": false
+}

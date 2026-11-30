@@ -1,0 +1,36 @@
+{
+  "id": "r17-faber-tactical-yield",
+  "window": "2007-06->2026-11",
+  "legs": 42,
+  "n_native": 233,
+  "screen": {
+    "n": 186,
+    "strat_sharpe": 0.6075118733396011,
+    "spy_sharpe": 0.5740951211936057,
+    "gate": 1.0740951211936056,
+    "pass": false
+  },
+  "holdout": {
+    "n": 47,
+    "strat_sharpe": 17.796150578957793,
+    "spy_sharpe": 1.5926714158833088,
+    "gate": 2.092671415883309,
+    "pass": true
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.8331236670829066,
+    "spy_sharpe": -0.43753325948578303,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.7813894985900003,
+    "spy_sharpe": 0.7340133214894471,
+    "strat_cum": 0.722587910421501,
+    "spy_cum": 6.116182123723037,
+    "strat_maxdd": -0.07599826795433884,
+    "spy_maxdd": -0.5078482584182287
+  },
+  "compliant": false,
+  "blocked": true
+}

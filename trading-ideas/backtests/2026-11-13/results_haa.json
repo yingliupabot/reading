@@ -1,0 +1,36 @@
+{
+  "id": "r17-haa",
+  "window": "2008-07->2026-11",
+  "legs": 398,
+  "n_native": 220,
+  "screen": {
+    "n": 176,
+    "strat_sharpe": 1.1039594210215877,
+    "spy_sharpe": 0.7001396677911657,
+    "gate": 1.2001396677911655,
+    "pass": false
+  },
+  "holdout": {
+    "n": 44,
+    "strat_sharpe": 1.2254671655983533,
+    "spy_sharpe": 1.5432563319702686,
+    "gate": 2.0432563319702686,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 571,
+    "strat_sharpe": 0.701329428236591,
+    "spy_sharpe": -0.41128458744708124,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 1.1289951407047498,
+    "spy_sharpe": 0.8296808383042594,
+    "strat_cum": 6.397550879016138,
+    "spy_cum": 7.392716837604286,
+    "strat_maxdd": -0.11846038122665437,
+    "spy_maxdd": -0.4179552334122638
+  },
+  "compliant": false,
+  "blocked": false
+}

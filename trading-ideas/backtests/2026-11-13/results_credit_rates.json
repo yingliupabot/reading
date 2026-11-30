@@ -1,0 +1,41 @@
+{
+  "id": "r17-credit-rates",
+  "window": "2010-02->2026-11",
+  "legs": 337,
+  "n_native": 202,
+  "screen": {
+    "n": 161,
+    "strat_sharpe": 1.0536378409042282,
+    "spy_sharpe": 0.9214700721884331,
+    "gate": 1.4214700721884332,
+    "pass": false
+  },
+  "holdout": {
+    "n": 41,
+    "strat_sharpe": 1.0705711140054943,
+    "spy_sharpe": 1.4352512916079283,
+    "gate": 1.9352512916079283,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 214,
+    "strat_sharpe": 0.7390345762360039,
+    "spy_sharpe": -0.9087099761935706,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 1.054010227631108,
+    "spy_sharpe": 1.0114418253791146,
+    "strat_cum": 226.59588863011484,
+    "spy_cum": 8.446754930766495,
+    "strat_maxdd": -0.4550465626838275,
+    "spy_maxdd": -0.23927167497654833
+  },
+  "compliant": false,
+  "blocked": false,
+  "state_counts": {
+    "TQQQ": 1969,
+    "BIL": 1168,
+    "QLD": 1077
+  }
+}

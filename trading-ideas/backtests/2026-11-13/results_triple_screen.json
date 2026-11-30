@@ -1,0 +1,36 @@
+{
+  "id": "r17-triple-screen-elder",
+  "window": "2006-01->2026-11",
+  "legs": 54,
+  "n_native": 244,
+  "screen": {
+    "n": 195,
+    "strat_sharpe": -0.006748768700434137,
+    "spy_sharpe": 0.5144940616348084,
+    "gate": 1.0144940616348084,
+    "pass": false
+  },
+  "holdout": {
+    "n": 49,
+    "strat_sharpe": 0.04292718347568163,
+    "spy_sharpe": 1.3519643316288388,
+    "gate": 1.8519643316288388,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 744,
+    "strat_sharpe": -0.776265492733809,
+    "spy_sharpe": -0.30987880240464183,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.0009409381065321137,
+    "spy_sharpe": 0.6545120237026091,
+    "strat_cum": -0.00609498637812389,
+    "spy_cum": 4.956415635919103,
+    "strat_maxdd": -0.173338583457173,
+    "spy_maxdd": -0.5219527757973202
+  },
+  "compliant": false,
+  "blocked": true
+}

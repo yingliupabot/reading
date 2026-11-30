@@ -1,0 +1,36 @@
+{
+  "id": "r17-asset-growth",
+  "window": "2009-06->2026-11",
+  "legs": 768,
+  "n_native": 197,
+  "screen": {
+    "n": 157,
+    "strat_sharpe": -0.0021112571784683985,
+    "spy_sharpe": 0.9917705816038423,
+    "gate": 1.4917705816038422,
+    "pass": false
+  },
+  "holdout": {
+    "n": 40,
+    "strat_sharpe": -0.036233325974754656,
+    "spy_sharpe": 1.3788372526419717,
+    "gate": 1.8788372526419717,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 139,
+    "strat_sharpe": -0.952117223665345,
+    "spy_sharpe": -0.9667046643731599,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.008328905788398828,
+    "spy_sharpe": 1.0615460736485902,
+    "strat_cum": -0.0327100805461521,
+    "spy_cum": 8.8445728960881,
+    "strat_maxdd": -0.26825927433180463,
+    "spy_maxdd": -0.23927167497654822
+  },
+  "compliant": false,
+  "blocked": false
+}

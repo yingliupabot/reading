@@ -1,0 +1,36 @@
+{
+  "id": "r17-magic-formula",
+  "window": "2009-05->2026-11",
+  "legs": 231,
+  "n_native": 187,
+  "screen": {
+    "n": 149,
+    "strat_sharpe": 1.085418416537064,
+    "spy_sharpe": 0.8413454948641088,
+    "gate": 1.3413454948641088,
+    "pass": false
+  },
+  "holdout": {
+    "n": 38,
+    "strat_sharpe": 1.5988231322449813,
+    "spy_sharpe": 1.6532777435367578,
+    "gate": 2.1532777435367576,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 67,
+    "strat_sharpe": -1.7926680764320277,
+    "spy_sharpe": -2.3422973747520235,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 1.1900619932061567,
+    "spy_sharpe": 0.9822741010628354,
+    "strat_cum": 14.174381121207043,
+    "spy_cum": 6.342868191991408,
+    "strat_maxdd": -0.20957780351193245,
+    "spy_maxdd": -0.23927167497654822
+  },
+  "compliant": false,
+  "blocked": false
+}

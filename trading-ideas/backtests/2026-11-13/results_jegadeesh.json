@@ -1,0 +1,36 @@
+{
+  "id": "r17-jegadeesh-monthly-reversal",
+  "window": "2006-02->2026-11",
+  "legs": 498,
+  "n_native": 249,
+  "screen": {
+    "n": 199,
+    "strat_sharpe": -0.02202537848479391,
+    "spy_sharpe": 0.6063444601695924,
+    "gate": 1.1063444601695924,
+    "pass": false
+  },
+  "holdout": {
+    "n": 50,
+    "strat_sharpe": -0.3325487494858845,
+    "spy_sharpe": 1.5606808069062723,
+    "gate": 2.060680806906272,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.14573668924423117,
+    "spy_sharpe": -0.43753325948578303,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.10033172209033392,
+    "spy_sharpe": 0.7698894431329526,
+    "strat_cum": -0.2425207399237752,
+    "spy_cum": 7.650578940131425,
+    "strat_maxdd": -0.3557213121027645,
+    "spy_maxdd": -0.5078482584182287
+  },
+  "compliant": false,
+  "blocked": false
+}
