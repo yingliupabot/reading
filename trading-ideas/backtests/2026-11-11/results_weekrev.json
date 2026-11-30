@@ -1,0 +1,36 @@
+{
+  "id": "r15-week-reversal",
+  "window": "2006-01-17->2026-10-27",
+  "legs": 2094,
+  "n_native": 1047,
+  "screen": {
+    "n": 837,
+    "strat_sharpe": -0.624474552168241,
+    "spy_sharpe": 0.7123684117659919,
+    "gate": 1.2123684117659919,
+    "pass": false
+  },
+  "holdout": {
+    "n": 210,
+    "strat_sharpe": -1.0345354927496462,
+    "spy_sharpe": 1.2328426164882655,
+    "gate": 1.7328426164882655,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 559,
+    "strat_sharpe": -0.10272337209432161,
+    "spy_sharpe": -0.46179879270130164,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.7054871269917294,
+    "spy_sharpe": 0.8097487284556686,
+    "strat_cum": -0.7915035426746708,
+    "spy_cum": 9.483003230490656,
+    "strat_maxdd": -0.801746464474079,
+    "spy_maxdd": -0.5030292559519152
+  },
+  "compliant": false,
+  "blocked": false
+}

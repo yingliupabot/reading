@@ -1,0 +1,36 @@
+{
+  "id": "r15-minervini-market",
+  "window": "2007-02->2026-10",
+  "legs": 3716,
+  "n_native": 237,
+  "screen": {
+    "n": 189,
+    "strat_sharpe": 0.9697275973821624,
+    "spy_sharpe": 0.5988535543802623,
+    "gate": 1.0988535543802622,
+    "pass": false
+  },
+  "holdout": {
+    "n": 48,
+    "strat_sharpe": 1.0058776564906273,
+    "spy_sharpe": 1.4761269191573299,
+    "gate": 1.9761269191573299,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.007637247729226821,
+    "spy_sharpe": -0.4375342709835068,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.935964361122399,
+    "spy_sharpe": 0.745282250516042,
+    "strat_cum": 19.86419166021328,
+    "spy_cum": 6.535726634668063,
+    "strat_maxdd": -0.24015685434692624,
+    "spy_maxdd": -0.5078483952836825
+  },
+  "compliant": false,
+  "blocked": false
+}

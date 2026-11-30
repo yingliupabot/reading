@@ -1,0 +1,36 @@
+{
+  "id": "r15-oops-spy",
+  "window": "2006-01->2026-10",
+  "legs": 1135,
+  "n_native": 5240,
+  "screen": {
+    "n": 4192,
+    "strat_sharpe": -0.9307418111331894,
+    "spy_sharpe": 0.5483691378012976,
+    "gate": 1.0483691378012976,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1048,
+    "strat_sharpe": -0.18306083747097526,
+    "spy_sharpe": 1.106712500394984,
+    "gate": 1.606712500394984,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -1.0539247574879989,
+    "spy_sharpe": -0.4375342709835068,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": -0.8136141401906807,
+    "spy_sharpe": 0.6390478148878788,
+    "strat_cum": -0.8033713118561805,
+    "spy_cum": 7.707914400686777,
+    "strat_maxdd": -0.8402040412714417,
+    "spy_maxdd": -0.5518945654155764
+  },
+  "compliant": false,
+  "blocked": false
+}

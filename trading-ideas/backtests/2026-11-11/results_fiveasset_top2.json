@@ -1,0 +1,36 @@
+{
+  "id": "r15-five-asset-mom-top2",
+  "window": "2007-04->2026-10",
+  "legs": 170,
+  "n_native": 235,
+  "screen": {
+    "n": 188,
+    "strat_sharpe": 0.6728587678681872,
+    "spy_sharpe": 0.6247094528826831,
+    "gate": 1.124709452882683,
+    "pass": false
+  },
+  "holdout": {
+    "n": 47,
+    "strat_sharpe": 1.8160638736360188,
+    "spy_sharpe": 1.399892654529132,
+    "gate": 1.899892654529132,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.3000958319362042,
+    "spy_sharpe": -0.4375342709835068,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.8624350801667692,
+    "spy_sharpe": 0.7517827599265552,
+    "strat_cum": 5.529990249922715,
+    "spy_cum": 6.5984563708913315,
+    "strat_maxdd": -0.2584262249017757,
+    "spy_maxdd": -0.5078483952836825
+  },
+  "compliant": false,
+  "blocked": false
+}

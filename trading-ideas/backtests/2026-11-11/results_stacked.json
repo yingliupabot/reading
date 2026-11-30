@@ -1,0 +1,36 @@
+{
+  "id": "r15-stacked-trend",
+  "window": "2007-07->2026-10",
+  "legs": 47,
+  "n_native": 231,
+  "screen": {
+    "n": 184,
+    "strat_sharpe": 0.7747536867083187,
+    "spy_sharpe": 0.6215689610811033,
+    "gate": 1.1215689610811033,
+    "pass": false
+  },
+  "holdout": {
+    "n": 47,
+    "strat_sharpe": 1.2976593058533408,
+    "spy_sharpe": 1.399892654529132,
+    "gate": 1.899892654529132,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.863246558172453,
+    "spy_sharpe": -0.4375342709835068,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.8939278378438836,
+    "spy_sharpe": 0.7507456030211566,
+    "strat_cum": 19.756475108833946,
+    "spy_cum": 6.372707094376221,
+    "strat_maxdd": -0.25327257173430184,
+    "spy_maxdd": -0.5078483952836828
+  },
+  "compliant": false,
+  "blocked": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "r15-oops-longonly",
+  "window": "2006-01->2026-10",
+  "legs": 540,
+  "n_native": 5240,
+  "screen": {
+    "n": 4192,
+    "strat_sharpe": -0.3125228294780689,
+    "spy_sharpe": 0.5483691378012976,
+    "gate": 1.0483691378012976,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1048,
+    "strat_sharpe": 0.11770453996545024,
+    "spy_sharpe": 1.106712500394984,
+    "gate": 1.606712500394984,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.5371667576111908,
+    "spy_sharpe": -0.4375342709835068,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": -0.2510076534518434,
+    "spy_sharpe": 0.6390478148878788,
+    "strat_cum": -0.35938904353519274,
+    "spy_cum": 7.707914400686777,
+    "strat_maxdd": -0.4575110694326009,
+    "spy_maxdd": -0.5518945654155764
+  },
+  "compliant": false,
+  "blocked": false
+}

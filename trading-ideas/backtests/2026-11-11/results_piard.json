@@ -1,0 +1,36 @@
+{
+  "id": "r15-piard-seasonality",
+  "window": "2007-06->2026-10",
+  "legs": 288,
+  "n_native": 233,
+  "screen": {
+    "n": 186,
+    "strat_sharpe": 0.41865937408730547,
+    "spy_sharpe": 0.5981489901357676,
+    "gate": 1.0981489901357677,
+    "pass": false
+  },
+  "holdout": {
+    "n": 47,
+    "strat_sharpe": 0.7698132147107172,
+    "spy_sharpe": 1.399892654529132,
+    "gate": 1.899892654529132,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": 0.10516085954266717,
+    "spy_sharpe": -0.4375342709835068,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.4650811652279744,
+    "spy_sharpe": 0.7304059109259056,
+    "strat_cum": 2.6060447663585875,
+    "spy_cum": 6.037445045341993,
+    "strat_maxdd": -0.3847028087743617,
+    "spy_maxdd": -0.5078483952836825
+  },
+  "compliant": false,
+  "blocked": false
+}
