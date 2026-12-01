@@ -1,0 +1,76 @@
+{
+ "catalog_result": {
+  "sample": "2006-11->2026-11",
+  "sharpe": 0.103,
+  "baseline_sharpe": 0.62,
+  "strategy": "+10.21%",
+  "baseline": "+671.91%",
+  "excess_pp": -661.7,
+  "max_dd": "-50.34%",
+  "trades": 1114
+ },
+ "report": {
+  "id": "r37-index-equity-pcr-spread-timing",
+  "window": "2006-11->2026-11",
+  "legs": 1114,
+  "n_native": 5049,
+  "screen": {
+   "n": 4039,
+   "strat_sharpe": -0.012490164189384255,
+   "spy_sharpe": 0.5217677748560632,
+   "gate": 1.0217677748560632,
+   "pass": false
+  },
+  "holdout": {
+   "n": 1010,
+   "strat_sharpe": 0.6368199883885048,
+   "spy_sharpe": 1.1591398673895354,
+   "gate": 1.6591398673895354,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 573,
+   "strat_sharpe": -0.719429696529431,
+   "spy_sharpe": -0.43753493095846296,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.10327796509489236,
+   "spy_sharpe": 0.6204030494025513,
+   "strat_cum": 0.10210642080068744,
+   "spy_cum": 6.719072097435899,
+   "strat_maxdd": -0.5034086082071768,
+   "spy_maxdd": -0.5518944619366066
+  },
+  "non_bear": {
+   "n_days": 4476,
+   "strat_sharpe": 0.3319702840083709,
+   "spy_sharpe": 0.9981188252780142
+  },
+  "compliant": false,
+  "blocked": false
+ },
+ "extra": {
+  "invested_days_pct": 49.1,
+  "switches": 2227,
+  "screen_dates": [
+   "2006-11-02",
+   "2022-11-17"
+  ],
+  "holdout_dates": [
+   "2022-11-18",
+   "2026-11-30"
+  ],
+  "spread_mean": 0.573,
+  "spread_sd": 0.3041
+ },
+ "meta": {
+  "H": "signal next-day",
+  "window": [
+   "2006-11-01",
+   "2026-11-30"
+  ],
+  "pcr_days": 5050,
+  "rule": "spread > MA20 -> long SPY next day, else cash"
+ }
+}
