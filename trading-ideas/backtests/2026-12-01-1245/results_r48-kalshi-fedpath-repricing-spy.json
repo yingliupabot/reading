@@ -1,0 +1,76 @@
+{
+ "catalog_result": {
+  "sample": "2025-08->2026-11",
+  "sharpe": -0.422,
+  "baseline_sharpe": 0.719,
+  "strategy": "-5.32%",
+  "baseline": "+12.64%",
+  "excess_pp": -17.96,
+  "max_dd": "-12.37%",
+  "trades": 50
+ },
+ "report": {
+  "id": "r48-kalshi-fedpath-repricing-spy",
+  "window": "2025-08->2026-11",
+  "legs": 50,
+  "n_native": 324,
+  "screen": {
+   "n": 259,
+   "strat_sharpe": -0.534195332691274,
+   "spy_sharpe": 1.4629492609226775,
+   "gate": 1.9629492609226775,
+   "pass": false
+  },
+  "holdout": {
+   "n": 65,
+   "strat_sharpe": -0.1184051598859734,
+   "spy_sharpe": -1.1864483428916284,
+   "gate": 0.6,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 0,
+   "strat_sharpe": null,
+   "spy_sharpe": null,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": -0.422220787673229,
+   "spy_sharpe": 0.7190119563345455,
+   "strat_cum": -0.053175349825445806,
+   "spy_cum": 0.1264227952502024,
+   "strat_maxdd": -0.12374746417506355,
+   "spy_maxdd": -0.1145952665537554
+  },
+  "compliant": false,
+  "blocked": true
+ },
+ "extra": {
+  "exploratory": true,
+  "n_days": 324,
+  "invested_days_pct": 49.4,
+  "switches": 99,
+  "events_per_day_median": 6.0,
+  "gross_no_cost_sharpe": 0.001,
+  "gross_no_cost_cum": -0.0052,
+  "Rt_bp_mean": 1.233,
+  "Rt_bp_std": 23.114,
+  "screen_dates": [
+   "2025-08-14",
+   "2026-08-25"
+  ],
+  "holdout_dates": [
+   "2026-08-26",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "kalshi_first": "2025-08-06",
+  "kalshi_last": "2026-11-29",
+  "lag": 5,
+  "window": [
+   "2025-08-14",
+   "2026-11-25"
+  ]
+ }
+}

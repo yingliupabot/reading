@@ -1,0 +1,92 @@
+{
+ "catalog_result": {
+  "sample": "2015-01->2026-11",
+  "sharpe": 0.102,
+  "baseline_sharpe": 0.778,
+  "strategy": "-1.08%",
+  "baseline": "+323.55%",
+  "excess_pp": -324.63,
+  "max_dd": "-57.40%",
+  "trades": 134
+ },
+ "report": {
+  "id": "r46-congress-option-buys",
+  "window": "2015-01->2026-11",
+  "legs": 134,
+  "n_native": 2993,
+  "screen": {
+   "n": 2394,
+   "strat_sharpe": 0.09870023694001302,
+   "spy_sharpe": 0.7788447052779731,
+   "gate": 1.2788447052779732,
+   "pass": false
+  },
+  "holdout": {
+   "n": 599,
+   "strat_sharpe": 0.1155805652578765,
+   "spy_sharpe": 0.775672275424091,
+   "gate": 1.275672275424091,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -3.1047064609434085,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.10230712509309844,
+   "spy_sharpe": 0.7782528587540796,
+   "strat_cum": -0.01080390626433303,
+   "spy_cum": 3.2355261921312186,
+   "strat_maxdd": -0.5740088087655033,
+   "spy_maxdd": -0.3369981365621447
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2937,
+   "strat_sharpe": 0.23313418836146982,
+   "spy_sharpe": 0.9432971920570475
+  }
+ },
+ "extra": {
+  "H": 21,
+  "invested_days_pct": 26.1,
+  "members": 10,
+  "top_members": {
+   "Thomas H Tuberville": 47,
+   "Kelly Loeffler": 34,
+   "Nancy Pelosi": 24,
+   "Josh Gottheimer": 15,
+   "James R. Langevin": 7
+  },
+  "top_member_share": 0.351,
+  "top_tickers": {
+   "MSFT": 20,
+   "AAPL": 7,
+   "NVDA": 5,
+   "INTC": 5,
+   "GNRC": 4
+  },
+  "gross_no_cost_sharpe": 0.123,
+  "gross_no_cost_cum": 0.0374,
+  "screen_dates": [
+   "2015-01-02",
+   "2024-07-09"
+  ],
+  "holdout_dates": [
+   "2024-07-10",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "option_buy_rows_all": 280,
+  "option_buy_rows_in_window": 280,
+  "mapped_to_sp500": 214,
+  "window": [
+   "2015-01-02",
+   "2026-11-25"
+  ]
+ }
+}

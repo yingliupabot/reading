@@ -1,0 +1,77 @@
+{
+ "catalog_result": {
+  "sample": "2016-04->2026-11",
+  "sharpe": 0.581,
+  "baseline_sharpe": 0.837,
+  "strategy": "+113.68%",
+  "baseline": "+311.37%",
+  "excess_pp": -197.7,
+  "max_dd": "-33.70%",
+  "trades": 45
+ },
+ "report": {
+  "id": "r47-congress-aggregate-netbuy-timing",
+  "window": "2016-04->2026-11",
+  "legs": 45,
+  "n_native": 2678,
+  "screen": {
+   "n": 2142,
+   "strat_sharpe": 0.5731155539191951,
+   "spy_sharpe": 0.8495233136256363,
+   "gate": 1.3495233136256362,
+   "pass": false
+  },
+  "holdout": {
+   "n": 536,
+   "strat_sharpe": 0.610516992717675,
+   "spy_sharpe": 0.7849755739220854,
+   "gate": 1.2849755739220854,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -0.7728964048607931,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.5808948000302756,
+   "spy_sharpe": 0.8370733004963384,
+   "strat_cum": 1.1367846187849784,
+   "spy_cum": 3.113743543497761,
+   "strat_maxdd": -0.33699813656214506,
+   "spy_maxdd": -0.33699813656214483
+  },
+  "compliant": false,
+  "blocked": true,
+  "non_bear": {
+   "n_days": 2622,
+   "strat_sharpe": 0.7860670524114932,
+   "spy_sharpe": 1.0293090994840994
+  }
+ },
+ "extra": {
+  "invested_days_pct": 50.5,
+  "switches": 89,
+  "nbr_mean": -0.012,
+  "nbr_median_of_window": -0.0,
+  "gross_no_cost_sharpe": 0.611,
+  "gross_no_cost_cum": 1.2352,
+  "screen_dates": [
+   "2016-04-05",
+   "2024-10-07"
+  ],
+  "holdout_dates": [
+   "2024-10-08",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "stock_events_used": 52785,
+  "first_valid_signal": "2016-04-04",
+  "window": [
+   "2016-04-05",
+   "2026-11-25"
+  ]
+ }
+}

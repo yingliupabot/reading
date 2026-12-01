@@ -1,0 +1,77 @@
+{
+ "catalog_result": {
+  "sample": "2016-01->2026-11",
+  "sharpe": -0.421,
+  "baseline_sharpe": 0.828,
+  "strategy": "-39.53%",
+  "baseline": "+318.31%",
+  "excess_pp": -357.84,
+  "max_dd": "-55.79%",
+  "trades": 2495
+ },
+ "report": {
+  "id": "r52b-congress-first-time-buys-hedged",
+  "window": "2016-01->2026-11",
+  "legs": 2495,
+  "n_native": 2741,
+  "screen": {
+   "n": 2192,
+   "strat_sharpe": -0.8017406660864685,
+   "spy_sharpe": 0.8322307964759067,
+   "gate": 1.3322307964759066,
+   "pass": false
+  },
+  "holdout": {
+   "n": 549,
+   "strat_sharpe": 0.76819254992541,
+   "spy_sharpe": 0.8116243156784393,
+   "gate": 1.3116243156784393,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -2.3146180636738682,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": -0.4205244868749148,
+   "spy_sharpe": 0.8282328437044778,
+   "strat_cum": -0.395257279589617,
+   "spy_cum": 3.183148957925285,
+   "strat_maxdd": -0.5578654810967699,
+   "spy_maxdd": -0.33699813656214483
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2685,
+   "strat_sharpe": -0.36079390012995505,
+   "spy_sharpe": 1.0140321934623147
+  }
+ },
+ "extra": {
+  "gross_no_cost_sharpe": -0.215,
+  "gross_no_cost_cum": -0.2464,
+  "invested_days_pct": 99.8,
+  "members": 120,
+  "top5_member_share": 0.22,
+  "screen_dates": [
+   "2016-01-04",
+   "2024-09-18"
+  ],
+  "holdout_dates": [
+   "2024-09-19",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "all_buys": 25915,
+  "first_time_buys": 5606,
+  "in_window_sp500": 3023,
+  "window": [
+   "2016-01-04",
+   "2026-11-25"
+  ]
+ }
+}

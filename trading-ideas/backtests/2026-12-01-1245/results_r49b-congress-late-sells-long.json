@@ -1,0 +1,78 @@
+{
+ "catalog_result": {
+  "sample": "2015-01->2026-11",
+  "sharpe": 0.738,
+  "baseline_sharpe": 0.778,
+  "strategy": "+487.57%",
+  "baseline": "+323.55%",
+  "excess_pp": 164.01,
+  "max_dd": "-57.49%",
+  "trades": 1331
+ },
+ "report": {
+  "id": "r49b-congress-late-sells-long",
+  "window": "2015-01->2026-11",
+  "legs": 1331,
+  "n_native": 2993,
+  "screen": {
+   "n": 2394,
+   "strat_sharpe": 0.6923913248261453,
+   "spy_sharpe": 0.7788447052779731,
+   "gate": 1.2788447052779732,
+   "pass": false
+  },
+  "holdout": {
+   "n": 599,
+   "strat_sharpe": 1.0791477602213781,
+   "spy_sharpe": 0.775672275424091,
+   "gate": 1.275672275424091,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -0.8237970147309168,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.7384581968274304,
+   "spy_sharpe": 0.7782528587540796,
+   "strat_cum": 4.875667417751275,
+   "spy_cum": 3.2355261921312186,
+   "strat_maxdd": -0.5749027170458456,
+   "spy_maxdd": -0.3369981365621447
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2937,
+   "strat_sharpe": 0.9735292115343412,
+   "spy_sharpe": 0.9432971920570475
+  }
+ },
+ "extra": {
+  "trades_long": 1331,
+  "trades_short": 0,
+  "invested_days_pct": 74.8,
+  "members": 149,
+  "top5_member_share": 0.266,
+  "gross_no_cost_sharpe": 0.798,
+  "gross_no_cost_cum": 5.971,
+  "screen_dates": [
+   "2015-01-02",
+   "2024-07-09"
+  ],
+  "holdout_dates": [
+   "2024-07-10",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "late_events_in_window": 6707,
+  "mapped": 4089,
+  "window": [
+   "2015-01-02",
+   "2026-11-25"
+  ]
+ }
+}

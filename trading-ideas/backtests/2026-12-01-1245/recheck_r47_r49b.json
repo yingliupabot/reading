@@ -1,0 +1,107 @@
+{
+ "r47-congress-aggregate-netbuy-timing": {
+  "screen_strat": {
+   "recheck": 0.5731155539191951,
+   "main": 0.5731155539191951,
+   "match": true
+  },
+  "screen_gate": {
+   "recheck": 1.3495233136256362,
+   "main": 1.3495233136256362,
+   "match": true
+  },
+  "holdout_strat": {
+   "recheck": 0.610516992717675,
+   "main": 0.610516992717675,
+   "match": true
+  },
+  "holdout_gate": {
+   "recheck": 1.2849755739220854,
+   "main": 1.2849755739220854,
+   "match": true
+  },
+  "bear_n": {
+   "recheck": 56,
+   "main": 56,
+   "match": true
+  },
+  "bear_strat": {
+   "recheck": -0.7728964048607931,
+   "main": -0.7728964048607931,
+   "match": true
+  },
+  "bear_spy": {
+   "recheck": -1.0770327196930691,
+   "main": -1.0770327196930691,
+   "match": true
+  },
+  "full_strat": {
+   "recheck": 0.5808948000302756,
+   "main": 0.5808948000302756,
+   "match": true
+  },
+  "full_cum": {
+   "recheck": 1.1367846187849784,
+   "main": 1.1367846187849784,
+   "match": true
+  },
+  "trades": {
+   "recheck": 45,
+   "main": 45,
+   "match": true
+  }
+ },
+ "r49b-congress-late-sells-long": {
+  "screen_strat": {
+   "recheck": 0.6923913248261453,
+   "main": 0.6923913248261453,
+   "match": true
+  },
+  "screen_gate": {
+   "recheck": 1.2788447052779732,
+   "main": 1.2788447052779732,
+   "match": true
+  },
+  "holdout_strat": {
+   "recheck": 1.0791477602213781,
+   "main": 1.0791477602213781,
+   "match": true
+  },
+  "holdout_gate": {
+   "recheck": 1.275672275424091,
+   "main": 1.275672275424091,
+   "match": true
+  },
+  "bear_n": {
+   "recheck": 56,
+   "main": 56,
+   "match": true
+  },
+  "bear_strat": {
+   "recheck": -0.8237970147309168,
+   "main": -0.8237970147309168,
+   "match": true
+  },
+  "bear_spy": {
+   "recheck": -1.0770327196930691,
+   "main": -1.0770327196930691,
+   "match": true
+  },
+  "full_strat": {
+   "recheck": 0.7384581968274304,
+   "main": 0.7384581968274304,
+   "match": true
+  },
+  "full_cum": {
+   "recheck": 4.875667417751282,
+   "main": 4.875667417751275,
+   "match": true
+  },
+  "trades": {
+   "recheck": 1331,
+   "main": 1331,
+   "match": true
+  }
+ },
+ "summary": "20/20"
+}

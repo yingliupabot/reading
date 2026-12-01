@@ -1,0 +1,75 @@
+{
+ "catalog_result": {
+  "sample": "2006-01->2026-11",
+  "sharpe": 0.001,
+  "baseline_sharpe": 0.623,
+  "strategy": "-8.71%",
+  "baseline": "+726.34%",
+  "excess_pp": -735.05,
+  "max_dd": "-34.27%",
+  "trades": 251
+ },
+ "report": {
+  "id": "r50-opex-week-spy",
+  "window": "2006-01->2026-11",
+  "legs": 251,
+  "n_native": 5257,
+  "screen": {
+   "n": 4205,
+   "strat_sharpe": -0.011492122569107078,
+   "spy_sharpe": 0.5329843786623125,
+   "gate": 1.0329843786623125,
+   "pass": false
+  },
+  "holdout": {
+   "n": 1052,
+   "strat_sharpe": 0.07333318397339941,
+   "spy_sharpe": 1.075404135922126,
+   "gate": 1.575404135922126,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 574,
+   "strat_sharpe": -0.7440360213609801,
+   "spy_sharpe": -0.44339203068345073,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.001119792537828818,
+   "spy_sharpe": 0.6227339136943749,
+   "strat_cum": -0.08706568576918639,
+   "spy_cum": 7.263409394663723,
+   "strat_maxdd": -0.34269884498809655,
+   "spy_maxdd": -0.5520142834962478
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 4683,
+   "strat_sharpe": 0.2747284594387756,
+   "spy_sharpe": 0.9935458661628385
+  }
+ },
+ "extra": {
+  "invested_days_pct": 23.4,
+  "opex_count": 251,
+  "first_opex": "2006-01-20",
+  "last_opex": "2026-11-20",
+  "gross_no_cost_sharpe": 0.129,
+  "gross_no_cost_cum": 0.1735,
+  "screen_dates": [
+   "2006-01-04",
+   "2022-09-16"
+  ],
+  "holdout_dates": [
+   "2022-09-19",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "window": [
+   "2006-01-04",
+   "2026-11-25"
+  ]
+ }
+}

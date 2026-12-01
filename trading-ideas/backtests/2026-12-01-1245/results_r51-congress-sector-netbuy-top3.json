@@ -1,0 +1,86 @@
+{
+ "catalog_result": {
+  "sample": "2015-04->2026-11",
+  "sharpe": 0.718,
+  "baseline_sharpe": 0.783,
+  "strategy": "+261.33%",
+  "baseline": "+317.04%",
+  "excess_pp": -55.71,
+  "max_dd": "-33.32%",
+  "trades": 512
+ },
+ "report": {
+  "id": "r51-congress-sector-netbuy-top3",
+  "window": "2015-04->2026-11",
+  "legs": 512,
+  "n_native": 2929,
+  "screen": {
+   "n": 2343,
+   "strat_sharpe": 0.7774864762824212,
+   "spy_sharpe": 0.7689113620295398,
+   "gate": 1.2689113620295398,
+   "pass": false
+  },
+  "holdout": {
+   "n": 586,
+   "strat_sharpe": 0.4580048025357436,
+   "spy_sharpe": 0.842456988436655,
+   "gate": 1.342456988436655,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -0.8428180440773089,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.7183128200824122,
+   "spy_sharpe": 0.7831089706405984,
+   "strat_cum": 2.613349947933144,
+   "spy_cum": 3.1704035984583854,
+   "strat_maxdd": -0.33324108428779264,
+   "spy_maxdd": -0.3369981365621447
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2873,
+   "strat_sharpe": 0.8971694650312904,
+   "spy_sharpe": 0.9516076351685353
+  }
+ },
+ "extra": {
+  "gross_no_cost_sharpe": 0.802,
+  "gross_no_cost_cum": 3.2832,
+  "equal_weight_9_sectors_sharpe": 0.758,
+  "annual_turnover": 29.28,
+  "avg_weight_by_etf": {
+   "XLB": 0.117,
+   "XLE": 0.139,
+   "XLF": 0.099,
+   "XLI": 0.067,
+   "XLK": 0.123,
+   "XLP": 0.115,
+   "XLU": 0.158,
+   "XLV": 0.041,
+   "XLY": 0.141
+  },
+  "screen_dates": [
+   "2015-04-07",
+   "2024-07-26"
+  ],
+  "holdout_dates": [
+   "2024-07-29",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "events": 52785,
+  "mapped": 27133,
+  "window": [
+   "2015-04-07",
+   "2026-11-25"
+  ]
+ }
+}
