@@ -1,0 +1,95 @@
+{
+ "catalog_result": {
+  "sample": "2016-01->2026-11",
+  "sharpe": 0.256,
+  "baseline_sharpe": 0.828,
+  "strategy": "+40.99%",
+  "baseline": "+318.31%",
+  "excess_pp": -277.32,
+  "max_dd": "-44.77%",
+  "trades": 1612
+ },
+ "report": {
+  "id": "r56-congress-committee-chair-buys",
+  "window": "2016-01->2026-11",
+  "legs": 1612,
+  "n_native": 2741,
+  "screen": {
+   "n": 2192,
+   "strat_sharpe": 0.29236405189037956,
+   "spy_sharpe": 0.8322307964759067,
+   "gate": 1.3322307964759066,
+   "pass": false
+  },
+  "holdout": {
+   "n": 549,
+   "strat_sharpe": 0.11978395721681466,
+   "spy_sharpe": 0.8116243156784393,
+   "gate": 1.3116243156784393,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -1.154260594512531,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.2556321851475785,
+   "spy_sharpe": 0.8282328437044778,
+   "strat_cum": 0.4099137658619749,
+   "spy_cum": 3.183148957925285,
+   "strat_maxdd": -0.44765560138581795,
+   "spy_maxdd": -0.33699813656214483
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2685,
+   "strat_sharpe": 0.3541057383594341,
+   "spy_sharpe": 1.0140321934623147
+  }
+ },
+ "extra": {
+  "gross_no_cost_sharpe": 0.345,
+  "gross_no_cost_cum": 0.7301,
+  "invested_days_pct": 97.7,
+  "members": 34,
+  "top5_member_share": 0.396,
+  "screen_dates": [
+   "2016-01-04",
+   "2024-09-18"
+  ],
+  "holdout_dates": [
+   "2024-09-19",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "all_buys": 25915,
+  "in_window": 24099,
+  "in_window_sp500": 14625,
+  "dropped_no_sector": 10,
+  "with_sector": 14615,
+  "filers": 198,
+  "filers_matched": 195,
+  "events_matched_pct": 99.7,
+  "leader_events": 1886,
+  "other_events": 12729,
+  "leader_filers": 34,
+  "leader_top_filers": {
+   "Pat Roberts": 199,
+   "K. Michael Conaway": 184,
+   "Ron L Wyden": 165,
+   "Virginia Foxx": 149,
+   "Pete Sessions": 116,
+   "Lamar Smith": 114,
+   "John Boozman": 105,
+   "John A. Yarmuth": 100
+  },
+  "window": [
+   "2016-01-04",
+   "2026-11-25"
+  ]
+ }
+}

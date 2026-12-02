@@ -1,0 +1,78 @@
+{
+ "catalog_result": {
+  "sample": "2024-09->2026-06",
+  "sharpe": -0.841,
+  "baseline_sharpe": 1.069,
+  "strategy": "-0.40%",
+  "baseline": "+35.61%",
+  "excess_pp": -36.01,
+  "max_dd": "-0.40%",
+  "trades": 1
+ },
+ "report": {
+  "id": "r55-polymarket-uncertain-fomc-drift",
+  "window": "2024-09->2026-06",
+  "legs": 1,
+  "n_native": 457,
+  "screen": {
+   "n": 365,
+   "strat_sharpe": -0.9414040191128811,
+   "spy_sharpe": 0.9112964451030694,
+   "gate": 1.4112964451030694,
+   "pass": false
+  },
+  "holdout": {
+   "n": 92,
+   "strat_sharpe": null,
+   "spy_sharpe": 1.8159835907119761,
+   "gate": 2.3159835907119763,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 0,
+   "strat_sharpe": null,
+   "spy_sharpe": null,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": -0.8412601897586207,
+   "spy_sharpe": 1.069394076317124,
+   "strat_cum": -0.003964120144013039,
+   "spy_cum": 0.3560995834699259,
+   "strat_maxdd": -0.003964120144013039,
+   "spy_maxdd": -0.18755317719784848
+  },
+  "compliant": false,
+  "blocked": true
+ },
+ "extra": {
+  "events": [
+   {
+    "decision_date": "2024-09-18",
+    "entry_close": "2024-09-17",
+    "fav": "cut_50plus",
+    "fav_p": 0.573,
+    "U": 0.427,
+    "spy_ret_bp": -29.7
+   }
+  ],
+  "mean_event_bp": -29.7,
+  "hit_rate": 0.0,
+  "mean_spy_daily_bp_window": 7.2,
+  "screen_dates": [
+   "2024-09-03",
+   "2026-02-17"
+  ],
+  "holdout_dates": [
+   "2026-02-18",
+   "2026-06-30"
+  ]
+ },
+ "meta": {
+  "exploratory": true,
+  "window": [
+   "2024-09-03",
+   "2026-06-30"
+  ]
+ }
+}

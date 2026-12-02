@@ -1,0 +1,98 @@
+{
+ "catalog_result": {
+  "sample": "2016-01->2026-11",
+  "sharpe": 0.587,
+  "baseline_sharpe": 0.828,
+  "strategy": "+198.12%",
+  "baseline": "+318.31%",
+  "excess_pp": -120.2,
+  "max_dd": "-40.47%",
+  "trades": 2107
+ },
+ "report": {
+  "id": "r53-congress-committee-aligned-buys",
+  "window": "2016-01->2026-11",
+  "legs": 2107,
+  "n_native": 2741,
+  "screen": {
+   "n": 2192,
+   "strat_sharpe": 0.4960732185793193,
+   "spy_sharpe": 0.8322307964759067,
+   "gate": 1.3322307964759066,
+   "pass": false
+  },
+  "holdout": {
+   "n": 549,
+   "strat_sharpe": 0.9687505092560339,
+   "spy_sharpe": 0.8116243156784393,
+   "gate": 1.3116243156784393,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -0.9270719514840772,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.587246363841908,
+   "spy_sharpe": 0.8282328437044778,
+   "strat_cum": 1.9811697800129955,
+   "spy_cum": 3.183148957925285,
+   "strat_maxdd": -0.4046532960660386,
+   "spy_maxdd": -0.33699813656214483
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2685,
+   "strat_sharpe": 0.7125200910222598,
+   "spy_sharpe": 1.0140321934623147
+  }
+ },
+ "extra": {
+  "gross_no_cost_sharpe": 0.681,
+  "gross_no_cost_cum": 2.6808,
+  "invested_days_pct": 98.7,
+  "members": 120,
+  "top5_member_share": 0.235,
+  "screen_dates": [
+   "2016-01-04",
+   "2024-09-18"
+  ],
+  "holdout_dates": [
+   "2024-09-19",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "all_buys": 25915,
+  "in_window": 24099,
+  "in_window_sp500": 14625,
+  "dropped_no_sector": 10,
+  "with_sector": 14615,
+  "filers": 198,
+  "filers_matched": 195,
+  "events_matched_pct": 99.7,
+  "events_with_mapped_committee_pct": 81.1,
+  "aligned_events": 2548,
+  "nonaligned_events": 12067,
+  "aligned_by_sector": {
+   "Industrials": 760,
+   "Health Care": 435,
+   "Information Technology": 418,
+   "Financials": 357,
+   "Consumer Staples": 160,
+   "Energy": 127,
+   "Materials": 125,
+   "Communication Services": 86,
+   "Utilities": 32,
+   "Real Estate": 27,
+   "Consumer Discretionary": 21
+  },
+  "window": [
+   "2016-01-04",
+   "2026-11-25"
+  ]
+ }
+}

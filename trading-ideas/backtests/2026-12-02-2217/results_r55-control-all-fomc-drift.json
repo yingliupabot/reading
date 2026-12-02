@@ -1,0 +1,190 @@
+{
+ "catalog_result": {
+  "sample": "2024-09->2026-06",
+  "sharpe": -0.973,
+  "baseline_sharpe": 1.069,
+  "strategy": "-5.11%",
+  "baseline": "+35.61%",
+  "excess_pp": -40.72,
+  "max_dd": "-5.42%",
+  "trades": 15
+ },
+ "report": {
+  "id": "r55-control-all-fomc-drift",
+  "window": "2024-09->2026-06",
+  "legs": 15,
+  "n_native": 457,
+  "screen": {
+   "n": 365,
+   "strat_sharpe": -0.5340337471143791,
+   "spy_sharpe": 0.9112964451030694,
+   "gate": 1.4112964451030694,
+   "pass": false
+  },
+  "holdout": {
+   "n": 92,
+   "strat_sharpe": -2.5351672606088447,
+   "spy_sharpe": 1.8159835907119761,
+   "gate": 2.3159835907119763,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 0,
+   "strat_sharpe": null,
+   "spy_sharpe": null,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": -0.9734523637594074,
+   "spy_sharpe": 1.069394076317124,
+   "strat_cum": -0.051097124467680666,
+   "spy_cum": 0.3560995834699259,
+   "strat_maxdd": -0.05416103419187723,
+   "spy_maxdd": -0.18755317719784848
+  },
+  "compliant": false,
+  "blocked": true
+ },
+ "extra": {
+  "events": [
+   {
+    "decision_date": "2024-09-18",
+    "entry_close": "2024-09-17",
+    "fav": "cut_50plus",
+    "fav_p": 0.573,
+    "U": 0.427,
+    "spy_ret_bp": -29.7
+   },
+   {
+    "decision_date": "2024-11-07",
+    "entry_close": "2024-11-06",
+    "fav": "cut_25",
+    "fav_p": 0.9645,
+    "U": 0.0355,
+    "spy_ret_bp": 77.3
+   },
+   {
+    "decision_date": "2024-12-18",
+    "entry_close": "2024-12-17",
+    "fav": "cut_25",
+    "fav_p": 0.9685,
+    "U": 0.0315,
+    "spy_ret_bp": -298.0
+   },
+   {
+    "decision_date": "2025-01-29",
+    "entry_close": "2025-01-28",
+    "fav": "hold",
+    "fav_p": 0.9875,
+    "U": 0.0125,
+    "spy_ret_bp": -44.8
+   },
+   {
+    "decision_date": "2025-03-19",
+    "entry_close": "2025-03-18",
+    "fav": "hold",
+    "fav_p": 0.9905,
+    "U": 0.0095,
+    "spy_ret_bp": 108.9
+   },
+   {
+    "decision_date": "2025-05-07",
+    "entry_close": "2025-05-06",
+    "fav": "hold",
+    "fav_p": 0.9775,
+    "U": 0.0225,
+    "spy_ret_bp": 42.1
+   },
+   {
+    "decision_date": "2025-06-18",
+    "entry_close": "2025-06-17",
+    "fav": "hold",
+    "fav_p": 0.983,
+    "U": 0.017,
+    "spy_ret_bp": -1.5
+   },
+   {
+    "decision_date": "2025-07-30",
+    "entry_close": "2025-07-29",
+    "fav": "hold",
+    "fav_p": 0.9775,
+    "U": 0.0225,
+    "spy_ret_bp": -12.6
+   },
+   {
+    "decision_date": "2025-09-17",
+    "entry_close": "2025-09-16",
+    "fav": "cut_25",
+    "fav_p": 0.945,
+    "U": 0.055,
+    "spy_ret_bp": -12.4
+   },
+   {
+    "decision_date": "2025-10-29",
+    "entry_close": "2025-10-28",
+    "fav": "cut_25",
+    "fav_p": 0.9835,
+    "U": 0.0165,
+    "spy_ret_bp": 4.8
+   },
+   {
+    "decision_date": "2025-12-10",
+    "entry_close": "2025-12-09",
+    "fav": "cut_25",
+    "fav_p": 0.967,
+    "U": 0.033,
+    "spy_ret_bp": 66.3
+   },
+   {
+    "decision_date": "2026-01-28",
+    "entry_close": "2026-01-27",
+    "fav": "hold",
+    "fav_p": 0.9955,
+    "U": 0.0045,
+    "spy_ret_bp": -1.0
+   },
+   {
+    "decision_date": "2026-03-18",
+    "entry_close": "2026-03-17",
+    "fav": "hold",
+    "fav_p": 0.9945,
+    "U": 0.0055,
+    "spy_ret_bp": -139.5
+   },
+   {
+    "decision_date": "2026-04-29",
+    "entry_close": "2026-04-28",
+    "fav": "hold",
+    "fav_p": 0.9975,
+    "U": 0.0025,
+    "spy_ret_bp": -1.5
+   },
+   {
+    "decision_date": "2026-06-17",
+    "entry_close": "2026-06-16",
+    "fav": "hold",
+    "fav_p": 0.9955,
+    "U": 0.0045,
+    "spy_ret_bp": -124.9
+   }
+  ],
+  "mean_event_bp": -24.4,
+  "hit_rate": 0.333,
+  "mean_spy_daily_bp_window": 7.2,
+  "screen_dates": [
+   "2024-09-03",
+   "2026-02-17"
+  ],
+  "holdout_dates": [
+   "2026-02-18",
+   "2026-06-30"
+  ]
+ },
+ "meta": {
+  "exploratory": true,
+  "window": [
+   "2024-09-03",
+   "2026-06-30"
+  ]
+ }
+}
