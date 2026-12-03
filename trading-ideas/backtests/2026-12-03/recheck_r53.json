@@ -1,0 +1,614 @@
+{
+ "meta": {
+  "all_buys": 25915,
+  "in_window": 24099,
+  "in_window_sp500": 14625,
+  "dropped_no_sector": 10,
+  "with_sector": 14615,
+  "filers": 198,
+  "filers_matched": 195,
+  "events_matched_pct": 99.7,
+  "events_with_mapped_committee_pct": 81.1,
+  "aligned_events": 2548,
+  "nonaligned_events": 12067,
+  "aligned_by_sector": {
+   "Industrials": 760,
+   "Health Care": 435,
+   "Information Technology": 418,
+   "Financials": 357,
+   "Consumer Staples": 160,
+   "Energy": 127,
+   "Materials": 125,
+   "Communication Services": 86,
+   "Utilities": 32,
+   "Real Estate": 27,
+   "Consumer Discretionary": 21
+  }
+ },
+ "results": {
+  "r53": {
+   "report": {
+    "legs": 2107,
+    "n_native": 2741,
+    "screen": {
+     "n": 2192,
+     "strat_sharpe": 0.4960732185793193,
+     "spy_sharpe": 0.8322307964759067,
+     "gate": 1.3322307964759066,
+     "pass": false
+    },
+    "holdout": {
+     "n": 549,
+     "strat_sharpe": 0.9687505092560338,
+     "spy_sharpe": 0.8116243156784393,
+     "gate": 1.3116243156784393,
+     "pass": false
+    },
+    "bear": {
+     "n_days": 56,
+     "strat_sharpe": -0.927071951484077,
+     "spy_sharpe": -1.0770327196930691,
+     "pass": true
+    },
+    "full": {
+     "strat_sharpe": 0.5872463638419081,
+     "spy_sharpe": 0.8282328437044778,
+     "strat_cum": 1.9811697800129933,
+     "spy_cum": 3.183148957925285,
+     "strat_maxdd": -0.4046532960660387,
+     "spy_maxdd": -0.33699813656214483
+    },
+    "non_bear": {
+     "n_days": 2685,
+     "strat_sharpe": 0.7125200910222598,
+     "spy_sharpe": 1.0140321934623147
+    },
+    "compliant": false,
+    "blocked": false
+   },
+   "extra": {
+    "gross_no_cost_sharpe": 0.681,
+    "gross_no_cost_cum": 2.6808,
+    "invested_days_pct": 98.7,
+    "members": 120,
+    "top5_member_share": 0.235,
+    "screen_dates": [
+     "2016-01-04",
+     "2024-09-18"
+    ],
+    "holdout_dates": [
+     "2024-09-19",
+     "2026-11-25"
+    ]
+   }
+  },
+  "r53-control": {
+   "report": {
+    "legs": 9607,
+    "n_native": 2741,
+    "screen": {
+     "n": 2192,
+     "strat_sharpe": 0.5793722864816713,
+     "spy_sharpe": 0.8322307964759067,
+     "gate": 1.3322307964759066,
+     "pass": false
+    },
+    "holdout": {
+     "n": 549,
+     "strat_sharpe": 1.1257084507861705,
+     "spy_sharpe": 0.8116243156784393,
+     "gate": 1.3116243156784393,
+     "pass": false
+    },
+    "bear": {
+     "n_days": 56,
+     "strat_sharpe": -1.1260013006492564,
+     "spy_sharpe": -1.0770327196930691,
+     "pass": false
+    },
+    "full": {
+     "strat_sharpe": 0.6782688741331858,
+     "spy_sharpe": 0.8282328437044778,
+     "strat_cum": 2.2341727635397426,
+     "spy_cum": 3.183148957925285,
+     "strat_maxdd": -0.37917892727752,
+     "spy_maxdd": -0.33699813656214483
+    },
+    "non_bear": {
+     "n_days": 2685,
+     "strat_sharpe": 0.8684601428608655,
+     "spy_sharpe": 1.0140321934623147
+    },
+    "compliant": false,
+    "blocked": false
+   },
+   "extra": {
+    "gross_no_cost_sharpe": 0.77,
+    "gross_no_cost_cum": 2.8874,
+    "invested_days_pct": 100.0,
+    "members": 193,
+    "top5_member_share": 0.216,
+    "screen_dates": [
+     "2016-01-04",
+     "2024-09-18"
+    ],
+    "holdout_dates": [
+     "2024-09-19",
+     "2026-11-25"
+    ]
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "r53.screen.strat_sharpe",
+   "ok": true,
+   "mine": "0.4960732185793193",
+   "theirs": "0.4960732185793193"
+  },
+  {
+   "name": "r53.screen.spy_sharpe",
+   "ok": true,
+   "mine": "0.8322307964759067",
+   "theirs": "0.8322307964759067"
+  },
+  {
+   "name": "r53.screen.gate",
+   "ok": true,
+   "mine": "1.3322307964759066",
+   "theirs": "1.3322307964759066"
+  },
+  {
+   "name": "r53.screen.n",
+   "ok": true,
+   "mine": "2192",
+   "theirs": "2192"
+  },
+  {
+   "name": "r53.screen.pass",
+   "ok": true,
+   "mine": "False",
+   "theirs": "False"
+  },
+  {
+   "name": "r53.holdout.strat_sharpe",
+   "ok": true,
+   "mine": "0.9687505092560338",
+   "theirs": "0.9687505092560339"
+  },
+  {
+   "name": "r53.holdout.spy_sharpe",
+   "ok": true,
+   "mine": "0.8116243156784393",
+   "theirs": "0.8116243156784393"
+  },
+  {
+   "name": "r53.holdout.gate",
+   "ok": true,
+   "mine": "1.3116243156784393",
+   "theirs": "1.3116243156784393"
+  },
+  {
+   "name": "r53.holdout.n",
+   "ok": true,
+   "mine": "549",
+   "theirs": "549"
+  },
+  {
+   "name": "r53.holdout.pass",
+   "ok": true,
+   "mine": "False",
+   "theirs": "False"
+  },
+  {
+   "name": "r53.bear.n_days",
+   "ok": true,
+   "mine": "56",
+   "theirs": "56"
+  },
+  {
+   "name": "r53.bear.strat_sharpe",
+   "ok": true,
+   "mine": "-0.927071951484077",
+   "theirs": "-0.9270719514840772"
+  },
+  {
+   "name": "r53.bear.spy_sharpe",
+   "ok": true,
+   "mine": "-1.0770327196930691",
+   "theirs": "-1.0770327196930691"
+  },
+  {
+   "name": "r53.bear.pass",
+   "ok": true,
+   "mine": "True",
+   "theirs": "True"
+  },
+  {
+   "name": "r53.full.strat_sharpe",
+   "ok": true,
+   "mine": "0.5872463638419081",
+   "theirs": "0.587246363841908"
+  },
+  {
+   "name": "r53.full.spy_sharpe",
+   "ok": true,
+   "mine": "0.8282328437044778",
+   "theirs": "0.8282328437044778"
+  },
+  {
+   "name": "r53.full.strat_cum",
+   "ok": true,
+   "mine": "1.9811697800129933",
+   "theirs": "1.9811697800129955"
+  },
+  {
+   "name": "r53.full.spy_cum",
+   "ok": true,
+   "mine": "3.183148957925285",
+   "theirs": "3.183148957925285"
+  },
+  {
+   "name": "r53.full.strat_maxdd",
+   "ok": true,
+   "mine": "-0.4046532960660387",
+   "theirs": "-0.4046532960660386"
+  },
+  {
+   "name": "r53.full.spy_maxdd",
+   "ok": true,
+   "mine": "-0.33699813656214483",
+   "theirs": "-0.33699813656214483"
+  },
+  {
+   "name": "r53.non_bear.n_days",
+   "ok": true,
+   "mine": "2685",
+   "theirs": "2685"
+  },
+  {
+   "name": "r53.non_bear.strat_sharpe",
+   "ok": true,
+   "mine": "0.7125200910222598",
+   "theirs": "0.7125200910222598"
+  },
+  {
+   "name": "r53.non_bear.spy_sharpe",
+   "ok": true,
+   "mine": "1.0140321934623147",
+   "theirs": "1.0140321934623147"
+  },
+  {
+   "name": "r53.legs",
+   "ok": true,
+   "mine": "2107",
+   "theirs": "2107"
+  },
+  {
+   "name": "r53.n_native",
+   "ok": true,
+   "mine": "2741",
+   "theirs": "2741"
+  },
+  {
+   "name": "r53.compliant",
+   "ok": true,
+   "mine": "False",
+   "theirs": "False"
+  },
+  {
+   "name": "r53.extra.gross_no_cost_sharpe",
+   "ok": true,
+   "mine": "0.681",
+   "theirs": "0.681"
+  },
+  {
+   "name": "r53.extra.gross_no_cost_cum",
+   "ok": true,
+   "mine": "2.6808",
+   "theirs": "2.6808"
+  },
+  {
+   "name": "r53.extra.invested_days_pct",
+   "ok": true,
+   "mine": "98.7",
+   "theirs": "98.7"
+  },
+  {
+   "name": "r53.extra.members",
+   "ok": true,
+   "mine": "120",
+   "theirs": "120"
+  },
+  {
+   "name": "r53.extra.top5_member_share",
+   "ok": true,
+   "mine": "0.235",
+   "theirs": "0.235"
+  },
+  {
+   "name": "r53.extra.screen_dates",
+   "ok": true,
+   "mine": "['2016-01-04', '2024-09-18']",
+   "theirs": "['2016-01-04', '2024-09-18']"
+  },
+  {
+   "name": "r53.extra.holdout_dates",
+   "ok": true,
+   "mine": "['2024-09-19', '2026-11-25']",
+   "theirs": "['2024-09-19', '2026-11-25']"
+  },
+  {
+   "name": "r53-control.screen.strat_sharpe",
+   "ok": true,
+   "mine": "0.5793722864816713",
+   "theirs": "0.579372286481671"
+  },
+  {
+   "name": "r53-control.screen.spy_sharpe",
+   "ok": true,
+   "mine": "0.8322307964759067",
+   "theirs": "0.8322307964759067"
+  },
+  {
+   "name": "r53-control.screen.gate",
+   "ok": true,
+   "mine": "1.3322307964759066",
+   "theirs": "1.3322307964759066"
+  },
+  {
+   "name": "r53-control.screen.n",
+   "ok": true,
+   "mine": "2192",
+   "theirs": "2192"
+  },
+  {
+   "name": "r53-control.screen.pass",
+   "ok": true,
+   "mine": "False",
+   "theirs": "False"
+  },
+  {
+   "name": "r53-control.holdout.strat_sharpe",
+   "ok": true,
+   "mine": "1.1257084507861705",
+   "theirs": "1.1257084507861705"
+  },
+  {
+   "name": "r53-control.holdout.spy_sharpe",
+   "ok": true,
+   "mine": "0.8116243156784393",
+   "theirs": "0.8116243156784393"
+  },
+  {
+   "name": "r53-control.holdout.gate",
+   "ok": true,
+   "mine": "1.3116243156784393",
+   "theirs": "1.3116243156784393"
+  },
+  {
+   "name": "r53-control.holdout.n",
+   "ok": true,
+   "mine": "549",
+   "theirs": "549"
+  },
+  {
+   "name": "r53-control.holdout.pass",
+   "ok": true,
+   "mine": "False",
+   "theirs": "False"
+  },
+  {
+   "name": "r53-control.bear.n_days",
+   "ok": true,
+   "mine": "56",
+   "theirs": "56"
+  },
+  {
+   "name": "r53-control.bear.strat_sharpe",
+   "ok": true,
+   "mine": "-1.1260013006492564",
+   "theirs": "-1.126001300649257"
+  },
+  {
+   "name": "r53-control.bear.spy_sharpe",
+   "ok": true,
+   "mine": "-1.0770327196930691",
+   "theirs": "-1.0770327196930691"
+  },
+  {
+   "name": "r53-control.bear.pass",
+   "ok": true,
+   "mine": "False",
+   "theirs": "False"
+  },
+  {
+   "name": "r53-control.full.strat_sharpe",
+   "ok": true,
+   "mine": "0.6782688741331858",
+   "theirs": "0.6782688741331858"
+  },
+  {
+   "name": "r53-control.full.spy_sharpe",
+   "ok": true,
+   "mine": "0.8282328437044778",
+   "theirs": "0.8282328437044778"
+  },
+  {
+   "name": "r53-control.full.strat_cum",
+   "ok": true,
+   "mine": "2.2341727635397426",
+   "theirs": "2.234172763539742"
+  },
+  {
+   "name": "r53-control.full.spy_cum",
+   "ok": true,
+   "mine": "3.183148957925285",
+   "theirs": "3.183148957925285"
+  },
+  {
+   "name": "r53-control.full.strat_maxdd",
+   "ok": true,
+   "mine": "-0.37917892727752",
+   "theirs": "-0.3791789272775201"
+  },
+  {
+   "name": "r53-control.full.spy_maxdd",
+   "ok": true,
+   "mine": "-0.33699813656214483",
+   "theirs": "-0.33699813656214483"
+  },
+  {
+   "name": "r53-control.non_bear.n_days",
+   "ok": true,
+   "mine": "2685",
+   "theirs": "2685"
+  },
+  {
+   "name": "r53-control.non_bear.strat_sharpe",
+   "ok": true,
+   "mine": "0.8684601428608655",
+   "theirs": "0.8684601428608651"
+  },
+  {
+   "name": "r53-control.non_bear.spy_sharpe",
+   "ok": true,
+   "mine": "1.0140321934623147",
+   "theirs": "1.0140321934623147"
+  },
+  {
+   "name": "r53-control.legs",
+   "ok": true,
+   "mine": "9607",
+   "theirs": "9607"
+  },
+  {
+   "name": "r53-control.n_native",
+   "ok": true,
+   "mine": "2741",
+   "theirs": "2741"
+  },
+  {
+   "name": "r53-control.compliant",
+   "ok": true,
+   "mine": "False",
+   "theirs": "False"
+  },
+  {
+   "name": "r53-control.extra.gross_no_cost_sharpe",
+   "ok": true,
+   "mine": "0.77",
+   "theirs": "0.77"
+  },
+  {
+   "name": "r53-control.extra.gross_no_cost_cum",
+   "ok": true,
+   "mine": "2.8874",
+   "theirs": "2.8874"
+  },
+  {
+   "name": "r53-control.extra.invested_days_pct",
+   "ok": true,
+   "mine": "100.0",
+   "theirs": "100.0"
+  },
+  {
+   "name": "r53-control.extra.members",
+   "ok": true,
+   "mine": "193",
+   "theirs": "193"
+  },
+  {
+   "name": "r53-control.extra.top5_member_share",
+   "ok": true,
+   "mine": "0.216",
+   "theirs": "0.216"
+  },
+  {
+   "name": "r53-control.extra.screen_dates",
+   "ok": true,
+   "mine": "['2016-01-04', '2024-09-18']",
+   "theirs": "['2016-01-04', '2024-09-18']"
+  },
+  {
+   "name": "r53-control.extra.holdout_dates",
+   "ok": true,
+   "mine": "['2024-09-19', '2026-11-25']",
+   "theirs": "['2024-09-19', '2026-11-25']"
+  },
+  {
+   "name": "meta.all_buys",
+   "ok": true,
+   "mine": "25915",
+   "theirs": "25915"
+  },
+  {
+   "name": "meta.in_window",
+   "ok": true,
+   "mine": "24099",
+   "theirs": "24099"
+  },
+  {
+   "name": "meta.in_window_sp500",
+   "ok": true,
+   "mine": "14625",
+   "theirs": "14625"
+  },
+  {
+   "name": "meta.dropped_no_sector",
+   "ok": true,
+   "mine": "10",
+   "theirs": "10"
+  },
+  {
+   "name": "meta.with_sector",
+   "ok": true,
+   "mine": "14615",
+   "theirs": "14615"
+  },
+  {
+   "name": "meta.filers",
+   "ok": true,
+   "mine": "198",
+   "theirs": "198"
+  },
+  {
+   "name": "meta.filers_matched",
+   "ok": true,
+   "mine": "195",
+   "theirs": "195"
+  },
+  {
+   "name": "meta.events_matched_pct",
+   "ok": true,
+   "mine": "99.7",
+   "theirs": "99.7"
+  },
+  {
+   "name": "meta.events_with_mapped_committee_pct",
+   "ok": true,
+   "mine": "81.1",
+   "theirs": "81.1"
+  },
+  {
+   "name": "meta.aligned_events",
+   "ok": true,
+   "mine": "2548",
+   "theirs": "2548"
+  },
+  {
+   "name": "meta.nonaligned_events",
+   "ok": true,
+   "mine": "12067",
+   "theirs": "12067"
+  },
+  {
+   "name": "meta.aligned_by_sector",
+   "ok": true,
+   "mine": "{'Industrials': 760, 'Health Care': 435, 'Information Technology': 418, 'Financials': 357, 'Consumer Staples': 160, 'Energy': 127, 'Materials': 125, 'Communication Services': 86, 'Utilities': 32, 'Real Estate': 27, 'Consumer Discretionary': 21}",
+   "theirs": "{'Industrials': 760, 'Health Care': 435, 'Information Technology': 418, 'Financials': 357, 'Consumer Staples': 160, 'Energy': 127, 'Materials': 125, 'Communication Services': 86, 'Utilities': 32, 'Real Estate': 27, 'Consumer Discretionary': 21}"
+  }
+ ],
+ "n_ok": 78,
+ "n_total": 78
+}
