@@ -62,7 +62,7 @@
   共 176 次调仓、10,316 条交易腿。Sharpe 为月频、rf=0 年化。</div>
 
   <h2 class="sec" id="logic">为什么这样设计</h2>
-  <p>这是四个 win 里 forced-flow 机制最干净的一个。<strong>谁在付钱？</strong>付钱的是两类人：
+  <p>这是三个 win 里 forced-flow 机制最干净的一个。<strong>谁在付钱？</strong>付钱的是两类人：
   一是危机时情绪性抛售的噪音交易者/散户——他们把折价砸到极端深；二是想套利却套不动的人——CEF 借券难、资金有约束，
   折价没法被瞬间抹平。于是折价在危机时 blowout 扩大、危机后 snapback 均值回归，<strong>深折价组合就是在收割这段回归</strong>。</p>
   <p>机制有独立证据：全池折价 AR(1) 中位数 0.891，隐含半衰期 <strong>6.0 个月</strong>，
@@ -139,10 +139,10 @@
   </ul>
 
   <h2 class="sec" id="tradeready">实盘建议</h2>
-  <div class="callout">🟢 <strong>四个 win 里 ready-to-trade 评级最高</strong> —— 定位是<strong>卫星策略 / 收益增强</strong>，
+  <div class="callout">🟢 <strong>三个 win 里 ready-to-trade 评级最高</strong> —— 定位是<strong>卫星策略 / 收益增强</strong>，
   不是核心仓。小仓位可以考虑，但它是危机收割型：平时不赚钱，别当印钞机。</div>
   <ul class="tight">
-    <li>证据链是四个里最干净的：176 次调仓（不是 4 笔赌运气）、剂量反应单调、三个分段全 WIN、z-score 变体也 WIN、协调员独立复算吻合。
+    <li>证据链是三个里最干净的：176 次调仓（不是 4 笔赌运气）、剂量反应单调、三个分段全 WIN、z-score 变体也 WIN、协调员独立复算吻合。
     <strong>但有一个缺口</strong>：原始脚本和那次独立复算都没进仓库（见下方「数据与代码」），
     在仓库里的重建版跑通、对上这页的数之前，第三方复现不了。</li>
     <li>但实盘前必须自己算一笔账：50 只小 CEF 每月调仓的真实冲击成本。回测里 5bps 是地板，真钱进去只会更贵。</li>
