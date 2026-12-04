@@ -1,0 +1,68 @@
+{
+ "id": "r68-spy-short-wti-expiry",
+ "window": "2006-01->2026-12",
+ "legs": 251,
+ "n_native": 5263,
+ "screen": {
+  "n": 4210,
+  "strat_sharpe": 0.14660070473445366,
+  "spy_sharpe": 0.5287124756589044,
+  "gate": 1.0287124756589043,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1053,
+  "strat_sharpe": -0.420560206252841,
+  "spy_sharpe": 1.166102760472415,
+  "gate": 1.666102760472415,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 0.9314735550869631,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.04277691699830062,
+  "spy_sharpe": 0.6342390334411134,
+  "strat_cum": 0.01664522663941903,
+  "spy_cum": 7.672502324374827,
+  "strat_maxdd": -0.17036278873810184,
+  "spy_maxdd": -0.5520142834962485
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4689,
+  "strat_sharpe": -0.24694346009414805,
+  "spy_sharpe": 1.0090059881368496
+ },
+ "diag": {
+  "short_days": 502,
+  "spy_mean_on_short_days_bp": -6.046871684463817,
+  "spy_mean_all_bp": 4.839248117557853,
+  "gross_sharpe_full": 0.24661300702685,
+  "gross_screen_sharpe": 0.3463723042940943,
+  "first_expiries": [
+   "2005-12-20",
+   "2006-01-20",
+   "2006-02-21"
+  ],
+  "last_expiries": [
+   "2026-09-22",
+   "2026-10-20",
+   "2026-11-20"
+  ]
+ },
+ "catalog": {
+  "sample": "2006-01->2026-12",
+  "sharpe": 0.043,
+  "baseline_sharpe": 0.634,
+  "strategy": "+1.66%",
+  "baseline": "+767.25%",
+  "excess_pp": -765.59,
+  "max_dd": "-17.04%",
+  "trades": 251
+ }
+}

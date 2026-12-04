@@ -1,0 +1,61 @@
+{
+ "id": "r64b-sector-ibs-no-range",
+ "window": "2006-01->2026-12",
+ "legs": 3178,
+ "n_native": 5263,
+ "screen": {
+  "n": 4210,
+  "strat_sharpe": 0.7284598068814824,
+  "spy_sharpe": 0.5287124756589044,
+  "gate": 1.0287124756589043,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1053,
+  "strat_sharpe": 0.6660095999291691,
+  "spy_sharpe": 1.166102760472415,
+  "gate": 1.666102760472415,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 0.6373435050800643,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.7155002000466333,
+  "spy_sharpe": 0.6342390334411134,
+  "strat_cum": 7.9198682129551585,
+  "spy_cum": 7.672502324374827,
+  "strat_maxdd": -0.2424088109603667,
+  "spy_maxdd": -0.5520142834962485
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4689,
+  "strat_sharpe": 0.8027293396935643,
+  "spy_sharpe": 1.0090059881368496
+ },
+ "diag": {
+  "avg_deployed": 0.6534929381214769,
+  "trade_mean": 0.003252024728363487,
+  "trade_hit": 0.6620472440944882,
+  "gross_sharpe_full": 1.0077787394399509,
+  "gross_screen_sharpe": 1.0039365136204366,
+  "gross_holdout_sharpe": 1.0490175123931644,
+  "sub_2018_06_on_net": 0.6430119388242453,
+  "spy_2018_06_on": 0.793465819342277
+ },
+ "catalog": {
+  "sample": "2006-01->2026-12",
+  "sharpe": 0.716,
+  "baseline_sharpe": 0.634,
+  "strategy": "+791.99%",
+  "baseline": "+767.25%",
+  "excess_pp": 24.74,
+  "max_dd": "-24.24%",
+  "trades": 3178
+ }
+}

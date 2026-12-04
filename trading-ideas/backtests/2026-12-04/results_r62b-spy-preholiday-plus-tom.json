@@ -1,0 +1,60 @@
+{
+ "id": "r62b-spy-preholiday-plus-tom",
+ "window": "2006-01->2026-12",
+ "legs": 361,
+ "n_native": 5263,
+ "screen": {
+  "n": 4210,
+  "strat_sharpe": 0.20200641555373824,
+  "spy_sharpe": 0.5287124756589044,
+  "gate": 1.0287124756589043,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1053,
+  "strat_sharpe": 0.5679623729245914,
+  "spy_sharpe": 1.166102760472415,
+  "gate": 1.666102760472415,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 0.23178038316562274,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.26530379027210127,
+  "spy_sharpe": 0.6342390334411134,
+  "strat_cum": 0.4690193114835022,
+  "spy_cum": 7.672502324374827,
+  "strat_maxdd": -0.18221255729931507,
+  "spy_maxdd": -0.5520142834962485
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4689,
+  "strat_sharpe": 0.2846465337359621,
+  "spy_sharpe": 1.0090059881368496
+ },
+ "diag": {
+  "hold_days": 1132,
+  "frac_days": 0.2150864525935778,
+  "gross_mean_on_days": 0.0007207798111037994,
+  "spy_mean_all_days": 0.00048392481175578525,
+  "gross_sharpe_full": 0.47556562528968166,
+  "preholiday_days": 190,
+  "gross_screen_sharpe": 0.40460633805288404
+ },
+ "catalog": {
+  "sample": "2006-01->2026-12",
+  "sharpe": 0.265,
+  "baseline_sharpe": 0.634,
+  "strategy": "+46.90%",
+  "baseline": "+767.25%",
+  "excess_pp": -720.35,
+  "max_dd": "-18.22%",
+  "trades": 361
+ }
+}

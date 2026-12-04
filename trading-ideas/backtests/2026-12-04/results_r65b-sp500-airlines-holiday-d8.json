@@ -1,0 +1,59 @@
+{
+ "id": "r65b-sp500-airlines-holiday-d8",
+ "window": "2006-01->2026-12",
+ "legs": 152,
+ "n_native": 5263,
+ "screen": {
+  "n": 4210,
+  "strat_sharpe": 0.7054710178647152,
+  "spy_sharpe": 0.5287124756589044,
+  "gate": 1.0287124756589043,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1053,
+  "strat_sharpe": 1.2471604772461256,
+  "spy_sharpe": 1.166102760472415,
+  "gate": 1.666102760472415,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 0.8121666661924072,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.8079312935564426,
+  "spy_sharpe": 0.6342390334411134,
+  "strat_cum": 25.865715521357185,
+  "spy_cum": 7.672502324374827,
+  "strat_maxdd": -0.38091254800153274,
+  "spy_maxdd": -0.5520142834962485
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4689,
+  "strat_sharpe": 0.8168731170352945,
+  "spy_sharpe": 1.0090059881368496
+ },
+ "diag": {
+  "hold_days": 2097,
+  "gross_mean_on_days": 0.0018964135809092643,
+  "gross_sharpe_full": 0.8399807590386837,
+  "gross_screen_sharpe": 0.7375392749497113,
+  "avg_basket_n": 2.9966618979494517,
+  "sub_2015_05_on_gross": 0.9906284482856358
+ },
+ "catalog": {
+  "sample": "2006-01->2026-12",
+  "sharpe": 0.808,
+  "baseline_sharpe": 0.634,
+  "strategy": "+2586.57%",
+  "baseline": "+767.25%",
+  "excess_pp": 1819.32,
+  "max_dd": "-38.09%",
+  "trades": 152
+ }
+}
