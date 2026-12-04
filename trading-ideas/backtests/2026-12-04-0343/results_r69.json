@@ -1,0 +1,36 @@
+{
+  "id": "r69-sector-rs-rotation",
+  "window": "2006-01-03->2026-12-03",
+  "legs": 631,
+  "n_native": 5137,
+  "screen": {
+    "n": 4109,
+    "strat_sharpe": 0.5820956502349574,
+    "spy_sharpe": 0.5289661879068431,
+    "gate": 1.028966187906843,
+    "pass": false
+  },
+  "holdout": {
+    "n": 1028,
+    "strat_sharpe": 0.9377541620432496,
+    "spy_sharpe": 1.1922581423167955,
+    "gate": 1.6922581423167955,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 573,
+    "strat_sharpe": -0.4999245318126775,
+    "spy_sharpe": -0.4375347257968162,
+    "pass": false
+  },
+  "full": {
+    "strat_sharpe": 0.6330619983682236,
+    "spy_sharpe": 0.634966524210616,
+    "strat_cum": 6.031047820244507,
+    "spy_cum": 7.373561560877329,
+    "strat_maxdd": -0.49808987862398135,
+    "spy_maxdd": -0.5518943691975882
+  },
+  "compliant": false,
+  "blocked": false
+}

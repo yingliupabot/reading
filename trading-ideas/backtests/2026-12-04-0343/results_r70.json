@@ -1,0 +1,44 @@
+{
+  "id": "r70-btc-crabel-orb",
+  "window": "2017-08->2026-12",
+  "legs": 3390,
+  "n_native": 3394,
+  "screen": {
+    "n": 2715,
+    "strat_sharpe": -0.42114115355713344,
+    "spy_sharpe": 0.8364117124644556,
+    "gate": 1.3364117124644554,
+    "pass": false
+  },
+  "holdout": {
+    "n": 679,
+    "strat_sharpe": -2.421319961256342,
+    "spy_sharpe": 0.7313413011795465,
+    "gate": 1.2313413011795467,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 79,
+    "strat_sharpe": 0.8153589788993127,
+    "spy_sharpe": -0.9100733545241496,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.6340786159687092,
+    "spy_sharpe": 0.8163262633449738,
+    "strat_cum": -0.9558960348002756,
+    "spy_cum": 2.512827033574119,
+    "strat_maxdd": -0.978929271132612,
+    "spy_maxdd": -0.3371725882604554
+  },
+  "compliant": false,
+  "blocked": false,
+  "btc_bh": {
+    "window": "2018-02->2026-12",
+    "sharpe": 0.6328601010227031,
+    "cum": 4.729637964902248,
+    "maxdd": -0.766292543164593
+  },
+  "win_rate": 0.1896755162241888,
+  "gross_sharpe": 0.263689864392625
+}

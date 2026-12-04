@@ -1,0 +1,53 @@
+{
+  "id": "r74-fng-timing",
+  "window": "2018-02->2026-12",
+  "legs": 107,
+  "n_native": 3221,
+  "screen": {
+    "n": 2576,
+    "strat_sharpe": 0.19174175918039874,
+    "spy_sharpe": 0.7418707044579836,
+    "gate": 1.2418707044579835,
+    "pass": false
+  },
+  "holdout": {
+    "n": 645,
+    "strat_sharpe": -0.6072515282436848,
+    "spy_sharpe": 0.8354082775217985,
+    "gate": 1.3354082775217986,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 79,
+    "strat_sharpe": -0.6199341623181203,
+    "spy_sharpe": -0.9100733545241496,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.0636013408939983,
+    "spy_sharpe": 0.7592620334862612,
+    "strat_cum": -0.5579481367542489,
+    "spy_cum": 2.0643428564126833,
+    "strat_maxdd": -0.8078881588084192,
+    "spy_maxdd": -0.3371725882604554
+  },
+  "compliant": false,
+  "blocked": false,
+  "btc_bh": {
+    "sharpe": 0.6286308082472728,
+    "cum": 4.578375022180232,
+    "maxdd": -0.7662925431645935
+  },
+  "robust_th40": {
+    "sharpe": 0.07503572874914359,
+    "cum": -0.4830604449163991,
+    "switches": 226,
+    "round_trips": 113
+  },
+  "robust_th60": {
+    "sharpe": -0.024366621106891372,
+    "cum": -0.7434734838337564,
+    "switches": 168,
+    "round_trips": 84
+  }
+}

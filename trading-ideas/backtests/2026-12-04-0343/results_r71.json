@@ -1,0 +1,36 @@
+{
+  "id": "r71-cn-size-ls",
+  "window": "2006-01->2026-12",
+  "legs": 251,
+  "n_native": 252,
+  "screen": {
+    "n": 201,
+    "strat_sharpe": 0.3208764890059506,
+    "spy_sharpe": 0.6079996652355215,
+    "gate": 1.1079996652355215,
+    "pass": false
+  },
+  "holdout": {
+    "n": 51,
+    "strat_sharpe": 0.24114077147396115,
+    "spy_sharpe": 1.4739266661178272,
+    "gate": 1.9739266661178272,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 528,
+    "strat_sharpe": 1.7900621892086954,
+    "spy_sharpe": -0.566948747172988,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.3067772522239319,
+    "spy_sharpe": 0.7592462895477055,
+    "strat_cum": 0.5648087649231057,
+    "spy_cum": 7.517331133447463,
+    "strat_maxdd": -0.25347097566744803,
+    "spy_maxdd": -0.5078482916759013
+  },
+  "compliant": false,
+  "blocked": false
+}

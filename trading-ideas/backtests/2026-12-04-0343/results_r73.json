@@ -1,0 +1,43 @@
+{
+  "id": "r73-btc-us-hours",
+  "window": "2017-08->2026-12",
+  "legs": 2336,
+  "n_native": 2335,
+  "screen": {
+    "n": 1868,
+    "strat_sharpe": -0.5713388925823989,
+    "spy_sharpe": 1.0061954809803773,
+    "gate": 1.5061954809803773,
+    "pass": false
+  },
+  "holdout": {
+    "n": 467,
+    "strat_sharpe": -2.095594160369578,
+    "spy_sharpe": 0.8926276918051467,
+    "gate": 1.3926276918051466,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": 0.19285382948810842,
+    "spy_sharpe": -1.0788140366703358,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": -0.795526129284449,
+    "spy_sharpe": 0.9845259080823996,
+    "strat_cum": -0.9428590903741164,
+    "spy_cum": 2.512827033574119,
+    "strat_maxdd": -0.9616116386685727,
+    "spy_maxdd": -0.3371725882604554
+  },
+  "compliant": false,
+  "blocked": false,
+  "btc_bh": {
+    "window": "2018-02->2026-12",
+    "sharpe": 0.6420705239555329,
+    "cum": 2.400069041257497,
+    "maxdd": -0.7651022650670203
+  },
+  "gross_sharpe": 0.031088034818898956
+}

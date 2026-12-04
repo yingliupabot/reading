@@ -1,0 +1,36 @@
+{
+  "id": "r72-wiki-attention-timing",
+  "window": "2015-07->2026-11",
+  "legs": 106,
+  "n_native": 592,
+  "screen": {
+    "n": 473,
+    "strat_sharpe": 0.006865971649571628,
+    "spy_sharpe": 0.8096476826346564,
+    "gate": 1.3096476826346564,
+    "pass": false
+  },
+  "holdout": {
+    "n": 119,
+    "strat_sharpe": -0.025494956293050337,
+    "spy_sharpe": 0.9130363318278623,
+    "gate": 1.4130363318278623,
+    "pass": false
+  },
+  "bear": {
+    "n_days": 56,
+    "strat_sharpe": 0.18994970428508492,
+    "spy_sharpe": -1.0788140366703358,
+    "pass": true
+  },
+  "full": {
+    "strat_sharpe": 0.0009883530081959112,
+    "spy_sharpe": 0.8279420923873413,
+    "strat_cum": -0.1563376085491428,
+    "spy_cum": 3.2616296025262086,
+    "strat_maxdd": -0.6006613268386507,
+    "spy_maxdd": -0.33400345448208024
+  },
+  "compliant": false,
+  "blocked": false
+}

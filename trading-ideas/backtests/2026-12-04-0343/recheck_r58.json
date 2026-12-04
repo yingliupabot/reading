@@ -1,0 +1,110 @@
+{
+  "report": {
+    "id": "r58-recheck",
+    "window": "2007-11->2019-10",
+    "legs": 88,
+    "n_native": 2992,
+    "screen": {
+      "n": 2393,
+      "strat_sharpe": 0.13324734674866023,
+      "spy_sharpe": 0.4423866205323913,
+      "gate": 0.9423866205323913,
+      "pass": false
+    },
+    "holdout": {
+      "n": 599,
+      "strat_sharpe": 0.2929387312240622,
+      "spy_sharpe": 0.8740184372104752,
+      "gate": 1.3740184372104753,
+      "pass": false
+    },
+    "bear": {
+      "n_days": 517,
+      "strat_sharpe": -1.0278909667994627,
+      "spy_sharpe": -0.3327147217590725,
+      "pass": false
+    },
+    "full": {
+      "strat_sharpe": 0.15478563939281098,
+      "spy_sharpe": 0.4986516045718206,
+      "strat_cum": 0.15217692505057734,
+      "spy_cum": 1.5518801319222555,
+      "strat_maxdd": -0.4199641775948505,
+      "spy_maxdd": -0.5389295441852594
+    },
+    "compliant": false,
+    "blocked": true,
+    "gross_no_cost_sharpe": 0.19941829637253616,
+    "gross_no_cost_cum": 0.2583171618348534,
+    "gross_no_cost_screen_sharpe": 0.1730345686516387,
+    "gross_no_cost_holdout_sharpe": 0.3693414163646344,
+    "spy_bp_per_day_when_in": 2.855043770942363,
+    "spy_bp_per_day_when_out": 4.798483705748335
+  },
+  "checks": {
+    "legs/trades": {
+      "mine": 88,
+      "claimed": 89
+    },
+    "screen strat Sharpe": {
+      "mine": 0.133,
+      "claimed": 0.133
+    },
+    "screen SPY Sharpe": {
+      "mine": 0.442,
+      "claimed": 0.442
+    },
+    "holdout strat Sharpe": {
+      "mine": 0.293,
+      "claimed": 0.293
+    },
+    "holdout SPY Sharpe": {
+      "mine": 0.874,
+      "claimed": 0.874
+    },
+    "bear strat Sharpe": {
+      "mine": -1.028,
+      "claimed": -1.027
+    },
+    "bear SPY Sharpe": {
+      "mine": -0.333,
+      "claimed": -0.34
+    },
+    "bear n_days": {
+      "mine": 517,
+      "claimed": 518
+    },
+    "full strat Sharpe": {
+      "mine": 0.155,
+      "claimed": 0.154
+    },
+    "full SPY Sharpe": {
+      "mine": 0.499,
+      "claimed": 0.499
+    },
+    "full strat cum": {
+      "mine": 0.1522,
+      "claimed": 0.1513
+    },
+    "full SPY cum": {
+      "mine": 1.5519,
+      "claimed": 1.552
+    },
+    "strat maxDD": {
+      "mine": -0.42,
+      "claimed": -0.4201
+    },
+    "switches": {
+      "mine": 176,
+      "claimed": 176
+    },
+    "gross Sharpe": {
+      "mine": 0.199,
+      "claimed": 0.199
+    },
+    "gross screen": {
+      "mine": 0.173,
+      "claimed": 0.173
+    }
+  }
+}
