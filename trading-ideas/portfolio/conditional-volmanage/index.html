@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>条件式多因子波动率管理：Sharpe 1.219 的自研策略 · Trading Ideas</title>
+<title>条件式多因子波动率管理：复核后否决 · Trading Ideas</title>
 <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
 <link rel="stylesheet" href="../../../styles.css">
 <script>(function(){var t;try{t=localStorage.getItem('ti-theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
@@ -28,6 +28,7 @@
 <div class="layout">
   <aside class="sidebar" id="sidebar">
     <h4>本页目录</h4>
+    <a href="#review">复核：为什么否决</a>
     <a href="#what">策略是什么</a>
     <a href="#logic">为什么这样设计</a>
     <a href="#results">回测结果</a>
@@ -38,8 +39,8 @@
   <main class="content">
   <header class="top">
     <h1>条件式多因子波动率管理</h1>
-    <p>点子马拉松四个 win 之一，Sharpe <strong>1.219</strong>——全场最高，最接近 1.3 的一个 ·
-    自研策略，无直接文献；波动率缩放（Moreira-Muir 思想）+ 自研条件门</p>
+    <p>点子马拉松原判的 win，纸面 Sharpe <strong>1.219</strong>——全场最高 ·
+    自研策略，无直接文献；波动率缩放（Moreira-Muir 思想）+ 自研条件门 · <strong>2026-12-04 复核后否决</strong></p>
     <div class="post-meta">
       <span class="date">2026-09-25</span>
       <span class="tag-pill">strategy</span>
@@ -48,9 +49,35 @@
     </div>
   </header>
 
+  <div class="callout" id="review"><strong>🔴 2026-12-04 复核：win → 没跑赢（fail），否决。</strong>
+  本页的算术是对的，错在它测的东西买不到：<strong>四条腿里有三条是学术论文算出来的"纸面组合"，换成真能买到的 ETF，这个策略就不赚钱了。</strong>
+  <ul class="tight">
+    <li><strong>算术没问题。</strong>lyra 按规则独立重写了一遍，用更新后的数据（French 202609 版、AQR BAB 到 2026-09）重算：
+    9 个变体的 Sharpe 和本页最多差 0.0001，年化和回撤一致；本页的 <code>backtest.py</code> 跑同一份数据，1144 个月逐月比，差值为 0。</li>
+    <li><strong>价值（HML）、动量（UMD）、低贝塔（BAB）三条腿买不到。</strong>它们是学术界算的多空组合：同时买进、卖空上千只股票，
+    里面有大量交易清淡的小盘股。本页只对"调四条腿的仓位"扣了 5bps，每条腿内部换股（动量和低贝塔每月换一批）的成本没有算。
+    文献给的量级：BAB 这一条腿的交易成本平均每月约 60bps，约合每年 7%，吃掉它一半以上的收益
+    （Novy-Marx &amp; Velikov，<em>Betting Against Betting Against Beta</em>，样本 1968–2017）。</li>
+    <li><strong>换成买得到的 ETF，就不赚钱了。</strong>四条腿换成 SPY、IWD−IWF（价值）、MTUM−SPY（动量）、
+    SPLV 和 SPHB 按贝塔配平（低贝塔），规则一个字不改，扣 4bps 换手和每年 0.5% 的做空成本。
+    2013-11 → 2026-11，10 万美元变 <strong>14.8 万</strong>；同期拿着 SPY 是 51.9 万，QQQ 是 88.2 万。
+    ETF 版 Sharpe 0.17，成本全去掉也只有 0.25；纸面版在 2013-11 → 2026-09 是 0.89（ETF 版同一段 0.13）。
+    所以毛病出在腿本身：价值腿每年 −5.6%（纸面同期 −0.7%），低贝塔腿每年 −5.7%（纸面同期 +5.0%）。
+    ETF 只装大中盘股；文献里 BAB 换成以大盘股为主的市值加权版，毛收益也只剩一半。</li>
+    <li><strong>纸面版的优势也在变小。</strong>2014 年以后（BAB 论文发表之后），纸面版 Sharpe 0.98，市场 0.79；
+    累计 +172%，市场 +291%（都按超额收益算）。只要每条多空腿每年有 1.27% 的成本，2014 年以后的 Sharpe 就退到市场的水平。</li>
+    <li><strong>"上月亏了就减半"这条门在纸面上是真的</strong>（多出 0.09 的 Sharpe，统计上站得住），
+    但救不了买不到的腿：ETF 版加了门反而更差（不加门 Sharpe 0.22，加了 0.17）。</li>
+  </ul>
+  <p><strong>局限：</strong>ETF 版只有 13 年（MTUM 2013 年才上市），短于本仓库对月频策略 15 年的窗口下限，是旁证，不是正式过门；
+  否决主要靠第二条：纸面腿买不到，腿内成本没算。<br>
+  <strong>什么情况下能翻案：</strong>找到一条能低成本、稳定复制纸面 HML / UMD / BAB 的渠道（比如因子期货或掉期），扣掉它的真实成本后重跑。散户账户里没有这条路。<br>
+  <strong>口径：</strong>第三条的 Sharpe 是日频、扣掉现金利息（13 周国库券）后的数字，ETF 版和纸面版同口径；其余数字和下面原文同口径（月频）。
+  复核的代码和中间结果在 lyra（私有）那边，没有进这个仓库。</p></div>
+
   <h2 class="sec" id="what">策略是什么</h2>
   <p><strong>自己想的。</strong>点子库 id <code>r2-conditional-volmanage</code>，
-  第五轮马拉松 103 个点子中 4 个 win 之一。核心思想分两步，全部在测试前预设：</p>
+  第五轮马拉松 103 个点子中原判 win 的 4 个之一（2026-12-04 复核后否决，见页首）。核心思想分两步，全部在测试前预设：</p>
   <ul class="tight">
     <li><strong>因子池</strong>：MKT-RF（市场）+ HML（价值）+ UMD（动量）+ BAB（betting-against-beta），四条腿等权，月频。</li>
     <li><strong>第 1 步 — Moreira-Muir 逆波动率缩放</strong>：每月末用过去 6 个月组合已实现波动率定下月权重，
@@ -108,7 +135,7 @@
     <li><strong>⚠️ 近代累计收益维度警告（必读）</strong>：2010–2026 策略累计 +381.86% vs 市场 +614.57%，
     超额 <strong>−232.70pp</strong>——同期 Sharpe 仍赢（1.162 vs 0.872），但累计收益跑输市场。
     全历史 Sharpe 1.219 好看，近十几年累计曲线要打问号。<strong>不能只看一个数字。</strong>
-    这是四个 win 里"年代偏差"风险最需要盯的一条。</li>
+    这是当时四个 win 里"年代偏差"风险最需要盯的一条。</li>
     <li><strong>⚠️ 波动率 spike 时机械降仓可能错过反弹</strong>：门在下跌后减半敞口，V 型反弹（如 2020-04）时会踏空一段。
     这是设计内代价，不是 bug——用反弹期的踏空，换崩盘期的保命。</li>
     <li><strong>⚠️ 回撤是加了杠杆的回撤</strong>：全样本最大回撤 −37.25%（1990–2009 段），发生在平均 1.68 倍敞口上。
@@ -120,6 +147,7 @@
   </ul>
 
   <h2 class="sec" id="trade">实盘建议</h2>
+  <div class="callout"><strong>🔴 2026-12-04 复核后改判：否。</strong>原因见<a href="#review">页首</a>。下面是 2026-09-25 的原判，留作记录。</div>
   <p><strong>🟡 中 —— 组合的风险管理组件（diversifier）。</strong></p>
   <ul class="tight">
     <li>它的价值是<strong>让组合更稳</strong>，不是当收益引擎：熊市里 −37.25% 的回撤 vs 市场 −66.22%，减震器属性真实。</li>
