@@ -1,0 +1,80 @@
+{
+ "catalog_result": {
+  "sample": "2025-08->2026-12",
+  "sharpe": -0.236,
+  "baseline_sharpe": 0.874,
+  "strategy": "-2.58%",
+  "baseline": "+16.13%",
+  "excess_pp": -18.71,
+  "max_dd": "-10.93%",
+  "trades": 41
+ },
+ "report": {
+  "id": "r59-kalshi-fedpath-repricing-tlt_lag2",
+  "window": "2025-08->2026-12",
+  "legs": 41,
+  "n_native": 328,
+  "screen": {
+   "n": 262,
+   "strat_sharpe": -0.3762196700456565,
+   "spy_sharpe": 1.4869010695933835,
+   "gate": 1.9869010695933835,
+   "pass": false
+  },
+  "holdout": {
+   "n": 66,
+   "strat_sharpe": 0.33249083874545116,
+   "spy_sharpe": -0.6451447482761246,
+   "gate": 0.6,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 0,
+   "strat_sharpe": null,
+   "spy_sharpe": null,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": -0.23595957784720953,
+   "spy_sharpe": 0.8744992575199617,
+   "strat_cum": -0.0258009918991835,
+   "spy_cum": 0.16125117318655113,
+   "strat_maxdd": -0.1092794686541032,
+   "spy_maxdd": -0.1145952665537554
+  },
+  "compliant": false,
+  "blocked": true
+ },
+ "extra": {
+  "exploratory": true,
+  "n_days": 328,
+  "invested_days_pct": 52.4,
+  "switches": 81,
+  "events_per_day_median": 6.0,
+  "gross_no_cost_sharpe": 0.187,
+  "gross_no_cost_cum": 0.0145,
+  "tlt_bh_sharpe": -0.24,
+  "tlt_bh_cum": -0.0364,
+  "tlt_bp_per_day_when_in": 1.04,
+  "tlt_bp_per_day_when_out": -3.12,
+  "Rt_bp_mean": 1.455,
+  "Rt_bp_std": 17.241,
+  "screen_dates": [
+   "2025-08-14",
+   "2026-08-28"
+  ],
+  "holdout_dates": [
+   "2026-08-31",
+   "2026-12-02"
+  ]
+ },
+ "meta": {
+  "kalshi_first": "2025-08-06",
+  "kalshi_last": "2026-12-02",
+  "lag": 5,
+  "window": [
+   "2025-08-14",
+   "2026-12-02"
+  ]
+ }
+}

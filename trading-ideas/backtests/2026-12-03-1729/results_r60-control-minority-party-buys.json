@@ -1,0 +1,90 @@
+{
+ "catalog_result": {
+  "sample": "2016-01->2026-11",
+  "sharpe": 0.604,
+  "baseline_sharpe": 0.828,
+  "strategy": "+189.53%",
+  "baseline": "+318.31%",
+  "excess_pp": -128.78,
+  "max_dd": "-48.13%",
+  "trades": 4696
+ },
+ "report": {
+  "id": "r60-control-minority-party-buys",
+  "window": "2016-01->2026-11",
+  "legs": 4696,
+  "n_native": 2741,
+  "screen": {
+   "n": 2192,
+   "strat_sharpe": 0.5250947809193128,
+   "spy_sharpe": 0.8322307964759067,
+   "gate": 1.3322307964759066,
+   "pass": false
+  },
+  "holdout": {
+   "n": 549,
+   "strat_sharpe": 0.9566144220662827,
+   "spy_sharpe": 0.8116243156784393,
+   "gate": 1.3116243156784393,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -1.0339074215042792,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.6043366225035841,
+   "spy_sharpe": 0.8282328437044778,
+   "strat_cum": 1.895314038749829,
+   "spy_cum": 3.183148957925285,
+   "strat_maxdd": -0.48127991729561437,
+   "spy_maxdd": -0.33699813656214483
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2685,
+   "strat_sharpe": 0.7672092982112975,
+   "spy_sharpe": 1.0140321934623147
+  }
+ },
+ "extra": {
+  "gross_no_cost_sharpe": 0.702,
+  "gross_no_cost_cum": 2.5515,
+  "gross_no_cost_bp_per_day": 5.366,
+  "invested_days_pct": 100.0,
+  "members": 119,
+  "top5_member_share": 0.31,
+  "screen_dates": [
+   "2016-01-04",
+   "2024-09-18"
+  ],
+  "holdout_dates": [
+   "2024-09-19",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "all_buys": 25915,
+  "in_window": 24099,
+  "in_window_sp500": 14625,
+  "filers": 199,
+  "filers_matched": 196,
+  "events_party_known": 14518,
+  "events_party_unknown": 107,
+  "majority_events": 8801,
+  "minority_events": 5717,
+  "majority_by_party_chamber": {
+   "house-Democrat": 3124,
+   "house-Republican": 3770,
+   "senate-Democrat": 107,
+   "senate-Republican": 1800
+  },
+  "window": [
+   "2016-01-04",
+   "2026-11-25"
+  ]
+ }
+}

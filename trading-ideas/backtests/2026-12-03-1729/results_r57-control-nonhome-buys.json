@@ -1,0 +1,95 @@
+{
+ "catalog_result": {
+  "sample": "2016-01->2026-11",
+  "sharpe": 0.63,
+  "baseline_sharpe": 0.828,
+  "strategy": "+195.54%",
+  "baseline": "+318.31%",
+  "excess_pp": -122.78,
+  "max_dd": "-37.70%",
+  "trades": 10998
+ },
+ "report": {
+  "id": "r57-control-nonhome-buys",
+  "window": "2016-01->2026-11",
+  "legs": 10998,
+  "n_native": 2741,
+  "screen": {
+   "n": 2192,
+   "strat_sharpe": 0.5676059694195438,
+   "spy_sharpe": 0.8322307964759067,
+   "gate": 1.3322307964759066,
+   "pass": false
+  },
+  "holdout": {
+   "n": 549,
+   "strat_sharpe": 0.9052005748452358,
+   "spy_sharpe": 0.8116243156784393,
+   "gate": 1.3116243156784393,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -1.0622797512342415,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.6301043956664616,
+   "spy_sharpe": 0.8282328437044778,
+   "strat_cum": 1.9553777611378016,
+   "spy_cum": 3.183148957925285,
+   "strat_maxdd": -0.37699931579957024,
+   "spy_maxdd": -0.33699813656214483
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2685,
+   "strat_sharpe": 0.8016580595249633,
+   "spy_sharpe": 1.0140321934623147
+  }
+ },
+ "extra": {
+  "gross_no_cost_sharpe": 0.72,
+  "gross_no_cost_cum": 2.5457,
+  "gross_no_cost_bp_per_day": 5.304,
+  "invested_days_pct": 100.0,
+  "members": 194,
+  "top5_member_share": 0.202,
+  "screen_dates": [
+   "2016-01-04",
+   "2024-09-18"
+  ],
+  "holdout_dates": [
+   "2024-09-19",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "all_buys": 25915,
+  "in_window": 24099,
+  "in_window_sp500": 14625,
+  "events_hq_known_us": 13635,
+  "events_hq_unknown_or_nonus": 990,
+  "filers": 199,
+  "home_events": 812,
+  "nonhome_events": 13813,
+  "home_by_state": {
+   "CA": 302,
+   "TX": 84,
+   "OK": 69,
+   "NJ": 47,
+   "OH": 44,
+   "GA": 42,
+   "WA": 37,
+   "FL": 35,
+   "NC": 25,
+   "VA": 24
+  },
+  "window": [
+   "2016-01-04",
+   "2026-11-25"
+  ]
+ }
+}

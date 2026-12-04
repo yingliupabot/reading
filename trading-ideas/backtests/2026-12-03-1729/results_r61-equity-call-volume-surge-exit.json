@@ -1,0 +1,89 @@
+{
+ "catalog_result": {
+  "sample": "2007-11->2019-10",
+  "sharpe": 0.525,
+  "baseline_sharpe": 0.502,
+  "strategy": "+142.00%",
+  "baseline": "+156.05%",
+  "excess_pp": -14.05,
+  "max_dd": "-39.11%",
+  "trades": 39
+ },
+ "report": {
+  "id": "r61-equity-call-volume-surge-exit",
+  "window": "2007-11->2019-10",
+  "legs": 39,
+  "n_native": 2982,
+  "screen": {
+   "n": 2385,
+   "strat_sharpe": 0.4816700142405835,
+   "spy_sharpe": 0.451426325507826,
+   "gate": 0.951426325507826,
+   "pass": false
+  },
+  "holdout": {
+   "n": 597,
+   "strat_sharpe": 0.8072571274084505,
+   "spy_sharpe": 0.8411337724586713,
+   "gate": 1.3411337724586714,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 518,
+   "strat_sharpe": -0.17188302367665736,
+   "spy_sharpe": -0.34012666385580315,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.52469480982674,
+   "spy_sharpe": 0.5018802500518627,
+   "strat_cum": 1.4200073350488407,
+   "spy_cum": 1.5605257465049545,
+   "strat_maxdd": -0.3910538456963524,
+   "spy_maxdd": -0.5390531157253637
+  },
+  "compliant": false,
+  "blocked": true,
+  "non_bear": {
+   "n_days": 2464,
+   "strat_sharpe": 0.8858680061203407,
+   "spy_sharpe": 0.9921083956700535
+  }
+ },
+ "extra": {
+  "n_days": 2982,
+  "pcr_days_missing_in_window": 0,
+  "invested_days_pct": 79.4,
+  "switches": 77,
+  "gross_no_cost_sharpe": 0.544,
+  "gross_no_cost_cum": 1.515,
+  "gross_no_cost_screen_sharpe": 0.496,
+  "gross_no_cost_holdout_sharpe": 0.854,
+  "spy_bp_per_day_when_in": 4.61,
+  "spy_bp_per_day_when_out": 1.25,
+  "spy_sharpe_when_in": 0.61,
+  "spy_sharpe_when_out": 0.143,
+  "screen_dates": [
+   "2007-11-30",
+   "2017-05-22"
+  ],
+  "holdout_dates": [
+   "2017-05-23",
+   "2019-10-04"
+  ]
+ },
+ "meta": {
+  "pcr_check": {
+   "a_rows": 3253,
+   "b_rows": 3253,
+   "common": 3253,
+   "max_abs_diff": 0.0,
+   "a_first": "2006-11-01",
+   "a_last": "2019-10-04"
+  },
+  "window": [
+   "2007-11-30",
+   "2019-10-04"
+  ]
+ }
+}

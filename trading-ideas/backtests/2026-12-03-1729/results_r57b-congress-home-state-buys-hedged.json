@@ -1,0 +1,95 @@
+{
+ "catalog_result": {
+  "sample": "2016-01->2026-11",
+  "sharpe": -0.012,
+  "baseline_sharpe": 0.828,
+  "strategy": "-14.49%",
+  "baseline": "+318.31%",
+  "excess_pp": -332.8,
+  "max_dd": "-51.46%",
+  "trades": 680
+ },
+ "report": {
+  "id": "r57b-congress-home-state-buys-hedged",
+  "window": "2016-01->2026-11",
+  "legs": 680,
+  "n_native": 2741,
+  "screen": {
+   "n": 2192,
+   "strat_sharpe": -0.26515340572428564,
+   "spy_sharpe": 0.8322307964759067,
+   "gate": 1.3322307964759066,
+   "pass": false
+  },
+  "holdout": {
+   "n": 549,
+   "strat_sharpe": 0.6846349749911835,
+   "spy_sharpe": 0.8116243156784393,
+   "gate": 1.3116243156784393,
+   "pass": false
+  },
+  "bear": {
+   "n_days": 56,
+   "strat_sharpe": -0.26574237986166527,
+   "spy_sharpe": -1.0770327196930691,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": -0.012246763714005657,
+   "spy_sharpe": 0.8282328437044778,
+   "strat_cum": -0.14486078564286853,
+   "spy_cum": 3.183148957925285,
+   "strat_maxdd": -0.5145502937412268,
+   "spy_maxdd": -0.33699813656214483
+  },
+  "compliant": false,
+  "blocked": false,
+  "non_bear": {
+   "n_days": 2685,
+   "strat_sharpe": -0.0050027026593915,
+   "spy_sharpe": 1.0140321934623147
+  }
+ },
+ "extra": {
+  "gross_no_cost_sharpe": 0.112,
+  "gross_no_cost_cum": 0.0609,
+  "gross_no_cost_bp_per_day": 0.709,
+  "invested_days_pct": 97.4,
+  "members": 75,
+  "top5_member_share": 0.451,
+  "screen_dates": [
+   "2016-01-04",
+   "2024-09-18"
+  ],
+  "holdout_dates": [
+   "2024-09-19",
+   "2026-11-25"
+  ]
+ },
+ "meta": {
+  "all_buys": 25915,
+  "in_window": 24099,
+  "in_window_sp500": 14625,
+  "events_hq_known_us": 13635,
+  "events_hq_unknown_or_nonus": 990,
+  "filers": 199,
+  "home_events": 812,
+  "nonhome_events": 13813,
+  "home_by_state": {
+   "CA": 302,
+   "TX": 84,
+   "OK": 69,
+   "NJ": 47,
+   "OH": 44,
+   "GA": 42,
+   "WA": 37,
+   "FL": 35,
+   "NC": 25,
+   "VA": 24
+  },
+  "window": [
+   "2016-01-04",
+   "2026-11-25"
+  ]
+ }
+}
