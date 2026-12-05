@@ -175,6 +175,9 @@ a:hover { text-decoration: underline; }
   font-weight: 600;
 }
 .content { flex: 1; min-width: 0; }
+/* 正文里的图最宽到栏宽。笔记页的图表原图有 1000~1440px 宽，没有这条，手机和电脑上都会把整页撑得横着滚。
+   :where() 把优先级压到最低，.entry-art img、.book-figure img 这些专门的规则照旧生效。 */
+:where(.content) img { max-width: 100%; height: auto; }
 .scrim {
   display: none;
   position: fixed;
@@ -362,11 +365,16 @@ footer { color: var(--muted); font-size: 12.5px; margin-top: 40px; padding-top: 
   .sidebar.open { transform: none; box-shadow: var(--shadow); }
   .hamburger { display: inline-flex; }
   .layout { padding-top: 20px; }
+  /* 顶栏放不下五个链接时，让链接在顶栏里左右滑，不把整页撑宽 */
+  .nav-links { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 560px) {
   .nav-links a { padding: 8px 8px; font-size: 13px; }
   .brand span.brand-text { display: none; }
   .nav-inner { padding: 0 12px; }
+  /* 正文表格在手机上自己左右滑。只管 .content 的直接子表格：点子库的大表在 .table-scroll 里，有自己的横滑和钉住的表头 */
+  .content > table { display: block; overflow-x: auto; }
 }
 
 /* ============ 首页双入口 ============ */
