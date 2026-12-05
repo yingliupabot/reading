@@ -115,7 +115,7 @@
       <li>动手前读线上 main 分支最新提交、记下 commit hash，提交前再核一次，远端动了就重读现版、再做外科式修改，绝不拿旧版覆盖。</li>
       <li>一次提交只改一个文件，只改要改的那几行；提交信息写清日期和改了什么。</li>
       <li>每轮开始前先看线上读 Blog 页今天日期那一节是否已经存在，如果已经存在只补缺的类别，绝不重复加已经在位的那几篇。</li>
-      <li>绝不 local git push，只走 yingliupabot 专用账号网页端。</li>
+      <li>2026-12-02 起直接 git push 到 main：推之前先 git pull --rebase，不 force push，不改写历史。</li>
     </ul>
     <h2>Provenance：谁找的</h2>
     <p>读 Blog 是所有信息的统一入口，不止一个 agent 往里写。每张卡片都要标明是哪个 agent 找到的，方便比较谁找得更好。</p>
