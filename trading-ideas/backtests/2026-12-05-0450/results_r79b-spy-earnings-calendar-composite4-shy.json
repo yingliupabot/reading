@@ -1,0 +1,56 @@
+{
+ "id": "r79b-spy-earnings-calendar-composite4-shy",
+ "window": "2006-12->2026-11",
+ "legs": 291,
+ "n_native": 240,
+ "screen": {
+  "n": 192,
+  "strat_sharpe": 0.7158110789661216,
+  "spy_sharpe": 0.6257833075139596,
+  "gate": 1.1257833075139596,
+  "pass": false
+ },
+ "holdout": {
+  "n": 48,
+  "strat_sharpe": 0.950538858455091,
+  "spy_sharpe": 1.30615430080306,
+  "gate": 1.80615430080306,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": -0.04583855841544327,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.7504954541553078,
+  "spy_sharpe": 0.7389944701802417,
+  "strat_cum": 3.9541214249972363,
+  "spy_cum": 6.521994679683323,
+  "strat_maxdd": -0.24882185996139417,
+  "spy_maxdd": -0.5079798268921221
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4455,
+  "strat_sharpe": 0.8695424913331731,
+  "spy_sharpe": 0.9937528171001274
+ },
+ "diag": {
+  "months_in_spy": 0.6208333333333333,
+  "gross_like_daily_sharpe": 0.6455336445097952,
+  "spy_daily_sharpe": 0.6151866873585453
+ },
+ "catalog": {
+  "sample": "2006-12->2026-11",
+  "sharpe": 0.75,
+  "baseline_sharpe": 0.739,
+  "strategy": "+395.41%",
+  "baseline": "+652.20%",
+  "excess_pp": -256.79,
+  "max_dd": "-24.88%",
+  "trades": 291
+ }
+}

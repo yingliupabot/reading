@@ -1,0 +1,60 @@
+{
+ "id": "r81b-tasc-katsanos-etf-rsmk-spyfill",
+ "window": "2006-12->2026-12",
+ "legs": 466,
+ "n_native": 5031,
+ "screen": {
+  "n": 4024,
+  "strat_sharpe": 0.4870086505888265,
+  "spy_sharpe": 0.5167804745297006,
+  "gate": 1.0167804745297007,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1007,
+  "strat_sharpe": 1.3379657939306828,
+  "spy_sharpe": 1.1703707472090303,
+  "gate": 1.6703707472090303,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": -0.4126664630507501,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.6139060053758185,
+  "spy_sharpe": 0.6177961511765251,
+  "strat_cum": 6.497315667142596,
+  "spy_cum": 6.603013093319174,
+  "strat_maxdd": -0.5487943623054223,
+  "spy_maxdd": -0.5520142834962485
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4457,
+  "strat_sharpe": 0.9834878896187612,
+  "spy_sharpe": 0.9973132114483236
+ },
+ "diag": {
+  "universe": 134,
+  "avg_deployed_etf": 0.26529516994633273,
+  "trade_mean": 0.027105712672009966,
+  "trade_hit": 0.6681127982646421,
+  "gross_sharpe_full": 0.6380490296410629,
+  "gross_screen_sharpe": 0.5103329398196103,
+  "gross_holdout_sharpe": 1.367266400521163
+ },
+ "catalog": {
+  "sample": "2006-12->2026-12",
+  "sharpe": 0.614,
+  "baseline_sharpe": 0.618,
+  "strategy": "+649.73%",
+  "baseline": "+660.30%",
+  "excess_pp": -10.57,
+  "max_dd": "-54.88%",
+  "trades": 466
+ }
+}
