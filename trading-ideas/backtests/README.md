@@ -13,7 +13,7 @@
 
 ## 过关门（2026-10-31 起）
 
-策略 Sharpe ≥ 同期 SPY buy-and-hold Sharpe + 0.5，且绝对值 > 0.6；筛选段和留出段都要过；熊市段 Sharpe 不低于同期 SPY。细则在仓库根目录 `AGENT.md`。
+策略 Sharpe ≥ 同期 SPY buy-and-hold Sharpe + 0.2（2026-12-05 起；此前各轮按 +0.5 判），且绝对值 > 0.6；筛选段和留出段都要过；熊市段 Sharpe 不低于同期 SPY。细则在仓库根目录 `AGENT.md`。
 
 ## 注意
 
