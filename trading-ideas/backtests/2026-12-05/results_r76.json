@@ -1,0 +1,58 @@
+{
+  "window": "2006-01..2023-01",
+  "split": "2019-08",
+  "cost_bpm": 10,
+  "n_months": 205,
+  "n_bear_months": 25,
+  "full": {
+    "n": 205,
+    "strat_sharpe_pre": 1.7865808994114172,
+    "strat_sharpe_post": 1.593949462803264,
+    "strat_sharpe_post20": 1.4013180261951108,
+    "spy_sharpe": 0.6510541706363515,
+    "gate": 1.1510541706363515,
+    "strat_mean_mo_post": 0.008274607150678329,
+    "strat_cum_post": 4.243224429768965,
+    "spy_cum": 3.54599566436383,
+    "strat_maxdd_post": -0.11803839280126027,
+    "spy_maxdd": -0.5078481891637343,
+    "pass_post": true
+  },
+  "screen": {
+    "n": 164,
+    "strat_sharpe_pre": 2.130281660165066,
+    "strat_sharpe_post": 1.8925330191477312,
+    "strat_sharpe_post20": 1.654784378130396,
+    "spy_sharpe": 0.6534096480310553,
+    "gate": 1.1534096480310554,
+    "strat_mean_mo_post": 0.007960226443564571,
+    "strat_cum_post": 2.6089699220617653,
+    "spy_cum": 2.0884114275940457,
+    "strat_maxdd_post": -0.036224488644869934,
+    "spy_maxdd": -0.5078481891637343,
+    "pass_post": true
+  },
+  "holdout": {
+    "n": 41,
+    "strat_sharpe_pre": 1.3045521817010572,
+    "strat_sharpe_post": 1.1806881404970762,
+    "strat_sharpe_post20": 1.0568240992930953,
+    "spy_sharpe": 0.6647848851413575,
+    "gate": 1.1647848851413576,
+    "strat_mean_mo_post": 0.009532129979133356,
+    "strat_cum_post": 0.4528312906452736,
+    "spy_cum": 0.47195274041104085,
+    "strat_maxdd_post": -0.11803839280126005,
+    "spy_maxdd": -0.23927174343355284,
+    "pass_post": true
+  },
+  "bear": {
+    "n": 25,
+    "strat_sharpe_post": 1.985516458640812,
+    "spy_sharpe": -0.4627843049951651,
+    "strat_cum_post": 0.36341451757940724,
+    "spy_cum": -0.2689749643901581,
+    "pass_post": true
+  },
+  "verdict": "COMPLIANT"
+}
