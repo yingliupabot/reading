@@ -4,6 +4,35 @@
   "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=待扒 in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
   "ideas": [
     {
+      "id": "00-daily-digest",
+      "title": "点子库每日简报 · 每天更新",
+      "kind": "blog",
+      "source": "self",
+      "source_name": "自研 · Muse 每日复盘",
+      "source_url": "",
+      "aliases": [
+        "点子库每日复盘",
+        "Daily Digest"
+      ],
+      "date_added": "2026-12-06",
+      "date_updated": "2026-12-06",
+      "updated_by": "muse",
+      "status": "published",
+      "verdict": null,
+      "claim": "每天重读 catalog.json（417 条），汇总最值得深挖的 5 条、常败死因、成功共性与下一步方向；Last update 见正文顶部，每日更新。",
+      "baseline": "SPY buy-hold",
+      "result": null,
+      "priority": null,
+      "tags": [
+        "meta",
+        "daily",
+        "digest",
+        "catalog"
+      ],
+      "note_url": "../meta/daily-digest/",
+      "notes": "每日简报（muse 维护）：2026-12-06 首版，基于 catalog.json v2（417 条：已发布 13 · 已杀 340 · 待扒 64）。最值得深挖 5 条：r82-in-and-out-roc、r64b-sector-ibs-no-range、r49b-congress-late-sells-long、r28-customer-momentum、r75-13f-consensus-buys。详见笔记正文，Last update 2026-12-06。"
+    },
+    {
       "id": "momentum-regime-overlay",
       "title": "动量熊市 Overlay",
       "kind": "strategy",
