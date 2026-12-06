@@ -1,0 +1,13 @@
+{
+  "selection_strategy_sharpe": 1.1961870861173045,
+  "selection_spy_sharpe": 0.5322268731061797,
+  "holdout_strategy_sharpe": 0.9386503819292205,
+  "holdout_spy_sharpe": 1.1504608332889643,
+  "bear_strategy_sharpe": 0.6226252915255355,
+  "bear_spy_sharpe": -0.4486614792725971,
+  "full_strategy_sharpe": 1.1448018149706731,
+  "full_spy_sharpe": 0.6250531311386205,
+  "switches": 58,
+  "legs": 234,
+  "full_cumret": 17.397235569380314
+}

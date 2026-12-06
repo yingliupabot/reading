@@ -1,0 +1,48 @@
+{
+  "window": [
+    "2008-01-01",
+    "2026-11-30"
+  ],
+  "trading_days": 4758,
+  "first_signal_day": "2008-12-16",
+  "split_date": "2023-02-15",
+  "selection_days": 3807,
+  "holdout_days": 951,
+  "switches": 58,
+  "legs_traded": 234,
+  "bear_days": 429,
+  "selection": {
+    "strategy_sharpe": 1.2427934004441135,
+    "spy_sharpe": 0.5322268731061797,
+    "gate": 0.7322268731061796,
+    "strategy_cumret": 10.20152197882291,
+    "spy_cumret": 2.822155171941148,
+    "strategy_maxdd": -0.33878314811602783,
+    "spy_maxdd": -0.5187373462640079
+  },
+  "holdout": {
+    "strategy_sharpe": 0.9747428960188451,
+    "spy_sharpe": 1.1504608332889643,
+    "gate": 1.3504608332889643,
+    "strategy_cumret": 0.6055322849953468,
+    "spy_cumret": 0.8621765882041934,
+    "strategy_maxdd": -0.11825936010042537,
+    "spy_maxdd": -0.18755220835437247
+  },
+  "bear_segment": {
+    "strategy_sharpe": 0.7198799647960084,
+    "spy_sharpe": -0.4486614792725971,
+    "strategy_cumret": 0.23500719945731374,
+    "spy_cumret": -0.36630862346736803
+  },
+  "full": {
+    "strategy_sharpe": 1.1885360569420484,
+    "spy_sharpe": 0.6250531311386205,
+    "strategy_cumret": 16.98440517808511,
+    "spy_cumret": 6.1175278776723765,
+    "strategy_maxdd": -0.33878314811602783,
+    "spy_maxdd": -0.5187373462640079,
+    "strategy_cagr": 0.16536937402914065,
+    "spy_cagr": 0.10953824514212984
+  }
+}
