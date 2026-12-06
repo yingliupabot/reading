@@ -732,5 +732,177 @@ dl.meta dd{margin:0;overflow-wrap:anywhere}
   });
 })();
 </script>
+<!-- 2026-12-05 读 Blog 换皮（Muse）：只加这一块样式和脚本，卡片的 HTML 写法不变（tag-pill / h3 / p / p.meta 照旧）。
+     脚本在页面加载后把每张卡片收成「分类 · 来源 · 日期 / 标题 / 三行摘要 / 判断」，点卡片展开全文；顶部五个大方块换成一排筛选按钮。
+     不开 JS 时页面还是原样。新加卡片不用管这一块。 -->
+<style id="rb-ui">
+.rb-on .cat-grid{display:none}
+.rb-on #f-cat{display:none!important}
+.rb-on .content>h1{font-size:26px;margin:4px 0 6px}
+.rb-on .content>p.sub{font-size:13.5px;margin:2px 0;color:var(--muted);line-height:1.6}
+.rb-on .search-wrap{margin:14px 0 0}
+.rb-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rb-chips::-webkit-scrollbar{display:none}
+main.view-vault .rb-chips{display:none}
+.rb-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:13.5px;font-family:inherit;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.rb-chip b{font-weight:500;font-size:12px;opacity:.75}
+.rb-chip:hover{color:var(--text);border-color:var(--muted)}
+.rb-chip.on{color:var(--bg);background:var(--text);border-color:var(--text);font-weight:600}
+.rb-dot{width:8px;height:8px;border-radius:50%;background:var(--rb-c,var(--muted));flex:0 0 auto}
+.rb-chip.on .rb-dot{box-shadow:0 0 0 2px var(--bg)}
+[data-rb-cat="trade"]{--rb-c:#2da44e}
+[data-rb-cat="other"]{--rb-c:#d4a017}
+[data-rb-cat="yt"]{--rb-c:#e5534b}
+[data-rb-cat="pod"]{--rb-c:#a371f7}
+[data-rb-cat="paper"]{--rb-c:#4493f8}
+[data-rb-cat="pick"]{--rb-c:#f778ba}
+
+.rb-on main:not(.view-vault) section.rb-day{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start;margin:0 0 26px}
+.rb-on section.rb-day>h2{grid-column:1/-1;position:sticky;top:60px;z-index:20;margin:0;padding:10px 2px 8px;font-size:15px;font-weight:700;color:var(--text);background:var(--bg);display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--border)}
+.rb-day>h2 .rb-wd{color:var(--muted);font-weight:500;font-size:13px}
+.rb-day>h2 .rb-n{margin-left:auto;color:var(--muted);font-weight:400;font-size:12.5px}
+
+.rb-on .article-card{position:relative;margin:0;padding:14px 16px 12px 18px;border-radius:14px;cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s}
+.rb-on .article-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rb-c,var(--border))}
+.rb-on .article-card:hover{border-color:var(--rb-c,var(--accent))}
+.rb-on .article-card>.tag-pill{display:none}
+.rb-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.5}
+.rb-cat{color:var(--rb-c);font-weight:600}
+.rb-badge{border:1px solid var(--rb-c,var(--border));color:var(--rb-c,var(--muted));border-radius:999px;padding:0 8px;font-size:11.5px;--rb-c:#f778ba}
+.rb-sep{opacity:.5}
+.rb-on .article-card h3{margin:6px 0 6px;font-size:16px;line-height:1.45;font-weight:650}
+.rb-on .article-card h3 a{color:var(--text)}
+.rb-on .article-card h3 a:hover{color:var(--accent);text-decoration:none}
+.rb-on .article-card>p.rb-sum{margin:0;font-size:14px;line-height:1.65;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.rb-on .article-card>p.meta{display:none}
+.rb-take{margin:10px 0 0;padding:7px 10px;border-radius:8px;background:var(--accent-soft);font-size:13px;line-height:1.6;color:var(--text)}
+.rb-take>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rb-take b,.rb-more b{font-weight:600;color:var(--accent);margin-right:6px;font-size:12px}
+.rb-more{display:none;margin:10px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.rb-more p{margin:6px 0}
+.rb-more p.rb-warn{padding:7px 10px;border-radius:8px;background:var(--fail-bg);color:var(--text)}
+.rb-more p.rb-warn b{color:var(--red)}
+.rb-more b{color:var(--muted)}
+.rb-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+.rb-foot a{font-size:12.5px}
+.rb-toggle{background:none;border:0;padding:2px 0;color:var(--muted);font-size:12px;font-family:inherit;cursor:pointer}
+.rb-toggle::after{content:" ▾"}
+.article-card.rb-open{grid-column:1/-1;cursor:default}
+.article-card.rb-open>p.rb-sum,.article-card.rb-open .rb-take>span{display:block;-webkit-line-clamp:unset;overflow:visible}
+.article-card.rb-open>p.rb-sum{color:var(--text);font-size:14.5px;max-width:78ch}
+.article-card.rb-open .rb-take,.article-card.rb-open .rb-more{max-width:78ch}
+.article-card.rb-open .rb-more{display:block}
+.article-card.rb-open .rb-toggle::after{content:" ▴"}
+@media(max-width:560px){
+  .rb-on main:not(.view-vault) section.rb-day{grid-template-columns:1fr;gap:10px}
+  .rb-on .article-card h3{font-size:15.5px}
+  .rb-on .filter-row{margin-top:10px}
+  .rb-on .view-tab{padding:7px 11px;font-size:13.5px}
+}
+</style>
+<script id="rb-ui-js">
+(function () {
+  var main = document.querySelector("main.content"), catSel = document.getElementById("f-cat");
+  if (!main || !catSel || !document.createElement("p").style.setProperty) return;
+  var CATS = [
+    ["GitHub 交易 / AI 短剧热门", "trade", "交易 / 短剧"],
+    ["GitHub 其他热门", "other", "其他热门"],
+    ["YouTube 教育", "yt", "YouTube"],
+    ["炒股 Podcast / 教育", "pod", "Podcast"],
+    ["论文", "paper", "论文"]
+  ];
+  var KEY = {}; CATS.forEach(function (c) { KEY[c[0]] = c; });
+  var WD = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // p.meta 的写法是「来源：… · 判断：…；分寸：… · 查重：… · 发现：… · 意外之喜」，按这几个词切开；切不出来的卡片保持原样
+  function parse(t) {
+    var marks = [], re = /(^|[·；;。\s])(来源|判断|分寸|查重|发现)：/g, m;
+    while ((m = re.exec(t))) marks.push({ k: m[2], at: m.index + m[1].length, from: re.lastIndex });
+    var out = {};
+    marks.forEach(function (x, i) {
+      var end = i + 1 < marks.length ? marks[i + 1].at : t.length;
+      var v = t.slice(x.from, end).replace(/[\s·；;]+$/, "").trim();
+      if (v && !out[x.k]) out[x.k] = v;
+    });
+    var tail = /·\s*(意外之喜|机动)[^·]*$/.exec(t);
+    if (tail) { out.pick = tail[1]; ["发现", "查重", "判断", "分寸"].forEach(function (k) { if (out[k]) out[k] = out[k].replace(/\s*·\s*(意外之喜|机动)[^·]*$/, ""); }); }
+    return out;
+  }
+  var counts = {}, total = 0;
+  [].forEach.call(main.querySelectorAll("article.article-card"), function (a) {
+    var pill = a.querySelector(".tag-pill"), h3 = a.querySelector("h3"), meta = a.querySelector("p.meta");
+    var sum = h3 && h3.nextElementSibling && h3.nextElementSibling.tagName === "P" && h3.nextElementSibling !== meta ? h3.nextElementSibling : null;
+    var cat = pill ? pill.textContent.trim() : "", c = KEY[cat];
+    total++; counts[cat] = (counts[cat] || 0) + 1;
+    if (!h3 || !meta) return;
+    var f = parse(meta.textContent || "");
+    if (!f["来源"]) return;
+    if (c) a.setAttribute("data-rb-cat", c[1]);
+    var head = el("div", "rb-head");
+    head.appendChild(el("span", "rb-cat", c ? c[2] : cat));
+    var segs = f["来源"].split(" · "), src = (/^(GitHub|YouTube|Podcast)$/.test(segs[0]) && segs[1] && !/^\d|stars|forks/.test(segs[1]) ? segs[1] : segs[0]).replace(/（.*$/, "").slice(0, 30), date = (/20\d\d-\d\d-\d\d/.exec(f["来源"]) || [""])[0];
+    if (src) { head.appendChild(el("span", "rb-sep", "·")); head.appendChild(el("span", "", src)); }
+    if (date) { head.appendChild(el("span", "rb-sep", "·")); head.appendChild(el("span", "", date.slice(5))); }
+    if (f.pick) head.appendChild(el("span", "rb-badge", f.pick));
+    a.insertBefore(head, h3);
+    if (sum) sum.classList.add("rb-sum");
+    var after = sum || h3;
+    function line(cls, label, text) { var p = el("p", cls); p.appendChild(el("b", "", label)); p.appendChild(document.createTextNode(text)); return p; }
+    var take = null;
+    if (f["判断"]) { take = el("p", "rb-take"); var sp = el("span"); sp.appendChild(el("b", "", "判断")); sp.appendChild(document.createTextNode(f["判断"])); take.appendChild(sp); }
+    var more = el("div", "rb-more");
+    if (f["分寸"]) more.appendChild(line("rb-warn", "分寸", f["分寸"]));
+    more.appendChild(line("", "来源", f["来源"]));
+    if (f["查重"]) more.appendChild(line("", "查重", f["查重"]));
+    if (f["发现"]) more.appendChild(line("", "发现", f["发现"]));
+    var foot = el("div", "rb-foot"), link = h3.querySelector("a[href]");
+    var btn = el("button", "rb-toggle", "展开"); btn.type = "button";
+    foot.appendChild(btn);
+    if (link) { var o = el("a", "", "看原文 ↗"); o.href = link.href; o.target = "_blank"; o.rel = "noopener"; foot.appendChild(o); }
+    var ref = after.nextSibling;
+    if (take) a.insertBefore(take, ref);
+    a.insertBefore(more, ref);
+    a.insertBefore(foot, ref);
+    a.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      var open = a.classList.contains("rb-open");
+      if (open && !e.target.closest(".rb-toggle")) { if (String(window.getSelection && window.getSelection()) || e.target.closest("p,h3")) return; }
+      a.classList.toggle("rb-open", !open);
+      btn.textContent = open ? "展开" : "收起";
+    });
+  });
+  // 日期小标题：已读笔记 · 2026-12-05 → 12-05 周六 · 7 篇
+  [].forEach.call(main.querySelectorAll("section"), function (s) {
+    if (s.classList.contains("cat-grid")) return;
+    var h2 = s.querySelector(":scope > h2"), n = s.querySelectorAll("article.article-card").length;
+    if (!h2 || !n) return;
+    var d = /(20\d\d)-(\d\d)-(\d\d)/.exec(h2.textContent);
+    if (!d) return;
+    s.classList.add("rb-day");
+    h2.textContent = "";
+    h2.appendChild(el("span", "", d[2] + "-" + d[3]));
+    h2.appendChild(el("span", "rb-wd", WD[new Date(Date.UTC(+d[1], +d[2] - 1, +d[3], 12)).getUTCDay()]));
+    h2.appendChild(el("span", "rb-n", n + " 篇"));
+  });
+  // 筛选按钮：替掉五个大方块和下拉框，还是走原来的下拉框逻辑
+  var row = el("div", "rb-chips");
+  function chip(val, key, label, n) {
+    var b = el("button", "rb-chip" + (catSel.value === val ? " on" : "")); b.type = "button";
+    if (key) { b.setAttribute("data-rb-cat", key); b.appendChild(el("span", "rb-dot")); }
+    b.appendChild(document.createTextNode(label)); b.appendChild(el("b", "", String(n)));
+    b.addEventListener("click", function () {
+      catSel.value = val; catSel.dispatchEvent(new Event("change"));
+      [].forEach.call(row.children, function (x) { x.classList.toggle("on", x === b); });
+    });
+    row.appendChild(b);
+  }
+  chip("", "", "全部", total);
+  CATS.forEach(function (c) { if (counts[c[0]]) chip(c[0], c[1], c[2], counts[c[0]]); });
+  Object.keys(counts).forEach(function (k) { if (k && !KEY[k]) chip(k, "", k, counts[k]); });
+  var fr = main.querySelector(".filter-row");
+  if (fr && fr.parentNode) fr.parentNode.insertBefore(row, fr.nextSibling);
+  document.documentElement.classList.add("rb-on");
+})();
+</script>
 </body>
 </html>
