@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-06",
+  "updated": "2026-12-05",
   "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=待扒 in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
   "ideas": [
     {
@@ -5536,8 +5536,8 @@
       "aliases": [],
       "baseline": "SPY buy-hold",
       "date_added": "2026-11-11",
-      "updated_by": "claude",
-      "date_updated": "2026-12-06",
+      "updated_by": "muse",
+      "date_updated": "2026-11-11",
       "kind": "strategy",
       "note_url": null,
       "priority": null,
@@ -5555,16 +5555,16 @@
         "mean-reversion"
       ],
       "result": {
-        "sample": "2007-02->2026-10",
-        "strategy": "+5.97%",
-        "baseline": "+670.58%",
-        "excess_pp": -664.6,
-        "sharpe": 0.185,
+        "sample": "2007-01->2026-10",
+        "strategy": "+31.02%",
+        "baseline": "+670.12%",
+        "excess_pp": -639.1,
+        "sharpe": 1.244,
         "baseline_sharpe": 0.628,
-        "trades": 7591,
-        "max_dd": "-7.52%"
+        "trades": 5926,
+        "max_dd": "-1.44%"
       },
-      "notes": "2026-11-11 新点子实测（killed）。232 次形成、4640 对、5926 次轮回（11852 次开平仓事件），日频 4967 天。筛选段 Sharpe 1.143 vs 门 0.994（SPY 0.494+0.5）过；留出段 1.725 vs 门 1.870（SPY 1.370+0.5）不过，差 0.145（本轮最接近）；熊市段 1.926 vs SPY -0.438 过；全窗口 Sharpe 1.244 vs SPY 0.628，累计 +31.02% vs SPY +670.12%，最大回撤 -1.44% vs SPY -55.19%。死因：纯相对门——留出段 SPY 自身 Sharpe 1.370 推高门到 1.870，策略留出段 1.725 已是全库最高之一仍差 0.145；市场中性低 beta 的累计收益天然跑输牛市。标的为 panel 内 404 只全历史个股（原论文 CRSP 全市场，免费版用现成 S&P 500 子集），survivorship bias 方向上有利于策略。抢救：入场阈值 2σ → 1.5σ（r15-gatev-pairs-15s），结果更差（筛选 0.753、留出 1.451），放弃，不再调参。与已杀 r7-goog-dualclass-pair（单对、无信号）与 r5-pca-residual-reversal（PCA 残差）机制不同。产物：goals/idea-catalog/hidden_files/2026-11-11-daily-digging/（PRE_REGISTER.md、backtest_gatev.py、results_gatev.json）。（熊市段 Sharpe 为日收益 √252 计）\n2026-12-06 按新门（SPY+0.2）重筛复核（claude）：换门后已发布数字两段都过（筛选 1.143 对 0.694、留出 1.725 对 1.570），但复核发现原脚本前视——开仓阈值写成 sig = s[:n_form].std()，s 是交易期价差，取的是整个交易期（未来半年）的标准差；预注册写的是形成期价差标准差。价格换 Johnbrick123/sp500-data 后原写法复现原结论（现任成员 391 只：筛选 1.244、留出 1.657、全窗口 1.305），改成预注册的形成期标准差后：筛选段 0.196 对门 0.694（SPY 0.494），留出段 0.136 对门 1.570（SPY 1.370），熊市段 1.099 对 SPY -0.443 过，全窗口 0.185 对 SPY 0.628，累计 +5.97%，最大回撤 -7.52%，7591 次轮回；时点成员股票池（去幸存者偏差）同样不过（筛选 0.116、留出 0.486）。维持 killed：原 Sharpe 1.24、回撤 -1.44% 是前视造成的。result 已换成改正后的数字（现任成员版）。代码：trading-ideas/backtests/2026-12-06-0715/（recheck_gatev.py、results_recheck_r15-gatev-pairs-*.json、README.md）。"
+      "notes": "2026-11-11 新点子实测（killed）。232 次形成、4640 对、5926 次轮回（11852 次开平仓事件），日频 4967 天。筛选段 Sharpe 1.143 vs 门 0.994（SPY 0.494+0.5）过；留出段 1.725 vs 门 1.870（SPY 1.370+0.5）不过，差 0.145（本轮最接近）；熊市段 1.926 vs SPY -0.438 过；全窗口 Sharpe 1.244 vs SPY 0.628，累计 +31.02% vs SPY +670.12%，最大回撤 -1.44% vs SPY -55.19%。死因：纯相对门——留出段 SPY 自身 Sharpe 1.370 推高门到 1.870，策略留出段 1.725 已是全库最高之一仍差 0.145；市场中性低 beta 的累计收益天然跑输牛市。标的为 panel 内 404 只全历史个股（原论文 CRSP 全市场，免费版用现成 S&P 500 子集），survivorship bias 方向上有利于策略。抢救：入场阈值 2σ → 1.5σ（r15-gatev-pairs-15s），结果更差（筛选 0.753、留出 1.451），放弃，不再调参。与已杀 r7-goog-dualclass-pair（单对、无信号）与 r5-pca-residual-reversal（PCA 残差）机制不同。产物：goals/idea-catalog/hidden_files/2026-11-11-daily-digging/（PRE_REGISTER.md、backtest_gatev.py、results_gatev.json）。（熊市段 Sharpe 为日收益 √252 计）"
     },
     {
       "aliases": [],
@@ -5765,8 +5765,8 @@
       "aliases": [],
       "baseline": "SPY buy-hold",
       "date_added": "2026-11-11",
-      "updated_by": "claude",
-      "date_updated": "2026-12-06",
+      "updated_by": "muse",
+      "date_updated": "2026-11-11",
       "kind": "strategy",
       "note_url": null,
       "priority": null,
@@ -5785,16 +5785,16 @@
         "rescue"
       ],
       "result": {
-        "sample": "2007-02->2026-10",
-        "strategy": "+5.66%",
-        "baseline": "+670.58%",
-        "excess_pp": -664.91,
-        "sharpe": 0.172,
+        "sample": "2007-01->2026-10",
+        "strategy": "+24.26%",
+        "baseline": "+670.12%",
+        "excess_pp": -645.86,
+        "sharpe": 0.878,
         "baseline_sharpe": 0.628,
-        "trades": 9563,
-        "max_dd": "-7.63%"
+        "trades": 7838,
+        "max_dd": "-2.73%"
       },
-      "notes": "2026-11-11 抢救变体实测（killed）。232 次形成、4640 对、7838 次轮回，日频 4967 天。筛选段 Sharpe 0.753 vs 门 0.994（SPY 0.494+0.5）不过——比原版 1.143 更差，连原来过的筛选段都丢了；留出段 1.451 vs 门 1.870（SPY 1.370+0.5）不过，差 0.419；熊市段 1.770 vs SPY -0.438 过；全窗口 Sharpe 0.878 vs SPY 0.628，累计 +24.26% vs SPY +670.12%，最大回撤 -2.73% vs SPY -55.19%。抢救结论：1.5σ 更差（筛选 0.753<1.143、留出 1.451<1.725、全窗口 0.878<1.244），更多交易只带来更多噪声与成本，未修复留出段缺口。按预注册只试这一次，不再调参。产物：goals/idea-catalog/hidden_files/2026-11-11-daily-digging/（PRE_REGISTER.md、backtest_gatev15.py、results_gatev15.json）。（熊市段 Sharpe 为日收益 √252 计）\n2026-12-06 按新门重筛复核（claude）：与 r15-gatev-pairs 同一处前视（阈值用了交易期价差的标准差）。改成预注册的形成期标准差后，筛选段 0.179 对门 0.694、留出段 0.138 对门 1.570，熊市段 1.064 对 SPY -0.443 过，全窗口 0.172 对 SPY 0.628，累计 +5.66%，最大回撤 -7.63%，9563 次轮回；时点成员版 0.134 / 0.505，同样不过。维持 killed，result 已换成改正后的数字。代码：trading-ideas/backtests/2026-12-06-0715/。"
+      "notes": "2026-11-11 抢救变体实测（killed）。232 次形成、4640 对、7838 次轮回，日频 4967 天。筛选段 Sharpe 0.753 vs 门 0.994（SPY 0.494+0.5）不过——比原版 1.143 更差，连原来过的筛选段都丢了；留出段 1.451 vs 门 1.870（SPY 1.370+0.5）不过，差 0.419；熊市段 1.770 vs SPY -0.438 过；全窗口 Sharpe 0.878 vs SPY 0.628，累计 +24.26% vs SPY +670.12%，最大回撤 -2.73% vs SPY -55.19%。抢救结论：1.5σ 更差（筛选 0.753<1.143、留出 1.451<1.725、全窗口 0.878<1.244），更多交易只带来更多噪声与成本，未修复留出段缺口。按预注册只试这一次，不再调参。产物：goals/idea-catalog/hidden_files/2026-11-11-daily-digging/（PRE_REGISTER.md、backtest_gatev15.py、results_gatev15.json）。（熊市段 Sharpe 为日收益 √252 计）"
     },
     {
       "aliases": [],
@@ -7640,8 +7640,8 @@
       "aliases": [],
       "baseline": "SPY buy-hold",
       "date_added": "2026-11-15",
-      "updated_by": "claude",
-      "date_updated": "2026-12-06",
+      "updated_by": "muse",
+      "date_updated": "2026-11-15",
       "kind": "strategy",
       "note_url": null,
       "priority": null,
@@ -7669,14 +7669,14 @@
         "trades": 301,
         "max_dd": "-23.89%"
       },
-      "notes": "2026-11-15 抢救变体实测（killed；r19-inventory-growth 的抢救：诊断是空头腿在牛市里失血，改只做多头腿）。16 次年再平衡、301 腿。筛选段 Sharpe 1.049 vs 门 1.335（SPY 0.835+0.5）不过；留出段 2.253 vs 门 2.250（SPY 1.750+0.5）过；熊市段 -2.186 vs SPY -2.342过；全窗口 Sharpe 1.273 vs SPY 0.990，累计 +1982.26% vs SPY +637.92%，最大回撤 -23.89% vs SPY -23.93%。死因：筛选段差 0.286（1.049 vs 门 1.335），留出段已过（2.253 vs 门 2.250）、熊市段过（-2.186 vs SPY -2.342）；全窗口 Sharpe 1.273 已跑赢 SPY 0.990、累计 +1982.26% vs SPY +637.92%，但相对门面前筛选段仍不够。放弃再抢救：无单一可修缺陷。2026 年重排多沿用 FY2024。产物：goals/idea-catalog/hidden_files/2026-11-15-daily-digging/（PRE_REGISTER.md、backtest_rescue_longs.py、results_inventory-growth-long.json）。（熊市段 Sharpe 为日收益 √252 计）\n2026-12-06 按新门（SPY+0.2）重筛（claude）：已发布数字机械过新门——筛选段 1.049 对门 1.035（差 0.013）、留出段 2.253 对门 1.950、熊市段过。但本条用的是 r19 版 EDGAR 解析（已知 Q4I 前视、按 frame 定年丢非 12 月财年公司），筛选段余量太薄，必须用修正后的解析重跑才能判；本轮云端连不上 SEC（403），重跑不了。维持 killed，等重跑。代码与全表：trading-ideas/backtests/2026-12-06-0715/（rescreen_gate02.py、results_rescreen_gate02.json、README.md）。"
+      "notes": "2026-11-15 抢救变体实测（killed；r19-inventory-growth 的抢救：诊断是空头腿在牛市里失血，改只做多头腿）。16 次年再平衡、301 腿。筛选段 Sharpe 1.049 vs 门 1.335（SPY 0.835+0.5）不过；留出段 2.253 vs 门 2.250（SPY 1.750+0.5）过；熊市段 -2.186 vs SPY -2.342过；全窗口 Sharpe 1.273 vs SPY 0.990，累计 +1982.26% vs SPY +637.92%，最大回撤 -23.89% vs SPY -23.93%。死因：筛选段差 0.286（1.049 vs 门 1.335），留出段已过（2.253 vs 门 2.250）、熊市段过（-2.186 vs SPY -2.342）；全窗口 Sharpe 1.273 已跑赢 SPY 0.990、累计 +1982.26% vs SPY +637.92%，但相对门面前筛选段仍不够。放弃再抢救：无单一可修缺陷。2026 年重排多沿用 FY2024。产物：goals/idea-catalog/hidden_files/2026-11-15-daily-digging/（PRE_REGISTER.md、backtest_rescue_longs.py、results_inventory-growth-long.json）。（熊市段 Sharpe 为日收益 √252 计）"
     },
     {
       "aliases": [],
       "baseline": "SPY buy-hold",
       "date_added": "2026-11-15",
-      "updated_by": "claude",
-      "date_updated": "2026-12-06",
+      "updated_by": "muse",
+      "date_updated": "2026-11-15",
       "kind": "strategy",
       "note_url": null,
       "priority": null,
@@ -7705,7 +7705,7 @@
         "trades": 142,
         "max_dd": "-26.80%"
       },
-      "notes": "2026-11-15 抢救变体实测（killed；r19-rnd-intensity 的抢救：诊断是空头腿在牛市里失血，改只做多头腿）。17 次年再平衡、142 腿。筛选段 Sharpe 1.397 vs 门 1.492（SPY 0.992+0.5）不过；留出段 1.803 vs 门 1.869（SPY 1.369+0.5）不过；熊市段 -0.420 vs SPY -0.967过；全窗口 Sharpe 1.485 vs SPY 1.060，累计 +7934.49% vs SPY +880.97%，最大回撤 -26.80% vs SPY -23.93%。死因：本轮最接近的一条——两段差均 <0.1：筛选段差 0.095（1.397 vs 门 1.492）、留出段差 0.066（1.803 vs 门 1.869）；熊市段过（-0.420 vs SPY -0.967）。多头腿全窗口 Sharpe 1.485 已跑赢 SPY 1.060、累计 +7934.49% vs SPY +880.97%，但相对门（SPY+0.5、两段都要过）面前仍不够。放弃再抢救：两段都只差一线，但剩余缺口是留出段牛市 beta（SPY 1.369），多头腿已 100% 持股、无单一可修缺陷；再调参属于事后钓鱼，预注册纪律禁止。2026 年重排多沿用 FY2024。产物：goals/idea-catalog/hidden_files/2026-11-15-daily-digging/（PRE_REGISTER.md、backtest_rescue_longs.py、results_rnd-intensity-long.json）。（熊市段 Sharpe 为日收益 √252 计）\n2026-12-06 按新门（SPY+0.2）重筛（claude）：已发布数字机械过新门——筛选段 1.397 对门 1.192、留出段 1.803 对门 1.569、熊市段过。但研发/市值受 ISSUE-2026-12-05-mktcap-split-mismatch 的市值口径错配影响（偏差有利于策略），r19 版 EDGAR 解析也有已知问题；本轮云端连不上 SEC，重跑不了。维持 killed，以 muse 的市值修复版为准。代码与全表：trading-ideas/backtests/2026-12-06-0715/（rescreen_gate02.py、results_rescreen_gate02.json、README.md）。"
+      "notes": "2026-11-15 抢救变体实测（killed；r19-rnd-intensity 的抢救：诊断是空头腿在牛市里失血，改只做多头腿）。17 次年再平衡、142 腿。筛选段 Sharpe 1.397 vs 门 1.492（SPY 0.992+0.5）不过；留出段 1.803 vs 门 1.869（SPY 1.369+0.5）不过；熊市段 -0.420 vs SPY -0.967过；全窗口 Sharpe 1.485 vs SPY 1.060，累计 +7934.49% vs SPY +880.97%，最大回撤 -26.80% vs SPY -23.93%。死因：本轮最接近的一条——两段差均 <0.1：筛选段差 0.095（1.397 vs 门 1.492）、留出段差 0.066（1.803 vs 门 1.869）；熊市段过（-0.420 vs SPY -0.967）。多头腿全窗口 Sharpe 1.485 已跑赢 SPY 1.060、累计 +7934.49% vs SPY +880.97%，但相对门（SPY+0.5、两段都要过）面前仍不够。放弃再抢救：两段都只差一线，但剩余缺口是留出段牛市 beta（SPY 1.369），多头腿已 100% 持股、无单一可修缺陷；再调参属于事后钓鱼，预注册纪律禁止。2026 年重排多沿用 FY2024。产物：goals/idea-catalog/hidden_files/2026-11-15-daily-digging/（PRE_REGISTER.md、backtest_rescue_longs.py、results_rnd-intensity-long.json）。（熊市段 Sharpe 为日收益 √252 计）"
     },
     {
       "aliases": [],
@@ -8348,8 +8348,8 @@
       "aliases": [],
       "baseline": "SPY buy-hold",
       "date_added": "2026-11-17",
-      "updated_by": "claude",
-      "date_updated": "2026-12-06",
+      "updated_by": "muse",
+      "date_updated": "2026-11-30",
       "kind": "strategy",
       "note_url": null,
       "priority": null,
@@ -8379,7 +8379,7 @@
         "trades": 200,
         "max_dd": "-25.59%"
       },
-      "notes": "2026-11-17 新点子实测（killed，本轮最接近）。16 次年再平衡（2011–2026），可比宇宙 150–256 只，200 腿。筛选段 Sharpe 1.283 vs 门 1.341（SPY 0.841+0.5）不过，差 0.058；留出段 1.842 vs 门 2.142（SPY 1.642+0.5）不过，差 0.300；熊市段 -1.557 vs SPY -2.342 过；全窗口 Sharpe 1.383 vs SPY 0.981，累计 +3355.95% vs SPY +631.69%，最大回撤 -25.59%。死因：两段都只差一点——价值本身真实（全窗口 Sharpe 1.38、累计 33.6 倍），但留出段（2023–2026 牛市）SPY Sharpe 高达 1.642，门 2.142 够不着。抢救：放弃——有原则的抢救（加质量）就是 magic formula（已 killed，筛选段门差 0.256，比本条更差）；QV（同作者高阶版）因窗口门 blocked。数据修正说明：本条数字用修复后的 EDGAR 解析器（annual_r21.pkl，end-date 定年；旧 frame 口径草稿数字为筛选段 1.227 / 留出段 1.828 / 全窗口 1.339 / 212 腿，已作废，verdict 不变）。产物：goals/idea-catalog/hidden_files/2026-11-17-daily-digging/（PRE_REGISTER.md §3h、backtest_acquirer.py、parse_edgar_r21.py）。\n2026-11-30 复核附注（11-30 轮 r21-oshaughnessy 独立复核的横向核查，RECHECK_NOTE.md）：本条已发布 SPY 基准腿与 O'Shaughnessy 同模式——已发布 SPY 月收益算到 2026-11-12（留出段 SPY 1.6424、门 2.1424；全窗口 0.9806；累计 6.3169），而策略序列与盘面 panel 只到 2026-11-06；按同日口径（到 11-06）应为留出段 SPY 1.5400、门 2.0400、全窗口 0.9652、累计 6.1059（仅用 SPY_daily.csv 验证）。Verdict 不变：留出段策略 1.8422 对修正门 2.0400 仍差 0.198，仍 killed；已发布数字不改，是否重算等用户定（与 r17/r18/r19 EDGAR 重算问题同类，默认不动）。\n2026-12-06 按新门（SPY+0.2）重筛（claude）：筛选段 1.283 对门 1.041 过；留出段按全精度 1.84219 对门 1.84239，差 0.0002 压线不过，若按 11-30 复核附注的同日对齐 SPY（1.540）门为 1.740 则过；熊市段过。EV 含市值，受 ISSUE-2026-12-05-mktcap-split-mismatch 影响（偏差有利于策略）；本轮云端连不上 SEC，重跑不了。维持 killed，以 muse 的市值修复版为准。代码与全表：trading-ideas/backtests/2026-12-06-0715/（rescreen_gate02.py、results_rescreen_gate02.json、README.md）。"
+      "notes": "2026-11-17 新点子实测（killed，本轮最接近）。16 次年再平衡（2011–2026），可比宇宙 150–256 只，200 腿。筛选段 Sharpe 1.283 vs 门 1.341（SPY 0.841+0.5）不过，差 0.058；留出段 1.842 vs 门 2.142（SPY 1.642+0.5）不过，差 0.300；熊市段 -1.557 vs SPY -2.342 过；全窗口 Sharpe 1.383 vs SPY 0.981，累计 +3355.95% vs SPY +631.69%，最大回撤 -25.59%。死因：两段都只差一点——价值本身真实（全窗口 Sharpe 1.38、累计 33.6 倍），但留出段（2023–2026 牛市）SPY Sharpe 高达 1.642，门 2.142 够不着。抢救：放弃——有原则的抢救（加质量）就是 magic formula（已 killed，筛选段门差 0.256，比本条更差）；QV（同作者高阶版）因窗口门 blocked。数据修正说明：本条数字用修复后的 EDGAR 解析器（annual_r21.pkl，end-date 定年；旧 frame 口径草稿数字为筛选段 1.227 / 留出段 1.828 / 全窗口 1.339 / 212 腿，已作废，verdict 不变）。产物：goals/idea-catalog/hidden_files/2026-11-17-daily-digging/（PRE_REGISTER.md §3h、backtest_acquirer.py、parse_edgar_r21.py）。\n2026-11-30 复核附注（11-30 轮 r21-oshaughnessy 独立复核的横向核查，RECHECK_NOTE.md）：本条已发布 SPY 基准腿与 O'Shaughnessy 同模式——已发布 SPY 月收益算到 2026-11-12（留出段 SPY 1.6424、门 2.1424；全窗口 0.9806；累计 6.3169），而策略序列与盘面 panel 只到 2026-11-06；按同日口径（到 11-06）应为留出段 SPY 1.5400、门 2.0400、全窗口 0.9652、累计 6.1059（仅用 SPY_daily.csv 验证）。Verdict 不变：留出段策略 1.8422 对修正门 2.0400 仍差 0.198，仍 killed；已发布数字不改，是否重算等用户定（与 r17/r18/r19 EDGAR 重算问题同类，默认不动）。"
     },
     {
       "aliases": [],
@@ -13568,7 +13568,7 @@
       "updated_by": "muse",
       "date_updated": "2026-12-05",
       "kind": "strategy",
-      "note_url": null,
+      "note_url": "../options/smileslope/",
       "priority": null,
       "id": "r76-smileslope",
       "title": "SmileSlope：个股期权波动率微笑斜率截面多空（Yan 2011）",
