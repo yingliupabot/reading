@@ -1,0 +1,43 @@
+{
+ "id": "r15-gatev-pairs-current-original",
+ "window": "2007-01->2026-10",
+ "legs": 12174,
+ "n_native": 4967,
+ "screen": {
+  "n": 3973,
+  "strat_sharpe": 1.2436724776735775,
+  "spy_sharpe": 0.49426003128479207,
+  "gate": 0.6942600312847921,
+  "pass": true,
+  "gate_old_plus05": 0.994260031284792
+ },
+ "holdout": {
+  "n": 994,
+  "strat_sharpe": 1.6565966600193358,
+  "spy_sharpe": 1.3702616385713609,
+  "gate": 1.5702616385713608,
+  "pass": true,
+  "gate_old_plus05": 1.8702616385713609
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 1.8325977573170251,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 1.3045622946369162,
+  "spy_sharpe": 0.6277930848114587,
+  "strat_cum": 0.41769314340533414,
+  "spy_cum": 6.705777990636359,
+  "strat_maxdd": -0.019087721315305672,
+  "spy_maxdd": -0.5520142834962475
+ },
+ "compliant": true,
+ "blocked": false,
+ "universe_per_formation": {
+  "min": 389,
+  "median": 391,
+  "max": 391
+ }
+}

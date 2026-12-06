@@ -1,0 +1,43 @@
+{
+ "id": "r15-gatev-pairs-15s-pit-formation",
+ "window": "2007-01->2026-10",
+ "legs": 17232,
+ "n_native": 4967,
+ "screen": {
+  "n": 3973,
+  "strat_sharpe": 0.13355778860758846,
+  "spy_sharpe": 0.49426003128479207,
+  "gate": 0.6942600312847921,
+  "pass": false,
+  "gate_old_plus05": 0.994260031284792
+ },
+ "holdout": {
+  "n": 994,
+  "strat_sharpe": 0.5051935928810913,
+  "spy_sharpe": 1.3702616385713609,
+  "gate": 1.5702616385713608,
+  "pass": false,
+  "gate_old_plus05": 1.8702616385713609
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 1.0519284162131302,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.18830417679044772,
+  "spy_sharpe": 0.6277930848114587,
+  "strat_cum": 0.06082910536499142,
+  "spy_cum": 6.705777990636359,
+  "strat_maxdd": -0.07001994725395821,
+  "spy_maxdd": -0.5520142834962475
+ },
+ "compliant": false,
+ "blocked": false,
+ "universe_per_formation": {
+  "min": 493,
+  "median": 500,
+  "max": 505
+ }
+}

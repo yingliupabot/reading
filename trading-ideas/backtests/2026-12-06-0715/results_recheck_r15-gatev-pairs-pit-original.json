@@ -1,0 +1,43 @@
+{
+ "id": "r15-gatev-pairs-pit-original",
+ "window": "2007-01->2026-10",
+ "legs": 10962,
+ "n_native": 4967,
+ "screen": {
+  "n": 3973,
+  "strat_sharpe": 1.2763238250558946,
+  "spy_sharpe": 0.49426003128479207,
+  "gate": 0.6942600312847921,
+  "pass": true,
+  "gate_old_plus05": 0.994260031284792
+ },
+ "holdout": {
+  "n": 994,
+  "strat_sharpe": 2.1066401089867193,
+  "spy_sharpe": 1.3702616385713609,
+  "gate": 1.5702616385713608,
+  "pass": true,
+  "gate_old_plus05": 1.8702616385713609
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 2.021509376641687,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 1.3860856158066082,
+  "spy_sharpe": 0.6277930848114587,
+  "strat_cum": 0.416877402627879,
+  "spy_cum": 6.705777990636359,
+  "strat_maxdd": -0.027291380613308158,
+  "spy_maxdd": -0.5520142834962475
+ },
+ "compliant": true,
+ "blocked": false,
+ "universe_per_formation": {
+  "min": 493,
+  "median": 500,
+  "max": 505
+ }
+}

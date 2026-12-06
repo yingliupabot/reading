@@ -1,0 +1,43 @@
+{
+ "id": "r15-gatev-pairs-current-formation",
+ "window": "2007-01->2026-10",
+ "legs": 15182,
+ "n_native": 4967,
+ "screen": {
+  "n": 3973,
+  "strat_sharpe": 0.19645121954002193,
+  "spy_sharpe": 0.49426003128479207,
+  "gate": 0.6942600312847921,
+  "pass": false,
+  "gate_old_plus05": 0.994260031284792
+ },
+ "holdout": {
+  "n": 994,
+  "strat_sharpe": 0.13618065577994376,
+  "spy_sharpe": 1.3702616385713609,
+  "gate": 1.5702616385713608,
+  "pass": false,
+  "gate_old_plus05": 1.8702616385713609
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 1.0989829601517285,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.1854946987905614,
+  "spy_sharpe": 0.6277930848114587,
+  "strat_cum": 0.0597476871152971,
+  "spy_cum": 6.705777990636359,
+  "strat_maxdd": -0.07519968402226018,
+  "spy_maxdd": -0.5520142834962475
+ },
+ "compliant": false,
+ "blocked": false,
+ "universe_per_formation": {
+  "min": 389,
+  "median": 391,
+  "max": 391
+ }
+}

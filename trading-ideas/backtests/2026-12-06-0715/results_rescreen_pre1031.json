@@ -1,0 +1,118 @@
+{
+ "sweep-rsi2-connors": {
+  "id": "sweep-rsi2-connors",
+  "window": "2006-01-04->2026-12-03",
+  "legs": 510,
+  "n_native": 5262,
+  "screen": {
+   "n": 4209,
+   "strat_sharpe": 0.3835848608623245,
+   "spy_sharpe": 0.5236065194021682,
+   "gate": 0.7236065194021681,
+   "pass": false,
+   "gate_old_plus05": 1.0236065194021682
+  },
+  "holdout": {
+   "n": 1053,
+   "strat_sharpe": 1.0577626392659576,
+   "spy_sharpe": 1.166102760472415,
+   "gate": 1.366102760472415,
+   "pass": false,
+   "gate_old_plus05": 1.666102760472415
+  },
+  "bear": {
+   "n_days": 574,
+   "strat_sharpe": 0.050842537031990806,
+   "spy_sharpe": -0.44339203068345073,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.5099369711312389,
+   "spy_sharpe": 0.6300382315966991,
+   "strat_cum": 0.9066235858157841,
+   "spy_cum": 7.5225991234671135,
+   "strat_maxdd": -0.14886166511087273,
+   "spy_maxdd": -0.5520142834962478
+  },
+  "compliant": false,
+  "blocked": false,
+  "time_in_market": 0.11174458380843785
+ },
+ "sweep-vixfix": {
+  "id": "sweep-vixfix",
+  "window": "2006-01-04->2026-12-03",
+  "legs": 427,
+  "n_native": 5262,
+  "screen": {
+   "n": 4209,
+   "strat_sharpe": 0.300832466978059,
+   "spy_sharpe": 0.5236065194021682,
+   "gate": 0.7236065194021681,
+   "pass": false,
+   "gate_old_plus05": 1.0236065194021682
+  },
+  "holdout": {
+   "n": 1053,
+   "strat_sharpe": 1.0442486407534637,
+   "spy_sharpe": 1.166102760472415,
+   "gate": 1.366102760472415,
+   "pass": false,
+   "gate_old_plus05": 1.666102760472415
+  },
+  "bear": {
+   "n_days": 574,
+   "strat_sharpe": -0.6340370859138298,
+   "spy_sharpe": -0.44339203068345073,
+   "pass": false
+  },
+  "full": {
+   "strat_sharpe": 0.4225594157451656,
+   "spy_sharpe": 0.6300382315966991,
+   "strat_cum": 2.0987150063773616,
+   "spy_cum": 7.5225991234671135,
+   "strat_maxdd": -0.4934171204224028,
+   "spy_maxdd": -0.5520142834962478
+  },
+  "compliant": false,
+  "blocked": false,
+  "time_in_market": 0.4908779931584949
+ },
+ "r2-credit-etf-momentum": {
+  "id": "r2-credit-etf-momentum",
+  "window": "2007-11-02->2026-12-03",
+  "legs": 89,
+  "n_native": 230,
+  "screen": {
+   "n": 184,
+   "strat_sharpe": 0.7960197879764782,
+   "spy_sharpe": 0.592358857940059,
+   "gate": 0.7923588579400591,
+   "pass": true,
+   "gate_old_plus05": 1.092358857940059
+  },
+  "holdout": {
+   "n": 46,
+   "strat_sharpe": 0.734068232257528,
+   "spy_sharpe": 1.4977248785873605,
+   "gate": 1.6977248785873604,
+   "pass": false,
+   "gate_old_plus05": 1.9977248785873605
+  },
+  "bear": {
+   "n_days": 574,
+   "strat_sharpe": 1.0935716823557522,
+   "spy_sharpe": -0.44339203068345073,
+   "pass": true
+  },
+  "full": {
+   "strat_sharpe": 0.7825290800550228,
+   "spy_sharpe": 0.7319889993594266,
+   "strat_cum": 1.5804312281761783,
+   "spy_cum": 5.929287346788561,
+   "strat_maxdd": -0.17628961935343668,
+   "spy_maxdd": -0.4881547498072969
+  },
+  "compliant": false,
+  "blocked": true
+ }
+}
