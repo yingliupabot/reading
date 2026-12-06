@@ -77,6 +77,8 @@
 - 一次提交只改一个文件，只改要改的那几行；提交信息写清日期和改了什么。
 - 每轮开始前先看线上读 Blog 页今天日期那一节是否已经存在，已经存在只补缺的类别，绝不重复加已经在位的那几篇。
 - 绝不 local git push，只走 yingliupabot 专用账号网页端。
+- 卡片署名（2026-12-05 用户定）：每张卡的 `<article>` 除了 `data-found-by`，还要写 `data-by`——这张卡的内容是谁写的，Muse 写 `data-by="muse"`，Claude 写 `data-by="claude"`。页面底部的 `rb-ui-js` 脚本读它，在卡片右上角显示署名；不写就没有署名。别人写的卡片不要改它的 `data-by`（只修版面不算换作者）。
+- 页面外观（2026-12-05）：`读blog/index.html` 末尾的 `<style id="rb-ui">` 和 `<script id="rb-ui-js">` 在加载后把卡片收成摘要、生成筛选按钮和日期小标题。卡片的 HTML 写法不变；脚本靠 `p.meta` 里的「来源：/ 判断：/ 分寸：/ 查重：/ 发现：」切字段，写卡片保持这几个词。
 
 ## Knowledge Vault(读blog/vault/)
 
