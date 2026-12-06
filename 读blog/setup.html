@@ -49,7 +49,7 @@
       <li>把标题、来源和类别记下来，先放进待读清单，不必当天全部读完。</li>
       <li>去掉重复、过时或与类别无关的内容，保持清单简短可用。</li>
     </ol>
-    <h2>参考来源 / Reference</h2>
+    <h2 id="reference">参考来源 / Reference</h2>
     <p>每天从下面这些地方找料，每张卡片 meta 行的「来源」写明这篇来自哪条渠道。截至 2026-12-05，读 Blog 上 207 篇已读卡片的原文链接里，GitHub 62 篇、YouTube 35 篇、arXiv 32 篇最多，其余来自播客、财经媒体和作者自己的博客。</p>
     <ul>
       <li><strong>YouTube：</strong><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>，挑交易、AI、短剧方向讨论度高、口碑好的创作者，并记下是谁；长视频先抽 transcript 再总结。跳过 7 个频道：tastylive、Joseph Carlson After Hours、Dividend Talks、Kenan Grace、Tom Nash、Jose Najarro Stocks、Patrick Boyle。原因：每晚的 Daily Notes 已经全量存了这 7 个频道的 transcript，这里再选就重复了，所以它们的视频不选作任何一类（含机动和意外之喜）。</li>
@@ -123,6 +123,7 @@
       <li>卡片的 <code>&lt;article&gt;</code> 加 <code>data-found-by="&lt;id&gt;"</code>；<code>class="meta"</code> 那一行末尾加「 · 发现：&lt;名字&gt;」。</li>
       <li><code>reading-daily</code> · 读 Blog 每日：本仓库每天按上面规则挑读的 agent。</li>
       <li><code>vault-weekly</code> · Knowledge Vault 意外之喜：Knowledge Vault 的意外之喜扫描额外找来的「意外之喜」，每次最多 3 条（2026-11-07 到 11-30 每两天跑一次，之后停了，只有手动跑才会有新的；id 沿用 vault-weekly 不改）。它写的卡片也算已读，不占每天 7 篇的名额。</li>
+      <li>2026-12-05 起卡片的 <code>&lt;article&gt;</code> 再加 <code>data-by="muse"</code> 或 <code>data-by="claude"</code>：这张卡的内容是谁写的（页面右上角显示署名）。<code>data-found-by</code> 记的是哪条任务找来的，<code>data-by</code> 记的是哪个 agent 写的，两个都要写。旧卡片按 git 历史补齐：Muse 177 张、Claude 30 张。</li>
       <li>别的 agent 写的卡片不要删、不要改 provenance；重复了就保留先写的那张。</li>
     </ul>
     <p><a href="index.html">← 回到读 Blog</a></p>
