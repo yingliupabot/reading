@@ -1,0 +1,60 @@
+{
+ "id": "r86-sp500-stock-rsi2-dip",
+ "window": "2006-12->2026-12",
+ "legs": 11560,
+ "n_native": 5031,
+ "screen": {
+  "n": 4024,
+  "strat_sharpe": 0.5978277492848741,
+  "spy_sharpe": 0.5167804745297006,
+  "gate": 0.7167804745297006,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1007,
+  "strat_sharpe": 0.25270991580989105,
+  "spy_sharpe": 1.1703707472090303,
+  "gate": 1.3703707472090303,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": -0.6040635462807425,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": false
+ },
+ "full": {
+  "strat_sharpe": 0.5272646678783205,
+  "spy_sharpe": 0.6177961511765251,
+  "strat_cum": 3.3114019665028183,
+  "spy_cum": 6.603013093319174,
+  "strat_maxdd": -0.30148469627027097,
+  "spy_maxdd": -0.5520142834962485
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4457,
+  "strat_sharpe": 0.7363609576829724,
+  "spy_sharpe": 0.9973132114483236
+ },
+ "diag": {
+  "avg_exposure": 0.8302294449599623,
+  "exposure_screen": 0.8098550921372414,
+  "exposure_holdout": 0.91164592535582,
+  "stops": 1117,
+  "ann_return": 0.08677552238967479,
+  "ann_vol": 0.1645767821668271,
+  "corr_with_spy": 0.6449565629465253
+ },
+ "catalog": {
+  "sample": "2006-12->2026-12",
+  "sharpe": 0.527,
+  "baseline_sharpe": 0.618,
+  "strategy": "+331.14%",
+  "baseline": "+660.30%",
+  "excess_pp": -329.16,
+  "max_dd": "-30.15%",
+  "trades": 11560
+ }
+}
