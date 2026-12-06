@@ -15,7 +15,7 @@
 /* 表装在一个不超过一屏高的框里，框内上下左右都能滚：横向滚动条一直在屏幕里，不用先拖到整张表的最底下；表头钉在框顶 */
 .table-scroll { overflow: auto; max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px); overscroll-behavior-x: contain; margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; }
 table.ideas { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 1080px; } /* 笔记列钉在右侧：横滑时也看得见，不用一路拖到底 */ table.ideas th:last-child, table.ideas td:last-child { position: sticky; right: 0; } table.ideas tbody td:last-child { box-shadow: -12px 0 16px -12px rgba(0,0,0,.45); }
-table.ideas th, table.ideas td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.ideas th, table.ideas td { padding: 10px 6px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.ideas th { background: var(--panel); color: var(--muted); font-weight: 600; white-space: nowrap; position: sticky; top: -1px; z-index: 2; }
 table.ideas th:last-child { z-index: 3; }
 table.ideas tbody td:last-child { z-index: 1; }
@@ -23,12 +23,12 @@ table.ideas tr:last-child td { border-bottom: none; }
 /* 来源和 Sharpe 两列给个宽度上限，多出来的宽度留给「点子」 */
 table.ideas th:nth-child(5) { width: 8em; }
 table.ideas th:nth-child(10) { width: 9em; }
-table.ideas th small { display: block; font-weight: 400; font-size: 11.5px; }
+table.ideas th small { display: block; font-weight: 400; font-size: 11.5px; white-space: normal; }
 /* 来源名和回测窗口都可能很长：让它们在格子里换行，别把整张表撑到两倍宽 */
-table.ideas td:nth-child(1) { min-width: 240px; }
+table.ideas td:nth-child(1) { min-width: 220px; }
 table.ideas td:nth-child(5) { min-width: 6.5em; max-width: 9em; font-size: 13px; }
 .src-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; } /* 来源名太长的只露 4 行，全文悬停或搜索可见 */
-table.ideas td.sample-cell { white-space: normal; min-width: 7.6em; max-width: 10.5em; overflow-wrap: anywhere; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+table.ideas td.sample-cell { white-space: normal; min-width: 5.4em; max-width: 10.5em; overflow-wrap: anywhere; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 .idea-date { white-space: nowrap; color: var(--muted); font-size: 13px; }
 table.ideas tbody tr.row-win td { background: var(--win-bg); }
 table.ideas tbody tr.row-fail td { background: var(--fail-bg); }
@@ -63,7 +63,26 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .rule-box { font-size: 13px; color: var(--muted); margin-top: 14px; line-height: 1.9; }
 .pill.by-muse { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .pill.who-lyra { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.kill-cell { min-width: 150px; max-width: 280px; }
+.kill-cell { min-width: 166px; max-width: 300px; }
+/* 死因：先判词（哪段不过、差多少），再一句机制；长的收成 3 行，点开看全 */
+.kv { font-size: 12.5px; line-height: 1.5; margin-top: 3px; overflow-wrap: anywhere; }
+.kv-bad { color: var(--red); } .kv-bad b { font-weight: 600; }
+.kv-ok { color: var(--green); }
+.kv-note { color: var(--muted); }
+.kr-why { margin-top: 5px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.kr-why.open { display: block; }
+.kr-more { background: none; border: 0; padding: 0; margin-top: 2px; color: var(--accent); font-size: 12px; cursor: pointer; }
+/* Sharpe 分段：每段三行——段名 + 比门高/低多少、策略对门、时间段；熊市段两行，全窗口一行 */
+.seg-cell { min-width: 124px; }
+.seg { font-size: 12.5px; line-height: 1.45; padding-left: 6px; border-left: 3px solid var(--border); white-space: nowrap; }
+.seg + .seg { margin-top: 6px; }
+.seg.seg-pass { border-left-color: var(--green); } .seg.seg-fail { border-left-color: var(--red); }
+.seg-n { font-weight: 600; }
+.seg-h { color: var(--muted); font-size: 11.5px; }
+.seg-d { font-weight: 600; margin-left: 5px; }
+.seg-pass .seg-d { color: var(--green); } .seg-fail .seg-d { color: var(--red); }
+.seg-gate, .seg-tag { color: var(--muted); font-size: 11px; line-height: 1.4; margin-top: 6px; white-space: normal; }
+.seg-tag { display: block; }
 .kill { font-size: 13px; line-height: 1.55; }
 .kill + .kill { margin-top: 8px; }
 .kill-meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
@@ -183,12 +202,12 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
         <option value="none">没写</option>
       </select>
     </div>
-    <p class="legend"><span class="dot dot-win"></span>跑赢 baseline&ensp;·&ensp;<span class="dot dot-fail"></span>没跑赢&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型</p>
+    <p class="legend"><span class="dot dot-win"></span>跑赢 baseline&ensp;·&ensp;<span class="dot dot-fail"></span>没跑赢&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型<br><b>筛选段</b> = in-sample：回测窗口前 80%，规则先在这段过门&ensp;·&ensp;<b>留出段</b> = out-of-sample：后 20%，筛选段过了才看，两段都过才算合规&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按窗口 80/20 推到月的，备注没写确切分割日</p>
 
     <div class="table-scroll">
       <table class="ideas">
         <thead>
-          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>状态</th><th>结论</th><th>谁杀的 · 死因</th><th>Sharpe<small>策略 / 基准</small></th><th>回测窗口</th><th>笔记</th></tr>
+          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>Sharpe<small>分段对门 · 全窗口对基准</small></th><th>回测窗口</th><th>笔记</th></tr>
         </thead>
         <tbody id="idea-body">
           <tr><td colspan="12" style="color:var(--muted)">加载中…</td></tr>
@@ -199,7 +218,7 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
     <p id="no-result" class="no-result" hidden>没有匹配的点子，换个关键词试试。</p> <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-12-05 起，此前为 +0.5）：策略 Sharpe ≥ 同期 SPY buy-and-hold Sharpe + 0.2 且绝对值 > 0.6，筛选段（前 80%）与留出段（后 20%）两段都过，熊市段不低于同期 SPY 熊市段；累计/超额只报告、不作过关条件。表中已发布的 win 是按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的。<br>
       最后更新：这一行最后一次变动的日期。取 catalog.json 的 <code>date_updated</code>，没有就是加入日期；lyra 杀的点子取 lyra-killed.json 里它的 <code>date_updated</code>，两个都有取较晚的。表按它从新到旧排。<br>
       更新者：这一行最后一次变动是谁写进来的。取 catalog.json 的 <code>updated_by</code>（<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude）；最后一次变动来自 lyra-killed.json 的写 <b>lyra</b>；没写的显示「—」。2026-11-30 之前的行按 git 提交历史回填。<br>
-      谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的，死因是备注的第一句，全文在「备注 / 死因」里；<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
+      谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的。先列判词：哪一段没过门、差多少（差得多的排前面），再给一句机制原因；判词和分段 Sharpe 优先读条目的 <code>result.segments</code> 和 <code>kill_reason</code>，旧条目没有这两个字段的从备注里解析，同一条里有多组数字、分不清以谁为准的不显示分段、只标「见备注」，全文在「备注 / 死因」里。门显示的是当时判它用的门（2026-12-05 之前是 SPY+0.5），不替旧条目按新门改判。待扒的行写的是卡在哪（数据、窗口、交易数）。<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
 
     <footer>Reading · 内容仅作学习交流，不构成投资建议</footer>
   </main>
@@ -212,6 +231,7 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
   var VERDICT = { win: ["跑赢", "v-win"], fail: ["没跑赢", "v-fail"], inconclusive: ["难定论", "v-inc"] };
   var ideas = [];
   var causes = {};
+  var lastKey = null;
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
@@ -222,10 +242,274 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
     return cut > 0 ? line.slice(0, cut) : line;
   }
 
-  // trading-ideas 自己杀的：死因写在 notes 第一句（多以「死因：」开头），全文在「备注 / 死因」里
-  function shortReason(notes) {
-    var first = String(notes || "").split(/[。；;\n]/)[0].replace(/^死因\s*[:：]\s*/, "");
-    return first.length > 80 ? first.slice(0, 79) + "…" : first;
+  /* SEG-PARSER-BEGIN —— 分段 Sharpe 和死因的解析。scripts/check-segments.js 会把这一段原样抽出去跑全库覆盖率，改这里两边同时生效 */
+  var SegParser = (function () {
+    var NUM = "[+\\-−]?\\d+(?:\\.\\d+)?";
+    var PAREN = "(?:（(?:[^（）]|（[^（）]*）)*）)?";
+    var D = "\\d{4}-\\d{2}(?:-\\d{2})?";
+    var ARROW = "\\s*(?:→|->|—|–|~|至|到)\\s*";
+    function num(s) { return parseFloat(String(s).replace(/−/g, "-")); }
+    function all(re, t) { var out = [], m; re.lastIndex = 0; while ((m = re.exec(t))) { out.push(m); if (m.index === re.lastIndex) re.lastIndex++; } return out; }
+    // 「过 / 不过」写在数字后面时拿来和数字对一遍，对不上就不显示
+    function saidPass(t, end) {
+      var after = t.slice(end, end + 14);
+      if (/^[）)\s，,、]*(不过|未过|没过)/.test(after)) return false;
+      if (/^[）)\s，,、]*(名义)?过/.test(after)) return true;
+      return null;
+    }
+    function gateMatches(name, t) {
+      var re = new RegExp(name + "段?\\s*" + PAREN + "\\s*(?:Sharpe\\s*)?(" + NUM + ")\\s*(?:对|vs\\.?)\\s*门\\s*(" + NUM + ")(?:\\s*（SPY\\s*(" + NUM + "))?", "gi");
+      var out = all(re, t).map(function (m) {
+        var end = m.index + m[0].length, close = t.slice(end, end + 40).match(/^[^（）]*）/);
+        if (m[3] != null && close) end += close[0].length;
+        return { idx: m.index, end: end, s: num(m[1]), g: num(m[2]), spy: m[3] != null ? num(m[3]) : null, said: saidPass(t, end) };
+      });
+      // 早期写法：「筛选段（…）策略 0.659 vs SPY 0.603（门 1.103，不过）」
+      var re2 = new RegExp(name + "段?\\s*" + PAREN + "\\s*(?:策略\\s*)?(?:Sharpe\\s*)?(" + NUM + ")\\s*(?:对|vs\\.?)\\s*SPY\\s*(" + NUM + ")\\s*（门\\s*(" + NUM + ")([^（）]*)）", "gi");
+      all(re2, t).forEach(function (m) {
+        var w = /不过|未过/.test(m[4]) ? false : /过/.test(m[4]) ? true : null;
+        out.push({ idx: m.index, end: m.index + m[0].length, s: num(m[1]), g: num(m[3]), spy: num(m[2]), said: w });
+      });
+      return out.sort(function (a, b) { return a.idx - b.idx; });
+    }
+    // 同一组数字在死因句或独立复核里再写一遍（含多保留一位小数的）不算新的一组
+    function same(a, b) { return Math.abs(a.s - b.s) <= 0.0006 && Math.abs(a.g - b.g) <= 0.0006; }
+    function uniq(ms) { var u = []; ms.forEach(function (m) { if (!u.some(function (r) { return same(r, m); })) u.push(m); }); return u; }
+    function vsSpy(name, t, from, to) {
+      var re = new RegExp("(^|[^非])" + name + "\\s*" + PAREN + "\\s*(?:策略\\s*)?(?:Sharpe\\s*)?(" + NUM + ")\\s*(?:对|vs\\.?|>|<|≥|≤)\\s*SPY\\s*(" + NUM + ")", "gi");
+      var ms = all(re, t).filter(function (m) { return m.index >= from && m.index < to; });
+      if (!ms.length) return null;
+      var m = ms[0], end = m.index + m[0].length;
+      return { s: num(m[2]), spy: num(m[3]), said: saidPass(t, end) };
+    }
+    function dates(name, t) {
+      var m = t.match(new RegExp(name + "段?\\s*[（(]?\\s*(" + D + ")" + ARROW + "(" + D + ")"));
+      if (m) return { from: m[1], to: m[2] };
+      m = t.match(new RegExp(name + "段?\\s*[（(]\\s*至\\s*(" + D + ")"));
+      return m ? { from: null, to: m[1] } : { from: null, to: null };
+    }
+    function sampleEnds(result) {
+      var m = String((result && result.sample) || "").match(new RegExp("^\\s*(" + D + ")\\s*(?:→|->)\\s*(" + D + ")\\s*$"));
+      return m ? { from: m[1], to: m[2] } : { from: null, to: null };
+    }
+    function gateSeg(m, d) {
+      var add = m.spy != null ? Math.round((m.g - m.spy) * 1000) / 1000 : null;
+      return { from: d.from, to: d.to, sharpe: m.s, gate: m.g, spy: m.spy, add: add, pass: m.s >= m.g };
+    }
+
+    // 条目自带 result.segments（新约定）就用它；没有才去 notes 里找
+    function fromField(seg) {
+      function g(x) { if (!x || typeof x.sharpe !== "number" || typeof x.gate !== "number") return null;
+        var spy = typeof x.spy === "number" ? x.spy : null;
+        return { from: x.from || null, to: x.to || null, sharpe: x.sharpe, gate: x.gate, spy: spy, add: spy != null ? Math.round((x.gate - spy) * 1000) / 1000 : null, pass: typeof x.pass === "boolean" ? x.pass : x.sharpe >= x.gate }; }
+      function v(x, judged) { if (!x || typeof x.sharpe !== "number" || typeof x.spy !== "number") return null;
+        return { sharpe: x.sharpe, spy: x.spy, pass: judged ? (typeof x.pass === "boolean" ? x.pass : x.sharpe >= x.spy) : null }; }
+      var sc = g(seg.screen), ho = g(seg.holdout);
+      if (!sc || !ho) return null;
+      // 字段里写的 pass 和数字对不上：不猜哪个对，不显示分段
+      if (sc.pass !== (sc.sharpe >= sc.gate) || ho.pass !== (ho.sharpe >= ho.gate)) return { flag: "conflict" };
+      return { src: "field", screen: sc, holdout: ho, bear: v(seg.bear, true), nonbear: v(seg.nonbear, false) };
+    }
+
+    function fromNotes(notes, result) {
+      var t = String(notes || "");
+      if (!/筛选/.test(t) || !/留出/.test(t)) return null;
+      var sc = gateMatches("筛选", t), ho = gateMatches("留出", t);
+      if (!sc.length || !ho.length) return { flag: "unparsed" };
+      var runs = uniq(sc), multi = runs.length > 1;
+      var rs = result && typeof result.sharpe === "number" ? result.sharpe : null;
+      // 每组分段数字管到下一组开始之前：这一段里要有留出段，全窗口 Sharpe 用来和 result.sharpe 对
+      var cands = runs.map(function (run, i) {
+        var stop = i + 1 < runs.length ? runs[i + 1].idx : t.length, body = t.slice(run.idx, stop);
+        var hs = ho.filter(function (m) { return m.idx > run.idx && m.idx < stop && m.idx - run.idx <= 400; });
+        var fw = body.match(new RegExp("全窗口\\s*(?:Sharpe\\s*)?(" + NUM + ")\\s*(?:对|vs)", "i"));
+        return { run: run, stop: stop, body: body, h: hs.length && uniq(hs).length === 1 ? hs[0] : null, fw: fw ? num(fw[1]) : null };
+      });
+      cands.forEach(function (c) { c.fwOk = c.fw != null && rs != null && Math.abs(c.fw - rs) <= 0.006; });
+      var c;
+      if (!multi) {
+        c = cands[0];
+        if (!c.h) return { flag: "unparsed" };
+        if (c.fw != null && rs != null && !c.fwOk) return { flag: "mismatch" };
+      } else {
+        // 同一条里出现过不止一组分段数字（抢救版的数字、重跑、换门重筛）：只认全窗口 Sharpe 和 result.sharpe 对得上的那一组，恰好一组才用
+        var hit = cands.filter(function (x) { return x.h && x.fwOk; });
+        if (hit.length !== 1) return { flag: "ambiguous" };
+        c = hit[0];
+      }
+      // 这组数字之后还有带日期的「重筛 / 重跑 / 换门」段落，或复核段落里写了不一样的分段数字：以谁为准机器判断不了，不显示
+      var later = t.slice(c.run.idx).split("\n").slice(1).some(function (p) {
+        var head = p.match(/^\d{4}-\d{2}-\d{2}[^。]{0,24}(复核|重筛|重跑|重算)/);
+        if (!head || !/筛选|留出/.test(p)) return false;
+        if (/重筛|重跑|新门/.test(p.slice(0, 40))) return true;
+        if (/修正门|应为|更正为|勘误/.test(p)) return true; // 复核段落说已发布的分段数字有口径问题、给了另一组：不替它选
+        return gateMatches("筛选", p).some(function (m) { return !same(m, c.run); }) || gateMatches("留出", p).some(function (m) { return !same(m, c.h); });
+      });
+      if (later) return { flag: "ambiguous" };
+      var run = c.run, h = c.h, scope = multi ? c.body : t;
+      var a = gateSeg(run, dates("筛选", scope)), b = gateSeg(h, dates("留出", scope));
+      if ((run.said != null && run.said !== a.pass) || (h.said != null && h.said !== b.pass)) return { flag: "conflict" };
+      var ends = sampleEnds(result);
+      if (!a.from && a.to && ends.from && ends.from.slice(0, 7) < a.to.slice(0, 7)) a.from = ends.from;
+      if (a.to && b.from && a.to.slice(0, 7) > b.from.slice(0, 7)) { a.from = a.to = b.from = b.to = null; }
+      // 分段的时间段跑到 result.sample 外面去了：这组分段是另一个窗口（比如拉长窗口重测）的，和这一行的全窗口数字不是一回事，不显示
+      if (ends.from && ends.to && ((b.to && b.to.slice(0, 7) > ends.to.slice(0, 7)) || (b.from && b.from.slice(0, 7) < ends.from.slice(0, 7)) || (a.to && a.to.slice(0, 7) < ends.from.slice(0, 7)))) return { flag: "mismatch" };
+      var out = { src: "notes", screen: a, holdout: b, bear: null, nonbear: null };
+      var br = vsSpy("熊市段", t, run.idx, multi ? c.stop : t.length);
+      if (br && (br.said == null || br.said === (br.s >= br.spy))) out.bear = { sharpe: br.s, spy: br.spy, pass: br.s >= br.spy };
+      var nb = vsSpy("非熊市段", t, run.idx, multi ? c.stop : t.length);
+      if (nb) out.nonbear = { sharpe: nb.s, spy: nb.spy, pass: null };
+      return out;
+    }
+
+    function segments(it) {
+      var r = it.result || null;
+      if (r && r.segments) { var f = fromField(r.segments); if (f) return f; }
+      return fromNotes(it.notes, r);
+    }
+
+    function sentence(t, from) { var s = t.slice(from), cut = s.search(/[。\n]/); return (cut < 0 ? s : s.slice(0, cut)).trim(); }
+    var OPENER = /^(【[^】]*】)?\s*(\d{4}-\d{2}-\d{2}\s*(新点子|抢救|实测|重算|复核|重筛|记 ?backlog|探索性|方向|补充|重试|订正)|亲戚|数据[：:]|规则[：:]|组合规则|窗口 |查重|代码[：:]|产物[：:]|digger|与已杀|机制[：:]|月频|日频)/;
+    function firstReal(t) {
+      var ss = t.split(/[。\n]/);
+      for (var i = 0; i < ss.length; i++) {
+        var s = ss[i].trim();
+        if (s.length < 6 || OPENER.test(s) || /^[\d.]+\s*年样本/.test(s) || /(筛选段|留出段)[^，；]{0,30}(对|vs)\s*门/.test(s)) continue;
+        return s;
+      }
+      return "";
+    }
+    var MARKS = [/机制诊断\s*[：:]/, /死因[^：:。，\n]{0,12}[：:]/, /抢救结论\s*[：:]/, /抢救失败\s*[：:]/, /诊断[^：:。，\n]{0,6}[：:]/, /机制层面\s*[：:]/, /死因是/, /【回测[^】]*】\s*killed[^。\n]*。/, /(^|[。；\s])结论\s*[：:]/];
+    // 死因的那一句话：条目自带 kill_reason 就用它；没有就在 notes 里找「机制诊断：/ 死因：/ 抢救结论：/ 诊断：…」后面那句；
+    // 没有这些词的旧条目（notes 里没有分段数字的）跳过开场白取第一句有内容的；有分段数字却没有这些词的，宁可不显示
+    function reason(it) {
+      if (it.kill_reason) return { text: String(it.kill_reason), src: "field", review: "" };
+      var t = String(it.notes || ""), review = "", text = "", src = "";
+      var paras = t.split("\n"), last = paras.length > 1 ? paras[paras.length - 1] : "";
+      var rv = last.match(/^(\d{4}-\d{2}-\d{2})[^。]{0,24}(复核|重筛|重跑|重算)/);
+      if (rv) {
+        review = rv[1];
+        var kept = all(/维持 killed\s*[：:]\s*([^。\n]+)/g, last);
+        if (kept.length) return { text: kept[kept.length - 1][1].trim(), src: "review", review: review };
+      }
+      for (var i = 0; i < MARKS.length && !text; i++) {
+        var m = t.match(MARKS[i]);
+        if (m) { var s = sentence(t, m.index + m[0].length); if (s.length >= 6) { text = s; src = "marker"; } }
+      }
+      if (!text && !(/筛选/.test(t) && /留出/.test(t))) { text = firstReal(t); src = text ? "first" : ""; }
+      return { text: text, src: src, review: review };
+    }
+
+    var BLOCK_MARKS = [/Blocked\s*(理由|原因)[^：:。\n]{0,12}[：:]/i, /阻塞原因\s*[：:]/, /数据缺口\s*[：:]/, /blocked\s*[：:]/i, /BLOCKED\s*（/];
+    // 待扒的条目卡在哪：数据 / 窗口 / 交易数 / 事件清单
+    function blocked(it) {
+      var t = String(it.notes || ""), kind = "", text = "";
+      var bf = it.blocked_reason ? String(it.blocked_reason).match(/^\s*(数据|窗口|交易数|工具|事件清单)\s*[：:]\s*([\s\S]+)$/) : null;
+      if (bf) return { kind: bf[1], text: bf[2].trim() };
+      if (it.blocked_reason) text = String(it.blocked_reason);
+      var k = t.match(/(数据|窗口|交易数|事件清单)门\s*blocked/i);
+      if (k) kind = k[1];
+      else if (/交易数\s*<\s*100|低于[^。]{0,16}(交易数|100)|仅 ?\d+ ?(腿|笔|次|个 round trip)[^。]{0,12}(<|低于|不足)/.test(t)) kind = "交易数";
+      else if (/年下限|窗口[^。]{0,10}(不足|不够)/.test(t)) kind = "窗口";
+      else if (/数据缺口|数据不行|不可达|限流|付费|licensed|拿不到|没有免费/.test(t)) kind = "数据";
+      for (var i = 0; i < BLOCK_MARKS.length && !text; i++) {
+        var m = t.match(BLOCK_MARKS[i]);
+        if (m) { var s = sentence(t, m.index + m[0].length); if (s.length >= 6) text = s.replace(/）$/, ""); }
+      }
+      if (!text) text = firstReal(t);
+      return { kind: kind, text: text };
+    }
+
+    return { segments: segments, reason: reason, blocked: blocked };
+  })();
+  /* SEG-PARSER-END */
+
+  function f2(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(2); }
+  function gap(a, bb) { var d = a - bb, n = Math.abs(d); return (d >= 0 ? "+" : "−") + n.toFixed(n < 0.005 ? 3 : 2); }
+  function ym(d) { return d ? String(d).slice(0, 7) : ""; }
+  function segOk(seg) { return seg && !seg.flag; }
+
+  // 判词：没过门的段排前面，差得多的先说
+  function verdictLines(seg) {
+    var bad = [], good = [], out = [];
+    [["筛选段", seg.screen], ["留出段", seg.holdout]].forEach(function (p) { (p[1].pass ? good : bad).push(p); });
+    bad.sort(function (x, y) { return (y[1].gate - y[1].sharpe) - (x[1].gate - x[1].sharpe); });
+    bad.forEach(function (p, i) {
+      var s = p[1], d = gap(s.sharpe, s.gate).slice(1);
+      out.push('<div class="kv kv-bad">✗ <b>' + p[0] + "不过</b>　" + (i === 0 ? f2(s.sharpe) + " 对门 " + f2(s.gate) + "，差 " + d : "差 " + d) + "</div>");
+    });
+    if (seg.bear && !seg.bear.pass) out.push('<div class="kv kv-bad">✗ <b>熊市段不如 SPY</b>　' + f2(seg.bear.sharpe) + " 对 " + f2(seg.bear.spy) + "</div>");
+    var ok = good.map(function (p) { return p[0] + "过 " + gap(p[1].sharpe, p[1].gate); });
+    if (seg.bear && seg.bear.pass) ok.push("熊市段过");
+    if (ok.length) out.push('<div class="kv kv-ok">✓ ' + ok.join(" · ") + "</div>");
+    if (!bad.length && !(seg.bear && !seg.bear.pass)) out.push('<div class="kv kv-note">分段数字都过门，死在别处，见下</div>');
+    return out.join("");
+  }
+
+  function whyHtml(text) {
+    return text ? '<div class="kr-why">' + esc(text) + '</div><button type="button" class="kr-more" hidden>展开</button>' : "";
+  }
+
+  // trading-ideas 自己杀的：判词 + 一句机制原因，全文在「备注 / 死因」里
+  function ownKill(it) {
+    var seg = SegParser.segments(it), why = SegParser.reason(it), r = it.result || {}, head;
+    if (segOk(seg)) head = verdictLines(seg);
+    else if (seg && seg.flag === "ambiguous") head = '<div class="kv kv-note">备注里有不止一组分段数字（重跑 / 复核），以哪组为准见备注</div>';
+    else if (typeof r.sharpe === "number" && typeof r.baseline_sharpe === "number") head = '<div class="kv kv-note">无分段 · 全窗口 Sharpe ' + f2(r.sharpe) + " 对基准 " + f2(r.baseline_sharpe) + "</div>";
+    else head = "";
+    var tail = why.review && why.src !== "review" ? '<div class="kv kv-note">' + esc(why.review) + " 有复核，见备注</div>" : "";
+    return '<div class="kill"><span class="pill">trading-ideas</span>' + head + whyHtml(why.text) + tail + "</div>";
+  }
+
+  // 待扒的：卡在哪
+  function blockedCell(it) {
+    var bl = SegParser.blocked(it);
+    if (!bl.text) return "";
+    return '<div class="kill"><span class="pill">卡在' + (bl.kind ? " " + esc(bl.kind) : "") + "</span>" + whyHtml(bl.text) + "</div>";
+  }
+
+  // notes 没写分段日期的：按回测窗口 80/20 推到月，标「约」（对有明写日期的 88 条核过，86 条误差在 ±1 个月内）
+  function estSplit(r) {
+    var m = String((r && r.sample) || "").match(/^\s*(\d{4})-(\d{2})(?:-\d{2})?\s*(?:→|->)\s*(\d{4})-(\d{2})/);
+    if (!m) return null;
+    var a = +m[1] * 12 + (+m[2] - 1), b = +m[3] * 12 + (+m[4] - 1), h = a + Math.round((b - a + 1) * 0.8) - 1;
+    if (b - a < 24 || h <= a || h > b) return null;
+    function f(x) { var mm = x % 12 + 1; return Math.floor(x / 12) + "-" + (mm < 10 ? "0" : "") + mm; }
+    return { screen: f(a) + "→" + f(h - 1), holdout: f(h) + "→" + f(b) };
+  }
+  function segRow(name, s, r) {
+    var est = (s.from || s.to) ? null : estSplit(r), key = name === "筛选段" ? "screen" : "holdout";
+    var when = (s.from || s.to) ? ym(s.from) + "→" + ym(s.to) : est ? "约 " + est[key] : (name === "筛选段" ? "前 80%" : "后 20%");
+    return '<div class="seg ' + (s.pass ? "seg-pass" : "seg-fail") + '"><div><span class="seg-n">' + name + '</span><span class="seg-d">' + gap(s.sharpe, s.gate) + (s.pass ? " ✓" : " ✗") + "</span></div>" +
+      "<div>" + f2(s.sharpe) + " 对门 " + f2(s.gate) + '</div><div class="seg-h">' + esc(when) + "</div></div>";
+  }
+  function stdAdd(s) { return s.spy != null && (Math.abs(s.add - 0.2) < 0.0015 || Math.abs(s.add - 0.5) < 0.0015); }
+  function gateNote(a, b) {
+    if (a.spy == null && b.spy == null) return "";
+    if (stdAdd(a) && stdAdd(b) && Math.abs(a.add - b.add) < 0.0015) return "门 = SPY+" + a.add.toFixed(1) + "（筛 " + f2(a.spy) + " · 留 " + f2(b.spy) + "）";
+    function one(s) { return s.spy == null ? "" : stdAdd(s) ? "SPY " + f2(s.spy) + "+" + s.add.toFixed(1) : Math.abs(s.gate - 0.6) < 0.0015 ? "绝对门 0.6（SPY " + f2(s.spy) + "）" : "SPY " + f2(s.spy); }
+    var x = one(a), y = one(b);
+    return "门：" + (x ? "筛 " + x : "") + (x && y ? " · " : "") + (y ? "留 " + y : "");
+  }
+
+  // Sharpe 列：有分段的列筛选段 / 留出段 / 熊市段 / 全窗口；没有的保持全窗口两个数，标「无分段」
+  function sharpeCell(it) {
+    var r = it.result, seg = SegParser.segments(it), full = "";
+    if (r && r.sharpe != null) {
+      var sp = r.sharpe, bp = r.baseline_sharpe, fS = function (v) { return (typeof v === "number") ? v.toFixed(2) : '<span class="num-text">' + esc(String(v)) + "</span>"; };
+      var scls = (typeof sp === "number" && typeof bp === "number") ? (sp >= bp ? "num-win" : "num-fail") : "";
+      full = '<span class="' + scls + '">' + fS(sp) + "</span>" + (bp != null ? ' <span class="num-base">/ ' + fS(bp) + "</span>" : "");
+    }
+    if (!segOk(seg)) {
+      if (!full) return '<span class="num-na">—</span>';
+      return full + '<span class="seg-tag">' + (seg && seg.flag === "ambiguous" ? "全窗口 · 分段见备注" : "全窗口 · 无分段") + "</span>";
+    }
+    var h = segRow("筛选段", seg.screen, r) + segRow("留出段", seg.holdout, r);
+    if (seg.bear) h += '<div class="seg ' + (seg.bear.pass ? "seg-pass" : "seg-fail") + '"><div><span class="seg-n">熊市段</span><span class="seg-d">' + (seg.bear.pass ? "✓" : "✗") + "</span></div><div>" + f2(seg.bear.sharpe) + " 对 SPY " + f2(seg.bear.spy) + "</div></div>";
+    if (full) h += '<div class="seg">全窗口 ' + full + "</div>";
+    var gn = gateNote(seg.screen, seg.holdout);
+    if (gn) h += '<div class="seg-gate">' + gn + "</div>";
+    return h;
   }
 
   function trialsText(t) {
@@ -260,7 +544,10 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
   function killerCell(it) {
     var parts = [];
     if (killedHere(it)) {
-      parts.push('<div class="kill"><span class="pill">trading-ideas</span> ' + esc(shortReason(it.notes)) + "</div>");
+      parts.push(ownKill(it));
+    } else if (it.status === "backlog" && !it.lyraOnly) {
+      var bc = blockedCell(it);
+      if (bc) parts.push(bc);
     }
     if (it.lyra) {
       parts.push('<div class="kill"><span class="pill who-lyra">lyra</span> <b>' + esc(causeName(it.lyra.cause)) + "</b>" +
@@ -302,6 +589,9 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
     var fw = document.getElementById("f-killer").value;
     var fb = document.getElementById("f-by").value;
     var body = document.getElementById("idea-body");
+    var key = [q, fs, fo, fv, fk, fw, fb].join("\u0001");
+    if (key === lastKey) return;
+    lastKey = key;
     var n = 0;
     var html = ideas.map(function (it) {
       if (fs && it.status !== fs) return "";
@@ -314,20 +604,14 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
       if (fb === "none" && updatedBy(it)) return "";
       if (fb && fb !== "none" && updatedBy(it) !== fb) return "";
       var lyraText = it.lyra ? [it.lyra.id, it.lyra.title, it.lyra.why, causeName(it.lyra.cause)].join(" ") : "";
-      var hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.aliases || []).join(" ") + " " + lyraText).toLowerCase();
+      var hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.kill_reason || "") + " " + (it.aliases || []).join(" ") + " " + lyraText).toLowerCase();
       if (q && hay.indexOf(q) < 0) return "";
       n++;
       var st = STATUS[it.status] || [it.status, ""];
       var v = it.verdict ? (VERDICT[it.verdict] || [it.verdict, ""]) : null;
       var noteUrl = (it.note_url || "").replace(/^\.\.\//, "");
       var title = noteUrl ? '<a class="idea-title" href="' + esc(noteUrl) + '">' + esc(it.title) + "</a>" : '<span class="idea-title">' + esc(it.title) + "</span>";
-      var sharpe = '<span class="num-na">—</span>';
-      if (it.result && it.result.sharpe != null) {
-        var sp = it.result.sharpe, bp = it.result.baseline_sharpe, fS = function (v) { return (typeof v === "number") ? v.toFixed(2) : '<span class="num-text">' + esc(String(v)) + "</span>"; };
-        var scls = (typeof sp === "number" && typeof bp === "number") ? (sp >= bp ? "num-win" : "num-fail") : "";
-        sharpe = '<span class="' + scls + '">' + fS(sp) + "</span>" +
-          (bp != null ? ' <span class="num-base">/ ' + fS(bp) + "</span>" : "");
-      }
+      var sharpe = sharpeCell(it);
       var noteLink = noteUrl ? '<a href="' + esc(noteUrl) + '">笔记 →</a>' : '<span class="num-na">—</span>';
       var detail = it.notes ? "<details><summary>备注 / 死因</summary><p>" + esc(it.notes) + "</p></details>" : "";
       var rowCls = it.verdict === "win" ? "row-win" : (it.verdict === "fail" || it.lyraOnly ? "row-fail" : "row-neutral");
@@ -341,13 +625,25 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
         '<td><span class="pill ' + st[1] + '">' + st[0] + "</span></td>" +
         (v ? '<td><span class="pill ' + v[1] + '">' + v[0] + "</span></td>" : '<td><span class="num-na">—</span></td>') +
         '<td class="kill-cell">' + killerCell(it) + "</td>" +
-        "<td>" + sharpe + "</td>" + '<td class="sample-cell">' + esc((it.result && it.result.sample) || "—") + "</td>" +
+        '<td class="seg-cell">' + sharpe + "</td>" + '<td class="sample-cell">' + esc((it.result && it.result.sample) || "—") + "</td>" +
         "<td>" + noteLink + "</td>" +
         "</tr>";
     }).join("");
     body.innerHTML = html || '<tr><td colspan="12" style="color:var(--muted)">暂无</td></tr>';
     document.getElementById("no-result").hidden = n > 0;
+    // 死因句超过 3 行的才露出「展开」
+    var whys = body.querySelectorAll(".kr-why");
+    for (var i = 0; i < whys.length; i++) {
+      if (whys[i].scrollHeight > whys[i].clientHeight + 2) whys[i].nextElementSibling.hidden = false;
+    }
   }
+
+  document.getElementById("idea-body").addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t.classList || !t.classList.contains("kr-more")) return;
+    var open = t.previousElementSibling.classList.toggle("open");
+    t.textContent = open ? "收起" : "展开";
+  });
 
   function stats() {
     var c = { total: ideas.length, backlog: 0, in_progress: 0, published: 0, killed: 0, win: 0, lyraOnly: 0 };
