@@ -90,6 +90,21 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .kill summary { cursor: pointer; color: var(--accent); font-size: 12px; }
 .kill details p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 .load-error { color: var(--red); font-size: 13px; margin-top: 10px; }
+/* 点子库每日简报 overview 卡片：表格上方的总览，不在 catalog 表格里 */
+.digest-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 14px; }
+.digest-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; justify-content: space-between; }
+.digest-card-head h2 { margin: 0; font-size: 19px; }
+.digest-card-head a { color: var(--accent); font-size: 14px; white-space: nowrap; }
+.digest-card-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.digest-card-snap { font-size: 14px; line-height: 1.8; margin-top: 10px; }
+.digest-card-snap b { font-size: 16px; }
+.digest-card-top5 { margin: 10px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.9; }
+.digest-card-top5 li { overflow-wrap: anywhere; }
+.digest-card-top5 .st { color: var(--muted); font-size: 12.5px; }
+.digest-card-note { font-size: 13.5px; line-height: 1.7; margin: 10px 0 0; color: var(--text); }
+.digest-card-note b { font-weight: 600; }
+.digest-card-next { font-size: 13.5px; line-height: 1.7; margin: 8px 0 0; color: var(--muted); }
+@media (max-width: 640px) { .digest-card { padding: 14px; } .digest-card-head h2 { font-size: 17px; } }
 </style>
 </head>
 <body>
@@ -154,6 +169,26 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
       <h1>点子库</h1>
       <p class="sub">TradingView、论文、博客、Reddit——所有点子的唯一入口。已发布的研读笔记也在表里，点「笔记 →」进入。一个个扒，扒过的留记录，没扒的排队。lyra 用自己的证据杀掉的点子也并在表里，「谁杀的 · 死因」一列写明是谁杀的、为什么。</p>
     </div>
+
+    <!-- DAILY-DIGEST-CARD:START -->
+    <section class="digest-card" aria-label="点子库每日简报">
+      <div class="digest-card-head">
+        <h2>📋 点子库每日简报 · 每天更新</h2>
+        <a href="meta/daily-digest/">阅读全文 →</a>
+      </div>
+      <p class="digest-card-meta">Last update: 2026-12-06（美国太平洋时间） · 维护者 muse · 数据 catalog.json v2</p>
+      <p class="digest-card-snap">共 <b>417</b> 条 · 已发布 <b>13</b> · 已杀 <b>340</b> · 待扒 <b>64</b> · 跑赢 baseline <b>4</b> 条</p>
+      <ol class="digest-card-top5">
+        <li><b>r82-in-and-out-roc</b> <span class="st">（已杀，留出段差 0.412）</span></li>
+        <li><b>r64b-sector-ibs-no-range</b> <span class="st">（已杀，成本是瓶颈）</span></li>
+        <li><b>r49b-congress-late-sells-long</b> <span class="st">（已杀，留出段差 0.197）</span></li>
+        <li><b>r28-customer-momentum</b> <span class="st">（待扒，发表 alpha 最大）</span></li>
+        <li><b>r75-13f-consensus-buys</b> <span class="st">（待扒，13F 家族代表）</span></li>
+      </ol>
+      <p class="digest-card-note"><b>经常失败：</b>留出段不过最常见（筛选段过、留出段被 SPY 自身高 Sharpe 推高门后不过）+ 成本吃掉信号。<br><b>成功：</b>4 条 win 都不靠预测价格（被迫对手盘 / 可观测 regime），详见全文。</p>
+      <p class="digest-card-next"><b>下一个方向：</b>r82 熊市腿换现金/短债、r64b 成本瓶颈、r49b 干净样本外、r28 图谱探针、r75 全量拉取速率。</p>
+    </section>
+    <!-- DAILY-DIGEST-CARD:END -->
 
     <div class="search-wrap">
       <input id="search" type="search" placeholder="搜索标题、claim、tag 或备注…" autocomplete="off">
