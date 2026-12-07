@@ -1,0 +1,12 @@
+{
+  "layer1": {
+    "screen_sharpe": 0.7085478979641634,
+    "holdout_sharpe": 0.8319971726059822,
+    "full_sharpe": 0.7263002285203052,
+    "full_cum": 0.6904851858246728,
+    "max_dd": -0.11503859229784252,
+    "final_eq": 1.6904851858246415,
+    "n_trades": 1058
+  },
+  "btc_cross_mismatch": 0
+}
