@@ -1,0 +1,61 @@
+{
+ "id": "r97-spy-lunar-new-moon",
+ "window": "2006-12-04->2026-12-03",
+ "legs": 248,
+ "n_native": 5031,
+ "screen": {
+  "n": 4024,
+  "strat_sharpe": 0.4278671089384593,
+  "spy_sharpe": 0.5167804745297006,
+  "gate": 0.7167804745297006,
+  "pass": false
+ },
+ "holdout": {
+  "n": 1007,
+  "strat_sharpe": 0.5388538660174458,
+  "spy_sharpe": 1.1703707472090303,
+  "gate": 1.3703707472090303,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 0.3729453403597003,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.443655673937874,
+  "spy_sharpe": 0.6177961511765251,
+  "strat_cum": 1.7062432071575344,
+  "spy_cum": 6.603013093319174,
+  "strat_maxdd": -0.43572178357402314,
+  "spy_maxdd": -0.5520142834962485
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4457,
+  "strat_sharpe": 0.5030476961300011,
+  "spy_sharpe": 0.9973132114483236
+ },
+ "diag": {
+  "frac_days_newwin": 0.509242695289207,
+  "screen_spy_mean_newwin_minus_fullwin_bp": 2.7848797565803607,
+  "holdout_spy_mean_newwin_minus_fullwin_bp": -3.568245585735629,
+  "new_moon_check_2024": [
+   "2024-01-11",
+   "2024-02-09",
+   "2024-03-10"
+  ]
+ },
+ "catalog": {
+  "sample": "2006-12-04->2026-12-03",
+  "sharpe": 0.444,
+  "baseline_sharpe": 0.618,
+  "strategy": "+170.62%",
+  "baseline": "+660.30%",
+  "excess_pp": -489.68,
+  "max_dd": "-43.57%",
+  "trades": 248
+ }
+}

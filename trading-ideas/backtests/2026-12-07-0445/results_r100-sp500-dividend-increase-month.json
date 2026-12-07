@@ -1,0 +1,62 @@
+{
+ "id": "r100-sp500-dividend-increase-month",
+ "window": "2007-01->2026-11",
+ "legs": 35848,
+ "n_native": 239,
+ "screen": {
+  "n": 191,
+  "strat_sharpe": 0.34066363903316554,
+  "spy_sharpe": 0.6221442634475632,
+  "gate": 0.8221442634475633,
+  "pass": false
+ },
+ "holdout": {
+  "n": 48,
+  "strat_sharpe": -0.2051103225560319,
+  "spy_sharpe": 1.306154300803057,
+  "gate": 1.506154300803057,
+  "pass": false
+ },
+ "bear": {
+  "n_days": 574,
+  "strat_sharpe": 0.23064591046422775,
+  "spy_sharpe": -0.44339203068345073,
+  "pass": true
+ },
+ "full": {
+  "strat_sharpe": 0.19506816225042156,
+  "spy_sharpe": 0.7361669777039952,
+  "strat_cum": 0.14596554663252026,
+  "spy_cum": 6.422747318538253,
+  "strat_maxdd": -0.11620846126048923,
+  "spy_maxdd": -0.5079798268921221
+ },
+ "compliant": false,
+ "blocked": false,
+ "non_bear": {
+  "n_days": 4435,
+  "strat_sharpe": 0.15832057003326314,
+  "spy_sharpe": 0.9915534605325294
+ },
+ "diag": {
+  "avg_long_names": 31.280334728033473,
+  "avg_short_names": 182.73640167364016,
+  "empty_months": 48,
+  "avg_increase_names": 34.29460580912863,
+  "long_minus_spy_gross_month_mean_screen": -0.0010497388685022002,
+  "long_minus_spy_gross_month_mean_holdout": -0.0064163917886548944,
+  "ann_return": 0.007594620158283457,
+  "ann_vol": 0.03893316095598293,
+  "corr_with_spy_monthly": -0.19528055715854953
+ },
+ "catalog": {
+  "sample": "2007-01->2026-11",
+  "sharpe": 0.195,
+  "baseline_sharpe": 0.736,
+  "strategy": "+14.60%",
+  "baseline": "+642.27%",
+  "excess_pp": -627.68,
+  "max_dd": "-11.62%",
+  "trades": 35848
+ }
+}
