@@ -1,1 +1,40 @@
-{"catalog_head":"fe63e9a65eac1c1c3b6b69fc6a824ec2132a6d5c","catalog_updated":"2026-12-06","catalog_version":2,"date_added":"2026-12-06","date_updated":"2026-12-06","id":"00-daily-digest","kind":"blog","notes":"每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-06（美国太平洋时间）。","snapshot":{"backlog":64,"blocked":64,"fail":338,"inconclusive":1,"killed":340,"null":5,"published":14,"total":418,"win":4},"source":"self","source_name":"自研 · Muse 每日复盘","status":"published","title":"点子库每日简报 · 每天更新","top5":["r82-in-and-out-roc","r64b-sector-ibs-no-range","r49b-congress-late-sells-long","r28-customer-momentum","r75-13f-consensus-buys"],"updated_by":"muse","verdict":null,"wins":["momentum-regime-overlay","r3-fallen-angels","r5-cef-discount-quintile","r76-smileslope"]}
+{
+  "catalog_head": "fe63e9a65eac1c1c3b6b69fc6a824ec2132a6d5c",
+  "catalog_updated": "2026-12-06",
+  "catalog_version": 2,
+  "date_added": "2026-12-06",
+  "date_updated": "2026-12-06",
+  "id": "00-daily-digest",
+  "kind": "blog",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-06（美国太平洋时间）。",
+  "snapshot": {
+    "backlog": 64,
+    "blocked": 64,
+    "fail": 338,
+    "inconclusive": 1,
+    "killed": 340,
+    "null": 4,
+    "published": 13,
+    "total": 417,
+    "win": 4
+  },
+  "source": "self",
+  "source_name": "自研 · Muse 每日复盘",
+  "status": "published",
+  "title": "点子库每日简报 · 每天更新",
+  "top5": [
+    "r82-in-and-out-roc",
+    "r64b-sector-ibs-no-range",
+    "r49b-congress-late-sells-long",
+    "r28-customer-momentum",
+    "r75-13f-consensus-buys"
+  ],
+  "updated_by": "muse",
+  "verdict": null,
+  "wins": [
+    "momentum-regime-overlay",
+    "r3-fallen-angels",
+    "r5-cef-discount-quintile",
+    "r76-smileslope"
+  ]
+}
