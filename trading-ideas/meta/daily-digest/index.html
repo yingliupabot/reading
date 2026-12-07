@@ -6,9 +6,62 @@
 <title>点子库每日简报 · 每天更新 · Trading Ideas</title>
 <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
 <link rel="stylesheet" href="../../../styles.css">
+<style>
+/* ---- 点子库每日简报专属样式（只作用于本页，不改全站 styles.css）---- */
+body.digest-page { background-color: var(--bg);
+  background-image:
+    radial-gradient(880px 460px at 16% -4%, rgba(31,111,235,0.16), transparent 62%),
+    radial-gradient(760px 480px at 96% 6%, rgba(63,185,80,0.10), transparent 60%),
+    radial-gradient(700px 520px at 50% 112%, rgba(88,166,255,0.07), transparent 62%);
+  background-attachment: fixed; }
+:root[data-theme="light"] body.digest-page { background-image:
+    radial-gradient(880px 460px at 16% -4%, rgba(9,105,218,0.10), transparent 62%),
+    radial-gradient(760px 480px at 96% 6%, rgba(26,127,55,0.08), transparent 60%),
+    radial-gradient(700px 520px at 50% 112%, rgba(196,181,253,0.22), transparent 62%); }
+/* hero 横幅：柔和渐变 + 图表网格线 + 顶部渐变条 */
+.digest-page .top { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; padding: 28px 28px 22px; margin-top: 6px;
+  background: linear-gradient(135deg, rgba(13,65,157,0.14), rgba(31,111,235,0.10) 55%, rgba(63,185,80,0.12)); }
+.digest-page .top::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(88,166,255,0.08) 0 1px, transparent 1px 54px),
+    repeating-linear-gradient(0deg, rgba(88,166,255,0.08) 0 1px, transparent 1px 54px); }
+.digest-page .top::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #0d419d, #1f6feb, #3fb950); }
+.digest-page .top > * { position: relative; z-index: 1; }
+.digest-page .top h1 { font-size: clamp(26px, 4.5vw, 36px);
+  background: linear-gradient(120deg, var(--text) 35%, var(--accent) 75%, var(--green));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent; }
+.digest-page .post-meta .date { display: inline-block; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-weight: 600; padding: 3px 12px; border-radius: 999px; }
+.digest-page .callout { border: 1px solid var(--border); border-left: 3px solid var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+/* 每节一张圆角卡片 */
+.digest-page .digest-sec { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin-top: 22px; box-shadow: 0 2px 14px rgba(0,0,0,0.08); }
+.digest-page .digest-sec h2.sec { border-top: none; padding-top: 0; margin: 0 0 12px; }
+.digest-page .digest-sec h2.sec::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: linear-gradient(135deg, var(--accent), var(--green)); margin-right: 10px; vertical-align: 1px; }
+/* 表格：渐变表头 + 圆角 + 阴影 */
+.digest-page .digest-sec table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.digest-page .digest-sec table th, .digest-page .digest-sec table td { border: none; border-bottom: 1px solid var(--border); }
+.digest-page .digest-sec table tr:last-child td { border-bottom: none; }
+.digest-page .digest-sec table th { background: linear-gradient(135deg, #0d419d, #1f6feb 60%, #2f9e44); color: #fff; font-weight: 600; white-space: nowrap; }
+.digest-page .digest-sec table tr:nth-child(even) td { background: var(--panel-2); }
+.digest-page h2#snapshot + table td:nth-child(2) strong { color: var(--accent); font-size: 17px; }
+/* top5 每条一张卡：左边彩条 + hover 上浮 */
+.digest-page .top5-card { position: relative; overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px 16px 22px; margin-top: 14px; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.digest-page .top5-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--green)); }
+.digest-page .top5-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); }
+.digest-page .top5-card h3 { margin: 0 0 8px; font-size: 16.5px; }
+.digest-page .top5-card p { margin: 8px 0; font-size: 14.5px; }
+@media (max-width: 640px) {
+  .digest-page .top { padding: 20px 18px 16px; }
+  .digest-page .top h1 { font-size: 25px; }
+  .digest-page .digest-sec { padding: 16px; margin-top: 16px; }
+  .digest-page .top5-card { padding: 14px 14px 14px 18px; }
+  .digest-page .digest-sec table th, .digest-page .digest-sec table td { padding: 7px 8px; font-size: 13px; }
+}
+</style>
 <script>(function(){var t;try{t=localStorage.getItem('ti-theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
-<body>
+<body class="digest-page">
 <nav class="navbar">
   <div class="nav-inner">
     <button class="icon-btn hamburger" id="sidebar-toggle" aria-label="打开目录">☰</button>
@@ -57,6 +110,7 @@
 
   <p><strong>本简报不在 catalog 表格里。</strong>它是点子库页表格上方的 overview 卡片，点那张卡片进全文；catalog 的 417 条不含本简报。</p>
 
+  <section class="digest-sec">
   <h2 class="sec" id="snapshot">0 · 本期快照</h2>
   <table>
     <tr><th>口径</th><th>条数</th><th>备注</th></tr>
@@ -67,40 +121,54 @@
     <tr><td>跑赢 baseline（win）</td><td><strong>4 / 417</strong></td><td>命中率约 1.0%，见第 3 节</td></tr>
   </table>
   <p><strong>README 的 103 条已过时</strong>（2026-10-31 口径：已发布 12 · 已杀 81 · 待扒 10）。catalog 从 103 条长到 417 条，中间的增量主要是 2026-11 → 12 的每日挖掘轮次。本简报不在 catalog 里，不占总数——README 统计由 <code>node scripts/build-readme.js</code> 从 catalog 自动生成，见第 5 节的说明。</p>
+  </section>
 
+  <section class="digest-sec">
   <h2 class="sec" id="top5">1 · 最值得深挖的 5 条</h2>
   <p>排序标准：离过门最近（只差留出段或成本）、或未测点子里发表的 alpha 最大、且有明确的下一步验证动作。已杀的不等于没价值——这 5 条里 3 条已杀、2 条待扒。</p>
 
+  <article class="top5-card">
   <h3 id="r82">1.1 r82-in-and-out-roc（已杀）——离门最近的择时</h3>
   <p><strong>是什么：</strong>每日算 SPY 126 日年化波动率 σ 定 lookback 与冷静期；GLD 涨幅 &gt; SLV、XLU &gt; XLI、UUP &gt; DBB 三组跨资产相对强弱 ROC 同时成立判熊市。牛市 50% SPY + 50% QQQ，熊市 50% TLT + 50% TLH，始终 99% 满仓，只在状态变化时交易。2026-12-06 新点子，规则跑前写进预注册。</p>
   <p><strong>数字：</strong>全窗口 Sharpe 1.145 对 SPY 0.625，累计 +1739.72% 对 +611.75%，最大回撤 −37.55%，234 腿。筛选段 Sharpe 1.196 对门 0.732（SPY 0.532 + 0.2），过 +0.464；<strong>留出段 0.939 对门 1.350，差 0.412</strong>——只死在留出段。</p>
   <p><strong>为什么值得挖：</strong>它是全库筛选段过门幅度最大的择时类点子之一，信号不是 SPY 自身趋势（GTAA 家族全杀），而是三组避险跑赢风险的跨资产交叉；熊市段 0.623 对 SPY −0.449 也过了。死因很干净：留出段 SPY 自身 Sharpe 1.150 把门推高到 1.350，加上留出段 22.1% 的日子在熊市腿、错失权益牛市，且熊市腿 TLT 留出段 −7.75%。</p>
   <p><strong>先验证什么：</strong>熊市腿换现金 / 短债（或 TLT/IEF，抢救 r82b 已在 catalog 里挂名）再跑一次，看留出段能不能过门；同时检查 2022 年策略 −33.31% 对 SPY −18.18%——久期腿在加息熊市里同跌，是最大回撤的主因，换腿要先过 2022 这一关。</p>
 
+  </article>
+  <article class="top5-card">
   <h3 id="r64b">1.2 r64b-sector-ibs-no-range（已杀）——成本是瓶颈，不是信号</h3>
   <p><strong>是什么：</strong>r64 的预注册抢救：去掉区间扩张条件，任一行业 SPDR 收盘 IBS &lt; 0.2 即收盘买入（最多 3 仓、每仓 1/3），收盘高于前日最高价或满 5 天离场。</p>
   <p><strong>数字：</strong>无成本 Sharpe <strong>1.008</strong>（筛选段 1.004、留出段 1.049），成本后 0.716 对 SPY 0.634；累计 +791.99% 对 +767.25%，3,178 笔，胜率 66%，单笔均值 +0.33%，平均投入 65%。筛选段 0.728 对门 1.029 差 0.301；留出段 0.666 对门 1.666 差 1.000（留出段 SPY 自己 1.17）。</p>
   <p><strong>为什么值得挖：</strong>毛信号本身就在筛选段门附近，全窗口 Sharpe、累计、回撤（−24.24% 对 SPY −55.20%）、熊市段（0.637 对 SPY −0.443）全赢 SPY。死法是成本：每笔来回 10bp、约 150 笔/年，把 Sharpe 从 1.008 拉到 0.73。这是全库少见的“信号对、实现贵”的干净案例。</p>
   <p><strong>先验证什么：</strong>先算成本与仓位的瓶颈——降频（持有期从 5 天拉长）、只在流动性最好的 2–3 个行业做、或把信号当组合里的分散化部件而不是独立策略。预注册只给一次抢救，再调阈值/槽位/出场就是看结果挑参数，catalog 已写明不再抢救，所以任何新动作都要先写新的预注册。</p>
 
+  </article>
+  <article class="top5-card">
   <h3 id="r49b">1.3 r49b-congress-late-sells-long（已杀）——只差 0.197，但先查数据窥探</h3>
   <p><strong>是什么：</strong>r49 的抢救条目：两院议员申报日 − 交易日 &gt; 45 天的股票卖出，次日收盘做多该股（限 S&amp;P 500 成员），等权，持有 21 个交易日。</p>
   <p><strong>数字：</strong>全窗口 Sharpe 0.738 对 SPY 0.778，累计 +487.57% 对 +323.55%，超额 +164.01pp，1,331 笔，最大回撤 −57.49%（SPY −33.70%）。筛选段 0.692 对门 1.279 差 0.586；<strong>留出段 1.079 对门 1.276，仅差 0.197</strong>；熊市段 −0.824 对 SPY −1.077，过。</p>
   <p><strong>为什么值得挖：</strong>留出段是全库已杀条目里离门最近的一档，累计超额也够大。机制上有故事：议员迟报的卖出可能是“坏消息已兑现”的反向信号。</p>
   <p><strong>先验证什么：</strong>先做干净的样本外验证，而不是先调参数。catalog 明确写着它“同样有数据窥探问题（见 r49）”——申报数据、成员名单、进场时点的 PIT（point-in-time）口径必须先钉死，再谈留出段那 0.197 怎么补。回撤 −57.49% 也比 SPY 深得多，仓位与风控要一起算。</p>
 
+  </article>
+  <article class="top5-card">
   <h3 id="r28">1.4 r28-customer-momentum（待扒）——未测点子里发表 alpha 最大</h3>
   <p><strong>是什么：</strong>Cohen &amp; Frazzini (2008, Journal of Finance)：每月按供应商主要客户上月收益的收入加权平均值对 S&amp;P 500 供应商排序，做多客户动量最高的前 1/5，等权、月调仓、全程满仓股票。客户关系取自 10-K 分部附注披露的主要客户（SFAS 131，&gt; 10% 销售额），图谱每年按已公开年报重建、无前视。</p>
   <p><strong>数字：</strong>发表的多空客户动量月 alpha &gt; 150bps（约 18%/年），1980–2004。注意：已发表数字全是多空口径，多头腿（前 1/5）从未发表过 Sharpe；catalog 的诚实先验写的是“大概率 killed，通过率约 20–30%”。</p>
   <p><strong>为什么值得挖：</strong>它是未测点子里发表 alpha 最大的一条，减半后仍可能够到门；且全程满仓股票、保留牛市 beta——这正是杀死 17 条期权对冲的原因的反面。本库自己的动量测试在 2007–2026 已死（r25、r19），所以这条的检验价值在于“客户网络这个维度的动量是否还活着”，而不是重复测动量本身。</p>
   <p><strong>先验证什么：</strong>别一上来就全量解析。先做小样本 PIT 探针：2026-11-23 的探针已确认 EDGAR 全文检索文本可取，下一步是拿 1–2 年、几十家公司把“客户名 → ticker 实体消歧 + 按已公开年报逐年重建图谱”这条管线跑通，算出探针的成本与命中率，再决定要不要做全量。</p>
 
+  </article>
+  <article class="top5-card">
   <h3 id="r75">1.5 r75-13f-consensus-buys（待扒）——13F 数据源家族的代表</h3>
   <p><strong>是什么：</strong>每季度申报窗口里，被 ≥5 家前 50 大管理人新建/加仓的股票取前 20 只等权，申报截止后第一个交易日建仓，持有一个季度。只用已提交的申报（filingDate ≤ 交易日），杜绝前视；窗口 2006-01 → 2026-11。</p>
   <p><strong>数字：</strong>未测。Blocked 理由是数据工程量：50 家 × 80 季 ≈ 4000 份申报，每份解析 holdings 表（100–500 行），另需 CUSIP → ticker 映射与退市处理，数小时级。</p>
   <p><strong>为什么值得挖：</strong>它是 13F 数据源家族的代表条目，机制干净（跟职业管理人的共识买入，而不是跟某一家），而且单份探针已打通：data.sec.gov/submissions 通，Berkshire 近期 13F-HR 40 份、最新 2026-11-16 可取。亲戚 r20-13f-sold（反向）和 r22-activist-13d 都已测过，这条补的是“共识买入”这一格。</p>
   <p><strong>先验证什么：</strong>先探全量拉取速率：4000 份申报的下载 + 解析 + 映射要花多久、失败率多少，再决定是全量做还是先做“前 10 大管理人 × 近 10 年”的缩小版。缩小版要先写预注册，说明缩小口径与全量结论的关系，不能先跑再定口径。</p>
 
+  </article>
+  </section>
+  <section class="digest-sec">
   <h2 class="sec" id="failures">2 · 经常失败的理由</h2>
   <p>先看 catalog 里的硬数字（2026-12-06 全库 417 条的 notes 字段统计）：<strong>350 条</strong>提到 Sharpe，<strong>287 条</strong>提到留出段，<strong>283 条</strong>提到筛选段——分段 Sharpe 是全库最常见的死法语言。留出段不过是最常见的死法：筛选段过了、留出段被 SPY 自身的高 Sharpe 推高门槛后不过（r82、r64b 都是这个死法）。</p>
   <p>已杀 340 条的来源分布：paper <strong>122</strong>、blog <strong>86</strong>、self <strong>53</strong>、TradingView <strong>39</strong>、industry 20、book 10、other 4、github 4、news 1、reddit 1。论文来源的已杀最多，但这不代表论文点子更差——论文本来就是入库的大头；TradingView 31 个技术指标在 LESSONS.md 里是 0/31 全灭。</p>
@@ -125,7 +193,9 @@
     <li><strong>数据窥探 / 阈值拟合（r49b、p11）：</strong>r49b 的 notes 明确写着“同样有数据窥探问题（见 r49）”；p11 的阈值 3.7 / 1.0 是 2018 年发表时回看历史顶底定的，2017 年那个顶就在拟合样本里，对数超额的 66% 来自那一笔。阈值要先于检验它的样本（AGENT.md 回测规范）。</li>
     <li><strong>熊市段 Sharpe 的度量 artefact（r14-cc-btceth）：</strong>全轮唯一败在熊市段的条目——熊市段 Sharpe −1.910 对 SPY −1.079，但熊市日累计仅 −0.28% 对 SPY −15.56%。近套利低波策略的 Sharpe 在熊市段会被分母（波动率极低）放大，catalog 明确标注为可能的门的问题，未改门。</li>
   </ul>
+  </section>
 
+  <section class="digest-sec">
   <h2 class="sec" id="wins">3 · 成功的理由</h2>
   <p>4 条 win 是怎么得出的：硬门是 AGENT.md 的回测规范（baseline 对照、成本单边 5bps、双维度跑赢、报告完整），软门是 LESSONS.md 第七节的 kill-gate（非单事件主导、近十年有效、非 knife-edge、非年代偏差、驱动独立可交易）。现行合规门（2026-12-05 起）：策略 Sharpe ≥ 同期 SPY Sharpe + 0.2 且绝对值 &gt; 0.6，筛选段与留出段两段都过，熊市段不低于同期 SPY 熊市段；此前为 SPY + 0.5，已发布 win 多按历史规则（累计超额 ≥ 10pp 且 Sharpe 同时跑赢）定。</p>
   <table>
@@ -141,7 +211,9 @@
     <li><strong>r2 条件式波动率管理，2026-12-04 由 win 改为 fail：</strong>算术完全复现（9 个变体的 Sharpe 与笔记最多差 0.0001），毛病出在门没查的地方——四条腿里的 HML / UMD / BAB 是买不到的纸面组合。换成能交易的 ETF（SPY、IWD−IWF、MTUM−SPY、SPLV / SPHB），规则不变，2013-11 → 2026-11 的 $100k 只变成 $148k，同期 SPY $519k，ETF 实现版 Sharpe 仅 0.17。教训：拿因子收益序列当资产测的点子，先问每条腿用什么买、要花多少钱。</li>
     <li><strong>p11 BTC MVRV，2026-09-26 由 win 改为 inconclusive：</strong>阈值是照着 2017 年那个顶定的，样本外只有一个来回（2021 → 2022，多攒 76% 的 BTC，n = 1）；对数超额的 66% 来自被拟合的 2017 那一笔。执行途中为它改过的第 6 道门补丁已撤回（门只在看结果之前改）。</li>
   </ul>
+  </section>
 
+  <section class="digest-sec">
   <h2 class="sec" id="next">4 · 下一个探索方向</h2>
   <ul class="tight">
     <li><strong>r82 熊市腿换现金 / 短债或加信号确认：</strong>熊市腿 TLT 在加息熊市里同跌（2022 年 −33.31% 对 SPY −18.18%），先验证换腿能不能过留出段那 0.412 的缺口；抢救 r82b（TLT/TLH → TLT/IEF）已在 catalog 挂名。</li>
@@ -152,7 +224,9 @@
     <li><strong>LESSONS.md 第四节的 forced-flow 方向：</strong>S&amp;P 500 纳入端做多（inclusion drift，long-only）——被动基金在生效日被迫买入，和 fallen angels 同一家族，且完美避开“做空剔除端”已证伪的三个死因；Rising stars（升级反转）——fallen angels 的镜像，HY 被动基金被迫卖出、IG 基金被迫买入。预期排序 1 ≈ 2，证据最硬。</li>
     <li><strong>待重跑的三条（digest 标注，新门下机械数字接近、catalog notes 仍按旧门 +0.5 判 killed，待重跑核实）：</strong>r19-inventory-growth-long、r19-rnd-intensity-long、r21-acquirer-multiple（digest 标注留出段在新门下仅差 0.0002）。重跑前先确认 EDGAR 解析问题与 SEC 403 是否已解决，以及同日对齐口径；重跑结果无论过不过门都要写进 notes，不要只报过门的那一版。</li>
   </ul>
+  </section>
 
+  <section class="digest-sec">
   <h2 class="sec" id="extra">5 · 我还想到的</h2>
   <ul class="tight">
     <li><strong>每日新增 / 改动日志：</strong>每天 catalog.json 的新增条目、状态翻转（published / killed / backlog 之间）、verdict 改动（win ↔ fail、撤回），按日期记一笔，见文末变更日志。本简报每天更新时先对一遍这个日志，再改数字。</li>
@@ -162,7 +236,9 @@
     <li><strong>多重检验计数：</strong>每条 win / 接近过门的条目，都要写“从多少个候选里筛出来的”（SmileSlope 是 212 选 1；r82 有 time_constant = 85 的调参嫌疑在案）。筛得越多，门越要收紧，不能只报过门的那一个。</li>
     <li><strong>诚实声明：</strong>4 / 417 ≈ 1.0% 的命中率。win ≠ 实盘推荐——4 条 win 各自带警告（见第 3 节），收录 ≠ 推荐实盘；本简报是复盘与排序，不是投资建议。</li>
   </ul>
+  </section>
 
+  <section class="digest-sec">
   <h2 class="sec" id="method">方法与口径</h2>
   <ul class="tight">
     <li>唯一真相源：<code>trading-ideas/ideas/catalog.json</code>。本页所有数字都从它现算，不抄 README、不抄记忆里的旧数。</li>
@@ -172,11 +248,14 @@
     <li>每日更新流程：重读 catalog.json → 重算总数 / 各状态 / verdict 计数 → 检查 top5 五条的 status / verdict / date_updated 有无变化 → 检查有无新增 win / 新增 published / catalog updated 变化 → 更新本页 Last update、快照数字与受影响章节 → 更新点子库页上方卡片（DAILY-DIGEST-CARD markers 之间）→ 在变更日志追加一行 → 跑 <code>node scripts/build-readme.js</code> → 验证 JSON、卡片在表格之前、catalog 里没有 00-daily-digest。只改本地，不自动 push。</li>
     <li>网站核对说明：点子库页是 JS 渲染，2026-12-06 爬取时表体仍为“加载中…”，未能逐行比对线上与仓库；线上门径说明与 catalog 一致。</li>
   </ul>
+  </section>
 
+  <section class="digest-sec">
   <h2 class="sec" id="changelog">变更日志</h2>
   <ul class="tight">
     <li><strong>2026-12-06 首版（muse）：</strong>新建本简报。基于 catalog.json v2（417 条：已发布 13 · 已杀 340 · 待扒 64；win 4）。top5：r82、r64b、r49b、r28、r75。README 103 条已过时；r2（2026-12-04 win→fail）、p11（2026-09-26 win→inconclusive）已撤下；现行门 2026-12-05 起为 SPY+0.2 且绝对 &gt; 0.6。</li>
   </ul>
+  </section>
 
   <footer>trading-ideas · 内容仅作学习交流,不构成投资建议</footer>
   </main>
