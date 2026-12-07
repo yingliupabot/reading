@@ -13,7 +13,9 @@ const ideas = catalog.ideas || [];
 const count = (s) => ideas.filter((i) => i.status === s).length;
 const published = ideas.filter((i) => i.status === 'published')
   .sort((a, b) => String(b.date_added || '').localeCompare(String(a.date_added || '')));
-const wins = ideas.filter((i) => i.verdict === 'win').length;
+const wins = ideas.filter((i) => i.verdict === 'win');
+const winNames = wins.map((i) => i.title).join('、');
+// 世界地图词条：词条/ 下每个子目录是一条（以目录数为准，旧 README 曾有此行）。
 // Reading chapters: published on the site, not in catalog.json. Keep this list
 // in sync with notes.html when a new chapter ships.
 const reading = [
@@ -21,17 +23,22 @@ const reading = [
   { date: '2026-10-08', title: '《逃不开的经济周期》第 2 章 · 现金支付危机', url: '读书笔记/逃不开的经济周期/02-现金支付危机/' },
   { date: '2026-09-19', title: '《逃不开的经济周期》第 1 章 · 密西西比泡沫破裂', url: '读书笔记/逃不开的经济周期/01-密西西比泡沫/' },
 ];
+const mapDir = path.join(root, '词条');
+const mapCount = fs.existsSync(mapDir)
+  ? fs.readdirSync(mapDir, { withFileTypes: true }).filter((d) => d.isDirectory()).length
+  : 0;
 const rows = [
-  ...published.map((i) => ({ date: i.date_added, title: i.title, cat: '交易研读', url: String(i.note_url || '').replace(/^\.\.\//, '') })),
+  ...published.map((i) => ({ date: i.date_added, title: i.title, cat: '交易研读', url: 'trading-ideas/' + String(i.note_url || '').replace(/^\.\.\//, '') })),
   ...reading.map((r) => ({ date: r.date, title: r.title, cat: '读书笔记', url: r.url })),
 ].sort((a, b) => String(b.date).localeCompare(String(a.date)));
-const today = new Date().toISOString().slice(0, 10);
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); // LA 日期（旧写法 toISOString 是 UTC，太平洋傍晚会提前跳到次日）
 const block = [
   '## 📊 统计', '',
   `- **已发布笔记**: ${rows.length} 篇（交易研读 ${published.length} 篇 + 读书笔记 ${reading.length} 篇）`,
   `- **点子库**: ${ideas.length} 条（已发布 ${count('published')} · 已杀 ${count('killed')} · 待扒 ${count('backlog')}）`,
-  `- **回测结论**: 跑赢 baseline ${wins} 条`,
+  `- **回测结论**: 跑赢 baseline ${wins.length} 条（${winNames}）`,
   `- **读书笔记**: 《逃不开的经济周期》已发布 ${reading.length} / 33 章`,
+  `- **世界地图词条**: ${mapCount} 条`,
   `- **最后更新**: ${today}（以 catalog.json 为准；见下方自动同步）`, '',
   '## 🗂️ 按类别浏览', '',
   '| 类别 | 篇数 |', '| --- | ---: |',
