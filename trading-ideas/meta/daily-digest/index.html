@@ -55,6 +55,8 @@
 
   <div class="callout"><strong>Last update: 2026-12-06（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-06）/ HEAD <code>fe63e9a</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
 
+  <p><strong>本简报不在 catalog 表格里。</strong>它是点子库页表格上方的 overview 卡片，点那张卡片进全文；catalog 的 417 条不含本简报。</p>
+
   <h2 class="sec" id="snapshot">0 · 本期快照</h2>
   <table>
     <tr><th>口径</th><th>条数</th><th>备注</th></tr>
@@ -64,7 +66,7 @@
     <tr><td>待扒 / blocked</td><td><strong>64</strong></td><td>全部 verdict blocked，进行中 0</td></tr>
     <tr><td>跑赢 baseline（win）</td><td><strong>4 / 417</strong></td><td>命中率约 1.0%，见第 3 节</td></tr>
   </table>
-  <p><strong>README 的 103 条已过时</strong>（2026-10-31 口径：已发布 12 · 已杀 81 · 待扒 10）。catalog 从 103 条长到 417 条，中间的增量主要是 2026-11 → 12 的每日挖掘轮次。本简报发布后 catalog 为 418 条（多了本简报自己这一条），已发布 14 篇——README 统计由 <code>node scripts/build-readme.js</code> 从 catalog 自动生成，见第 5 节的说明。</p>
+  <p><strong>README 的 103 条已过时</strong>（2026-10-31 口径：已发布 12 · 已杀 81 · 待扒 10）。catalog 从 103 条长到 417 条，中间的增量主要是 2026-11 → 12 的每日挖掘轮次。本简报不在 catalog 里，不占总数——README 统计由 <code>node scripts/build-readme.js</code> 从 catalog 自动生成，见第 5 节的说明。</p>
 
   <h2 class="sec" id="top5">1 · 最值得深挖的 5 条</h2>
   <p>排序标准：离过门最近（只差留出段或成本）、或未测点子里发表的 alpha 最大、且有明确的下一步验证动作。已杀的不等于没价值——这 5 条里 3 条已杀、2 条待扒。</p>
@@ -166,8 +168,8 @@
     <li>唯一真相源：<code>trading-ideas/ideas/catalog.json</code>。本页所有数字都从它现算，不抄 README、不抄记忆里的旧数。</li>
     <li>基准：默认 SPY buy-hold；Sharpe 口径 rf = 0（平均收益 / 标准差 × √年化）；成本单边 5bps（另有说明的除外）。</li>
     <li>现行合规门（2026-12-05 起）：策略 Sharpe ≥ 同期 SPY Sharpe + 0.2 且绝对值 &gt; 0.6，筛选段（前 80%）与留出段（后 20%）两段都过，熊市段不低于同期 SPY 熊市段；累计 / 超额只报告、不作过关条件。已发布 win 多按历史规则定，见第 3 节。</li>
-    <li>排序：点子库页按 lastUpdate（date_updated || date_added）从新到旧，同日再按 date_added、再按 id 升序。本简报 entry 的 id 以 <code>00-</code> 开头、date_added 与 date_updated 都是当天，所以排在最上面。</li>
-    <li>每日更新流程：重读 catalog.json → 重算总数 / 各状态 / verdict 计数 → 检查 top5 五条的 status / verdict / date_updated 有无变化 → 检查有无新增 win / 新增 published / catalog updated 变化 → 更新本页 Last update、快照数字与受影响章节 → 在变更日志追加一行 → 更新 catalog 里本条目的 date_updated 与 notes 里的 Last update → 跑 <code>node scripts/build-readme.js</code> → 验证 JSON 与排序仍置顶。只改本地，不自动 push。</li>
+    <li>排序：点子库页按 lastUpdate（date_updated || date_added）从新到旧，同日再按 date_added、再按 id 升序。本简报不在表格里，不参与这个排序；它固定在表格上方的 overview 卡片里。</li>
+    <li>每日更新流程：重读 catalog.json → 重算总数 / 各状态 / verdict 计数 → 检查 top5 五条的 status / verdict / date_updated 有无变化 → 检查有无新增 win / 新增 published / catalog updated 变化 → 更新本页 Last update、快照数字与受影响章节 → 更新点子库页上方卡片（DAILY-DIGEST-CARD markers 之间）→ 在变更日志追加一行 → 跑 <code>node scripts/build-readme.js</code> → 验证 JSON、卡片在表格之前、catalog 里没有 00-daily-digest。只改本地，不自动 push。</li>
     <li>网站核对说明：点子库页是 JS 渲染，2026-12-06 爬取时表体仍为“加载中…”，未能逐行比对线上与仓库；线上门径说明与 catalog 一致。</li>
   </ul>
 
