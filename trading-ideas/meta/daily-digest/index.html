@@ -230,7 +230,7 @@ body.digest-page { background-color: var(--bg);
   <h2 class="sec" id="extra">5 · 我还想到的</h2>
   <ul class="tight">
     <li><strong>每日新增 / 改动日志：</strong>每天 catalog.json 的新增条目、状态翻转（published / killed / backlog 之间）、verdict 改动（win ↔ fail、撤回），按日期记一笔，见文末变更日志。本简报每天更新时先对一遍这个日志，再改数字。</li>
-    <li><strong>门径变化追踪：</strong>2026-12-05 起现行门为 SPY + 0.2 且绝对值 &gt; 0.6，此前为 +0.5；旧条目不自动翻案（AGENT.md）。门每次变，都要在本节记一笔“哪天、从什么变到什么、影响哪些条目”，不要悄悄改判。</li>
+    <li><strong>门径变化追踪：</strong>2026-12-08 起现行门改为「全窗口对 SPY 的 alpha t 值 ≥ 2 + 留出段 alpha &gt; 0」，另加标签（全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 →「可替代 SPY」，否则「只当组合零件」）；影响 2026-12-08 起新测的条目。此前：2026-12-05 起 SPY + 0.2 且绝对值 &gt; 0.6（两段都过），再之前 +0.5。旧条目不自动翻案（AGENT.md）。门每次变，都要在本节记一笔“哪天、从什么变到什么、影响哪些条目”，不要悄悄改判。</li>
     <li><strong>成本 / 换手瓶颈清单：</strong>把“毛信号过、成本后不过”的条目单独列一表（r64b 是头一条），每条写毛 Sharpe、成本后 Sharpe、每笔成本、年换手。成本是全库第二常见的隐形死因，不该散落在各条 notes 里。</li>
     <li><strong>64 条 blocked 的数据缺口地图：</strong>64 条待扒的 notes 关键词出现次数（同一条可命中多个）：数据 45、窗口 44、交易数 22、样本 16、FRED 9、EDGAR 7、期权 5、CBOE 4、OptionMetrics 2、CFTC 1、13F 2。缺口最大头是“免费长历史拿不到”（FRED / CFTC / CBOE 分项、个股期权量、EDGAR 客户图谱、13F 全量解析）。下一步先按数据源分簇，而不是按条目逐条看。</li>
     <li><strong>多重检验计数：</strong>每条 win / 接近过门的条目，都要写“从多少个候选里筛出来的”（SmileSlope 是 212 选 1；r82 有 time_constant = 85 的调参嫌疑在案）。筛得越多，门越要收紧，不能只报过门的那一个。</li>
