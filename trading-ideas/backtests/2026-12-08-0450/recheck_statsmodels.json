@@ -1,0 +1,18 @@
+{
+ "r111-accelerating-dual-momentum": {
+  "gate_t_ols": 2.2390623884558183,
+  "gate_t_nw": 2.0659185168738703,
+  "gate_alpha_annual": 0.06357826853009027,
+  "sm_t_ols": 2.2390623884558196,
+  "sm_t_nw": 2.065918516873872,
+  "sm_alpha_annual": 0.0635782685300903
+ },
+ "r116-risk-parity-trend-8": {
+  "gate_t_ols": 2.2455297836824104,
+  "gate_t_nw": 2.205717345532327,
+  "gate_alpha_annual": 0.025179878469332992,
+  "sm_t_ols": 2.245529783682411,
+  "sm_t_nw": 2.2057173455323276,
+  "sm_alpha_annual": 0.025179878469333
+ }
+}

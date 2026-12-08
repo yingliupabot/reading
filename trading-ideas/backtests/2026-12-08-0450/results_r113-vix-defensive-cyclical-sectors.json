@@ -1,0 +1,92 @@
+{
+ "gate_version": "2026-12-08",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.63，离 2 差 0.37",
+ "label": "只当组合零件",
+ "full": {
+  "n": 1040,
+  "alpha_per_period": 0.0005606295463079041,
+  "alpha_annual": 0.029152736408011012,
+  "beta": 0.7584455142128016,
+  "corr": 0.8657375570343642,
+  "t_ols": 1.6318475236273131,
+  "t_nw": 1.7589828611182456,
+  "nw_lag": 6,
+  "t_gate": 1.6318475236273131,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 208,
+  "alpha_per_period": 0.0005823828441178388,
+  "alpha_annual": 0.030283907894127618,
+  "beta": 0.6302840440144137,
+  "corr": 0.7177687091960744,
+  "t_ols": 0.6640408202833357,
+  "t_nw": 0.6601645366006579,
+  "nw_lag": 4,
+  "t_gate": 0.6601645366006579,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 832,
+   "sharpe": 0.6767535388982062,
+   "spy_sharpe": 0.535630450840244
+  },
+  "holdout": {
+   "n": 208,
+   "sharpe": 1.2322438223689534,
+   "spy_sharpe": 1.2178150954907765
+  },
+  "full": {
+   "n": 1040,
+   "sharpe": 0.7647776246095228,
+   "spy_sharpe": 0.6443922631780553
+  },
+  "bear": {
+   "n": 117,
+   "sharpe": -0.1414214536917509,
+   "spy_sharpe": -0.41543003322398947
+  },
+  "non_bear": {
+   "n": 923,
+   "sharpe": 1.0236787089653365,
+   "spy_sharpe": 0.9885428650266391
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "strategy": "r113-vix-defensive-cyclical-sectors",
+ "frequency": "weekly",
+ "window": {
+  "start": "2007-01-05",
+  "end": "2026-11-30",
+  "n_periods": 1040,
+  "split_index": 832,
+  "split_date": "2022-12-16"
+ },
+ "cumulative": {
+  "strategy_total": 7.798446589961912,
+  "spy_total": 6.422747318538313,
+  "holdout_strategy": 0.8314914683294441,
+  "holdout_spy": 0.9630710614996212
+ },
+ "annualized": {
+  "strategy": 0.11485991372223658,
+  "spy": 0.1054223314540852
+ },
+ "max_drawdown": {
+  "strategy": -0.3869200493716477,
+  "spy": -0.5462516770197352
+ },
+ "cost": "5bps one-way per unit turnover",
+ "rf_source": "Ken French daily RF to 2021-11-30 (GitHub copy fernando-duarte/ERP) + FRED DTB3/252 after (GitHub copy eitank123/InverterModel)",
+ "trades": {
+  "rebalances_with_change": 175,
+  "turnover_per_year": 17.499999999999993
+ },
+ "vix_days_filled": 7,
+ "vix_last_date": "2026-11-18",
+ "defensive_share": 0.4519230769230769
+}

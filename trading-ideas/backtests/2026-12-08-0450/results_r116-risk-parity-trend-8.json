@@ -1,0 +1,90 @@
+{
+ "gate_version": "2026-12-08",
+ "tier": "killed",
+ "reason": "留出段 alpha 年化 -2.39%，不为正",
+ "label": "可替代 SPY",
+ "full": {
+  "n": 239,
+  "alpha_per_period": 0.0020983232057777495,
+  "alpha_annual": 0.025179878469332992,
+  "beta": 0.13552037013320462,
+  "corr": 0.3899435588926783,
+  "t_ols": 2.2455297836824104,
+  "t_nw": 2.205717345532327,
+  "nw_lag": 4,
+  "t_gate": 2.205717345532327,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 48,
+  "alpha_per_period": -0.001993081334424015,
+  "alpha_annual": -0.023916976013088176,
+  "beta": 0.2816469157910125,
+  "corr": 0.570719941705641,
+  "t_ols": -0.8711426996572942,
+  "t_nw": -0.9290400849259943,
+  "nw_lag": 3,
+  "t_gate": -0.9290400849259943,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 191,
+   "sharpe": 1.0666201090514154,
+   "spy_sharpe": 0.6221442634475632
+  },
+  "holdout": {
+   "n": 48,
+   "sharpe": 0.8732255371751385,
+   "spy_sharpe": 1.306154300803057
+  },
+  "full": {
+   "n": 239,
+   "sharpe": 1.0177333622406004,
+   "spy_sharpe": 0.7361669777039952
+  },
+  "bear": {
+   "n": 28,
+   "sharpe": 1.202828689614463,
+   "spy_sharpe": -0.6446776132300569
+  },
+  "non_bear": {
+   "n": 211,
+   "sharpe": 0.9991881571843148,
+   "spy_sharpe": 1.152948801781091
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "strategy": "r116-risk-parity-trend-8",
+ "frequency": "monthly",
+ "window": {
+  "start": "2007-01-31",
+  "end": "2026-11-30",
+  "n_periods": 239,
+  "split_index": 191,
+  "split_date": "2022-12-30"
+ },
+ "cumulative": {
+  "strategy_total": 1.8453909329191553,
+  "spy_total": 6.422747318538253,
+  "holdout_strategy": 0.2380728459761663,
+  "holdout_spy": 0.8937318449282547
+ },
+ "annualized": {
+  "strategy": 0.05390655555599033,
+  "spy": 0.10588600053225194
+ },
+ "max_drawdown": {
+  "strategy": -0.06715657583931878,
+  "spy": -0.5079798268921221
+ },
+ "cost": "5bps one-way per unit turnover",
+ "rf_source": "Ken French daily RF to 2021-11-30 (GitHub copy fernando-duarte/ERP) + FRED DTB3/252 after (GitHub copy eitank123/InverterModel)",
+ "trades": {
+  "rebalances_with_change": 234,
+  "turnover_per_year": 2.297487003561895
+ },
+ "avg_invested": 0.701630047860714
+}
