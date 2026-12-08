@@ -1,22 +1,22 @@
 {
   "catalog_head": "fe63e9a65eac1c1c3b6b69fc6a824ec2132a6d5c",
-  "catalog_updated": "2026-12-06",
+  "catalog_updated": "2026-12-07",
   "catalog_version": 2,
   "date_added": "2026-12-06",
-  "date_updated": "2026-12-06",
+  "date_updated": "2026-12-07",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-06（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-07（美国太平洋时间）。",
   "snapshot": {
-    "backlog": 64,
-    "blocked": 64,
-    "fail": 338,
-    "inconclusive": 1,
-    "killed": 340,
-    "null": 4,
+    "total": 437,
     "published": 13,
-    "total": 417,
-    "win": 4
+    "killed": 356,
+    "backlog": 68,
+    "win": 4,
+    "fail": 354,
+    "inconclusive": 1,
+    "null": 4,
+    "blocked": 68
   },
   "source": "self",
   "source_name": "自研 · Muse 每日复盘",
@@ -36,5 +36,32 @@
     "r3-fallen-angels",
     "r5-cef-discount-quintile",
     "r76-smileslope"
-  ]
+  ],
+  "top5_state": {
+    "r82-in-and-out-roc": {
+      "status": "killed",
+      "verdict": "fail",
+      "date_updated": "2026-12-06"
+    },
+    "r64b-sector-ibs-no-range": {
+      "status": "killed",
+      "verdict": "fail",
+      "date_updated": "2026-12-04"
+    },
+    "r49b-congress-late-sells-long": {
+      "status": "killed",
+      "verdict": "fail",
+      "date_updated": "2026-12-01"
+    },
+    "r28-customer-momentum": {
+      "status": "backlog",
+      "verdict": "blocked",
+      "date_updated": "2026-11-24"
+    },
+    "r75-13f-consensus-buys": {
+      "status": "backlog",
+      "verdict": "blocked",
+      "date_updated": "2026-12-05"
+    }
+  }
 }
