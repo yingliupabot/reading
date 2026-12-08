@@ -1,22 +1,22 @@
 {
   "catalog_head": "fe63e9a65eac1c1c3b6b69fc6a824ec2132a6d5c",
-  "catalog_updated": "2026-12-07",
+  "catalog_updated": "2026-12-08",
   "catalog_version": 2,
   "date_added": "2026-12-06",
-  "date_updated": "2026-12-07",
+  "date_updated": "2026-12-08",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-07（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-08（美国太平洋时间）。",
   "snapshot": {
-    "total": 437,
-    "published": 13,
-    "killed": 356,
-    "backlog": 68,
-    "win": 4,
-    "fail": 354,
+    "total": 452,
+    "published": 14,
+    "killed": 365,
+    "backlog": 73,
+    "win": 5,
+    "fail": 363,
     "inconclusive": 1,
     "null": 4,
-    "blocked": 68
+    "blocked": 73
   },
   "source": "self",
   "source_name": "自研 · Muse 每日复盘",
@@ -35,7 +35,8 @@
     "momentum-regime-overlay",
     "r3-fallen-angels",
     "r5-cef-discount-quintile",
-    "r76-smileslope"
+    "r76-smileslope",
+    "r104-adaptive-asset-allocation"
   ],
   "top5_state": {
     "r82-in-and-out-roc": {
