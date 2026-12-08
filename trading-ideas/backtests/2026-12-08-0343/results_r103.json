@@ -1,0 +1,96 @@
+{
+ "gate_version": "2026-12-08",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.65，离 2 差 0.35",
+ "label": "只当组合零件",
+ "full": {
+  "n": 1978,
+  "alpha_per_period": 0.0006367444668160142,
+  "alpha_annual": 0.1604596056376356,
+  "beta": 0.6186534089951577,
+  "corr": 0.30705307766609186,
+  "t_ols": 1.6483015124384492,
+  "t_nw": 1.6707411377442771,
+  "nw_lag": 7,
+  "t_gate": 1.6483015124384492,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 396,
+  "alpha_per_period": -0.0012914075642053704,
+  "alpha_annual": -0.32543470617975334,
+  "beta": 0.8383398796633101,
+  "corr": 0.38186104433802914,
+  "t_ols": -1.6217383596389354,
+  "t_nw": -1.8508523841186708,
+  "nw_lag": 5,
+  "t_gate": -1.8508523841186708,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 1582,
+   "sharpe": 1.1980354138324425,
+   "spy_sharpe": 0.6347091532387871
+  },
+  "holdout": {
+   "n": 396,
+   "sharpe": -0.9909878003166742,
+   "spy_sharpe": 0.5034068813057029
+  },
+  "full": {
+   "n": 1978,
+   "sharpe": 0.7803885275949503,
+   "spy_sharpe": 0.6106507471780437
+  },
+  "bear": {
+   "n": 52,
+   "sharpe": -2.074846995750235,
+   "spy_sharpe": -2.829185152849678
+  },
+  "non_bear": {
+   "n": 1926,
+   "sharpe": 0.9641949438005439,
+   "spy_sharpe": 0.7694815695244013
+  }
+ },
+ "rf_periods_filled": 61,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "window": {
+  "start": "2021-07-02 00:00:00",
+  "end": "2026-11-30 00:00:00",
+  "n_periods": 1978,
+  "split_index": 1582,
+  "split_date": "2025-10-31 00:00:00"
+ },
+ "cumulative": {
+  "strategy_total": 3.1897136019814667,
+  "spy_total": 0.826379606877367
+ },
+ "annualized": {
+  "strategy": 0.20023742700263347,
+  "spy": 0.07975959000876087
+ },
+ "max_drawdown": {
+  "strategy": -0.4636717276611486,
+  "spy": -0.24496380380211624
+ },
+ "cost": "5bps one-way",
+ "strategy": "r103 DVOL Fear Gauge (BTC)",
+ "published": {
+  "sharpe": 1.01,
+  "spy_sharpe_hunter": 0.737,
+  "cum_1_to": 4.72,
+  "bh_cum": 2.21,
+  "max_dd": -0.44,
+  "avg_position": 0.39,
+  "trials_author": "~70 variants",
+  "source": "AlgoEdge Insights 2026-11-14"
+ },
+ "trades": {
+  "switches": 618,
+  "total_abs_weight_change": 230.5,
+  "avg_position": 0.3949696663296259
+ }
+}
