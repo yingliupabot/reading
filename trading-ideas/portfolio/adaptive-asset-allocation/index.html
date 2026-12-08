@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adaptive Asset Allocation 动量选 5 + 最小方差加权 · Trading Ideas</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){var t;try{t=localStorage.getItem('ti-theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <button class="icon-btn hamburger" id="sidebar-toggle" aria-label="打开目录">☰</button>
+    <a class="brand" href="../../../index.html"><span class="logo-dot">📈</span><span class="brand-text">Trading Ideas</span></a>
+    <div class="nav-links">
+      <a href="../../../index.html">首页</a>
+      <a href="../../" class="active">Trading Ideas</a>
+      <a href="../../../读blog/">读 Blog</a>
+      <a href="../../../notes.html">读书笔记</a>
+      <a href="../../../世界地图/" target="_blank" rel="noopener">世界地图</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="切换深色/浅色" title="切换深色/浅色">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-15v2m0 16v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M2 12h2m16 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/yingliupabot/reading" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库">
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <h4>本页目录</h4>
+    <a href="#tldr">一句话结论</a>
+    <a href="#what">策略是什么</a>
+    <a href="#logic">为什么可能有效</a>
+    <a href="#data">数据与回测设置</a>
+    <a href="#results">回测结果</a>
+    <a href="#robustness">缺陷与保留</a>
+    <a href="#trade">实盘建议</a>
+    <a href="#source">代码与复现</a>
+    <a href="#next">接手的人下一步</a>
+    <h4>全站</h4>
+    <a href="../../../index.html">🏠 首页</a>
+    <a href="../../">📈 Trading Ideas · 点子库</a>
+    <a href="../../../读blog/">📖 读 Blog</a>
+    <a href="../../../notes.html">📚 读书笔记</a>
+    <a href="../../../世界地图/" target="_blank" rel="noopener">🗺 世界地图</a>
+  </aside>
+  <main class="content">
+  <header class="top">
+    <h1>Adaptive Asset Allocation：动量选 5 + 最小方差加权</h1>
+    <p>点子库 r104 · Butler, Philbrick &amp; Gordillo (2012)，按 quant-100 仓库第 059 条规则复现 ·
+    2026-12-08 新门下第一条合规点子（全窗口 alpha t = 3.11），但过得很勉强：实盘评级<strong>低</strong>，只当卫星</p>
+    <div class="post-meta">
+      <span class="date">2026-12-08</span>
+      <span class="tag-pill">strategy</span>
+      <span class="tag-pill">portfolio</span>
+      <span class="tag-pill">momentum</span>
+      <span class="tag-pill">min-variance</span>
+      <span class="tag-pill">monthly</span>
+    </div>
+  </header>
+
+  <div class="callout" id="tldr"><strong>🔴 一句话结论：合规，但边际很薄，不是无脑冲的 win。</strong>
+  每月末从 10 只 ETF 里按过去 6 个月收益选最高的 5 只，再按最小方差加权持有。
+  2008-02 → 2026-11 扣成本后全窗口 alpha 年化 <strong>+5.78%</strong>，beta 0.27，t 值 <strong>3.11</strong>（OLS 与 Newey-West 都是 3.11）；
+  留出段 alpha 年化仅 <strong>+0.02%</strong>——点估计为正，刚够过第二关。
+  标签按规则是「可替代 SPY」（全窗口 Sharpe 1.127 ≥ SPY 0.770 + 0.2，熊市段 Sharpe 0.849 ≥ SPY −0.645）。
+  保留有五条，每条都够分量：留出段 alpha 近乎零；成本翻倍到 10bps/单位换手就判 killed；累计收益跑输 SPY；
+  OOS Sharpe 从 1.23 衰到 0.70；DSR 0.90 没过 0.95。<strong>定位：diversifier（卫星配置），不作核心仓。</strong></div>
+
+  <h2 class="sec" id="what">策略是什么</h2>
+  <ul class="tight">
+    <li><strong>宇宙</strong>：10 只 ETF——SPY（美股大盘）、IWM（美股小盘）、EFA（发达市场）、EEM（新兴市场）、VNQ（REITs）、
+    IEF（中期国债）、TLT（长期国债）、LQD（投资级信用债）、DBC（商品）、GLD（黄金）。</li>
+    <li><strong>选股</strong>：每月最后一个交易日收盘，按过去 126 个交易日（约 6 个月）收益排序，取最高的 5 只；其余 5 只不持。</li>
+    <li><strong>加权</strong>：对选出的 5 只算协方差 C——60 日日收益相关系数矩阵 × 20 日波动率（×√252 年化）缩放；
+    权重 w = inv(C) · 1，负权重截 0，再归一化使和为 1。始终满仓，无现金。</li>
+    <li><strong>再平衡</strong>：每月末收盘定仓，权重吃下个月的日收益；月内权重不变。窗口内共 226 次月度再平衡，平均每次权重变化 |Δw| 之和为 0.778。</li>
+    <li><strong>基准</strong>：同期 SPY buy-and-hold，每一段都重新算。</li>
+    <li><strong>成本</strong>：单边 5bps，按权重变化量计（平均每次再平衡约 3.9bps），在新权重生效的当月第一天扣除。另算 0bp 与 10bp 两档做敏感性。</li>
+  </ul>
+  <p>规则照抄 quant-100 仓库 SPEC.md 第 059 行的原文，通用约定（lookback 单位、月末定义、信号收盘决定、次日计收益）见该仓库 SPEC.md 开头。
+  规则在跑之前写进了 <a href="../../backtests/2026-12-08-0343/PRE_REGISTER_r104.md">PRE_REGISTER_r104.md</a>，跑完没有改过口径。</p>
+
+  <h2 class="sec" id="logic">为什么可能有效</h2>
+  <p>出处是 Butler, Philbrick &amp; Gordillo 2012 年的 <em>Adaptive Asset Allocation: A Primer</em>，
+  quant-100 仓库（Essa-Shakeel/quant-100，2026-12-02）把它写成了第 059 条可执行规则并跑了 2008–2026 全样本。
+  这篇的思路是把两件各有证据的事拼在一起：</p>
+  <ul class="tight">
+    <li><strong>截面动量选资产</strong>：过去 6 个月涨得好的资产类别，下个月继续跑赢的概率高于随机。选 5 只、而不是全押 1 只，是为了不把鸡蛋放在一个动量信号上。</li>
+    <li><strong>最小方差加权</strong>：在选出的 5 只里按协方差逆加权，波动大、与别人高度相关的资产自动拿得少。这一步压低了组合波动，也避免了动量扎堆（比如 5 只全是股票类）时风险失控。</li>
+  </ul>
+  <p><strong>解读（不是回测事实）</strong>：熊市段的表现（28 个月累计 +27.49%，同期 SPY −37.73%）符合这个机制——
+  2008 年和 2022 年动量屏都把组合推向了国债与黄金，躲开了股票最惨的月份；但 2022 年股债同跌时，组合的最大回撤仍然出现在 2021-10 → 2022-10（−16.71%），
+  说明“轮动到债券”在股债同跌的年份里保护有限。本页的回测只检验了「这套规则在 2008 年以后赚不赚钱」，没有检验动量溢价本身会不会衰减——
+  事实上 OOS 段 Sharpe 从 1.23 衰到 0.70，衰减已经写在发表数字里了。</p>
+
+  <h2 class="sec" id="data">数据与回测设置</h2>
+  <ul class="tight">
+    <li><strong>数据</strong>：Yahoo 日频复权收盘价（Adj Close），10 只 ETF，2007-01-01 → 2026-11-30。
+    2008-01 首个再平衡时 10 只都已有 126 个交易日以上的历史。</li>
+    <li><strong>窗口</strong>：收益月 2008-02 → 2026-11，共 226 个月（18 年 10 个月，满足月频策略至少 15 年的下限，含 2008/2020/2022 熊市）。</li>
+    <li><strong>分割点</strong>：动手前定死：前 80% 为筛选段（2008-02 → 2023-02，180 个月），后 20% 为留出段（2023-03 → 2026-11，46 个月）。</li>
+    <li><strong>熊市段</strong>：某月月末 SPY 收盘价较其（日频）历史高点回撤 ≥ 20% 的月份，合并计算，共 28 个月：
+    2008-09 → 2010-09 之间的 24 个月（2010-04 除外，当月月末回撤短暂回到 20% 以内）、2011-09、2020-03、2022-06、2022-09。
+    注意熊市段是按月末收盘定义的：2008 年崩盘的恢复尾巴一直拖到 2010 年，所以熊市段比“2008–2009”长得多。</li>
+    <li><strong>Sharpe</strong>：rf = 0，月收益均值 / 标准差 × √12（全库统一口径）。</li>
+    <li><strong>合规门（2026-12-08 起的新门）</strong>：策略与 SPY 的收益都先减去国库券利率（Ken French 日度 RF，复利到月；文件止于 2026-09-30，之后 2 期用末值补），
+    再回归（策略超额 = alpha + beta × SPY 超额）；t 值同时算 OLS 与 Newey-West（滞后阶数 floor(4×(T/100)^(2/9))），取较小者。
+    t ≥ 3 且留出段 alpha 点估计 &gt; 0 才算 win；2 ≤ t &lt; 3 记候选；t &lt; 2 或留出段 alpha ≤ 0 判 killed。
+    标签：全窗口 Sharpe ≥ SPY + 0.2 且熊市段 Sharpe ≥ SPY 熊市段 →「可替代 SPY」，否则「只当组合零件」。</li>
+    <li><strong>发表数字与本页口径的差别</strong>：quant-100 发表的 Sharpe（全窗口 0.94）是扣了国库券的；本页 Sharpe 一律 rf = 0（1.127），
+    两者差约 0.19，纯粹是口径差，不可直接比大小。年化收益、最大回撤等不受影响。</li>
+  </ul>
+
+  <h2 class="sec" id="results">回测结果</h2>
+  <p>以下全部是扣 5bps/单位换手成本之后的数字（除成本敏感性一节）。</p>
+  <table>
+    <tr><th>门（新门，2026-12-08 起）</th><th>数值</th><th>过关？</th></tr>
+    <tr><td>全窗口 alpha（年化）</td><td><strong>+5.78%</strong></td><td>—</td></tr>
+    <tr><td>beta / 与 SPY 的相关性</td><td>0.27 / 0.47</td><td>—</td></tr>
+    <tr><td>全窗口 alpha t 值（OLS / Newey-West，取小）</td><td><strong>3.11 / 3.11 → 3.11</strong></td><td>≥ 3 ✓（只多 0.11）</td></tr>
+    <tr><td>留出段 alpha（年化）</td><td><strong>+0.02%</strong>（t = 0.006）</td><td>&gt; 0 ✓（只多 0.02 个百分点）</td></tr>
+    <tr><td>标签</td><td><strong>可替代 SPY</strong>（全窗口 Sharpe 1.127 ≥ 0.970；熊市段 0.849 ≥ −0.645）</td><td>—</td></tr>
+  </table>
+  <p>结论：两关都过，判 <strong>win</strong>。但两关的余量都薄到几乎没有：t 值只比 3 多 0.11，留出段 alpha 只比 0 多 0.02%/年。</p>
+
+  <table>
+    <tr><th>分段</th><th>月数</th><th>策略 Sharpe</th><th>SPY Sharpe</th></tr>
+    <tr><td>筛选段 2008-02 → 2023-02</td><td>180</td><td><strong>1.119</strong></td><td>0.650</td></tr>
+    <tr><td>留出段 2023-03 → 2026-11</td><td>46</td><td><strong>1.146</strong></td><td>1.406</td></tr>
+    <tr><td>熊市段（28 个月合并）</td><td>28</td><td><strong>0.849</strong></td><td>−0.645</td></tr>
+    <tr><td>非熊市段</td><td>198</td><td>1.210</td><td>1.223</td></tr>
+    <tr><td>全窗口 2008-02 → 2026-11</td><td>226</td><td><strong>1.127</strong></td><td>0.770</td></tr>
+  </table>
+  <p>留出段的 Sharpe（1.146）输给同期 SPY（1.406）——过第二关靠的是 alpha 点估计为正（+0.02%/年），不是 Sharpe 赢 SPY。
+  新门第二关只要求 alpha &gt; 0，不要求 Sharpe 赢 SPY，所以仍过；但这意味着留出段的“赢”全靠低 beta（0.50）下的风险调整，不是绝对收益赢。</p>
+
+  <table>
+    <tr><th>分段</th><th>策略累计收益</th><th>SPY 累计收益</th><th>策略年化</th><th>SPY 年化</th><th>策略最大回撤</th><th>SPY 最大回撤</th></tr>
+    <tr><td>筛选段（180 个月）</td><td><strong>+308.23%</strong></td><td>+297.23%</td><td>9.83%</td><td>9.63%</td><td>−16.71%</td><td>—</td></tr>
+    <tr><td>留出段（46 个月）</td><td>+50.06%</td><td><strong>+89.04%</strong></td><td>11.17%</td><td>18.07%</td><td>−6.86%</td><td>—</td></tr>
+    <tr><td>熊市段（28 个月合并）</td><td><strong>+27.49%</strong></td><td>−37.73%</td><td>10.97%</td><td>−18.37%</td><td>−7.89%</td><td>—</td></tr>
+    <tr><td>非熊市段（198 个月）</td><td>+380.50%</td><td><strong>+1105.87%</strong></td><td>9.98%</td><td>16.29%</td><td>−9.58%</td><td>—</td></tr>
+    <tr><td>全窗口（226 个月）</td><td>+512.61%</td><td><strong>+650.92%</strong></td><td>10.10%</td><td>11.30%</td><td>−16.71%</td><td>−46.32%</td></tr>
+  </table>
+  <ul class="tight">
+    <li>累计和年化只报告，不是过关条件。策略全窗口累计 +512.61%（累计）<strong>跑输</strong> SPY 的 +650.92%（累计）——这个 win 是风险调整后的 alpha，不是绝对收益赢。</li>
+    <li>年化是用累计收益和月数折算的复合年化（例：全窗口 (1 + 5.1261)^(12/226) − 1 = 10.10%）。</li>
+    <li>策略最大回撤 −16.71%：净值高点在 2021-10，低点在 2022-10。留出段最大回撤 −6.86%（高点 2023-07，低点 2023-10）。</li>
+    <li>扣成本后月均收益 +0.838%/月；226 个月里 82 个月为负。</li>
+    <li>复现校验：年化 +10.10% 对发表 10.4%、最大回撤 −16.71% 对发表 −18.0%、波动与夏普方向一致；发表的 Sharpe 0.94 是扣国库券口径，本页 1.127 是 rf = 0 口径（见上节），差约 0.19 是口径差。</li>
+  </ul>
+
+  <p><img src="assets/equity.png" alt="Adaptive Asset Allocation 与 SPY 的累计净值（对数轴）和回撤，2008-02 到 2026-11；阴影是 28 个熊市月，虚线是筛选段与留出段的分割点" style="max-width:100%"></p>
+  <p>图上两条线都是<strong>累计</strong>净值（1 美元变成多少），不是年化。逐月数字在 <a href="equity_monthly.csv">equity_monthly.csv</a>。</p>
+
+  <h3>成本敏感性（Sharpe 与门）</h3>
+  <table>
+    <tr><th>成本（每单位换手）</th><th>筛选段 Sharpe</th><th>留出段 Sharpe</th><th>全窗口 Sharpe</th><th>全窗口 alpha t 值</th><th>留出段 alpha（年化）</th><th>判决</th></tr>
+    <tr><td>0bp</td><td>1.172</td><td>1.195</td><td>1.179</td><td>3.36</td><td>+0.51%</td><td>win</td></tr>
+    <tr><td><strong>5bps（本页口径）</strong></td><td><strong>1.119</strong></td><td><strong>1.146</strong></td><td><strong>1.127</strong></td><td><strong>3.11</strong></td><td><strong>+0.02%</strong></td><td><strong>win</strong></td></tr>
+    <tr><td>10bps</td><td>1.065</td><td>1.096</td><td>1.074</td><td>2.84</td><td>−0.47%</td><td>killed</td></tr>
+  </table>
+  <p>成本翻倍到 10bps/单位换手，t 值掉到 2.84、留出段 alpha 转负，<strong>直接判 killed</strong>。这个 win 对成本假设很敏感：
+  5bps 是惯例成本，真实 ETF 换仓的冲击成本可能高于它，尤其是在每月轮换 78% 权重的情况下。</p>
+
+  <h3>独立复核</h3>
+  <p><a href="../../backtests/2026-12-08-0343/recheck_r104.py">recheck_r104.py</a> 是另写的一份脚本：不 import 共用 lib、不 import gate.py，
+  用 statsmodels OLS + HAC（Newey-West）协方差独立算 t 值，策略规则本身也按 PRE_REGISTER 重新实现了一遍（从同一份 Yahoo 面板出发），
+  再自己拉一遍 Ken French RF 复利到月。</p>
+  <p>17 项数字和主回测<strong>全部精确对上</strong>（全窗口 alpha 年化、两种 t 值、beta、留出段 alpha、各段 Sharpe、累计收益、RF 补值期数），
+  见 <a href="../../backtests/2026-12-08-0343/recheck_r104.json">recheck_r104.json</a>。复核覆盖的是「同一份数据有没有算对」，不覆盖「Yahoo 的复权价对不对」。</p>
+
+  <h2 class="sec" id="robustness">缺陷与保留</h2>
+  <ul class="tight">
+    <li><strong>两关余量都薄。</strong>t = 3.11，距 3 只差 0.11；留出段 alpha 年化 +0.02%，t = 0.006——46 个月样本上这点 alpha 在统计上和零分不出来。
+    任何微小口径变动（成本、RF 补值、分割点）都可能翻转判决。</li>
+    <li><strong>对成本敏感。</strong>10bps/单位换手下 t = 2.84、留出段 alpha −0.47%，直接 killed（见上表）。每月平均轮换 78% 的权重，真实冲击成本高于 5bps 惯例的可能性不小。</li>
+    <li><strong>累计收益跑输 SPY。</strong>全窗口 +512.61% 对 +650.92%，年化 10.10% 对 11.30%。这个 win 靠的是低 beta（0.27）和低波动，不是多赚钱。
+    非熊市段累计 +380.50% 对 SPY +1105.87%——牛市里它系统性地少赚。</li>
+    <li><strong>OOS 在衰减。</strong>发表数字：筛选段（2008–2016）Sharpe 1.23，留出性质的 OOS 段（2017–2026）Sharpe 0.70。动量溢价本身在变弱，不是一条越跑越强的规则。</li>
+    <li><strong>100 条规则里筛出来的。</strong>这是 quant-100 仓库 100 条规则中的一条，DSR（100 次试验）0.90，没过 0.95 的显著线；多重检验折扣后显著性要再打折扣。</li>
+    <li><strong>债券顺风。</strong>2008–2026 窗口含两段债券牛市，作者自承 OOS 衰减部分源于此；2022 年股债同跌时组合最大回撤仍有 −16.71%，“轮动到债券”不是万能保护。</li>
+    <li><strong>标签与评级的区别。</strong>「可替代 SPY」是机械标签（Sharpe 门 + 熊市段门）；实盘评级是另一回事——本页评低，理由就是上面六条。</li>
+  </ul>
+
+  <h2 class="sec" id="trade">实盘建议</h2>
+  <p><strong>🔴 低 —— diversifier（卫星配置），不可作核心，不是无脑冲。</strong>过门是事实，但 t 值只多 0.11、留出段 alpha 近乎零、成本翻倍即死、累计跑输 SPY、OOS 在衰减，五条里任何一条单独拿出来都够让人停手。</p>
+  <ul class="tight">
+    <li>它有吸引力的地方是和大盘的关系：全窗口最大回撤 −16.71% 对 SPY −46.32%，熊市段 28 个月累计 +27.49% 对 SPY −37.73%。这是把它归为 diversifier 的理由。</li>
+    <li>真要做，先解决三件事：按真实 ETF 买卖价差与冲击成本重算（5bps 是否站得住）；用 2026-12 以后的月份做一次真正的样本外（新月份全部算留出，分割点不动）；确认每月 78% 的换手在税务上可接受（应税账户里月度轮换的税很重）。</li>
+    <li>散户可以原样执行：10 只 ETF、每月末一次调仓、无杠杆、无做空；但每月都要算协方差逆矩阵，需要一点代码，不是看一眼就能手工做的。</li>
+    <li><strong>不推荐实盘。</strong>本笔记仅作学习交流，收录 = 按规则过了门，不等于建议下单。</li>
+  </ul>
+
+  <h2 class="sec" id="source">代码与复现</h2>
+  <p>回测代码和结果都在仓库 <a href="https://github.com/yingliupabot/reading/tree/main/trading-ideas/backtests/2026-12-08-0343" target="_blank" rel="noopener">trading-ideas/backtests/2026-12-08-0343/</a>，数据文件不进仓库。</p>
+  <ul class="tight">
+    <li>规则：<a href="../../backtests/2026-12-08-0343/PRE_REGISTER_r104.md">PRE_REGISTER_r104.md</a>（跑前写死的信号、窗口、分割点、成本、门）</li>
+    <li>共用骨架：<a href="../../backtests/2026-12-08-0343/common_backtest.py">common_backtest.py</a>；合规门：<a href="../../backtests/common/gate.py">../common/gate.py</a>（全库共用，不另写）</li>
+    <li>主回测：<a href="../../backtests/2026-12-08-0343/backtest_r104.py">backtest_r104.py</a> → <a href="../../backtests/2026-12-08-0343/results_r104.json">results_r104.json</a>（本页所有门数字的出处）</li>
+    <li>分段表与成本敏感性：<a href="../../backtests/2026-12-08-0343/compute_r104_tables.py">compute_r104_tables.py</a> → <a href="../../backtests/2026-12-08-0343/results_r104_segments.json">results_r104_segments.json</a>（权重见 <a href="../../backtests/2026-12-08-0343/weights_r104.csv">weights_r104.csv</a>）</li>
+    <li>独立复核：<a href="../../backtests/2026-12-08-0343/recheck_r104.py">recheck_r104.py</a> → <a href="../../backtests/2026-12-08-0343/recheck_r104.json">recheck_r104.json</a></li>
+    <li>本页的图和逐月序列：<a href="make_chart.py">make_chart.py</a> → <a href="equity_monthly.csv">equity_monthly.csv</a> · <a href="assets/equity.png">equity.png</a>。它只重画主回测算过的东西，并断言期末净值、最大回撤、熊市月数和 results_r104.json 一致。</li>
+    <li>本页元数据：<a href="meta.json">meta.json</a></li>
+  </ul>
+  <p>复现顺序：先跑 backtest_r104.py（自动从 Yahoo 拉面板、从 Dartmouth 拉 Ken French RF），然后 recheck_r104.py，再跑 compute_r104_tables.py + make_chart.py。
+  Yahoo 的复权价会微调，重新拉数据再跑，数字可能在小数点后 4 位左右浮动，结论（t 值、留出段 alpha 的符号、Sharpe 到小数点后 3 位）不变。</p>
+  <ul class="tight">
+    <li>论文：Butler, A., Philbrick, M. &amp; Gordillo, R. (2012). Adaptive Asset Allocation: A Primer.</li>
+    <li>规则与发表数字来源：<a href="https://github.com/Essa-Shakeel/quant-100" target="_blank" rel="noopener">Essa-Shakeel/quant-100</a>（SPEC.md row 059、RESULTS.md row 12），2026-12-02 新仓库，100 条规则，2008-01 → 2026-11。</li>
+    <li>点子库条目：<a href="../../">点子库</a>里搜 <code>r104-adaptive-asset-allocation</code>，备注里有同家族亲戚（r7、r14、r16、r17、r20 系列）和差别。</li>
+  </ul>
+
+  <h2 class="sec" id="next">接手的人下一步</h2>
+  <ul class="tight">
+    <li><strong>补样本外。</strong>2026-12 以后的月份进来时原样重跑，分割点不动，新增月份全部算留出；重点看留出段 alpha 是继续为正还是翻负——现在它是 +0.02%，一两个坏月就能翻转。</li>
+    <li><strong>成本现实检验。</strong>按 10 只 ETF 的真实买卖价差与冲击成本重算，尤其 DBC、EEM 这类价差宽的腿；10bps 下已经是 killed，真实成本决定这条能不能留。</li>
+    <li><strong>多重检验折扣。</strong>对 100 选 1 做 Deflated Sharpe 之类的折扣，看折完还剩多少；DSR 0.90 本来就没过 0.95。</li>
+    <li><strong>等权 top-5 对照。</strong>把最小方差加权换成等权跑一遍，看收益是不是来自加权方式、还是只来自动量选股；这是区分机制的对照，不是抢救。</li>
+    <li><strong>别做的事</strong>：不要回头调分割点、窗口、动量窗口（126 天）或协方差窗口（60/20 天）去把 t 值做宽。那样留出段就不再是留出段，win 也就不再是 win。</li>
+  </ul>
+  <footer>trading-ideas · 内容仅作学习交流,不构成投资建议</footer>
+  </main>
+</div>
+<script src="../../../theme.js"></script>
+</body>
+</html>
