@@ -1,0 +1,99 @@
+{
+ "gate_version": "2026-12-08",
+ "tier": "win",
+ "reason": "全窗口 alpha t 值 3.11 ≥ 3，留出段 alpha 为正",
+ "label": "可替代 SPY",
+ "full": {
+  "n": 226,
+  "alpha_per_period": 0.004818391624478532,
+  "alpha_annual": 0.057820699493742383,
+  "beta": 0.2708471226208459,
+  "corr": 0.4705826378964933,
+  "t_ols": 3.109652729233254,
+  "t_nw": 3.1077110935407117,
+  "nw_lag": 4,
+  "t_gate": 3.1077110935407117,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 46,
+  "alpha_per_period": 1.9966155022676287e-05,
+  "alpha_annual": 0.00023959386027211545,
+  "beta": 0.5027883504880524,
+  "corr": 0.6446995152976874,
+  "t_ols": 0.006009390616246134,
+  "t_nw": 0.00626091499504962,
+  "nw_lag": 3,
+  "t_gate": 0.006009390616246134,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 180,
+   "sharpe": 1.1189796445333937,
+   "spy_sharpe": 0.649968323640136
+  },
+  "holdout": {
+   "n": 46,
+   "sharpe": 1.1457542743168578,
+   "spy_sharpe": 1.406432374866879
+  },
+  "full": {
+   "n": 226,
+   "sharpe": 1.1265596394008417,
+   "spy_sharpe": 0.7699953811633855
+  },
+  "bear": {
+   "n": 28,
+   "sharpe": 0.8494123187741401,
+   "spy_sharpe": -0.6450166570481645
+  },
+  "non_bear": {
+   "n": 198,
+   "sharpe": 1.2096406188448605,
+   "spy_sharpe": 1.2227140993346977
+  }
+ },
+ "rf_periods_filled": 2,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "window": {
+  "start": "2008-02-29",
+  "end": "2026-11-30",
+  "n_periods": 226,
+  "split_index": 180,
+  "split_date": "2023-02-28"
+ },
+ "cumulative": {
+  "strategy_total": 5.126090289348314,
+  "spy_total": 6.509232462830892
+ },
+ "annualized": {
+  "strategy": 0.10102542615817689,
+  "spy": 0.11299137558399108
+ },
+ "max_drawdown": {
+  "strategy": -0.1671474639694699,
+  "spy": -0.4632243614291076
+ },
+ "cost": "5bps one-way",
+ "strategy": "r104 Adaptive Asset Allocation (Butler et al. 2012)",
+ "published": {
+  "cagr": 0.104,
+  "vol": 0.095,
+  "sharpe": 0.94,
+  "sortino": 1.33,
+  "max_dd": -0.18,
+  "spy_sharpe": 0.55,
+  "is_sharpe": 1.23,
+  "oos_sharpe": 0.7,
+  "sharpe_1day_late": 0.91,
+  "dsr_100_trials": 0.9,
+  "turnover_per_year": 10.9,
+  "source": "quant-100 SPEC row 059 / RESULTS row 12"
+ },
+ "trades": {
+  "rebalances": 226,
+  "avg_abs_weight_change_per_rebalance": 0.7778838598816621
+ }
+}
