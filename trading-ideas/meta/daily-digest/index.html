@@ -98,7 +98,7 @@ body.digest-page { background-color: var(--bg);
     <h1>点子库每日简报 · 每天更新</h1>
     <p>每天重读 <code>catalog.json</code>，汇总最值得深挖的 5 条、常败死因、成功共性与下一步方向。不做新回测、不改判，只做复盘与排序。</p>
     <div class="post-meta">
-      <span class="date">Last update: 2026-12-08（美国太平洋时间）</span>
+      <span class="date">Last update: 2026-12-08 08:59（美国太平洋时间）</span>
       <span class="tag-pill">meta</span>
       <span class="tag-pill">daily</span>
       <span class="tag-pill">digest</span>
@@ -106,7 +106,7 @@ body.digest-page { background-color: var(--bg);
     </div>
   </header>
 
-  <div class="callout"><strong>Last update: 2026-12-08（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-06）/ HEAD <code>fe63e9a</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
+  <div class="callout"><strong>Last update: 2026-12-08 08:59（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-08）/ HEAD <code>3681ae0</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
 
   <p><strong>本简报不在 catalog 表格里。</strong>它是点子库页表格上方的 overview 卡片，点那张卡片进全文；catalog 的 452 条不含本简报。</p>
 
@@ -245,7 +245,7 @@ body.digest-page { background-color: var(--bg);
     <li>基准：默认 SPY buy-hold；Sharpe 口径 rf = 0（平均收益 / 标准差 × √年化）；成本单边 5bps（另有说明的除外）。</li>
     <li>现行合规门（2026-12-05 起）：策略 Sharpe ≥ 同期 SPY Sharpe + 0.2 且绝对值 &gt; 0.6，筛选段（前 80%）与留出段（后 20%）两段都过，熊市段不低于同期 SPY 熊市段；累计 / 超额只报告、不作过关条件。已发布 win 多按历史规则定，见第 3 节。</li>
     <li>排序：点子库页按 lastUpdate（date_updated || date_added）从新到旧，同日再按 date_added、再按 id 升序。本简报不在表格里，不参与这个排序；它固定在表格上方的 overview 卡片里。</li>
-    <li>每日更新流程：重读 catalog.json → 重算总数 / 各状态 / verdict 计数 → 检查 top5 五条的 status / verdict / date_updated 有无变化 → 检查有无新增 win / 新增 published / catalog updated 变化 → 更新本页 Last update、快照数字与受影响章节 → 更新点子库页上方卡片（DAILY-DIGEST-CARD markers 之间）→ 在变更日志追加一行 → 跑 <code>node scripts/build-readme.js</code> → 验证 JSON、卡片在表格之前、catalog 里没有 00-daily-digest。只改本地，不自动 push。</li>
+    <li>每日更新流程：重读 catalog.json → 重算总数 / 各状态 / verdict 计数 → 检查 top5 五条的 status / verdict / date_updated 有无变化 → 检查有无新增 win / 新增 published / catalog updated 变化 → 更新本页 Last update（精确到分钟）、快照数字与受影响章节 → 更新点子库页上方卡片（DAILY-DIGEST-CARD markers 之间）→ 在变更日志追加一行 → 跑 <code>node scripts/build-readme.js</code> → 验证 JSON、卡片在表格之前、catalog 里没有 00-daily-digest → 直接 push（bot 账号），不再问。</li>
     <li>网站核对说明：点子库页是 JS 渲染，2026-12-06 爬取时表体仍为“加载中…”，未能逐行比对线上与仓库；线上门径说明与 catalog 一致。</li>
   </ul>
   </section>
@@ -255,7 +255,7 @@ body.digest-page { background-color: var(--bg);
   <ul class="tight">
     <li><strong>2026-12-06 首版（muse）：</strong>新建本简报。基于 catalog.json v2（417 条：已发布 13 · 已杀 340 · 待扒 64；win 4）。top5：r82、r64b、r49b、r28、r75。README 103 条已过时；r2（2026-12-04 win→fail）、p11（2026-09-26 win→inconclusive）已撤下；现行门 2026-12-05 起为 SPY+0.2 且绝对 &gt; 0.6。</li>
     <li><strong>2026-12-07（muse，每日更新）：</strong>catalog 437 条（已发布 13 · 已杀 356 · 待扒 68；win 4）。top5 与 win 名单无变化。</li>
-    <li><strong>2026-12-08（muse，每日更新）：</strong>catalog 452 条（已发布 14 · 已杀 365 · 待扒 73；win 5）。新增 win：['r104-adaptive-asset-allocation']（正文第 3 节与卡片需人工改写） 已发布数变化：13 -> 14（检查有无新增 published）</li>
+    <li><strong>2026-12-08 08:59（muse，每日更新）：</strong>catalog 452 条（已发布 14 · 已杀 365 · 待扒 73；win 5）。新增 win：['r104-adaptive-asset-allocation']（正文第 3 节与卡片需人工改写） 已发布数变化：13 -> 14（检查有无新增 published）</li>
   
   
   </ul>
