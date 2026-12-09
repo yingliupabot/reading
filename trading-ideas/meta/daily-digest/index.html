@@ -98,7 +98,7 @@ body.digest-page { background-color: var(--bg);
     <h1>点子库每日简报 · 每天更新</h1>
     <p>每天重读 <code>catalog.json</code>，汇总最值得深挖的 5 条、常败死因、成功共性与下一步方向。不做新回测、不改判，只做复盘与排序。</p>
     <div class="post-meta">
-      <span class="date">Last update: 2026-12-08 08:59（美国太平洋时间）</span>
+      <span class="date">Last update: 2026-12-08 17:05（美国太平洋时间）</span>
       <span class="tag-pill">meta</span>
       <span class="tag-pill">daily</span>
       <span class="tag-pill">digest</span>
@@ -106,7 +106,7 @@ body.digest-page { background-color: var(--bg);
     </div>
   </header>
 
-  <div class="callout"><strong>Last update: 2026-12-08 08:59（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-08）/ HEAD <code>3681ae0</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
+  <div class="callout"><strong>Last update: 2026-12-08 17:05（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-08）/ HEAD <code>e85565d</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
 
   <p><strong>本简报不在 catalog 表格里。</strong>它是点子库页表格上方的 overview 卡片，点那张卡片进全文；catalog 的 452 条不含本简报。</p>
 
@@ -115,10 +115,10 @@ body.digest-page { background-color: var(--bg);
   <table>
     <tr><th>口径</th><th>条数</th><th>备注</th></tr>
     <tr><td>点子总数</td><td><strong>452</strong></td><td>catalog.json v2，2026-12-06</td></tr>
-    <tr><td>已发布</td><td><strong>14</strong></td><td>win 5 · fail 4 · inconclusive 1 · 资料型（verdict null）4</td></tr>
-    <tr><td>已杀</td><td><strong>365</strong></td><td>verdict fail 334 · verdict 字面为 killed 6（r69–r74，实为 fail）</td></tr>
+    <tr><td>已发布</td><td><strong>13</strong></td><td>win 4 · fail 4 · inconclusive 1 · 资料型（verdict null）4</td></tr>
+    <tr><td>已杀</td><td><strong>366</strong></td><td>verdict fail 334 · verdict 字面为 killed 6（r69–r74，实为 fail）</td></tr>
     <tr><td>待扒 / blocked</td><td><strong>73</strong></td><td>全部 verdict blocked，进行中 0</td></tr>
-    <tr><td>跑赢 baseline（win）</td><td><strong>5 / 452</strong></td><td>命中率约 1.1%，见第 3 节</td></tr>
+    <tr><td>跑赢 baseline（win）</td><td><strong>4 / 452</strong></td><td>命中率约 0.9%，见第 3 节</td></tr>
   </table>
   <p><strong>README 的 103 条已过时</strong>（2026-10-31 口径：已发布 12 · 已杀 81 · 待扒 10）。catalog 从 103 条长到 452 条，中间的增量主要是 2026-11 → 12 的每日挖掘轮次。本简报不在 catalog 里，不占总数——README 统计由 <code>node scripts/build-readme.js</code> 从 catalog 自动生成，见第 5 节的说明。</p>
   </section>
@@ -170,7 +170,7 @@ body.digest-page { background-color: var(--bg);
   </section>
   <section class="digest-sec">
   <h2 class="sec" id="failures">2 · 经常失败的理由</h2>
-  <p>先看 catalog 里的硬数字（2026-12-06 全库 417 条的 notes 字段统计）：<strong>350 条</strong>提到 Sharpe，<strong>287 条</strong>提到留出段，<strong>283 条</strong>提到筛选段——分段 Sharpe 是全库最常见的死法语言。留出段不过是最常见的死法：筛选段过了、留出段被 SPY 自身的高 Sharpe 推高门槛后不过（r82、r64b 都是这个死法）。</p>
+  <p>先看 catalog 里的硬数字（2026-12-06 全库 417 条的 notes 字段统计）：<strong>350 条</strong>提到 Sharpe，<strong>287 条</strong>提到留出段，<strong>283 条</strong>提到筛选段——分段 Sharpe 是全库最常见的死法语言。留出段不过是最常见的死法：筛选段过了、留出段 alpha 不过。新门（v2026-12-09）下留出段只看策略自身的 alpha——alpha &gt; 0 且 alpha t ≥ 1.0 且留出段 Sharpe &gt; 0，不再拿策略 Sharpe 与 SPY Sharpe 比高低；旧门那种"留出段 SPY 自己 Sharpe 高、把门推高"的死法已不存在，留出段死只有一种意思：策略自己在留出段里没赚到超额（r104：新门 70/30 留出段 alpha 年化 −0.01%，t=−0.00）。r82、r64b 是旧 Sharpe 门下的死法，verdict 按祖父条款保留。</p>
   <p>已杀 340 条的来源分布：paper <strong>122</strong>、blog <strong>86</strong>、self <strong>53</strong>、TradingView <strong>39</strong>、industry 20、book 10、other 4、github 4、news 1、reddit 1。论文来源的已杀最多，但这不代表论文点子更差——论文本来就是入库的大头；TradingView 31 个技术指标在 LESSONS.md 里是 0/31 全灭。</p>
   <p>下面按 <code>trading-ideas/ideas/LESSONS.md</code> 第三节“十大死法”分组，每类给 catalog 里的真实例子：</p>
   <table>
@@ -189,7 +189,7 @@ body.digest-page { background-color: var(--bg);
   <p>另外三类 catalog 里反复出现的死法，LESSONS.md 十大死法没有单独列：</p>
   <ul class="tight">
     <li><strong>成本吃掉信号（r64b）：</strong>毛 Sharpe 1.008 的信号，每笔来回 10bp、约 150 笔/年，成本后只剩 0.716。信号对、实现贵的条目，全库不止这一条，凡是高频/高换手的点子都要先算 edge/成本比（LESSONS.md 第五节检查清单第 5 问：&gt; 3:1 再谈）。</li>
-    <li><strong>留出段 SPY 自身 Sharpe 推高门（r82、r64b）：</strong>留出段往往是牛市段，SPY 自己 Sharpe 1.15–1.17，门被推到 1.35–1.67。这不是策略变差了，是门变高了——读死因时要分清“策略不行”与“门太高”，r82 就是后者。</li>
+    <li><strong>留出段 SPY 自身 Sharpe 推高门（r82、r64b）——旧门死法，现已作废：</strong>这是 Sharpe 门时代（2026-12-08 之前）的死法：留出段往往是牛市段，SPY 自己 Sharpe 1.15–1.17，门被推到 1.35–1.67。新门（v2026-12-09）下留出段不再与 SPY 比 Sharpe，只看策略自身的 alpha（alpha &gt; 0 且 t ≥ 1.0 且 Sharpe &gt; 0）——"门太高"不再是死因，留出段死就是策略自己在留出段里没赚到超额。r82、r64b 的 verdict 按祖父条款保留；旧 0.412 / 1.000 的缺口数字是旧门下的离门距离，不再是新门下的死因。</li>
     <li><strong>数据窥探 / 阈值拟合（r49b、p11）：</strong>r49b 的 notes 明确写着“同样有数据窥探问题（见 r49）”；p11 的阈值 3.7 / 1.0 是 2018 年发表时回看历史顶底定的，2017 年那个顶就在拟合样本里，对数超额的 66% 来自那一笔。阈值要先于检验它的样本（AGENT.md 回测规范）。</li>
     <li><strong>熊市段 Sharpe 的度量 artefact（r14-cc-btceth）：</strong>全轮唯一败在熊市段的条目——熊市段 Sharpe −1.910 对 SPY −1.079，但熊市日累计仅 −0.28% 对 SPY −15.56%。近套利低波策略的 Sharpe 在熊市段会被分母（波动率极低）放大，catalog 明确标注为可能的门的问题，未改门。</li>
   </ul>
@@ -197,17 +197,18 @@ body.digest-page { background-color: var(--bg);
 
   <section class="digest-sec">
   <h2 class="sec" id="wins">3 · 成功的理由</h2>
-  <p>4 条 win 是怎么得出的：硬门是 AGENT.md 的回测规范（baseline 对照、成本单边 5bps、双维度跑赢、报告完整），软门是 LESSONS.md 第七节的 kill-gate（非单事件主导、近十年有效、非 knife-edge、非年代偏差、驱动独立可交易）。现行合规门（2026-12-05 起）：策略 Sharpe ≥ 同期 SPY Sharpe + 0.2 且绝对值 &gt; 0.6，筛选段与留出段两段都过，熊市段不低于同期 SPY 熊市段；此前为 SPY + 0.5，已发布 win 多按历史规则（累计超额 ≥ 10pp 且 Sharpe 同时跑赢）定。</p>
+  <p>4 条 win 是怎么得出的：现行合规门 v2026-12-09（2026-12-09 生效，见 AGENT.md）：全窗口对 SPY 的 alpha（两边都先减国库券利率）t 值（取 OLS 与 Newey-West 较小者）≥ max(3.0, Bonferroni 单侧 N_eff)，N_eff=450 时门槛 3.69；留出段（月度 70/30、日度/日内 80/20）alpha &gt; 0 且 alpha t ≥ 1.0 且留出段 Sharpe &gt; 0；成本单边 5bps 基准，10bps 单边压力测试是硬门；FF5+Mom 二次验证（FF alpha t &lt; 2.0 降级为 factor tilt）。软门是 LESSONS.md 第七节的 kill-gate（非单事件主导、近十年有效、非 knife-edge、非年代偏差、驱动独立可交易）。已发布 win 多按历史规则定：3 条按 v2026-09 门（双维度跑赢 + 超额 ≥ 10pp），1 条（r76）按 v2026-12-09 重算仍为 win；r104 按 v2026-12-08 判的 win 已于 2026-12-09 按新门重算降为 killed（见下文"被撤下的 win"）。</p>
   <table>
     <tr><th>win</th><th>怎么赢的</th><th>数字</th><th>保留意见</th></tr>
     <tr><td>动量熊市 Overlay<br>momentum-regime-overlay</td><td>11 个 GICS 行业 ETF，过去 6 个月动量；≥6 个行业为负则下月等权持有动量 top3，否则 100% SPY</td><td>+387.81% 对 SPY +366.94%，Sharpe 0.966 对 0.911，28 笔，最大回撤 −29.66%</td><td>边际薄（10 年超额 +20pp）；72% 熊市信号是误伤；formation 只认 6 个月；QQQ 为核心时失败（−88.12pp）</td></tr>
     <tr><td>堕落天使反转<br>r3-fallen-angels</td><td>债券被踢出 IG 指数，被动基金被迫抛售后的反转（ANGL 对 HYG）</td><td>+152.30% 对 +90.73%，Sharpe 0.745 对 0.616，1 笔（buy-hold），最大回撤 −29.31%</td><td>2023–2025 溢价约 −0.2pp，正在消失；现在进场是接套利者填平后的残羹</td></tr>
     <tr><td>CEF 折价五分位<br>r5-cef-discount-quintile</td><td>做多折价最深五分位 CEF（universe 250 只），月度调仓</td><td>+548.63% 对等权 CEF buy-hold +192.55%，Sharpe 0.99 对 0.64，176 笔，最大回撤 −26.73%</td><td>原始回测脚本不在仓库里，仓库里的 backtest.py 是按笔记规则重建的，真实数据复现待做；universe 有幸存者偏差</td></tr>
-    <tr><td>SmileSlope<br>r76-smileslope</td><td>个股期权波动率微笑斜率截面多空（Yan 2011），OSAP 官方多空月收益序列作回测输入</td><td>+424.32% 对 SPY +354.60%，Sharpe 1.594 对 0.651，205 次月度调仓，最大回撤 −11.80%</td><td><strong>保留意见：</strong>留出段 Sharpe 1.181 对门 1.165，仅过 +0.016；20bp/月成本下留出段即不过门；212 个 OSAP 组合里筛出的 top-1，存在选择偏差；OSAP 序列止于 2023-01，信号未经独立重建</td></tr>
+    <tr><td>SmileSlope<br>r76-smileslope</td><td>个股期权波动率微笑斜率截面多空（Yan 2011），OSAP 官方多空月收益序列作回测输入</td><td>+424.32% 对 SPY +354.60%，Sharpe 1.594 对 0.651，205 次月度调仓，最大回撤 −11.80%；新门 v2026-12-09 重算：全窗口 alpha t=6.34（门 3.69），留出段（70/30，62 个月）alpha 年化 +8.73%、t=2.36、Sharpe 1.00</td><td><strong>保留意见：</strong>旧门"留出段仅过 +0.016"的薄裕度在新门下已不存在；FF alpha t=5.99，不 tilt；成本 5/10/20bps 三档均过 win。剩余警告：212 个 OSAP 组合里筛出的 top-1，存在选择偏差；OSAP 序列止于 2023-01，信号未经独立重建</td></tr>
   </table>
   <p><strong>共性（LESSONS.md 第二节）：</strong>（1）不靠预测价格——4 条里没有一条赢在预测涨跌，2 条靠被迫的对手盘（被动基金调仓、指数剔除、折价恐慌），1 条靠可观测的 regime 切换，1 条靠可重复测量的期权曲面状态；（2）都过至少一轮熊市，最短 10.6 年；（3）频率诚实——CEF 176 次调仓、SmileSlope 205 次，次数够多才能摊薄噪声。样本只有 4 条，这是事后分组，不是“某类成功率高”的定论。</p>
-  <p><strong>两条被撤下的 win（诚实记录）：</strong></p>
+  <p><strong>三条被撤下的 win（诚实记录）：</strong></p>
   <ul class="tight">
+    <li><strong>r104 Adaptive Asset Allocation，2026-12-09 由 win 改为 killed：</strong>按 v2026-12-08 判 win 时 t=3.11、留出段 alpha 年化仅 +0.02%（t=0.006）；新门 v2026-12-09 重算（月度 70/30，留出段 68 个月）：留出段 alpha 年化 −0.01%（t=−0.00）不过硬门，且全窗口 t=3.12 &lt; Bonferroni 门槛 3.69（N_eff=450，差 0.57）。教训：留出段 alpha 接近 0 的 win 在新门下站不住——点估计为正不够，还要 t ≥ 1.0。</li>
     <li><strong>r2 条件式波动率管理，2026-12-04 由 win 改为 fail：</strong>算术完全复现（9 个变体的 Sharpe 与笔记最多差 0.0001），毛病出在门没查的地方——四条腿里的 HML / UMD / BAB 是买不到的纸面组合。换成能交易的 ETF（SPY、IWD−IWF、MTUM−SPY、SPLV / SPHB），规则不变，2013-11 → 2026-11 的 $100k 只变成 $148k，同期 SPY $519k，ETF 实现版 Sharpe 仅 0.17。教训：拿因子收益序列当资产测的点子，先问每条腿用什么买、要花多少钱。</li>
     <li><strong>p11 BTC MVRV，2026-09-26 由 win 改为 inconclusive：</strong>阈值是照着 2017 年那个顶定的，样本外只有一个来回（2021 → 2022，多攒 76% 的 BTC，n = 1）；对数超额的 66% 来自被拟合的 2017 那一笔。执行途中为它改过的第 6 道门补丁已撤回（门只在看结果之前改）。</li>
   </ul>
@@ -216,9 +217,9 @@ body.digest-page { background-color: var(--bg);
   <section class="digest-sec">
   <h2 class="sec" id="next">4 · 下一个探索方向</h2>
   <ul class="tight">
-    <li><strong>r82 熊市腿换现金 / 短债或加信号确认：</strong>熊市腿 TLT 在加息熊市里同跌（2022 年 −33.31% 对 SPY −18.18%），先验证换腿能不能过留出段那 0.412 的缺口；抢救 r82b（TLT/TLH → TLT/IEF）已在 catalog 挂名。</li>
+    <li><strong>r82 熊市腿换现金 / 短债或加信号确认：</strong>熊市腿 TLT 在加息熊市里同跌（2022 年 −33.31% 对 SPY −18.18%），先验证换腿能不能让留出段 alpha t 过 1.0（旧门下缺口 0.412）；抢救 r82b（TLT/TLH → TLT/IEF）已在 catalog 挂名。</li>
     <li><strong>r64b 成本与仓位瓶颈：</strong>先算降频、缩行业池、或当分散化部件的账，再谈抢救；预注册只给一次抢救，新动作要先写新预注册。</li>
-    <li><strong>r49b 干净样本外验证：</strong>先钉死申报数据与成员名单的 PIT 口径，再看留出段那 0.197；回撤 −57.49% 的风控要一起算。</li>
+    <li><strong>r49b 干净样本外验证：</strong>先钉死申报数据与成员名单的 PIT 口径，再看留出段 alpha t 能不能过 1.0（旧门下缺口 0.197）；回撤 −57.49% 的风控要一起算。</li>
     <li><strong>r28 图谱先做小样本 PIT 探针再决定全量：</strong>1–2 年、几十家公司跑通“客户名 → ticker 实体消歧 + 按已公开年报逐年重建图谱”，算探针成本与命中率，再决定全量解析。</li>
     <li><strong>r75 先探全量拉取速率：</strong>4000 份 13F 申报的下载 + 解析 + CUSIP 映射要花多久、失败率多少；再决定全量做还是先做“前 10 大管理人 × 近 10 年”缩小版（缩小版先写预注册）。</li>
     <li><strong>LESSONS.md 第四节的 forced-flow 方向：</strong>S&amp;P 500 纳入端做多（inclusion drift，long-only）——被动基金在生效日被迫买入，和 fallen angels 同一家族，且完美避开“做空剔除端”已证伪的三个死因；Rising stars（升级反转）——fallen angels 的镜像，HY 被动基金被迫卖出、IG 基金被迫买入。预期排序 1 ≈ 2，证据最硬。</li>
@@ -231,10 +232,11 @@ body.digest-page { background-color: var(--bg);
   <ul class="tight">
     <li><strong>每日新增 / 改动日志：</strong>每天 catalog.json 的新增条目、状态翻转（published / killed / backlog 之间）、verdict 改动（win ↔ fail、撤回），按日期记一笔，见文末变更日志。本简报每天更新时先对一遍这个日志，再改数字。</li>
     <li><strong>门径变化追踪：</strong>2026-12-08 起现行门改为「全窗口对 SPY 的 alpha（两边都先减国库券利率）t 值 ≥ 3 算 win、2 到 3 记候选 + 留出段 alpha &gt; 0」，另加标签（全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 →「可替代 SPY」，否则「只当组合零件」）；影响 2026-12-08 起新测的条目。此前：2026-12-05 起 SPY + 0.2 且绝对值 &gt; 0.6（两段都过），再之前 +0.5。旧条目不自动翻案（AGENT.md）。门每次变，都要在本节记一笔“哪天、从什么变到什么、影响哪些条目”，不要悄悄改判。</li>
+    <li><strong>门径变化追踪（续）：</strong>2026-12-09 起现行门改为 v2026-12-09（全窗口 alpha t ≥ max(3.0, Bonferroni 单侧 N_eff)，N_eff=450 时门槛 3.69；留出段须同时满足 alpha &gt; 0、alpha t ≥ 1.0、Sharpe &gt; 0；月度切分改为 70/30；10bps 单边压力测试是硬门；FF5+Mom 二次验证；DSR/SPA/PBO 仅报告）。影响：祖父条款执行，r76 与 r104 按新门重算——r76 仍为 win（t=6.34、留出段 alpha t=2.36），r104 由 win 降为 killed（留出段 alpha −0.01%、t=3.12 &lt; 3.69），win 由 5 条变为 4 条；其余 3 条 2026-09 的 win 只打标签、不重算。此后任何新门版本发布，旧 win 只打标签、不自动重算，重算须单独立项。</li>
     <li><strong>成本 / 换手瓶颈清单：</strong>把“毛信号过、成本后不过”的条目单独列一表（r64b 是头一条），每条写毛 Sharpe、成本后 Sharpe、每笔成本、年换手。成本是全库第二常见的隐形死因，不该散落在各条 notes 里。</li>
     <li><strong>64 条 blocked 的数据缺口地图：</strong>64 条待扒的 notes 关键词出现次数（同一条可命中多个）：数据 45、窗口 44、交易数 22、样本 16、FRED 9、EDGAR 7、期权 5、CBOE 4、OptionMetrics 2、CFTC 1、13F 2。缺口最大头是“免费长历史拿不到”（FRED / CFTC / CBOE 分项、个股期权量、EDGAR 客户图谱、13F 全量解析）。下一步先按数据源分簇，而不是按条目逐条看。</li>
     <li><strong>多重检验计数：</strong>每条 win / 接近过门的条目，都要写“从多少个候选里筛出来的”（SmileSlope 是 212 选 1；r82 有 time_constant = 85 的调参嫌疑在案）。筛得越多，门越要收紧，不能只报过门的那一个。</li>
-    <li><strong>诚实声明：</strong>5 / 452 ≈ 1.1% 的命中率。win ≠ 实盘推荐——4 条 win 各自带警告（见第 3 节），收录 ≠ 推荐实盘；本简报是复盘与排序，不是投资建议。</li>
+    <li><strong>诚实声明：</strong>4 / 452 ≈ 0.9% 的命中率。win ≠ 实盘推荐——4 条 win 各自带警告（见第 3 节），收录 ≠ 推荐实盘；本简报是复盘与排序，不是投资建议。</li>
   </ul>
   </section>
 
@@ -242,8 +244,8 @@ body.digest-page { background-color: var(--bg);
   <h2 class="sec" id="method">方法与口径</h2>
   <ul class="tight">
     <li>唯一真相源：<code>trading-ideas/ideas/catalog.json</code>。本页所有数字都从它现算，不抄 README、不抄记忆里的旧数。</li>
-    <li>基准：默认 SPY buy-hold；Sharpe 口径 rf = 0（平均收益 / 标准差 × √年化）；成本单边 5bps（另有说明的除外）。</li>
-    <li>现行合规门（2026-12-05 起）：策略 Sharpe ≥ 同期 SPY Sharpe + 0.2 且绝对值 &gt; 0.6，筛选段（前 80%）与留出段（后 20%）两段都过，熊市段不低于同期 SPY 熊市段；累计 / 超额只报告、不作过关条件。已发布 win 多按历史规则定，见第 3 节。</li>
+    <li>基准：默认 SPY buy-hold；Sharpe 口径 rf = 0（平均收益 / 标准差 × √年化）；成本单边 5bps 基准（另有说明的除外），10bps 单边压力测试是硬门，空头腿另扣借券费（GC 下限 0.5%/年）。</li>
+    <li>现行合规门 v2026-12-09（2026-12-09 起）：全窗口对 SPY 的 alpha（两边都先减国库券利率）t 值（取 OLS 与 Newey-West 较小者）≥ max(3.0, Bonferroni 单侧 N_eff)，N_eff=450 时门槛 3.69；留出段（月度 70/30、日度/日内 80/20）alpha &gt; 0 且 alpha t ≥ 1.0 且留出段 Sharpe &gt; 0；FF5+Mom 二次验证（FF alpha t &lt; 2.0 降级为 factor tilt）；累计 / 超额只报告、不作过关条件。已发布 win 多按历史规则定，见第 3 节与第 5 节门径变化追踪。</li>
     <li>排序：点子库页按 lastUpdate（date_updated || date_added）从新到旧，同日再按 date_added、再按 id 升序。本简报不在表格里，不参与这个排序；它固定在表格上方的 overview 卡片里。</li>
     <li>每日更新流程：重读 catalog.json → 重算总数 / 各状态 / verdict 计数 → 检查 top5 五条的 status / verdict / date_updated 有无变化 → 检查有无新增 win / 新增 published / catalog updated 变化 → 更新本页 Last update（精确到分钟）、快照数字与受影响章节 → 更新点子库页上方卡片（DAILY-DIGEST-CARD markers 之间）→ 在变更日志追加一行 → 跑 <code>node scripts/build-readme.js</code> → 验证 JSON、卡片在表格之前、catalog 里没有 00-daily-digest → 直接 push（bot 账号），不再问。</li>
     <li>网站核对说明：点子库页是 JS 渲染，2026-12-06 爬取时表体仍为“加载中…”，未能逐行比对线上与仓库；线上门径说明与 catalog 一致。</li>
@@ -256,6 +258,8 @@ body.digest-page { background-color: var(--bg);
     <li><strong>2026-12-06 首版（muse）：</strong>新建本简报。基于 catalog.json v2（417 条：已发布 13 · 已杀 340 · 待扒 64；win 4）。top5：r82、r64b、r49b、r28、r75。README 103 条已过时；r2（2026-12-04 win→fail）、p11（2026-09-26 win→inconclusive）已撤下；现行门 2026-12-05 起为 SPY+0.2 且绝对 &gt; 0.6。</li>
     <li><strong>2026-12-07（muse，每日更新）：</strong>catalog 437 条（已发布 13 · 已杀 356 · 待扒 68；win 4）。top5 与 win 名单无变化。</li>
     <li><strong>2026-12-08 08:59（muse，每日更新）：</strong>catalog 452 条（已发布 14 · 已杀 365 · 待扒 73；win 5）。新增 win：['r104-adaptive-asset-allocation']（正文第 3 节与卡片需人工改写） 已发布数变化：13 -> 14（检查有无新增 published）</li>
+    <li><strong>2026-12-08 17:05（muse，每日更新）：</strong>catalog 452 条（已发布 13 · 已杀 366 · 待扒 73；win 4）。已发布数变化：14 -> 13（检查有无新增 published）</li>
+  
   
   
   </ul>
