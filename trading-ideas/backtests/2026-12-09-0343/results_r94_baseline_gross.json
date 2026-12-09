@@ -1,0 +1,93 @@
+{
+ "gate_version": "2026-12-08",
+ "tier": "candidate",
+ "reason": "全窗口 alpha t 值 2.95，在 2 到 3 之间，离 3 差 0.05",
+ "label": "只当组合零件",
+ "full": {
+  "n": 2521,
+  "alpha_per_period": 0.0006366999801699281,
+  "alpha_annual": 0.16044839500282188,
+  "beta": -0.08727726485749297,
+  "corr": -0.09165302181075663,
+  "t_ols": 2.9464534935859437,
+  "t_nw": 3.0520962796395272,
+  "nw_lag": 8,
+  "t_gate": 2.9464534935859437,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 505,
+  "alpha_per_period": 0.0006646730849388368,
+  "alpha_annual": 0.16749761740458688,
+  "beta": -0.119027225633286,
+  "corr": -0.1054186738932024,
+  "t_ols": 1.20429981117225,
+  "t_nw": 1.2600875432800045,
+  "nw_lag": 5,
+  "t_gate": 1.20429981117225,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 2016,
+   "sharpe": 1.0112928643732122,
+   "spy_sharpe": 0.872321404637642
+  },
+  "holdout": {
+   "n": 505,
+   "sharpe": 1.0267845616427471,
+   "spy_sharpe": 0.6714872442227551
+  },
+  "full": {
+   "n": 2521,
+   "sharpe": 1.0123389896981947,
+   "spy_sharpe": 0.8335029879296533
+  },
+  "bear": {
+   "n": 56,
+   "sharpe": -2.783148716252994,
+   "spy_sharpe": -1.0788146717170592
+  },
+  "non_bear": {
+   "n": 2465,
+   "sharpe": 1.0912014708835989,
+   "spy_sharpe": 1.032595769971173
+  }
+ },
+ "rf_periods_filled": 26,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "window": {
+  "start": "2016-11-28",
+  "end": "2026-12-08",
+  "n_periods": 2521,
+  "split_index": 2016,
+  "split_date": "2024-12-03"
+ },
+ "cumulative": {
+  "strategy_total": 3.965914005108825,
+  "spy_total": 2.8470669589157778
+ },
+ "annualized": {
+  "strategy": 0.17374109781196045,
+  "spy": 0.14416791312622568
+ },
+ "max_drawdown": {
+  "strategy": -0.18893528285653005,
+  "spy": -0.3371725386608829
+ },
+ "cost": "5bps one-way",
+ "strategy": "r94 Concretum fast-alpha overlay (baseline), SPY 5-min, truncated 2016-11->2026-12",
+ "published": {
+  "window": "2007-01->2026-01",
+  "baseline_sharpe": 0.87,
+  "enhanced_sharpe": 0.99,
+  "baseline_cagr": 0.13,
+  "cost_paper": "$0.0035/share, zero slippage",
+  "note": "paper window 19y; this run truncated to 10.03y (data start 2016-11-28)"
+ },
+ "trades": {
+  "round_trips": 1354,
+  "days_with_trades": 1298
+ }
+}

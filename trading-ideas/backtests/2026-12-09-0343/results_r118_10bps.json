@@ -1,0 +1,109 @@
+{
+ "gate_version": "2026-12-08",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -12.51，离 2 差 14.51",
+ "label": "只当组合零件",
+ "full": {
+  "n": 5185,
+  "alpha_per_period": -0.0013685210435574074,
+  "alpha_annual": -0.34486730297646667,
+  "beta": 0.2513985172987139,
+  "corr": 0.34659943449260056,
+  "t_ols": -11.878704741716406,
+  "t_nw": -12.509819787374465,
+  "nw_lag": 9,
+  "t_gate": -12.509819787374465,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1037,
+  "alpha_per_period": -0.001403849865209946,
+  "alpha_annual": -0.3537701660329064,
+  "beta": 0.3594013137004446,
+  "corr": 0.3678078459736449,
+  "t_ols": -4.976159602119703,
+  "t_nw": -5.378852651152592,
+  "nw_lag": 6,
+  "t_gate": -5.378852651152592,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4148,
+   "sharpe": -2.2967566504292454,
+   "spy_sharpe": 0.5093551834725971
+  },
+  "holdout": {
+   "n": 1037,
+   "sharpe": -1.652798666486172,
+   "spy_sharpe": 1.1956846468630145
+  },
+  "full": {
+   "n": 5185,
+   "sharpe": -2.1516933114811594,
+   "spy_sharpe": 0.6197527691300887
+  },
+  "bear": {
+   "n": 573,
+   "sharpe": -0.3431504593755654,
+   "spy_sharpe": -0.4375333096893433
+  },
+  "non_bear": {
+   "n": 4612,
+   "sharpe": -2.3419460633114135,
+   "spy_sharpe": 0.9901158206339066
+  }
+ },
+ "rf_periods_filled": 26,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "window": {
+  "start": "2006-05-01",
+  "end": "2026-12-08",
+  "n_periods": 5185,
+  "split_index": 4148,
+  "split_date": "2022-10-20"
+ },
+ "cumulative": {
+  "strategy_total": -0.9983697432336076,
+  "spy_total": 7.011873428629787
+ },
+ "annualized": {
+  "strategy": -0.2680004682346502,
+  "spy": 0.10642771254806083
+ },
+ "max_drawdown": {
+  "strategy": -0.9983895888743881,
+  "spy": -0.5518944346035928
+ },
+ "cost": "5bps one-way",
+ "strategy": "r118 Night Shift (cpavlov) — proxy universe S&P500+Nasdaq100",
+ "published": {
+  "window": "2005->2026",
+  "cagr": 0.315,
+  "sharpe": 1.82,
+  "sharpe_5bps": 0.95,
+  "sharpe_oos_2020_2026": 1.5,
+  "max_dd": -0.18,
+  "cost_paper": "2bps/side",
+  "note": "author numbers at 2bps/side on retail-attention universe; this run: 5bps/side, proxy universe"
+ },
+ "basket": {
+  "months": 249,
+  "mean_basket_n": 40.69879518072289,
+  "mean_liquid": 411.2931726907631,
+  "gate_on_share": 0.794406943105111,
+  "mean_exposure_on": 1.4288073216577377
+ },
+ "trades": {
+  "nights": 4119
+ },
+ "gate_v2026_12_09_reference": {
+  "tier": "killed",
+  "reason": "全窗口 alpha t 值 -12.51，离 2 差 14.51",
+  "win_threshold": 3.692314726024294,
+  "holdout_t_gate": -5.378852651152592,
+  "holdout_sharpe": -1.652798666486172,
+  "note": "reference only; this round judges under the 2026-12-08 gate"
+ }
+}

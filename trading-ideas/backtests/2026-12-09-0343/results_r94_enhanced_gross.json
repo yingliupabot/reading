@@ -1,0 +1,101 @@
+{
+ "gate_version": "2026-12-08",
+ "tier": "candidate",
+ "reason": "全窗口 alpha t 值 2.17，在 2 到 3 之间，离 3 差 0.83",
+ "label": "只当组合零件",
+ "full": {
+  "n": 2521,
+  "alpha_per_period": 0.00044399215721911353,
+  "alpha_annual": 0.11188602361921661,
+  "beta": -0.09127745079542077,
+  "corr": -0.10128971184069611,
+  "t_ols": 2.1732204154595562,
+  "t_nw": 2.2111411371410705,
+  "nw_lag": 8,
+  "t_gate": 2.1732204154595562,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 505,
+  "alpha_per_period": 0.0005061042306486814,
+  "alpha_annual": 0.12753826612346772,
+  "beta": -0.13908220452998313,
+  "corr": -0.14742971295521246,
+  "t_ols": 1.103453100814246,
+  "t_nw": 1.1028132665941601,
+  "nw_lag": 5,
+  "t_gate": 1.1028132665941601,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 2016,
+   "sharpe": 0.7165733351483204,
+   "spy_sharpe": 0.872321404637642
+  },
+  "holdout": {
+   "n": 505,
+   "sharpe": 0.978266871448426,
+   "spy_sharpe": 0.6714872442227551
+  },
+  "full": {
+   "n": 2521,
+   "sharpe": 0.7696569053599989,
+   "spy_sharpe": 0.8335029879296533
+  },
+  "bear": {
+   "n": 56,
+   "sharpe": -1.9529877862745582,
+   "spy_sharpe": -1.0788146717170592
+  },
+  "non_bear": {
+   "n": 2465,
+   "sharpe": 0.8297662085300258,
+   "spy_sharpe": 1.032595769971173
+  }
+ },
+ "rf_periods_filled": 26,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "window": {
+  "start": "2016-11-28",
+  "end": "2026-12-08",
+  "n_periods": 2521,
+  "split_index": 2016,
+  "split_date": "2024-12-03"
+ },
+ "cumulative": {
+  "strategy_total": 2.0845222993306645,
+  "spy_total": 2.8470669589157778
+ },
+ "annualized": {
+  "strategy": 0.11917857310733782,
+  "spy": 0.14416791312622568
+ },
+ "max_drawdown": {
+  "strategy": -0.25320175370733267,
+  "spy": -0.3371725386608829
+ },
+ "cost": "5bps one-way",
+ "strategy": "r94 Concretum fast-alpha overlay (enhanced), SPY 5-min, truncated 2016-11->2026-12",
+ "published": {
+  "window": "2007-01->2026-01",
+  "baseline_sharpe": 0.87,
+  "enhanced_sharpe": 0.99,
+  "baseline_cagr": 0.13,
+  "cost_paper": "$0.0035/share, zero slippage",
+  "note": "paper window 19y; this run truncated to 10.03y (data start 2016-11-28)"
+ },
+ "trades": {
+  "round_trips": 1311,
+  "days_with_trades": 1262
+ },
+ "gate_v2026_12_09_reference": {
+  "tier": "candidate",
+  "reason": "全窗口 alpha t 值 2.17，在 2 到 3 之间，离 3 差 0.83",
+  "win_threshold": 3.692314726024294,
+  "holdout_t_gate": 1.1028132665941601,
+  "holdout_sharpe": 0.978266871448426,
+  "note": "reference only; this round judges under the 2026-12-08 gate"
+ }
+}

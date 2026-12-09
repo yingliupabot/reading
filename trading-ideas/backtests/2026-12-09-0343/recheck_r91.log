@@ -1,0 +1,15 @@
+rf filled (own count): 26 | results rf_periods_filled: 26
+full: alpha_ann 19.52% beta 1.132 t_ols 3.153 t_nw 3.263 (lag 8) | gate t_ols 3.15 t_nw 3.26
+holdout: alpha_ann 12.35% beta 1.284 t_ols 0.922 t_nw 0.942 (lag 5) | gate t_ols 0.92 t_nw 0.94
+t_gate recheck full: 3.153 vs gate 3.153 | holdout: 0.922 vs gate 0.922
+screen   sharpe 1.382 vs gate 1.382 | spy 0.872 vs gate 0.872
+holdout  sharpe 0.891 vs gate 0.891 | spy 0.671 vs gate 0.671
+full     sharpe 1.280 vs gate 1.280 | spy 0.834 vs gate 0.834
+bear     sharpe -0.970 vs gate -0.970 | spy -1.079 vs gate -1.079
+non_bear sharpe 1.406 vs gate 1.406 | spy 1.033 vs gate 1.033
+cumulative strat 2433.43% vs results 2433.43%
+total trades in log: 563
+trade 2016-12-27 dir +1 entry 2.7920 (bar2 open 2.7920) exit 2.8110 reason eod R 0.0120
+trade 2017-08-02 dir -1 entry 4.6860 (bar2 open 4.6860) exit 4.5260 reason target R 0.0160
+trade 2016-12-27 dir +1 entry 2.7920 (bar2 open 2.7920) exit 2.8110 reason eod R 0.0120
+RECHECK r91: PASS

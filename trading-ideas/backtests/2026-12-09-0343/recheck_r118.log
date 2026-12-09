@@ -1,0 +1,9 @@
+5bps full: t_recheck -2.271 vs gate -2.272 (ols -2.03 nw -2.27)
+5bps holdout: t_recheck -1.539 vs gate -1.541 (ols -1.40 nw -1.54)
+5bps segments: all Sharpes match (screen -0.143 holdout -0.006 full -0.113 bear 0.700)
+5bps cumulative matches: -40.82%
+_gross full: t_recheck 7.864 vs gate 7.864 (ols 7.86 nw 8.64)
+_gross holdout: t_recheck 2.189 vs gate 2.188 (ols 2.19 nw 2.40)
+_gross segments: all Sharpes match (screen 2.022 holdout 1.638 full 1.934 bear 1.737)
+_gross cumulative matches: 21180.03%
+RECHECK r118: PASS (5bps + gross)

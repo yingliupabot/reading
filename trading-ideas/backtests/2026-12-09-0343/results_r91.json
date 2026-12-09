@@ -1,0 +1,119 @@
+{
+ "gate_version": "2026-12-08",
+ "tier": "win",
+ "reason": "全窗口 alpha t 值 3.15 ≥ 3，留出段 alpha 为正",
+ "label": "可替代 SPY",
+ "full": {
+  "n": 2521,
+  "alpha_per_period": 0.0007747313546212757,
+  "alpha_annual": 0.19523230136456146,
+  "beta": 1.1323305710479672,
+  "corr": 0.7241684315141907,
+  "t_ols": 3.152774490894396,
+  "t_nw": 3.264807816223649,
+  "nw_lag": 8,
+  "t_gate": 3.152774490894396,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 505,
+  "alpha_per_period": 0.0004902794302955994,
+  "alpha_annual": 0.12355041643449105,
+  "beta": 1.284010559334612,
+  "corr": 0.7649135759667418,
+  "t_ols": 0.9224452953469678,
+  "t_nw": 0.944513213610513,
+  "nw_lag": 5,
+  "t_gate": 0.9224452953469678,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 2016,
+   "sharpe": 1.3817812824283515,
+   "spy_sharpe": 0.8723211392229167
+  },
+  "holdout": {
+   "n": 505,
+   "sharpe": 0.8912243321039348,
+   "spy_sharpe": 0.6714870291896217
+  },
+  "full": {
+   "n": 2521,
+   "sharpe": 1.2799308886305263,
+   "spy_sharpe": 0.8335027405138008
+  },
+  "bear": {
+   "n": 56,
+   "sharpe": -0.9700767594972514,
+   "spy_sharpe": -1.0788127804758076
+  },
+  "non_bear": {
+   "n": 2465,
+   "sharpe": 1.4063176179967556,
+   "spy_sharpe": 1.0325954416206196
+  }
+ },
+ "rf_periods_filled": 26,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "window": {
+  "start": "2016-11-28",
+  "end": "2026-12-08",
+  "n_periods": 2521,
+  "split_index": 2016,
+  "split_date": "2024-12-03"
+ },
+ "cumulative": {
+  "strategy_total": 24.334257288291383,
+  "spy_total": 2.847065711862654
+ },
+ "annualized": {
+  "strategy": 0.38138627623320476,
+  "spy": 0.14416787605194514
+ },
+ "max_drawdown": {
+  "strategy": -0.317937566720806,
+  "spy": -0.33717270361192975
+ },
+ "cost": "5bps one-way",
+ "strategy": "r91 TQQQ 5-min ORB selected (Aziz & Zarattini SSRN 7778440) + QQQ hold",
+ "published": {
+  "window": "2016-01->2026-11",
+  "trades": 547,
+  "win_rate": 0.36,
+  "r_per_trade": 0.48,
+  "sharpe": 1.44,
+  "max_dd": -0.294,
+  "end_value_25k": 1464606,
+  "cost_paper": "$0.0005/share, zero slippage"
+ },
+ "trades": {
+  "orb_trades": 563,
+  "win_rate": 0.3339253996447602,
+  "exit_reasons": {
+   "stop": 359,
+   "target": 10,
+   "eod": 194,
+   "gap_through_stop": 0
+  }
+ },
+ "cost_sensitivity_10bps": {
+  "t_gate": 2.0924546370347095,
+  "t_ols": 2.0924546370347095,
+  "t_nw": 2.1632725316391235,
+  "tier": "candidate",
+  "reason": "全窗口 alpha t 值 2.09，在 2 到 3 之间，离 3 差 0.91",
+  "holdout_alpha_ann": 0.06120973112772622,
+  "orb_trades": 563
+ },
+ "gate_v2026_12_09_reference": {
+  "tier": "killed",
+  "reason": "留出段 alpha t 值 0.92，低于 1.0（alpha 年化 12.36%）",
+  "win_threshold": 3.692314726024294,
+  "bonferroni_threshold": 3.692314726024294,
+  "holdout_t_gate": 0.9224452953469678,
+  "holdout_sharpe": 0.8912243321039348,
+  "note": "reference only; this round judges under the 2026-12-08 gate"
+ }
+}
