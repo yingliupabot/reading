@@ -217,17 +217,17 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         <h2>📋 点子库每日简报 · 每天更新</h2>
         <a href="meta/daily-digest/">阅读全文 →</a>
       </div>
-      <p class="digest-card-meta">Last update: 2026-12-08 08:59（美国太平洋时间） · 维护者 muse · 数据 catalog.json v2</p>
-      <p class="digest-card-snap">共 <b>452</b> 条 · 已发布 <b>14</b> · 已杀 <b>365</b> · 待扒 <b>73</b> · 跑赢 baseline <b>5</b> 条</p>
+      <p class="digest-card-meta">Last update: 2026-12-08 17:05（美国太平洋时间） · 维护者 muse · 数据 catalog.json v2</p>
+      <p class="digest-card-snap">共 <b>452</b> 条 · 已发布 <b>13</b> · 已杀 <b>366</b> · 待扒 <b>73</b> · 跑赢 baseline <b>4</b> 条</p>
       <ol class="digest-card-top5">
-        <li><b>r82-in-and-out-roc</b> <span class="st">（已杀，留出段差 0.412）</span></li>
+        <li><b>r82-in-and-out-roc</b> <span class="st">（已杀，旧门下留出段差 0.412）</span></li>
         <li><b>r64b-sector-ibs-no-range</b> <span class="st">（已杀，成本是瓶颈）</span></li>
-        <li><b>r49b-congress-late-sells-long</b> <span class="st">（已杀，留出段差 0.197）</span></li>
+        <li><b>r49b-congress-late-sells-long</b> <span class="st">（已杀，旧门下留出段差 0.197）</span></li>
         <li><b>r28-customer-momentum</b> <span class="st">（待扒，发表 alpha 最大）</span></li>
         <li><b>r75-13f-consensus-buys</b> <span class="st">（待扒，13F 家族代表）</span></li>
       </ol>
-      <p class="digest-card-note"><b>经常失败：</b>留出段不过最常见（筛选段过、留出段被 SPY 自身高 Sharpe 推高门后不过）+ 成本吃掉信号。<br><b>成功：</b>5 条 win 都不靠预测价格（被迫对手盘 / 可观测 regime），详见全文。</p>
-      <p class="digest-card-next"><b>下一个方向：</b>r82 熊市腿换现金/短债、r64b 成本瓶颈、r49b 干净样本外、r28 图谱探针、r75 全量拉取速率。</p>
+      <p class="digest-card-note"><b>经常失败：</b>留出段不过最常见（全窗口 t 过了、留出段 alpha t 不足 1.0 或 Sharpe 不为正）+ 成本吃掉信号。<br><b>成功：</b>4 条 research win 都不靠预测价格（被迫对手盘 / 可观测 regime），详见全文。</p>
+      <p class="digest-card-next"><b>下一个方向：</b>r82 熊市腿换现金/短债、r64b 成本瓶颈、r49b 干净样本外、r28 图谱探针、r75 全量拉取速率；抢救变体按新门 v2026-12-09 重验。</p>
     </section>
     <!-- DAILY-DIGEST-CARD:END -->
 
@@ -286,7 +286,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         <option value="none">没写</option>
       </select>
     </div>
-    <p class="legend"><span class="dot dot-win"></span>跑赢 baseline&ensp;·&ensp;<span class="dot dot-fail"></span>没跑赢&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型<br><b>筛选段</b> = in-sample：回测窗口前 80%&ensp;·&ensp;<b>留出段</b> = out-of-sample：后 20%（2026-12-08 前的条目要两段 Sharpe 都过门；之后只要求留出段 alpha &gt; 0）&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按窗口 80/20 推到月的，备注没写确切分割日</p>
+    <p class="legend"><span class="dot dot-win"></span>跑赢 baseline&ensp;·&ensp;<span class="dot dot-fail"></span>没跑赢&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型<br><b>筛选段</b> = in-sample：回测窗口前 80%&ensp;·&ensp;<b>留出段</b> = out-of-sample：后 20%（2026-12-09 起：全窗口 alpha t≥max(3.0, Bonferroni 门）且留出段 alpha t≥1.0、Sharpe&gt;0；此前条目按当时判它的门，不重算）&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按窗口切分比例推到月的，备注没写确切分割日</p>
 
     <div class="table-scroll">
       <table class="ideas">
@@ -301,7 +301,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     <p id="lyra-error" class="load-error" hidden>lyra-killed.json 没加载出来：这次表里没有 lyra 杀的点子。</p>
     <p id="no-result" class="no-result" hidden>没有匹配的点子，换个关键词试试。</p>
 
-    <!-- SOURCES-CARD:START -->
+<!-- SOURCES-CARD:START -->
     <section class="src-card" id="sources" aria-label="点子都是哪挖的">
       <h2>🧭 这些点子都是哪挖的</h2>
       <p class="src-lead">一句话：<b>几乎全是别人公开发表过的东西</b>，这里做的是搬运加验证，不是原创。来源这么公开，大部分死掉不奇怪：发表过的要么已经被套利掉，要么当初就是挑出来的好看数字。</p>
@@ -333,10 +333,10 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     </section>
     <!-- SOURCES-CARD:END -->
 
-    <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-12-08 起）：一道门加一个标签。门 = 策略扣成本收益对同期 SPY buy-and-hold 回归，策略和 SPY 都先减国库券利率，全窗口 alpha 的 t 值 ≥ 3 才算 win、2 到 3 记「候选」（留在表里，不算 win）、不到 2 判 killed，且留出段（后 20%，分割点事先定死）alpha &gt; 0。标签 = 全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 SPY 的标「可替代 SPY」，否则「只当组合零件」。累计/超额只报告、不作过关条件。此前的门：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、筛选段与留出段两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2。表中已发布的 win 是按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的。<br>
+    <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-12-09 起，v2026-12-09）：一道门加一个标签，另加三项复核。门 = 策略扣成本收益对同期 SPY buy-and-hold 回归，策略和 SPY 都先减国库券利率，全窗口 alpha 的 t 值 ≥ max(3.0, Bonferroni 单侧门，N_eff 为家族数）才算 win；t 在 3.0 到 Bonferroni 门之间记 provisional（暂定 win），补齐复核后才能升 win；2 到 3 记「候选」（留在表里，不算 win）、不到 2 判 killed。留出段（月度后 30%、日度/日内后 20%，分割点事先定死）须 alpha t ≥ 1.0 且 Sharpe &gt; 0。复核：FF5+Mom 回归 alpha t &lt; 2.0 的降级为 factor tilt（不是 alpha win）；10bps 单边成本压力测试不过的不算 win；DSR / SPA / PBO 在试验矩阵攒够前仅报告、不进判定。标签 = 全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 SPY 的标「可替代 SPY」，否则「只当组合零件」。累计/超额只报告、不作过关条件。此前的门：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、筛选段与留出段两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2；2026-12-08 起 alpha t 门（全窗口 alpha t≥3、2–3 候选、留出段 alpha&gt;0）。表中已发布的 win 是按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的。<br>
       最后更新：这一行最后一次变动的日期。取 catalog.json 的 <code>date_updated</code>，没有就是加入日期；lyra 杀的点子取 lyra-killed.json 里它的 <code>date_updated</code>，两个都有取较晚的。表按它从新到旧排。<br>
       更新者：这一行最后一次变动是谁写进来的。取 catalog.json 的 <code>updated_by</code>（<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude）；最后一次变动来自 lyra-killed.json 的写 <b>lyra</b>；没写的显示「—」。2026-11-30 之前的行按 git 提交历史回填。<br>
-      谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的。先列判词：哪一段没过门、差多少（差得多的排前面），再给一句机制原因；判词和分段 Sharpe 优先读条目的 <code>result.segments</code> 和 <code>kill_reason</code>，旧条目没有这两个字段的从备注里解析，同一条里有多组数字、分不清以谁为准的不显示分段、只标「见备注」，全文在「备注 / 死因」里。门显示的是当时判它用的门（2026-12-05 之前是 SPY+0.5，2026-12-05 到 12-07 是 SPY+0.2），不替旧条目按新门改判。待扒的行写的是卡在哪（数据、窗口、交易数）。<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
+      谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的。先列判词：哪一段没过门、差多少（差得多的排前面），再给一句机制原因；判词和分段 Sharpe 优先读条目的 <code>result.segments</code> 和 <code>kill_reason</code>，旧条目没有这两个字段的从备注里解析，同一条里有多组数字、分不清以谁为准的不显示分段、只标「见备注」，全文在「备注 / 死因」里。门显示的是当时判它用的门（2026-12-05 之前是 SPY+0.5，2026-12-05 到 12-07 是 SPY+0.2，2026-12-08 当天是 alpha t 门：全窗口 t≥3、留出段 alpha&gt;0，2026-12-09 起是 v2026-12-09，见上），不替旧条目按新门改判。待扒的行写的是卡在哪（数据、窗口、交易数）。<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
 
     <footer>Reading · 内容仅作学习交流，不构成投资建议</footer>
   </main>
@@ -415,24 +415,30 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       return { from: d.from, to: d.to, sharpe: m.s, gate: m.g, spy: m.spy, add: add, pass: m.s >= m.g };
     }
 
-    // 条目自带 result.segments（新约定）就用它；没有才去 notes 里找
+    // 条目自带 result.segments（新约定）就用它；没有才去 notes 里找。
+    // 新门 segments 里 gate 就是 spy_sharpe（只与 SPY 比），另有 vs_spy / gate_version 标记；
+    // 旧门若以后回填 segments，gate 应填当时判它的门（SPY+0.5 / +0.2），vs_spy 不打
     function fromField(seg) {
       function g(x) { if (!x || typeof x.sharpe !== "number" || typeof x.gate !== "number") return null;
-        var spy = typeof x.spy === "number" ? x.spy : null;
-        return { from: x.from || null, to: x.to || null, sharpe: x.sharpe, gate: x.gate, spy: spy, add: spy != null ? Math.round((x.gate - spy) * 1000) / 1000 : null, pass: typeof x.pass === "boolean" ? x.pass : x.sharpe >= x.gate }; }
-      function v(x, judged) { if (!x || typeof x.sharpe !== "number" || typeof x.spy !== "number") return null;
-        return { sharpe: x.sharpe, spy: x.spy, pass: judged ? (typeof x.pass === "boolean" ? x.pass : x.sharpe >= x.spy) : null }; }
+        var spy = typeof x.spy === "number" ? x.spy : (typeof x.spy_sharpe === "number" ? x.spy_sharpe : null);
+        return { from: x.from || null, to: x.to || null, sharpe: x.sharpe, gate: x.gate, spy: spy, add: spy != null ? Math.round((x.gate - spy) * 1000) / 1000 : null, pass: typeof x.pass === "boolean" ? x.pass : x.sharpe >= x.gate, vsSpy: seg.vs_spy === true, gateVersion: (typeof seg.gate_version === "string" ? seg.gate_version : null) }; }
+      function v(x, judged) { if (!x || typeof x.sharpe !== "number") return null;
+        var spy = typeof x.spy === "number" ? x.spy : (typeof x.spy_sharpe === "number" ? x.spy_sharpe : null);
+        if (spy == null) return null;
+        return { sharpe: x.sharpe, spy: spy, pass: judged ? (typeof x.pass === "boolean" ? x.pass : x.sharpe >= x.spy) : null }; }
       var sc = g(seg.screen), ho = g(seg.holdout);
       if (!sc || !ho) return null;
       // 字段里写的 pass 和数字对不上：不猜哪个对，不显示分段
       if (sc.pass !== (sc.sharpe >= sc.gate) || ho.pass !== (ho.sharpe >= ho.gate)) return { flag: "conflict" };
-      return { src: "field", screen: sc, holdout: ho, bear: v(seg.bear, true), nonbear: v(seg.nonbear, false) };
+      return { src: "field", newGate: seg.vs_spy === true, gateVersion: (typeof seg.gate_version === "string" ? seg.gate_version : null), screen: sc, holdout: ho, bear: v(seg.bear, true), nonbear: v(seg.nonbear, false) };
     }
 
-    // 新门（2026-12-08 起）写法：「分段 Sharpe（…）：筛选段 1.119 对 SPY 0.650；留出段 1.146 对 SPY 1.406；熊市段 … 对 SPY …；全窗口 1.127 对 SPY 0.770」——
-    // 没有按段的「门」，过不过看全窗口 alpha t 和留出段 alpha。只认带「新门 2026-12-08」标记的条目，免得把没写门的旧条目也按对 SPY 算；全窗口对不上 result.sharpe 的不认。
+    // 新门写法：「分段 Sharpe（…）：筛选段 1.119 对 SPY 0.650；留出段 1.146 对 SPY 1.406；熊市段 … 对 SPY …；全窗口 1.127 对 SPY 0.770」——
+    // 没有按段的「门」，过不过看全窗口 alpha t 和留出段 alpha。只认带「新门 YYYY-MM-DD」标记的条目（版本从标记里取），免得把没写门的旧条目也按对 SPY 算；全窗口对不上 result.sharpe 的不认。
     function fromNotesNew(t, result) {
-      if (!/新门\s*2026-12-08/.test(t)) return { flag: "unparsed" };
+      var vm = t.match(/新门\s*(\d{4}-\d{2}-\d{2})/);
+      if (!vm) return { flag: "unparsed" };
+      var gv = "v" + vm[1];
       function vs(name, s) {
         var re = new RegExp("(^|[^非])" + name + "\\s*(?:（[^）]*）)?\\s*(?:Sharpe\\s*)?(" + NUM + ")\\s*(?:对|vs\\.?)\\s*SPY\\s*(" + NUM + ")", "i");
         var m = s.match(re);
@@ -457,8 +463,8 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         if (hit.length !== 1) return { flag: "ambiguous" };
         c = hit[0];
       }
-      function seg(v) { return { from: null, to: null, sharpe: v.sharpe, gate: v.spy, spy: v.spy, add: null, pass: v.sharpe >= v.spy, vsSpy: true }; }
-      return { src: "notes-new", newGate: true,
+      function seg(v) { return { from: null, to: null, sharpe: v.sharpe, gate: v.spy, spy: v.spy, add: null, pass: v.sharpe >= v.spy, vsSpy: true, gateVersion: gv }; }
+      return { src: "notes-new", newGate: true, gateVersion: gv,
         screen: seg(c.sc), holdout: seg(c.ho),
         bear: c.bear ? { sharpe: c.bear.sharpe, spy: c.bear.spy, pass: c.bear.sharpe >= c.bear.spy } : null,
         nonbear: c.nonbear ? { sharpe: c.nonbear.sharpe, spy: c.nonbear.spy, pass: null } : null };
@@ -603,11 +609,29 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     return text ? '<div class="kr-why">' + esc(text) + '</div><button type="button" class="kr-more" hidden>展开</button>' : "";
   }
 
+  // 新门条目：不写「对门」的 ✓/✗ 判词，改给一行中性摘要（只有数字，没有过/不过）；
+  // 字段缺失时只显示有的部分。alpha_t 等在 result 内，gate_version 在条目级
+  function f3(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(3); }
+  function gateSummary(r) {
+    if (!r) return "";
+    var parts = [];
+    if (typeof r.alpha_t === "number") {
+      var t = "t=" + f2(r.alpha_t);
+      if (typeof r.bonferroni_threshold === "number") t += "（门 " + f2(r.bonferroni_threshold) + "）";
+      parts.push(t);
+    }
+    if (typeof r.holdout_t === "number") parts.push("留出段 t=" + f3(r.holdout_t));
+    if (typeof r.pbo === "number") parts.push("PBO=" + r.pbo.toFixed(2));
+    if (typeof r.ff_alpha_t === "number") parts.push("FF t=" + f2(r.ff_alpha_t));
+    return parts.length ? '<div class="kv kv-note">新门：' + esc(parts.join(" · ")) + "</div>" : "";
+  }
+
   // trading-ideas 自己杀的：判词 + 一句机制原因，全文在「备注 / 死因」里
   function ownKill(it) {
     var seg = SegParser.segments(it), why = SegParser.reason(it), r = it.result || {}, head;
     // 新门条目没有按段的门，分段对 SPY 只是展示，不当判词；死因看备注里的 t 值 / 留出段 alpha 那句
-    if (segOk(seg)) head = seg.newGate ? "" : verdictLines(seg);
+    var isNewGate = segOk(seg) && (seg.newGate || (typeof it.gate_version === "string" && it.gate_version >= "v2026-12-08"));
+    if (segOk(seg)) head = isNewGate ? gateSummary(r) : verdictLines(seg);
     else if (seg && seg.flag === "ambiguous") head = '<div class="kv kv-note">备注里有不止一组分段数字（重跑 / 复核），以哪组为准见备注</div>';
     else if (typeof r.sharpe === "number" && typeof r.baseline_sharpe === "number") head = '<div class="kv kv-note">无分段 · 全窗口 Sharpe ' + f2(r.sharpe) + " 对基准 " + f2(r.baseline_sharpe) + "</div>";
     else head = "";
@@ -622,29 +646,60 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     return '<div class="kill"><span class="pill">卡在' + (bl.kind ? " " + esc(bl.kind) : "") + "</span>" + whyHtml(bl.text) + "</div>";
   }
 
-  // notes 没写分段日期的：按回测窗口 80/20 推到月，标「约」（对有明写日期的 88 条核过，86 条误差在 ±1 个月内）
-  function estSplit(r) {
+  // 切分比例：result.segments 里有 screen/holdout 的 n 就按实际比例算，没有返回 null（默认 80/20）
+  function splitRatio(r) {
+    var s = r && r.segments;
+    if (s && s.screen && s.holdout && typeof s.screen.n === "number" && typeof s.holdout.n === "number" && (s.screen.n + s.holdout.n) > 0) return s.screen.n / (s.screen.n + s.holdout.n);
+    return null;
+  }
+  // notes 没写分段日期的：按回测窗口切分比例推到月，标「约」（对有明写日期的 88 条核过，86 条误差在 ±1 个月内）。
+  // 有实际比例时筛段月数 = round(总月数 × 比例)；没有时沿用旧的 80/20 公式（round-1），旧条目显示不动
+  function estSplit(r, ratio) {
     var m = String((r && r.sample) || "").match(/^\s*(\d{4})-(\d{2})(?:-\d{2})?\s*(?:→|->)\s*(\d{4})-(\d{2})/);
     if (!m) return null;
-    var a = +m[1] * 12 + (+m[2] - 1), b = +m[3] * 12 + (+m[4] - 1), h = a + Math.round((b - a + 1) * 0.8) - 1;
+    var a = +m[1] * 12 + (+m[2] - 1), b = +m[3] * 12 + (+m[4] - 1), h;
+    if (typeof ratio === "number" && ratio > 0.5 && ratio < 0.95) h = a + Math.round((b - a + 1) * ratio);
+    else h = a + Math.round((b - a + 1) * 0.8) - 1;
     if (b - a < 24 || h <= a || h > b) return null;
     function f(x) { var mm = x % 12 + 1; return Math.floor(x / 12) + "-" + (mm < 10 ? "0" : "") + mm; }
     return { screen: f(a) + "→" + f(h - 1), holdout: f(h) + "→" + f(b) };
   }
   function segRow(name, s, r) {
-    var est = (s.from || s.to) ? null : estSplit(r), key = name === "筛选段" ? "screen" : "holdout";
-    var when = (s.from || s.to) ? ym(s.from) + "→" + ym(s.to) : est ? "约 " + est[key] : (name === "筛选段" ? "前 80%" : "后 20%");
+    var ratio = splitRatio(r), pct = ratio == null ? 80 : Math.round(ratio * 100);
+    var est = (s.from || s.to) ? null : estSplit(r, ratio), key = name === "筛选段" ? "screen" : "holdout";
+    var when = (s.from || s.to) ? ym(s.from) + "→" + ym(s.to) : est ? "约 " + est[key] : (name === "筛选段" ? "前 " + pct + "%" : "后 " + (100 - pct) + "%");
     return '<div class="seg ' + (s.pass ? "seg-pass" : "seg-fail") + '"><div><span class="seg-n">' + name + '</span><span class="seg-d">' + gap(s.sharpe, s.gate) + (s.pass ? " ✓" : " ✗") + "</span></div>" +
       "<div>" + f2(s.sharpe) + (s.vsSpy ? " 对 SPY " : " 对门 ") + f2(s.gate) + '</div><div class="seg-h">' + esc(when) + "</div></div>";
   }
   function stdAdd(s) { return s.spy != null && (Math.abs(s.add - 0.2) < 0.0015 || Math.abs(s.add - 0.5) < 0.0015); }
   function gateNote(a, b) {
-    if (a.vsSpy || b.vsSpy) return "新门：全窗口 alpha t≥3 · 留出段 alpha>0";
+    if (a.vsSpy || b.vsSpy) {
+      var gv = a.gateVersion || b.gateVersion || "v2026-12-09";
+      if (gv === "v2026-12-08") return "新门：全窗口 alpha t≥3 · 留出段 alpha>0";
+      return "新门 v2026-12-09：全窗口 alpha t≥max(3.0, Bonferroni N_eff) · 留出段 t≥1.0 且 Sharpe>0 · FF t 低于 2.0 降级 factor tilt · 10bps 压力测试硬门";
+    }
     if (a.spy == null && b.spy == null) return "";
     if (stdAdd(a) && stdAdd(b) && Math.abs(a.add - b.add) < 0.0015) return "门 = SPY+" + a.add.toFixed(1) + "（筛 " + f2(a.spy) + " · 留 " + f2(b.spy) + "）";
     function one(s) { return s.spy == null ? "" : stdAdd(s) ? "SPY " + f2(s.spy) + "+" + s.add.toFixed(1) : Math.abs(s.gate - 0.6) < 0.0015 ? "绝对门 0.6（SPY " + f2(s.spy) + "）" : "SPY " + f2(s.spy); }
     var x = one(a), y = one(b);
     return "门：" + (x ? "筛 " + x : "") + (x && y ? " · " : "") + (y ? "留 " + y : "");
+  }
+
+  // 全窗口行后追加一行：FF alpha / DSR / PBO / 成本拖累。有值才显示，没值不占行。
+  // （实际只有 win / candidate 条目才有这些值。）
+  function gateExtra(r) {
+    if (!r) return "";
+    var parts = [];
+    if (typeof r.ff_alpha_t === "number" || typeof r.ff_alpha_ann === "number") {
+      var ff = "FF alpha";
+      if (typeof r.ff_alpha_ann === "number") ff += " " + (r.ff_alpha_ann >= 0 ? "+" : "−") + (Math.abs(r.ff_alpha_ann) * 100).toFixed(2) + "%/年";
+      if (typeof r.ff_alpha_t === "number") ff += "（t=" + f2(r.ff_alpha_t) + "）";
+      parts.push(ff);
+    }
+    if (typeof r.dsr === "number") parts.push("DSR " + r.dsr.toFixed(2));
+    if (typeof r.pbo === "number") parts.push("PBO " + r.pbo.toFixed(2));
+    if (typeof r.cost_drag_bps_per_year === "number") parts.push("成本拖累 " + r.cost_drag_bps_per_year + "bps/年");
+    return parts.join(" · ");
   }
 
   // Sharpe 列：有分段的列筛选段 / 留出段 / 熊市段 / 全窗口；没有的保持全窗口两个数，标「无分段」
@@ -662,6 +717,8 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     var h = segRow("筛选段", seg.screen, r) + segRow("留出段", seg.holdout, r);
     if (seg.bear) h += '<div class="seg ' + (seg.bear.pass ? "seg-pass" : "seg-fail") + '"><div><span class="seg-n">熊市段</span><span class="seg-d">' + (seg.bear.pass ? "✓" : "✗") + "</span></div><div>" + f2(seg.bear.sharpe) + " 对 SPY " + f2(seg.bear.spy) + "</div></div>";
     if (full) h += '<div class="seg">全窗口 ' + full + "</div>";
+    var extra = gateExtra(r);
+    if (extra) h += '<div class="seg-gate">' + extra + "</div>";
     var gn = gateNote(seg.screen, seg.holdout);
     if (gn) h += '<div class="seg-gate">' + gn + "</div>";
     return h;
