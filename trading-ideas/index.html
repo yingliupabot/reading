@@ -265,7 +265,7 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
     <div class="table-scroll">
       <table class="ideas">
         <thead>
-          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>Sharpe<small>分段对门 · 全窗口对基准</small></th><th>回测窗口</th><th>笔记</th></tr>
+          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>Sharpe<small>分段对门 / SPY · 全窗口对基准</small></th><th>回测窗口</th><th>笔记</th></tr>
         </thead>
         <tbody id="idea-body">
           <tr><td colspan="12" style="color:var(--muted)">加载中…</td></tr>
@@ -369,11 +369,46 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
       return { src: "field", screen: sc, holdout: ho, bear: v(seg.bear, true), nonbear: v(seg.nonbear, false) };
     }
 
+    // 新门（2026-12-08 起）写法：「分段 Sharpe（…）：筛选段 1.119 对 SPY 0.650；留出段 1.146 对 SPY 1.406；熊市段 … 对 SPY …；全窗口 1.127 对 SPY 0.770」——
+    // 没有按段的「门」，过不过看全窗口 alpha t 和留出段 alpha。只认带「新门 2026-12-08」标记的条目，免得把没写门的旧条目也按对 SPY 算；全窗口对不上 result.sharpe 的不认。
+    function fromNotesNew(t, result) {
+      if (!/新门\s*2026-12-08/.test(t)) return { flag: "unparsed" };
+      function vs(name, s) {
+        var re = new RegExp("(^|[^非])" + name + "\\s*(?:（[^）]*）)?\\s*(?:Sharpe\\s*)?(" + NUM + ")\\s*(?:对|vs\\.?)\\s*SPY\\s*(" + NUM + ")", "i");
+        var m = s.match(re);
+        return m ? { sharpe: num(m[2]), spy: num(m[3]) } : null;
+      }
+      var rs = result && typeof result.sharpe === "number" ? result.sharpe : null;
+      var cands = t.split(/[。\n]/).map(function (s) { return s.trim(); }).filter(function (s) {
+        return /分段\s*Sharpe/.test(s) && /筛选段/.test(s) && /留出段/.test(s);
+      }).map(function (s) {
+        var sc = vs("筛选段", s), ho = vs("留出段", s);
+        if (!sc || !ho) return null;
+        var fw = s.match(new RegExp("全窗口\\s*(?:Sharpe\\s*)?(" + NUM + ")\\s*(?:对|vs)", "i"));
+        return { sc: sc, ho: ho, bear: vs("熊市段", s), nonbear: vs("非熊市段", s), fw: fw ? num(fw[1]) : null };
+      }).filter(Boolean);
+      if (!cands.length) return { flag: "unparsed" };
+      var c;
+      if (cands.length === 1) {
+        c = cands[0];
+        if (c.fw != null && rs != null && Math.abs(c.fw - rs) > 0.006) return { flag: "mismatch" };
+      } else {
+        var hit = cands.filter(function (x) { return x.fw != null && rs != null && Math.abs(x.fw - rs) <= 0.006; });
+        if (hit.length !== 1) return { flag: "ambiguous" };
+        c = hit[0];
+      }
+      function seg(v) { return { from: null, to: null, sharpe: v.sharpe, gate: v.spy, spy: v.spy, add: null, pass: v.sharpe >= v.spy, vsSpy: true }; }
+      return { src: "notes-new", newGate: true,
+        screen: seg(c.sc), holdout: seg(c.ho),
+        bear: c.bear ? { sharpe: c.bear.sharpe, spy: c.bear.spy, pass: c.bear.sharpe >= c.bear.spy } : null,
+        nonbear: c.nonbear ? { sharpe: c.nonbear.sharpe, spy: c.nonbear.spy, pass: null } : null };
+    }
+
     function fromNotes(notes, result) {
       var t = String(notes || "");
       if (!/筛选/.test(t) || !/留出/.test(t)) return null;
       var sc = gateMatches("筛选", t), ho = gateMatches("留出", t);
-      if (!sc.length || !ho.length) return { flag: "unparsed" };
+      if (!sc.length || !ho.length) return fromNotesNew(t, result);
       var runs = uniq(sc), multi = runs.length > 1;
       var rs = result && typeof result.sharpe === "number" ? result.sharpe : null;
       // 每组分段数字管到下一组开始之前：这一段里要有留出段，全窗口 Sharpe 用来和 result.sharpe 对
@@ -511,7 +546,8 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
   // trading-ideas 自己杀的：判词 + 一句机制原因，全文在「备注 / 死因」里
   function ownKill(it) {
     var seg = SegParser.segments(it), why = SegParser.reason(it), r = it.result || {}, head;
-    if (segOk(seg)) head = verdictLines(seg);
+    // 新门条目没有按段的门，分段对 SPY 只是展示，不当判词；死因看备注里的 t 值 / 留出段 alpha 那句
+    if (segOk(seg)) head = seg.newGate ? "" : verdictLines(seg);
     else if (seg && seg.flag === "ambiguous") head = '<div class="kv kv-note">备注里有不止一组分段数字（重跑 / 复核），以哪组为准见备注</div>';
     else if (typeof r.sharpe === "number" && typeof r.baseline_sharpe === "number") head = '<div class="kv kv-note">无分段 · 全窗口 Sharpe ' + f2(r.sharpe) + " 对基准 " + f2(r.baseline_sharpe) + "</div>";
     else head = "";
@@ -539,10 +575,11 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
     var est = (s.from || s.to) ? null : estSplit(r), key = name === "筛选段" ? "screen" : "holdout";
     var when = (s.from || s.to) ? ym(s.from) + "→" + ym(s.to) : est ? "约 " + est[key] : (name === "筛选段" ? "前 80%" : "后 20%");
     return '<div class="seg ' + (s.pass ? "seg-pass" : "seg-fail") + '"><div><span class="seg-n">' + name + '</span><span class="seg-d">' + gap(s.sharpe, s.gate) + (s.pass ? " ✓" : " ✗") + "</span></div>" +
-      "<div>" + f2(s.sharpe) + " 对门 " + f2(s.gate) + '</div><div class="seg-h">' + esc(when) + "</div></div>";
+      "<div>" + f2(s.sharpe) + (s.vsSpy ? " 对 SPY " : " 对门 ") + f2(s.gate) + '</div><div class="seg-h">' + esc(when) + "</div></div>";
   }
   function stdAdd(s) { return s.spy != null && (Math.abs(s.add - 0.2) < 0.0015 || Math.abs(s.add - 0.5) < 0.0015); }
   function gateNote(a, b) {
+    if (a.vsSpy || b.vsSpy) return "新门：全窗口 alpha t≥3 · 留出段 alpha>0";
     if (a.spy == null && b.spy == null) return "";
     if (stdAdd(a) && stdAdd(b) && Math.abs(a.add - b.add) < 0.0015) return "门 = SPY+" + a.add.toFixed(1) + "（筛 " + f2(a.spy) + " · 留 " + f2(b.spy) + "）";
     function one(s) { return s.spy == null ? "" : stdAdd(s) ? "SPY " + f2(s.spy) + "+" + s.add.toFixed(1) : Math.abs(s.gate - 0.6) < 0.0015 ? "绝对门 0.6（SPY " + f2(s.spy) + "）" : "SPY " + f2(s.spy); }
