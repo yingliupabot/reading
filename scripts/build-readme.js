@@ -15,6 +15,7 @@ const published = ideas.filter((i) => i.status === 'published')
   .sort((a, b) => String(b.date_added || '').localeCompare(String(a.date_added || '')));
 const wins = ideas.filter((i) => i.verdict === 'win');
 const winNames = wins.map((i) => i.title).join('、');
+const legacy = ideas.filter((i) => i.verdict === 'legacy_win'); // 旧门 win、未按现行门复核，不计入 win 数（2026-12-09 Ying 定）
 // 世界地图词条：词条/ 下每个子目录是一条（以目录数为准，旧 README 曾有此行）。
 // Reading chapters: published on the site, not in catalog.json. Keep this list
 // in sync with notes.html when a new chapter ships.
@@ -36,7 +37,7 @@ const block = [
   '## 📊 统计', '',
   `- **已发布笔记**: ${rows.length} 篇（交易研读 ${published.length} 篇 + 读书笔记 ${reading.length} 篇）`,
   `- **点子库**: ${ideas.length} 条（已发布 ${count('published')} · 已杀 ${count('killed')} · 待扒 ${count('backlog')}）`,
-  `- **回测结论**: 跑赢 baseline ${wins.length} 条（${winNames}）`,
+  `- **回测结论**: 跑赢 baseline ${wins.length} 条（${winNames}）` + (legacy.length ? `；另有旧门 win、未按现行门复核 ${legacy.length} 条（${legacy.map((i) => i.title).join('、')}），不计入` : ''),
   `- **读书笔记**: 《逃不开的经济周期》已发布 ${reading.length} / 33 章`,
   `- **世界地图词条**: ${mapCount} 条`,
   `- **最后更新**: ${today}（以 catalog.json 为准；见下方自动同步）`, '',

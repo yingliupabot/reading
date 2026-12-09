@@ -47,8 +47,9 @@
 ### 6. 裁决 — published 或 killed，没有中间态
 - **published**：写成笔记，填 `note_url`，`verdict` 照实填
   （win/fail/inconclusive/candidate；资料型填 null）。
-  新门的状态（provisional 暂定、research win / deployable、factor tilt）
-  不走 `verdict` 新取值，走新字段（见 schema 速查），`verdict` 取值本身不动。
+  新门的状态（provisional 暂定、research win、factor tilt）
+  不走 `verdict` 新取值，走新字段（见 schema 速查）。唯一例外是 `legacy_win`
+  （旧门 win、未按现行门复核，2026-12-09 Ying 定），它不计入 win 数。
 - **killed**：不写笔记也必须留记录——`verdict` + `notes` 写清死因。
   死因是资产：下次看到同类点子，查表就知道不用再扒。
   仓库的 meta-edge 一半在“没亏出去的钱”上，点子库就是它的账本。
@@ -69,7 +70,7 @@
 | `date_added` | 入库日期 |
 | `date_updated` | 可选。这一条最后一次改动的日期，YYYY-MM-DD，不早于 `date_added`；新增时不用填。页面的「最后更新」读它，没有就用 `date_added`。lyra 同步时也读它，格式不对会报错 |
 | `status` | backlog 待扒 / in_progress 扒取中 / published 已发布 / killed 已杀 / candidate 候选（t 在 2 到 3 之间，见 AGENT.md 合规门） |
-| `verdict` | win 跑赢 / fail 没跑赢 / inconclusive 难定论 / candidate 候选（t 在 2 到 3 之间） / null 资料型无回测。`verdict` 取值本身不动；provisional、research win / deployable、factor tilt 等新状态走新字段（`result.gate_tier` / `deployment` / `factor_tilt`），不新增 `verdict` 取值 |
+| `verdict` | win 跑赢 / fail 没跑赢 / inconclusive 难定论 / candidate 候选（t 在 2 到 3 之间） / legacy_win 旧门 win、未按现行门复核（不计入 win 数，页面单列；2026-12-09 Ying 定） / null 资料型无回测。provisional、research win、factor tilt 等新状态走新字段（`result.gate_tier` / `deployment` / `factor_tilt`），除 legacy_win 外不新增 `verdict` 取值 |
 | `gate_version` | 可选。判这一条用的门版本，如 `v2026-09` / `v2026-10-31` / `v2026-12-05` / `v2026-12-08` / `v2026-12-09`；旧条目只打标签、不自动重算（见 AGENT.md 祖父条款） |
 | `family` | 可选。语义家族 ID（同来源/同数据/同一类信号聚为一个家族，如 `gtaa-allocation`），过渡期用它近似 N_eff；试验矩阵攒够后用收益相关 >0.8 聚类校验/合并 |
 | `relatives` | 可选。同家族其他条目 id 数组，替代 notes 里自由文本的「亲戚：」点名 |
@@ -93,8 +94,8 @@
 | `result.turnover_per_year` | 年化换手率 |
 | `result.cost_drag_bps_per_year` | 年化成本拖累，bps/年 |
 | `result.segments` | 分段 Sharpe：screen / holdout / full / bear / non_bear，各含 n / sharpe / spy_sharpe（`gate.py` 的 `evaluate()` 输出原样存入） |
-| `deployment` | 可选。`research_win`（两关都过）/ `deployable`（research win + 冻结代码纸面跑 + 预定 kill 条件 + 成交对账）/ null；没有真钱上场之前不算 deployable |
-| `incubation` | 可选。考察期对象：开始日、冻结代码的 git 引用、kill 条件引用、每月对账小结；记录在 `trading-ideas/backtests/incubation/<id>/`，执行人 agent（muse），每月复核，deployable 由独立复核判定 |
+| `deployment` | 可选。`research_win`（两关都过）/ null。本库不设纸面跑，不再有 deployable 这一档（2026-12-09 Ying 定），小资金上线在别处做 |
+| `handoff` | 可选。交接清单对象：`status`（`ready` / `blocked_<原因>` / `handed_off`）、`checklist`（`trading-ideas/backtests/handoff/<id>/HANDOFF.md` 路径）、`reason`；清单见 `trading-ideas/backtests/handoff/README.md`。取代 2026-12-09 删掉的 `incubation`（考察期） |
 | `trials` | 可选。这个点子跑出过结论的版本数：每一组不同的规则或参数算一个；同一组规则换时间窗口、换成本假设重跑不算新版本，对照基准也不算。整数 ≥ 0，没回测写 0。数不清就不填这个字段，不要写 null。lyra 读它来算多重检验的 N；新门下它与 `family` 一起 feeding N_eff 的估计 |
 | `priority` | high / medium / low（只对 backlog/in_progress 有意义） |
 | `tags` | 标签数组 |

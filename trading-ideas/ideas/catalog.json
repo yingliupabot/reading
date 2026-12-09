@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated": "2026-12-08",
- "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=待扒 in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
+ "updated": "2026-12-09",
+ "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=待扒 in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline legacy_win=旧门 win、未按现行门复核(不计入 win 数，2026-12-09 Ying 定) fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
  "ideas": [
   {
    "id": "momentum-regime-overlay",
@@ -12,9 +12,9 @@
    "source_url": "",
    "aliases": [],
    "date_added": "2026-09-18",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "status": "published",
-   "verdict": "win",
+   "verdict": "legacy_win",
    "claim": "11 个 GICS 行业 ETF，过去 6 个月动量；≥6 个行业动量为负则下月等权持有动量 top3，否则 100% SPY。",
    "baseline": "SPY buy-hold",
    "result": {
@@ -41,7 +41,7 @@
     "portfolio"
    ],
    "note_url": "../portfolio/momentum-regime-overlay/",
-   "notes": "34 次测试后第一个双维度跑赢 SPY 的自研策略。三腿验证：5bps 单边成本后仍赢（+382.57% vs +366.94%，超额 +15.63pp）；1999-01→2016-01 样本外仍赢（+120.20% vs +91.25%）；QQQ 为核心时失败（-88.12pp），edge 不普适。bear signal 误伤率 72%，formation=6 有效、=12 失效。\n\n【2026-12-09 新门 v2026-12-09 附注：本条按 v2026-09 门判 win，本次只打标签、不重算——仓库里无收益序列，重算须重拉 Yahoo 全量重跑；此后任何新门版本发布，旧 win 只打标签、不自动重算，重算须单独立项。】",
+   "notes": "【旧门 win，未按现行门复核（2026-12-09 Ying 定）：本条按 v2026-09 旧门判 win，按现行门没重算过，不计入 win 数；页面单列。要升回 win，须按现行门（AGENT.md 合规门 v2026-12-09）单独重算并过门。】\n\n34 次测试后第一个双维度跑赢 SPY 的自研策略。三腿验证：5bps 单边成本后仍赢（+382.57% vs +366.94%，超额 +15.63pp）；1999-01→2016-01 样本外仍赢（+120.20% vs +91.25%）；QQQ 为核心时失败（-88.12pp），edge 不普适。bear signal 误伤率 72%，formation=6 有效、=12 失效。\n\n【2026-12-09 新门 v2026-12-09 附注：本条按 v2026-09 门判 win，本次只打标签、不重算——仓库里无收益序列，重算须重拉 Yahoo 全量重跑；此后任何新门版本发布，旧 win 只打标签、不自动重算，重算须单独立项。】",
    "ready_to_trade": "中",
    "trade_role": "SPY核心的增强overlay（卫星）",
    "key_flaw": "边际太薄（10年超额+20pp）；72%熊市信号误伤；formation只认6个月",
@@ -49,12 +49,7 @@
    "family": "momentum-regime",
    "relatives": [],
    "trials": 34,
-   "deployment": "research_win",
-   "incubation": {
-    "status": "in_progress",
-    "started": "2026-12-09",
-    "dir": "trading-ideas/backtests/incubation/momentum-regime-overlay"
-   },
+   "deployment": null,
    "date_updated": "2026-12-09"
   },
   {
@@ -2487,9 +2482,9 @@
    "source_url": "https://am.lombardodier.com/contents/news/investment-viewpoints/2021/october/alphorum-think-fallen-angels-for.html",
    "aliases": [],
    "date_added": "2026-09-25",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "status": "published",
-   "verdict": "win",
+   "verdict": "legacy_win",
    "claim": "买入并持有 ANGL（堕落天使高收益债 ETF），赚 IG 降级后机构被迫抛售、卖压消退的反转溢价；累计收益和 Sharpe 跑赢 HYG buy-hold。",
    "baseline": "HYG buy-hold",
    "result": {
@@ -2516,19 +2511,14 @@
     "strategy"
    ],
    "note_url": "../credit/fallen-angels-reversal/",
-   "notes": "14.45 年（3634 交易日，覆盖 2020 熊市）。ANGL +152.30%（年化 6.61%）vs HYG +90.73%（年化 4.57%），超额 +61.57pp（扣单边 5bps；baseline 未扣，口径保守）；Sharpe 0.745 vs 0.616，双维度过 win bar。协调员独立复算验证通过（累计/Sharpe/回撤逐项一致：152.30%/0.745/-29.31% vs 90.73%/0.616/-22.03%）。分红调整价（auto_adjust），无前视（纯 buy-hold）。机制验证：2012–2019 超额 +35.99pp（Sharpe 1.094 vs 0.919）——溢价在疫情前已存在；2020-03 试金石：ANGL 峰谷 -26.32% vs HYG -21.86%（跌更深=机制预测的保险费成本端，对上），反弹段 +30.19% vs +18.61%（+11.58pp，被迫卖压消退兑现）。风险分解：beta(HYG)=0.866（<1）、双因子 beta_IEF=0.097、年化 alpha +2.61pp、R²=0.54——超额不是 beta 包装的 alpha。⚠️必须披露的警告：滚动 3 年超额均值 +7.66pp（79.7% 为正）但明显衰减——2016–17 年末 +17~21pp → 2020–21 +9~19pp → 2023 年末 +0.06pp → 2024/25/26 年末 -4.84/-0.45/-1.13pp；2023–2025 合计约 -0.2pp，溢价近乎消失（可能原因：资金涌入致拥挤、近年信用环境温和致强制抛售供给不足、久期噪音——解读非回测事实）。笔记草稿待发布。产物见 sweeps/marathon/r3-fallen-angels/。\n\n【2026-12-09 新门 v2026-12-09 附注：本条按 v2026-09 门判 win，本次只打标签、不重算——重算须先定 buy-hold 类条目是否豁免交易数下限（本条仅 1 笔交易），且须把基准由 HYG 换为 SPY 重算 alpha t；此后任何新门版本发布，旧 win 只打标签、不自动重算，重算须单独立项。】",
+   "notes": "【旧门 win，未按现行门复核（2026-12-09 Ying 定）：本条按 v2026-09 旧门判 win，按现行门没重算过，不计入 win 数；页面单列。要升回 win，须按现行门（AGENT.md 合规门 v2026-12-09）单独重算并过门。】\n\n14.45 年（3634 交易日，覆盖 2020 熊市）。ANGL +152.30%（年化 6.61%）vs HYG +90.73%（年化 4.57%），超额 +61.57pp（扣单边 5bps；baseline 未扣，口径保守）；Sharpe 0.745 vs 0.616，双维度过 win bar。协调员独立复算验证通过（累计/Sharpe/回撤逐项一致：152.30%/0.745/-29.31% vs 90.73%/0.616/-22.03%）。分红调整价（auto_adjust），无前视（纯 buy-hold）。机制验证：2012–2019 超额 +35.99pp（Sharpe 1.094 vs 0.919）——溢价在疫情前已存在；2020-03 试金石：ANGL 峰谷 -26.32% vs HYG -21.86%（跌更深=机制预测的保险费成本端，对上），反弹段 +30.19% vs +18.61%（+11.58pp，被迫卖压消退兑现）。风险分解：beta(HYG)=0.866（<1）、双因子 beta_IEF=0.097、年化 alpha +2.61pp、R²=0.54——超额不是 beta 包装的 alpha。⚠️必须披露的警告：滚动 3 年超额均值 +7.66pp（79.7% 为正）但明显衰减——2016–17 年末 +17~21pp → 2020–21 +9~19pp → 2023 年末 +0.06pp → 2024/25/26 年末 -4.84/-0.45/-1.13pp；2023–2025 合计约 -0.2pp，溢价近乎消失（可能原因：资金涌入致拥挤、近年信用环境温和致强制抛售供给不足、久期噪音——解读非回测事实）。笔记草稿待发布。产物见 sweeps/marathon/r3-fallen-angels/。\n\n【2026-12-09 新门 v2026-12-09 附注：本条按 v2026-09 门判 win，本次只打标签、不重算——重算须先定 buy-hold 类条目是否豁免交易数下限（本条仅 1 笔交易），且须把基准由 HYG 换为 SPY 重算 alpha t；此后任何新门版本发布，旧 win 只打标签、不自动重算，重算须单独立项。】",
    "ready_to_trade": "低",
    "trade_role": "观察名单，不开新仓",
    "key_flaw": "2023–2025溢价消失进行时",
    "gate_version": "v2026-09",
    "family": "fallen-angels",
    "relatives": [],
-   "deployment": "research_win",
-   "incubation": {
-    "status": "in_progress",
-    "started": "2026-12-09",
-    "dir": "trading-ideas/backtests/incubation/r3-fallen-angels"
-   },
+   "deployment": null,
    "date_updated": "2026-12-09"
   },
   {
@@ -3201,9 +3191,9 @@
    "source_url": "https://www.valuewalk.com/closed-end-fund-discounts/",
    "aliases": [],
    "date_added": "2026-09-25",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "status": "published",
-   "verdict": "win",
+   "verdict": "legacy_win",
    "claim": "做多折价最深五分位 CEF（或多空五分位），吃折价均值回归；累计收益和 Sharpe 跑赢等权 CEF 组合。",
    "baseline": "等权 CEF 组合 buy-hold",
    "result": {
@@ -3231,19 +3221,14 @@
     "strategy"
    ],
    "note_url": "../cef/cef-discount-quintile/",
-   "notes": "【2026-09-26:原始回测脚本不在仓库里(在 sweeps/marathon 工作目录);仓库里的 backtest.py 是按笔记规则重建的,只在合成数据上自检过,真实数据复现待做。】WIN（第五轮第 5 个 solid idea，win=5/5）。主规格：做多折价最深五分位 CEF（universe 250 只），月度调仓，单边 5bps；2012-01-03→2026-08-31（14.6 年，覆盖 2020/2022 熊市），176 次调仓，10,316 条交易腿，月均换手 0.24，成本拖累仅 10.72pp。策略 +548.63%（CAGR 13.68%）vs 等权 CEF buy-hold +192.55%（7.64%），超额 +356.08pp，Sharpe 0.99 vs 0.64，最大回撤 -26.73% vs -26.07%。Kill-gate 全过：剂量反应 tercile +418%/0.91 → quintile +549%/0.99 → decile +740%/1.05（非 knife-edge）；分段 2012–2019（无 COVID）+161%、Sharpe 1.24、超额 +71.78pp，2020–2026 超额 +95.25pp，近 10 年 +349%、超额 +212.19pp；折价 AR(1) 中位数 0.891、半衰期 6.0 个月 ≈ 文献 7.7 个月；z-score 变体（剔除结构性水平）也 WIN（+86pp）。协调员独立复算：从 results/equity_monthly.csv 重算核心指标吻合（Sharpe/回撤/超额方向一致）；独立窗口剔除测试：去掉 COVID 12m 窗口超额 +287.8pp，去掉全部三个最佳窗口仍超额 +219.2pp、Sharpe 1.00 vs 0.67——事件主导担忧不成立（worker 的\"log 101%\"表述在简单收益口径下偏保守）。诚实注记四点：(1) Sharpe 0.99，离用户 1.3 目标有距离（理论多空版 1.54 但借券未建模，不可用）；(2) 危机收割型：折价 blowout 只在压力期出现，平时 ≈ baseline，须能拿住 -27% 回撤；(3) 幸存者偏差：universe 取自 CEFConnect 当前在列（350/360 下载成功 → 250 入选），与 baseline 共用 universe，超额比较基本公平，但退市基金的最终收益缺失方向不明；(4) 类别倾斜：深折价组合超配 global/EM（21.7% vs 11.6%），但 EM 在样本期跑输美股，倾斜更可能是逆风而非顺风。数据：CEFConnect /api/v3/pricinghistory 全历史周频（1996→2026，350 只）；PIT：月末信号次月首个交易日收盘执行；baseline 为真 buy-hold（起点等权、权重漂移、不再平衡）。产物：sweeps/marathon/r5-cef-discount-quintile/（RESULTS.md、results/、assets/、data/discount_weekly/、scripts/）。笔记草稿待发布。\n\n【2026-12-09 新门 v2026-12-09 附注：本条按 v2026-09 门判 win，本次只打标签、不重算——原始脚本从未进仓库、重建脚本未在真实数据上跑过、引用的 equity_monthly.csv 不在仓库里，重算须重拉 CEFConnect 数据并先验证重建脚本能复现笔记数字（cumret 5.4863 / Sharpe 0.9884）；此后任何新门版本发布，旧 win 只打标签、不自动重算，重算须单独立项。】",
+   "notes": "【旧门 win，未按现行门复核（2026-12-09 Ying 定）：本条按 v2026-09 旧门判 win，按现行门没重算过，不计入 win 数；页面单列。要升回 win，须按现行门（AGENT.md 合规门 v2026-12-09）单独重算并过门。】\n\n【2026-09-26:原始回测脚本不在仓库里(在 sweeps/marathon 工作目录);仓库里的 backtest.py 是按笔记规则重建的,只在合成数据上自检过,真实数据复现待做。】WIN（第五轮第 5 个 solid idea，win=5/5）。主规格：做多折价最深五分位 CEF（universe 250 只），月度调仓，单边 5bps；2012-01-03→2026-08-31（14.6 年，覆盖 2020/2022 熊市），176 次调仓，10,316 条交易腿，月均换手 0.24，成本拖累仅 10.72pp。策略 +548.63%（CAGR 13.68%）vs 等权 CEF buy-hold +192.55%（7.64%），超额 +356.08pp，Sharpe 0.99 vs 0.64，最大回撤 -26.73% vs -26.07%。Kill-gate 全过：剂量反应 tercile +418%/0.91 → quintile +549%/0.99 → decile +740%/1.05（非 knife-edge）；分段 2012–2019（无 COVID）+161%、Sharpe 1.24、超额 +71.78pp，2020–2026 超额 +95.25pp，近 10 年 +349%、超额 +212.19pp；折价 AR(1) 中位数 0.891、半衰期 6.0 个月 ≈ 文献 7.7 个月；z-score 变体（剔除结构性水平）也 WIN（+86pp）。协调员独立复算：从 results/equity_monthly.csv 重算核心指标吻合（Sharpe/回撤/超额方向一致）；独立窗口剔除测试：去掉 COVID 12m 窗口超额 +287.8pp，去掉全部三个最佳窗口仍超额 +219.2pp、Sharpe 1.00 vs 0.67——事件主导担忧不成立（worker 的\"log 101%\"表述在简单收益口径下偏保守）。诚实注记四点：(1) Sharpe 0.99，离用户 1.3 目标有距离（理论多空版 1.54 但借券未建模，不可用）；(2) 危机收割型：折价 blowout 只在压力期出现，平时 ≈ baseline，须能拿住 -27% 回撤；(3) 幸存者偏差：universe 取自 CEFConnect 当前在列（350/360 下载成功 → 250 入选），与 baseline 共用 universe，超额比较基本公平，但退市基金的最终收益缺失方向不明；(4) 类别倾斜：深折价组合超配 global/EM（21.7% vs 11.6%），但 EM 在样本期跑输美股，倾斜更可能是逆风而非顺风。数据：CEFConnect /api/v3/pricinghistory 全历史周频（1996→2026，350 只）；PIT：月末信号次月首个交易日收盘执行；baseline 为真 buy-hold（起点等权、权重漂移、不再平衡）。产物：sweeps/marathon/r5-cef-discount-quintile/（RESULTS.md、results/、assets/、data/discount_weekly/、scripts/）。笔记草稿待发布。\n\n【2026-12-09 新门 v2026-12-09 附注：本条按 v2026-09 门判 win，本次只打标签、不重算——原始脚本从未进仓库、重建脚本未在真实数据上跑过、引用的 equity_monthly.csv 不在仓库里，重算须重拉 CEFConnect 数据并先验证重建脚本能复现笔记数字（cumret 5.4863 / Sharpe 0.9884）；此后任何新门版本发布，旧 win 只打标签、不自动重算，重算须单独立项。】",
    "ready_to_trade": "四个里最高",
    "trade_role": "卫星策略/收益增强",
    "key_flaw": "危机收割型，平时≈基准，须拿住-27%回撤；幸存者偏差",
    "gate_version": "v2026-09",
    "family": "cef-discount",
    "relatives": [],
-   "deployment": "research_win",
-   "incubation": {
-    "status": "in_progress",
-    "started": "2026-12-09",
-    "dir": "trading-ideas/backtests/incubation/r5-cef-discount-quintile"
-   },
+   "deployment": null,
    "date_updated": "2026-12-09"
   },
   {
@@ -13688,7 +13673,7 @@
    "aliases": [],
    "baseline": "SPY buy-hold",
    "date_added": "2026-12-05",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "date_updated": "2026-12-09",
    "kind": "strategy",
    "note_url": "../options/smileslope/",
@@ -13777,11 +13762,10 @@
     "r26-puty"
    ],
    "deployment": "research_win",
-   "incubation": {
+   "handoff": {
     "status": "blocked_no_data",
-    "started": "2026-12-09",
-    "dir": "trading-ideas/backtests/incubation/r76-smileslope",
-    "reason": "OSAP 序列止于 2023-01，2023 后无数据，无法有效考察"
+    "checklist": "trading-ideas/backtests/handoff/r76-smileslope/HANDOFF.md",
+    "reason": "OSAP 序列止于 2023-01，数据新鲜度一项过不了，交接前须先补 2023 年以后的数据"
    }
   },
   {
@@ -15311,7 +15295,7 @@
    "aliases": [],
    "baseline": "SPY buy-hold",
    "date_added": "2026-12-08",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "date_updated": "2026-12-09",
    "kind": "strategy",
    "note_url": "../portfolio/adaptive-asset-allocation/",
@@ -15403,10 +15387,7 @@
     "r20-vaa-g12",
     "r20-baa-g12"
    ],
-   "deployment": null,
-   "incubation": {
-    "status": "not_started"
-   }
+   "deployment": null
   },
   {
    "aliases": [],
