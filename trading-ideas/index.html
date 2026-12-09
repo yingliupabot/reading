@@ -312,14 +312,14 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       <p class="src-sub" id="src-foot">数字按 catalog.json 每条登记的 <code>source</code> 实时统计；点一行可以把上面的表筛到这个来源，再点一次取消。</p>
       <h3>每天实际去翻的 8 类地方</h3>
       <ul>
-        <li><b>A 学术与复现库</b>：<a href="https://papers.ssrn.com/" target="_blank" rel="noopener">SSRN</a>、<a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a> q-fin、NBER 和央行工作论文、期刊老文章；Open Source Asset Pricing（212 个异象组合）、Ken French 数据库、AQR 数据集、<a href="https://quantpedia.com/" target="_blank" rel="noopener">Quantpedia</a>。</li>
-        <li><b>B 量化博客与聚合</b>：Quantocracy 每日聚合、Alpha Architect、Concretum、Robot Wealth、Quantified Strategies、Allocate Smartly、BestFolio 等。</li>
+        <li><b>A 学术与复现库</b>：<a href="https://papers.ssrn.com/" target="_blank" rel="noopener">SSRN</a>、<a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a> q-fin、NBER 和央行工作论文、期刊老文章；Open Source Asset Pricing（212 个异象组合）、Ken French 数据库、AQR 数据集、<a href="https://quantpedia.com/" target="_blank" rel="noopener">Quantpedia</a>。claude 补：RePEc / EconPapers 论文索引（claude 那条线找老期刊文章最常走这里）、大学研究中心和教授主页上的工作论文。</li>
+        <li><b>B 量化博客与聚合</b>：Quantocracy 每日聚合、Alpha Architect、Concretum、Robot Wealth、Quantified Strategies、Allocate Smartly、BestFolio 等。claude 补：CXO Advisory、EngineeredPortfolio。</li>
         <li><b>C 规则写死的指数方法论</b>：CBOE 期权指数、标普 / Nasdaq / MSCI 的策略指数规则文件、系统化 ETF 的招募说明书。</li>
         <li><b>D 社区与代码</b>：<a href="https://www.tradingview.com/scripts/" target="_blank" rel="noopener">TradingView 公开脚本</a>、<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> 上的交易系统仓库、QuantConnect 论坛与策略库、Quantopian 存档、Reddit、Hacker News、X、Substack。</li>
-        <li><b>E 书、播客、比赛</b>：Connors、Carver、Crabel、Clenow、Antonacci 这些写死规则的书；Flirting with Models、Top Traders Unplugged 等播客；交易比赛冠军拆解。</li>
+        <li><b>E 书、播客、比赛</b>：Connors、Carver、Crabel、Clenow、Antonacci 这些写死规则的书；Flirting with Models、Top Traders Unplugged 等播客；交易比赛冠军拆解。claude 补：TASC 杂志（Stocks &amp; Commodities）每期的 Traders' Tips，TradingView 上常有作者给的开源实现。</li>
         <li><b>F 中文圈与非美市场</b>：聚宽、米筐、果仁网、雪球、集思录的策略帖；基准仍是同期 SPY。</li>
         <li><b>G 本站自己的素材</b>：<a href="../读blog/">读 Blog</a> 和 Knowledge Vault 里带规则的文章、差一点过门的旧条目的死因。</li>
-        <li><b>H 另类与事件数据</b>：情绪指数、VIX 期限结构、能源库存、FOMC 与宏观公布日、指数调整、crypto 链上与衍生品数据。</li>
+        <li><b>H 另类与事件数据</b>：情绪指数、VIX 期限结构、能源库存、FOMC 与宏观公布日、指数调整、crypto 链上与衍生品数据。claude 补：一开始就定的三个老方向，现在仍顺带着翻：国会议员的交易申报（参议院 / 众议院披露库，按申报日测）、Polymarket 和 Kalshi 这类预测市场的概率、个股期权的异常成交量。</li>
       </ul>
       <h3>怎么挖</h3>
       <ul>
@@ -874,7 +874,11 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
 
   // 表下面「点子都是哪挖的」卡片：按 source 实时统计
   var SRC_LABEL = { paper: "论文", blog: "量化博客", self: "自研（抢救 / 拼合）", tradingview: "TradingView 脚本", industry: "指数 / 行业资料", book: "书", github: "GitHub", reddit: "Reddit", news: "新闻", other: "其他", lyra: "lyra 杀的清单" };
-  var HOST_LABEL = { "github.com": "GitHub 仓库", "bestfolio.app": "BestFolio", "quantpedia.com": "Quantpedia", "doi.org": "期刊论文（DOI）", "ideas.repec.org": "RePEc 论文库", "econpapers.repec.org": "RePEc 论文库", "papers.ssrn.com": "SSRN", "tradingview.com": "TradingView", "arxiv.org": "arXiv", "jstor.org": "JSTOR 期刊", "nber.org": "NBER", "fred.stlouisfed.org": "FRED 数据", "cxoadvisory.com": "CXO Advisory", "quantconnect.com": "QuantConnect", "cboe.com": "CBOE", "ww2.cboe.com": "CBOE", "huggingface.co": "Open Source Asset Pricing", "am.lombardodier.com": "Lombard Odier（基金公司研究）", "valuewalk.com": "ValueWalk", "concretumgroup.com": "Concretum", "youtube.com": "YouTube", "en.wikipedia.org": "Wikipedia" };
+  var HOST_LABEL = { "github.com": "GitHub 仓库", "bestfolio.app": "BestFolio", "quantpedia.com": "Quantpedia", "doi.org": "期刊论文（DOI）", "ideas.repec.org": "RePEc 论文库", "econpapers.repec.org": "RePEc 论文库", "papers.ssrn.com": "SSRN", "tradingview.com": "TradingView", "arxiv.org": "arXiv", "jstor.org": "JSTOR 期刊", "nber.org": "NBER", "fred.stlouisfed.org": "FRED 数据", "cxoadvisory.com": "CXO Advisory", "quantconnect.com": "QuantConnect", "cboe.com": "CBOE", "ww2.cboe.com": "CBOE", "huggingface.co": "Open Source Asset Pricing", "am.lombardodier.com": "Lombard Odier（基金公司研究）", "valuewalk.com": "ValueWalk", "concretumgroup.com": "Concretum", "youtube.com": "YouTube", "en.wikipedia.org": "Wikipedia",
+    // claude 补：claude 条目里常见、原来没映射的站，按类合并
+    "academic.oup.com": "期刊出版社站", "onlinelibrary.wiley.com": "期刊出版社站", "sciencedirect.com": "期刊出版社站", "link.springer.com": "期刊出版社站", "jpm.pm-research.com": "期刊出版社站", "pm-research.com": "期刊出版社站", "aeaweb.org": "期刊出版社站",
+    "mit.edu": "大学工作论文 / 教授主页", "rodneywhitecenter.wharton.upenn.edu": "大学工作论文 / 教授主页", "sites.uci.edu": "大学工作论文 / 教授主页", "faculty.haas.berkeley.edu": "大学工作论文 / 教授主页", "pages.stern.nyu.edu": "大学工作论文 / 教授主页", "www3.nd.edu": "大学工作论文 / 教授主页", "hbs.edu": "大学工作论文 / 教授主页",
+    "engineeredportfolio.com": "EngineeredPortfolio", "quantgpt.co": "QuantGPT", "faculti.net": "Faculti（论文访谈）" };
   function sources() {
     var box = document.getElementById("src-rows");
     if (!box) return;
