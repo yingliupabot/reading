@@ -130,7 +130,10 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .src-card .src-lead { margin: 6px 0 0; }
 .src-card .src-sub { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
 .src-card ul { margin: 0; padding-left: 20px; }
-.src-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px 28px; margin-top: 12px; align-items: start; }
+.src-tables { margin-top: 12px; max-width: 760px; }
+.src-card details { margin-top: 12px; }
+.src-card details summary { cursor: pointer; font-size: 13.5px; color: var(--accent); }
+.src-card details .src-tablewrap { margin-top: 8px; }
 .src-tablewrap { overflow-x: auto; }
 table.src-t { border-collapse: collapse; width: 100%; font-size: 13.5px; }
 table.src-t caption { text-align: left; font-weight: 600; font-size: 14px; padding: 0 0 6px; }
@@ -142,7 +145,7 @@ table.src-t tbody tr.src-row:hover { background: var(--accent-soft); }
 table.src-t td.src-win { color: var(--green); font-weight: 700; }
 table.src-t td.src-zero { color: var(--muted); }
 table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
-.src-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 28px; }
+.src-card ul, .src-card .src-lead, .src-card .src-sub { max-width: 900px; }
 @media (max-width: 640px) { .src-card { padding: 14px; } table.src-t th, table.src-t td { padding: 6px 5px; } }
 @media (max-width: 640px) { .digest-card { padding: 16px; } .digest-card-head h2 { font-size: 17px; } .digest-card-snap { line-height: 2.2; } }
 </style>
@@ -308,20 +311,16 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       <div class="src-tables" id="src-rows"><span class="src-sub">加载中…</span></div>
       <p class="src-sub" id="src-foot">数字按 catalog.json 每条登记的 <code>source</code> 实时统计；点一行可以把上面的表筛到这个来源，再点一次取消。</p>
       <h3>每天实际去翻的 8 类地方</h3>
-      <div class="src-grid">
-        <ul>
-          <li><b>A 学术与复现库</b>：<a href="https://papers.ssrn.com/" target="_blank" rel="noopener">SSRN</a>、<a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a> q-fin、NBER 和央行工作论文、期刊老文章；Open Source Asset Pricing（212 个异象组合）、Ken French 数据库、AQR 数据集、<a href="https://quantpedia.com/" target="_blank" rel="noopener">Quantpedia</a>。</li>
-          <li><b>B 量化博客与聚合</b>：Quantocracy 每日聚合、Alpha Architect、Concretum、Robot Wealth、Quantified Strategies、Allocate Smartly、BestFolio 等。</li>
-          <li><b>C 规则写死的指数方法论</b>：CBOE 期权指数、标普 / Nasdaq / MSCI 的策略指数规则文件、系统化 ETF 的招募说明书。</li>
-          <li><b>D 社区与代码</b>：<a href="https://www.tradingview.com/scripts/" target="_blank" rel="noopener">TradingView 公开脚本</a>、<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> 上的交易系统仓库、QuantConnect 论坛与策略库、Quantopian 存档、Reddit、Hacker News、X、Substack。</li>
-        </ul>
-        <ul>
-          <li><b>E 书、播客、比赛</b>：Connors、Carver、Crabel、Clenow、Antonacci 这些写死规则的书；Flirting with Models、Top Traders Unplugged 等播客；交易比赛冠军拆解。</li>
-          <li><b>F 中文圈与非美市场</b>：聚宽、米筐、果仁网、雪球、集思录的策略帖；基准仍是同期 SPY。</li>
-          <li><b>G 本站自己的素材</b>：<a href="../读blog/">读 Blog</a> 和 Knowledge Vault 里带规则的文章、差一点过门的旧条目的死因。</li>
-          <li><b>H 另类与事件数据</b>：情绪指数、VIX 期限结构、能源库存、FOMC 与宏观公布日、指数调整、crypto 链上与衍生品数据。</li>
-        </ul>
-      </div>
+      <ul>
+        <li><b>A 学术与复现库</b>：<a href="https://papers.ssrn.com/" target="_blank" rel="noopener">SSRN</a>、<a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a> q-fin、NBER 和央行工作论文、期刊老文章；Open Source Asset Pricing（212 个异象组合）、Ken French 数据库、AQR 数据集、<a href="https://quantpedia.com/" target="_blank" rel="noopener">Quantpedia</a>。</li>
+        <li><b>B 量化博客与聚合</b>：Quantocracy 每日聚合、Alpha Architect、Concretum、Robot Wealth、Quantified Strategies、Allocate Smartly、BestFolio 等。</li>
+        <li><b>C 规则写死的指数方法论</b>：CBOE 期权指数、标普 / Nasdaq / MSCI 的策略指数规则文件、系统化 ETF 的招募说明书。</li>
+        <li><b>D 社区与代码</b>：<a href="https://www.tradingview.com/scripts/" target="_blank" rel="noopener">TradingView 公开脚本</a>、<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> 上的交易系统仓库、QuantConnect 论坛与策略库、Quantopian 存档、Reddit、Hacker News、X、Substack。</li>
+        <li><b>E 书、播客、比赛</b>：Connors、Carver、Crabel、Clenow、Antonacci 这些写死规则的书；Flirting with Models、Top Traders Unplugged 等播客；交易比赛冠军拆解。</li>
+        <li><b>F 中文圈与非美市场</b>：聚宽、米筐、果仁网、雪球、集思录的策略帖；基准仍是同期 SPY。</li>
+        <li><b>G 本站自己的素材</b>：<a href="../读blog/">读 Blog</a> 和 Knowledge Vault 里带规则的文章、差一点过门的旧条目的死因。</li>
+        <li><b>H 另类与事件数据</b>：情绪指数、VIX 期限结构、能源库存、FOMC 与宏观公布日、指数调整、crypto 链上与衍生品数据。</li>
+      </ul>
       <h3>怎么挖</h3>
       <ul>
         <li>两条线各跑各的：<b>muse</b>（Muse 的每日点子挖掘）和 <b>claude</b>（Claude 的每日一轮），共用同一张表、同一个编号序列、同一道门；表里「更新者」列写的是谁最后改的这一行。</li>
@@ -904,20 +903,20 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     }
     var head = "<thead><tr><th>来源</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
     var ck = Object.keys(cat).sort(function (a, b) { return cat[b].n - cat[a].n; });
-    var t1 = '<div class="src-tablewrap"><table class="src-t"><caption>按来源类别</caption>' + head + "<tbody>" + ck.map(function (k) {
+    var t1 = '<div class="src-tablewrap"><table class="src-t">' + head + "<tbody>" + ck.map(function (k) {
       return '<tr class="src-row" data-src="' + esc(k) + '" title="点一下把上面的表筛到这个来源"><td>' + esc(SRC_LABEL[k] || k) + "</td>" + cells(cat[k]) + "</tr>";
     }).join("") + "</tbody><tfoot><tr><td>合计</td>" + cells(all) + "</tr></tfoot></table></div>";
     var sk = Object.keys(site).sort(function (a, b) { return site[b].win - site[a].win || site[b].n - site[a].n; });
     var top = sk.filter(function (k) { return site[k].win > 0 || site[k].n >= 5; });
     var rest = blank();
     sk.forEach(function (k) { if (top.indexOf(k) < 0) ["n", "win", "cand", "killed", "backlog"].forEach(function (f) { rest[f] += site[k][f]; }); });
-    var t2 = '<div class="src-tablewrap"><table class="src-t"><caption>按具体出处（看每条登记的原文链接是哪个站）</caption>' + head + "<tbody>" + top.map(function (k) {
+    var t2 = '<details><summary>展开：按具体网站看（每条登记的原文链接是哪个站）</summary><div class="src-tablewrap"><table class="src-t">' + head + "<tbody>" + top.map(function (k) {
       return "<tr><td>" + esc(k) + "</td>" + cells(site[k]) + "</tr>";
     }).join("") + "<tr><td>其余 " + (sk.length - top.length) + " 个站（每个不到 5 条）</td>" + cells(rest) + "</tr>" +
-      "<tr><td>没登记链接（多为自研和早期条目）</td>" + cells(noUrl) + "</tr></tbody></table></div>";
+      "<tr><td>没登记链接（多为自研和早期条目）</td>" + cells(noUrl) + "</tr></tbody></table></div></details>";
     box.innerHTML = t1 + t2;
     var foot = document.getElementById("src-foot");
-    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是跑赢（win）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但没跑赢或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。左表按每条的 <code>source</code> 字段，「lyra 杀的清单」是只在 lyra 那边、这里没重测的；右表不含 lyra 那些。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点左表一行可以把上面的大表筛到这个来源，再点一次取消。";
+    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是跑赢（win）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但没跑赢或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
     box.onclick = function (e) {
       var t = e.target.closest ? e.target.closest(".src-row") : null;
       if (!t) return;
