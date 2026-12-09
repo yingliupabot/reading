@@ -16602,6 +16602,481 @@
     "r13-noise-area-nq"
    ],
    "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-09",
+   "updated_by": "claude",
+   "date_updated": "2026-12-09",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r123-sp500-pretom-momentum-window",
+   "title": "月中动量窗口（Nathan, Suominen & Tasa 2026）：S&P 500 12-1 动量多空只在月末前第 9 到第 4 个交易日持有",
+   "claim": "动量收益集中在每月「月末前 4 天之前的 6 个交易日」（机构为月末结算卖输家）；只在这 6 天持有赢家减输家（WML）即可拿到大部分动量收益，其余日子空仓。",
+   "source": "paper",
+   "source_name": "Nathan, Suominen & Tasa (2026) The Intramonth Momentum Cycle, SSRN 6426026（Alpha Architect 摘要）",
+   "source_url": "https://alphaarchitect.com/momentum-cycle/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "momentum",
+    "cross-sectional",
+    "calendar",
+    "daily",
+    "sp500"
+   ],
+   "result": {
+    "sample": "2006-12-01->2026-12-08",
+    "sharpe": 0.116,
+    "baseline_sharpe": 0.612,
+    "strategy": "+12.87%",
+    "baseline": "+643.41%",
+    "excess_pp": -630.55,
+    "max_dd": "-45.44%",
+    "trades": 23876,
+    "segments": {
+     "screen": {
+      "n": 4028,
+      "sharpe": 0.15,
+      "spy_sharpe": 0.524,
+      "gate": 0.524
+     },
+     "holdout": {
+      "n": 1007,
+      "sharpe": -0.028,
+      "spy_sharpe": 1.094,
+      "gate": 1.094
+     },
+     "full": {
+      "n": 5035,
+      "sharpe": 0.116,
+      "spy_sharpe": 0.612,
+      "gate": 0.612
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 574,
+      "sharpe": 0.289,
+      "spy_sharpe": -0.443,
+      "gate": -0.443
+     },
+     "non_bear": {
+      "n": 4461,
+      "sharpe": 0.08,
+      "spy_sharpe": 0.988,
+      "gate": 0.988
+     }
+    },
+    "alpha_t": 0.83,
+    "holdout_t": -0.27,
+    "holdout_sharpe": -0.028,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 48.2,
+    "cost_drag_bps_per_year": 241.0
+   },
+   "notes": "2026-12-09 新点子（claude 第二轮，完整流程，规则跑前写进 PRE_REGISTER_r123.md；现行门 v2026-12-09，N_eff=450，门槛 3.69）。\n亲戚：r13-sector-intramonth（同一篇论文被 Quantpedia 搬到 9 只行业 ETF 的三段拼接，killed）——本条是个股截面、单一 PreTOM 窗口；S&P 500 截面动量家族（r85 趋势因子、r102 frog-in-the-pan 等）全年持有，全 killed。同家族本条是第一个日历窗口版本，本条试过 1 个版本，加 1 个预注册救援（r123b）。原文只研究这一个窗口，来源里挑选过程未知。\n规则：每月 D=最后一个交易日，形成日 F=D−10；当时 S&P 500 时点成分（含后来剔除的）里过去 252 日有价的股票，按 12−1 月收益（F−252 到 F−21）排序，前 10% 多、后 10% 空，等权（无市值数据，原文市值加权）；F 收盘建仓，吃 D−9…D−4 六天收益，D−4 收盘平仓，其余日子空仓、收益 0（零成本组合，self_financing）。成本单边 5bps（每月建平各 2 单位换手，年换手 48.2，年拖累约 241bps）；空头借券费 GC 0.5%/年只在持仓日计提；退市/价格中断后收益记 0。\n窗口 2006-12-01→2026-12-08（5,035 天，80/20，split_index 4028，留出段起 2022-12-02；含 2008/2020/2022 熊市），每月平均每腿约 50 只，23,876 次个股进场。\n门：全窗口 alpha 年化 +2.78%、beta −0.10、相关 −0.13，t_ols 0.83、t_nw 0.87，t=0.83，离 2 差 1.17，第一关即死；留出段 alpha 年化 −1.91%（t=−0.27）、Sharpe −0.028 亦死；10bps 下 t 0.11。\n分段 Sharpe（日收益 √252，rf=0）：筛选段 0.15 对 SPY 0.52；留出段 −0.03 对 1.09；熊市段 0.29 对 −0.44；非熊市段 0.08 对 0.99；全窗口 0.12 对 0.61。累计 +12.87%（累计）对 SPY +643.41%（累计），年化 +0.61% 对 +10.56%，最大回撤 −45.44%。\n0bps 毛版：t 1.59、alpha 年化 +5.33%，留出段 alpha +0.69%（t 0.10）——毛版也过不了第一关。分年：2007、2008、2015、2022 大赚（+16%、+28%、+13%、+9%），2016–2020 连续亏损，收益集中在少数崩盘年。\n死因：第一关。机制诊断：大盘股、2006 年后动量本身很弱，月末现金需求驱动的输家抛压在 S&P 500 里幅度不足，且主要在危机年出现；6 天窗口又放大了成本占比。\n抢救：r123b（只做输家腿 + 多 SPY 对冲），killed，见该条。\n代码：trading-ideas/backtests/2026-12-09-0445/（PRE_REGISTER_r123.md、backtest_r123.py、results_r123-sp500-pretom-momentum-window.json、returns_*.csv）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-momentum-sp500",
+   "relatives": [
+    "r123b-sp500-pretom-losers-vs-spy",
+    "r13-sector-intramonth",
+    "r85-sp500-trend-factor",
+    "r102-sp500-frog-in-the-pan"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-09",
+   "updated_by": "claude",
+   "date_updated": "2026-12-09",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r123b-sp500-pretom-losers-vs-spy",
+   "title": "月中动量窗口输家腿（r123 的抢救）：同一窗口做空 S&P 500 动量最差十分位、等名义多 SPY",
+   "claim": "原文称窗口内收益主要来自输家额外跑输；只做输家腿并用 SPY 对冲，去掉赢家腿的噪声。",
+   "source": "paper",
+   "source_name": "Nathan, Suominen & Tasa (2026) The Intramonth Momentum Cycle, SSRN 6426026（Alpha Architect 摘要）",
+   "source_url": "https://alphaarchitect.com/momentum-cycle/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "momentum",
+    "cross-sectional",
+    "calendar",
+    "daily",
+    "sp500",
+    "rescue"
+   ],
+   "result": {
+    "sample": "2006-12-01->2026-12-08",
+    "sharpe": 0.007,
+    "baseline_sharpe": 0.612,
+    "strategy": "-11.69%",
+    "baseline": "+643.41%",
+    "excess_pp": -655.11,
+    "max_dd": "-45.60%",
+    "trades": 12179,
+    "segments": {
+     "screen": {
+      "n": 4028,
+      "sharpe": 0.064,
+      "spy_sharpe": 0.524,
+      "gate": 0.524
+     },
+     "holdout": {
+      "n": 1007,
+      "sharpe": -0.308,
+      "spy_sharpe": 1.094,
+      "gate": 1.094
+     },
+     "full": {
+      "n": 5035,
+      "sharpe": 0.007,
+      "spy_sharpe": 0.612,
+      "gate": 0.612
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 574,
+      "sharpe": 0.482,
+      "spy_sharpe": -0.443,
+      "gate": -0.443
+     },
+     "non_bear": {
+      "n": 4461,
+      "sharpe": -0.128,
+      "spy_sharpe": 0.988,
+      "gate": 0.988
+     }
+    },
+    "alpha_t": 0.48,
+    "holdout_t": -0.72,
+    "holdout_sharpe": -0.308,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 48.2,
+    "cost_drag_bps_per_year": 241.0
+   },
+   "notes": "2026-12-09 抢救（claude 第二轮；救援规则在 PRE_REGISTER_r123.md §14 跑前写死，只此一次，不另试参数）。与 r123 同来源同窗口，差别只在多头腿换成等名义 SPY（零成本，self_financing），空头仍是后 10% 等权，借券 GC 0.5%/年。\n窗口 2006-12-01→2026-12-08（5,035 天，split_index 4028，留出段起 2022-12-02）。\n门（v2026-12-09，N_eff=450，门槛 3.69）：全窗口 alpha 年化 +1.24%、beta −0.11、相关 −0.18，t_ols 0.48、t_nw 0.51，t=0.48，离 2 差 1.52，第一关即死；留出段 alpha 年化 −3.13%（t=−0.72）、Sharpe −0.308；10bps 下 t −0.48。\n分段 Sharpe：筛选段 0.06 对 SPY 0.52；留出段 −0.31 对 1.09；熊市段 0.48 对 −0.44；非熊市段 −0.13 对 0.99；全窗口 0.01 对 0.61。累计 −11.69%（累计）对 SPY +643.41%（累计），年化 −0.62% 对 +10.56%，最大回撤 −45.60%，年换手 48.2。\n0bps 毛版：t 1.46、alpha 年化 +3.79%，留出段 alpha −0.53%。\n死因：第一关。输家腿在 S&P 500 里只在 2007/2008/2015/2022 这类年份有效，2016 年后多数年份亏损，说明「月末卖输家」的压力在大盘股里不稳定。放弃再救：两条腿都已试过，再动窗口长度或分位就是事后调参。\n代码：trading-ideas/backtests/2026-12-09-0445/（backtest_r123.py r123b、results_r123b-sp500-pretom-losers-vs-spy.json）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-momentum-sp500",
+   "relatives": [
+    "r123-sp500-pretom-momentum-window",
+    "r13-sector-intramonth"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-09",
+   "updated_by": "claude",
+   "date_updated": "2026-12-09",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r124-gld-ief-momentum-regime",
+   "title": "黄金跨资产动量区制（Quantpedia 2026-01）：GLD 与 IEF 过去 12 个月都上涨时持 GLD，否则现金",
+   "claim": "金价与中期国债同涨代表实际利率下行、宽松主导的区制，此时黄金表现最好；只在这一区制持有 GLD 能提高 Sharpe、降低波动。",
+   "source": "blog",
+   "source_name": "Quantpedia（Cyril Dujava，2026-01-04）Cross-Asset Price-Based Regimes for Gold",
+   "source_url": "https://quantpedia.com/cross-asset-price-based-regimes-for-gold/",
+   "status": "backlog",
+   "verdict": "blocked",
+   "tags": [
+    "gold",
+    "regime",
+    "monthly",
+    "cross-asset",
+    "exploratory"
+   ],
+   "result": {
+    "sample": "2006-01-31->2026-11-30",
+    "sharpe": 0.613,
+    "baseline_sharpe": 0.764,
+    "strategy": "+406.12%",
+    "baseline": "+759.91%",
+    "excess_pp": -353.78,
+    "max_dd": "-29.09%",
+    "trades": 34,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.615,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 76,
+      "sharpe": 0.606,
+      "spy_sharpe": 0.999,
+      "gate": 0.999
+     },
+     "full": {
+      "n": 251,
+      "sharpe": 0.613,
+      "spy_sharpe": 0.764,
+      "gate": 0.764
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.353,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 223,
+      "sharpe": 0.672,
+      "spy_sharpe": 1.179,
+      "gate": 1.179
+     }
+    },
+    "alpha_t": 1.96,
+    "holdout_t": 0.87,
+    "holdout_sharpe": 0.606,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 1.6,
+    "cost_drag_bps_per_year": 8.0
+   },
+   "notes": "2026-12-09 新点子（claude 第二轮，规则跑前写进 PRE_REGISTER_r124.md）。交易数 34 < 100，按规则判 blocked，以下数字是探索性的，不算合规、不记 win。\n亲戚：r17（BTC/GLD 双动量）、r21（GLD SuperTrend）、r4（通胀防御腿）、p6（铜金比）——都不是用国债动量判黄金区制。同家族 gold-timing 第 3 个版本。原文从 1/3/6/12 月四个回看 × 单信号/反向/四种联合状态（至少 16 种组合）里挑出 12 月 + 状态 1，原文样本 1969-12→2025-09（GLD/IEF 前用重建序列），未计成本。\n规则：每月最后一个交易日，GLD 与 IEF 过去 252 个交易日总收益都 >0 → 下月 100% GLD，否则现金（收 RF）；成本单边 5bps。\n窗口 2006-01→2026-11（251 个月，70/30，split_index 175，留出段起 2020-08-31；含 2008/2020/2022 熊市），53% 的月份持 GLD，权重变化 34 次。\n门（v2026-12-09，若不看交易数）：全窗口 alpha 年化 +6.21%、beta 0.09、相关 0.09，t_ols 1.96、t_nw 2.05，t=1.96，离 2 差 0.04，第一关不过；留出段 alpha 年化 +5.36%（t=0.87）。对照 GLD 买入持有：t 1.98、alpha +7.71%，择时没有提高 alpha t。\n分段 Sharpe（月收益 √12，rf=0）：筛选段 0.61 对 SPY 0.66；留出段 0.61 对 1.00；熊市段 0.35 对 −0.64；非熊市段 0.67 对 1.18；全窗口 0.61 对 0.76。累计 +406.12%（累计）对 SPY +759.91%（累计），年化 +8.06% 对 +10.83%，最大回撤 −29.09%（GLD 买入持有约 −45%）。10bps 下 t 1.93。\n结论：blocked（交易数不足）；即使交易数够，t 1.96 也在第一关前止步。只降了回撤，没有加 alpha。按预注册，blocked 不救。\n代码：trading-ideas/backtests/2026-12-09-0445/（PRE_REGISTER_r124.md、backtest_r124.py、results_r124-gld-ief-momentum-regime.json）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "gold-timing",
+   "relatives": [
+    "r17-btc-gld-dualmom",
+    "r21-supertrend-gld-daily",
+    "r4-inflation-hedge-rotation",
+    "p6-copper-gold"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-09",
+   "updated_by": "claude",
+   "date_updated": "2026-12-09",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r125-month-boundary-stock-bond-overlay",
+   "title": "月界股债三 sleeve 组合（Beyond Passive）：月末 5 天多 TLT + 债券领先月月末多股票 + 股票领先月月初 5 天空 TLT",
+   "claim": "TLT 月末最后 5 个交易日上涨（指数 extension 买盘）；月初前 15 天股债谁领先，月末/次月初就反向（再平衡流）。三个 sleeve 各 20% 资金，62% 的日子空仓，年增约 2–3%、回撤 <2.3%。",
+   "source": "blog",
+   "source_name": "Beyond Passive（Substack）Two Calendar Effects at the Month Boundary",
+   "source_url": "https://beyondpassive.substack.com/p/two-calendar-effects-at-the-month",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "calendar",
+    "month-end",
+    "bonds",
+    "rebalancing-flows",
+    "daily"
+   ],
+   "result": {
+    "sample": "2006-12-01->2026-12-08",
+    "sharpe": 1.85,
+    "baseline_sharpe": 0.612,
+    "strategy": "+117.96%",
+    "baseline": "+643.41%",
+    "excess_pp": -525.45,
+    "max_dd": "-2.38%",
+    "trades": 514,
+    "segments": {
+     "screen": {
+      "n": 4028,
+      "sharpe": 1.66,
+      "spy_sharpe": 0.524,
+      "gate": 0.524
+     },
+     "holdout": {
+      "n": 1007,
+      "sharpe": 2.617,
+      "spy_sharpe": 1.094,
+      "gate": 1.094
+     },
+     "full": {
+      "n": 5035,
+      "sharpe": 1.85,
+      "spy_sharpe": 0.612,
+      "gate": 0.612
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 574,
+      "sharpe": 1.591,
+      "spy_sharpe": -0.443,
+      "gate": -0.443
+     },
+     "non_bear": {
+      "n": 4461,
+      "sharpe": 1.938,
+      "spy_sharpe": 0.988,
+      "gate": 0.988
+     }
+    },
+    "alpha_t": 4.54,
+    "holdout_t": 0.7,
+    "holdout_sharpe": 2.617,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 9.6,
+    "cost_drag_bps_per_year": 48.0
+   },
+   "notes": "只当组合零件（门判 killed，标签不适用于交易）。2026-12-09 新点子（claude 第二轮，完整流程，规则跑前写进 PRE_REGISTER_r125.md；现行门 v2026-12-09，N_eff=450，门槛 3.69）。\n亲戚：r3-bond-monthend-extension（月末最后 2 天持 IEF，旧门 killed：毛效应真实、2015 年后衰减）；r3-monthend-rebalance-reversal（SPY vs IEF 当月赢家月末反向，killed）；r6-tom-spy、r8-tom-fill-tlt。本条差别：TLT 5 天窗口 + 三 sleeve 组合，股票腿只在债券领先月做多；新门按 alpha t 判，空仓日不再因现金拖累致死，所以在新门下重测这一家族的组合版。同家族在 v2026-12-09 门下第 1 个版本（旧门下已试 5 个）。原文 4 个候选 sleeve 用置换检验挑 3 个（剔掉 p=0.068 的月初多 VTI），另有 Version A/B 两种仓位，本条测 Version A。原文样本 2002-08→2025-06，与本窗口几乎全重叠，只有 2025-07 以后算原文样本外。CXO Advisory 2026-12-02 用 Claude 复现的 TLT 月末效应（最后 5 天平均 42bp）就是本条 sleeve 1。\n规则：D=月末交易日，E=D−5；从上月末收盘到本月第 15 个交易日收盘（E 更早则到 E）比较 SPY 与 TLT 累计收益。sleeve 1：E 收盘 +20% TLT，D 收盘平；sleeve 2：债券领先时 E 收盘 +20% SPY（原文 VTI，本库无，用 SPY 代替），D 收盘平；sleeve 3：股票领先时 D 收盘 −20% TLT，下月第 5 个交易日收盘平。其余资金收 RF，卖空所得不计息；成本单边 5bps；TLT 借券 GC 0.5%/年。\n窗口 2006-12-01→2026-12-08（5,035 天，80/20，split_index 4028，留出段起 2022-12-02；含 2008/2020/2022 熊市），514 次 sleeve 进场（257/94/163），年换手 9.6，年成本拖累约 48bps。\n门：全窗口 alpha 年化 +2.11%、beta 0.02、相关 0.21，t_ols 4.54、t_nw 4.72，t=4.54 ≥ 3.69，第一关过；留出段 alpha 年化 +0.73%、t_ols 0.70，低于 1.0，第二关不过 → killed（留出段 Sharpe 2.62 > 0）。10bps 压力：t 3.50、留出段 alpha +0.25%，也不过；20bps：t 1.41。NW 敏感性（只报告）：Andrews t 4.71、QS t 4.73、预白化 t 4.74，block bootstrap p 0.005。\n分 sleeve 诊断（只报告）：sleeve 1 全窗口 t 2.95、留出段 alpha +0.21%（t 0.33）；sleeve 2 t 2.01、留出段 +0.57%（t 1.25）；sleeve 3 t 2.33、留出段 −0.02%（t −0.03）。月末 TLT 腿和月初空 TLT 腿在留出段基本消失。\n分段 Sharpe（日收益 √252，rf=0；本策略多数时间持现金，rf=0 口径的 Sharpe 会把现金利息算进去，所以 Sharpe 高而 alpha 低）：筛选段 1.66 对 SPY 0.52；留出段 2.62 对 1.09；熊市段 1.59 对 −0.44；非熊市段 1.94 对 0.99；全窗口 1.85 对 0.61。累计 +117.96%（累计）对 SPY +643.41%（累计），年化 +3.98% 对 +10.56%，最大回撤 −2.38%。\n死因：第二关（留出段 alpha t 0.70，离 1.0 差 0.30）。机制诊断：2023 年后 RF 4–5%，策略 76% 的日子持现金，年收益 6–8% 里大部分是利息；扣掉国库券后月界效应只剩约 0.7%/年，和 r3 发现的「2015 年后衰减」一致。\n抢救：r125b（去掉月初空 TLT 腿），killed，见该条。\n独立复核：recheck_r125.py 另写一遍逐月循环、用 statsmodels OLS+HAC 重算（不 import gate.py），全窗口 alpha 2.10%/t 4.53、留出段 0.71%/t 0.69，对上。\n代码：trading-ideas/backtests/2026-12-09-0445/（PRE_REGISTER_r125.md、backtest_r125.py、recheck_r125.py、recheck_r125.log、results_r125-month-boundary-stock-bond-overlay.json）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "全窗口 alpha t 4.54 过门，但留出段（2022-12 起）alpha 只有 0.73%/年、t 0.70：高利率年代里策略多数时间持现金，超额收益很薄",
+   "gate_version": "v2026-12-09",
+   "family": "month-boundary-flows",
+   "relatives": [
+    "r125b-month-boundary-long-sleeves",
+    "r3-bond-monthend-extension",
+    "r3-monthend-rebalance-reversal",
+    "r6-tom-spy",
+    "r8-tom-fill-tlt"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-09",
+   "updated_by": "claude",
+   "date_updated": "2026-12-09",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r125b-month-boundary-long-sleeves",
+   "title": "月界股债组合只留两条多头 sleeve（r125 的抢救）：月末 5 天多 TLT + 债券领先月月末多股票",
+   "claim": "去掉留出段最弱、带借券成本的月初空 TLT 腿，只留两条多头月末 sleeve。",
+   "source": "blog",
+   "source_name": "Beyond Passive（Substack）Two Calendar Effects at the Month Boundary",
+   "source_url": "https://beyondpassive.substack.com/p/two-calendar-effects-at-the-month",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "calendar",
+    "month-end",
+    "bonds",
+    "rebalancing-flows",
+    "daily",
+    "rescue"
+   ],
+   "result": {
+    "sample": "2006-12-01->2026-12-08",
+    "sharpe": 1.872,
+    "baseline_sharpe": 0.612,
+    "strategy": "+90.08%",
+    "baseline": "+643.41%",
+    "excess_pp": -553.33,
+    "max_dd": "-3.54%",
+    "trades": 351,
+    "segments": {
+     "screen": {
+      "n": 4028,
+      "sharpe": 1.523,
+      "spy_sharpe": 0.524,
+      "gate": 0.524
+     },
+     "holdout": {
+      "n": 1007,
+      "sharpe": 3.357,
+      "spy_sharpe": 1.094,
+      "gate": 1.094
+     },
+     "full": {
+      "n": 5035,
+      "sharpe": 1.872,
+      "spy_sharpe": 0.612,
+      "gate": 0.612
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 574,
+      "sharpe": 1.15,
+      "spy_sharpe": -0.443,
+      "gate": -0.443
+     },
+     "non_bear": {
+      "n": 4461,
+      "sharpe": 2.116,
+      "spy_sharpe": 0.988,
+      "gate": 0.988
+     }
+    },
+    "alpha_t": 3.88,
+    "holdout_t": 0.95,
+    "holdout_sharpe": 3.357,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 6.5,
+    "cost_drag_bps_per_year": 33.0
+   },
+   "notes": "只当组合零件（门判 killed，标签不适用于交易）。2026-12-09 抢救（claude 第二轮；救援规则在 PRE_REGISTER_r125.md §14 跑前写死：去掉空头 sleeve，其余不变，只此一次）。\n规则同 r125，只留 sleeve 1（E 收盘 +20% TLT 到 D 收盘）和 sleeve 2（债券领先月 E 收盘 +20% SPY 到 D 收盘）；无空头腿、无借券费。351 次进场（257/94），76% 的日子空仓，年换手 6.5，年成本拖累约 33bps。\n窗口 2006-12-01→2026-12-08（5,035 天，split_index 4028，留出段起 2022-12-02）。\n门（v2026-12-09，N_eff=450，门槛 3.69）：全窗口 alpha 年化 +1.46%、beta 0.02、相关 0.20，t_ols 3.88、t_nw 4.15，t=3.88 ≥ 3.69，第一关过；留出段 alpha 年化 +0.76%，t_ols 0.95、t_nw 1.00，取较小者 0.95 < 1.0，第二关差 0.05 不过 → killed（留出段 Sharpe 3.36 > 0）。10bps 压力：全窗口 t 3.01（低于 3.69）、留出段 alpha +0.43%，也不过；20bps：t 1.26。\n分段 Sharpe（rf=0，含现金利息）：筛选段 1.52 对 SPY 0.52；留出段 3.36 对 1.09；熊市段 1.15 对 −0.44；非熊市段 2.12 对 0.99；全窗口 1.87 对 0.61。累计 +90.08%（累计）对 SPY +643.41%（累计），年化 +3.27% 对 +10.56%，最大回撤 −3.54%。\n死因：第二关，留出段 alpha t 0.95 离 1.0 差 0.05；同时成本硬门也不过（10bps 下 t 3.01）。机制诊断：月末债券 extension 腿在 2022-12 以后只剩约 0.2%/年，留出段的超额主要来自债券领先月的股票腿（94 次进场里的一部分），样本太薄。这条离合规最近，但两道硬门都差一点，按规则 killed，不放水。\n放弃再救：已用掉唯一一次救援；再改窗口长度、仓位或只留 sleeve 2 都是看过分 sleeve 结果后的事后挑选。\n独立复核：recheck_r125.py 重算全窗口 alpha 1.46%/t 3.86、留出段 0.75%/t 0.93（t_nw 1.00），与 gate.py 对上。\n代码：trading-ideas/backtests/2026-12-09-0445/（backtest_r125.py r125b、results_r125b-month-boundary-long-sleeves.json）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "全窗口 alpha t 3.88 过门，留出段 alpha t 0.95 离 1.0 差 0.05；10bps 压力下全窗口 t 3.01 也不到 3.69",
+   "gate_version": "v2026-12-09",
+   "family": "month-boundary-flows",
+   "relatives": [
+    "r125-month-boundary-stock-bond-overlay",
+    "r3-bond-monthend-extension",
+    "r3-monthend-rebalance-reversal"
+   ],
+   "trials": 1,
+   "deployment": null
   }
  ]
 }
