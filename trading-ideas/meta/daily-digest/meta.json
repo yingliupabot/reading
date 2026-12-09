@@ -1,22 +1,22 @@
 {
-  "catalog_head": "cc3edb488b04f32ff6ab13788790708ce071aa1f",
+  "catalog_head": "03a964c20f03ea091ef37c199f7b93b29234c518",
   "catalog_updated": "2026-12-09",
   "catalog_version": 2,
   "date_added": "2026-12-06",
-  "date_updated": "2026-12-08",
+  "date_updated": "2026-12-09",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-08 19:02（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-09 08:50（美国太平洋时间）。",
   "snapshot": {
-    "total": 452,
+    "total": 462,
     "published": 13,
-    "killed": 366,
-    "backlog": 73,
+    "killed": 373,
+    "backlog": 76,
     "win": 1,
-    "fail": 364,
+    "fail": 371,
     "inconclusive": 1,
     "null": 4,
-    "blocked": 73,
+    "blocked": 76,
     "legacy_win": 3,
     "other": 6
   },
@@ -63,54 +63,54 @@
       "date_updated": "2026-12-05"
     }
   },
-  "last_update_time": "2026-12-08 19:02",
+  "last_update_time": "2026-12-09 08:50",
   "gate_version": "v2026-12-09",
   "sources": {
     "paper": {
-      "n": 173,
-      "share": 38.3,
+      "n": 178,
+      "share": 38.5,
       "win": 1,
-      "last_added": "2026-12-08",
-      "new_30d": 134
+      "last_added": "2026-12-09",
+      "new_30d": 136
     },
     "blog": {
-      "n": 108,
-      "share": 23.9,
+      "n": 111,
+      "share": 24.0,
       "win": 0,
-      "last_added": "2026-12-08",
-      "new_30d": 86
+      "last_added": "2026-12-09",
+      "new_30d": 82
     },
     "self": {
       "n": 72,
-      "share": 15.9,
+      "share": 15.6,
       "win": 0,
       "last_added": "2026-12-03",
       "new_30d": 33
     },
     "tradingview": {
       "n": 42,
-      "share": 9.3,
+      "share": 9.1,
       "win": 0,
       "last_added": "2026-12-06",
       "new_30d": 7
     },
     "industry": {
       "n": 20,
-      "share": 4.4,
+      "share": 4.3,
       "win": 0,
       "last_added": "2026-12-04",
       "new_30d": 19
     },
     "other": {
-      "n": 17,
-      "share": 3.8,
+      "n": 19,
+      "share": 4.1,
       "win": 0,
-      "last_added": "2026-12-08",
-      "new_30d": 16
+      "last_added": "2026-12-09",
+      "new_30d": 18
     },
     "book": {
       "n": 12,
-      "share": 2.7,
+      "share": 2.6,
       "win": 0,
       "last_added": "2026-12-04",
       "new_30d": 12
@@ -138,7 +138,7 @@
     },
     "stalest": {
       "source": "news",
-      "days": 74,
+      "days": 75,
       "last_added": "2026-09-25"
     },
     "standing_venues": {
