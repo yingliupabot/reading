@@ -46,7 +46,9 @@
 
 ### 6. 裁决 — published 或 killed，没有中间态
 - **published**：写成笔记，填 `note_url`，`verdict` 照实填
-  （win/fail/inconclusive；资料型填 null）。
+  （win/fail/inconclusive/candidate；资料型填 null）。
+  新门的状态（provisional 暂定、research win / deployable、factor tilt）
+  不走 `verdict` 新取值，走新字段（见 schema 速查），`verdict` 取值本身不动。
 - **killed**：不写笔记也必须留记录——`verdict` + `notes` 写清死因。
   死因是资产：下次看到同类点子，查表就知道不用再扒。
   仓库的 meta-edge 一半在“没亏出去的钱”上，点子库就是它的账本。
@@ -66,12 +68,34 @@
 | `aliases` | 同一点子的其他名字/实现，数组 |
 | `date_added` | 入库日期 |
 | `date_updated` | 可选。这一条最后一次改动的日期，YYYY-MM-DD，不早于 `date_added`；新增时不用填。页面的「最后更新」读它，没有就用 `date_added`。lyra 同步时也读它，格式不对会报错 |
-| `status` | backlog 待扒 / in_progress 扒取中 / published 已发布 / killed 已杀 |
-| `verdict` | win 跑赢 / fail 没跑赢 / inconclusive 难定论 / null 资料型无回测 |
+| `status` | backlog 待扒 / in_progress 扒取中 / published 已发布 / killed 已杀 / candidate 候选（t 在 2 到 3 之间，见 AGENT.md 合规门） |
+| `verdict` | win 跑赢 / fail 没跑赢 / inconclusive 难定论 / candidate 候选（t 在 2 到 3 之间） / null 资料型无回测。`verdict` 取值本身不动；provisional、research win / deployable、factor tilt 等新状态走新字段（`result.gate_tier` / `deployment` / `factor_tilt`），不新增 `verdict` 取值 |
+| `gate_version` | 可选。判这一条用的门版本，如 `v2026-09` / `v2026-10-31` / `v2026-12-05` / `v2026-12-08` / `v2026-12-09`；旧条目只打标签、不自动重算（见 AGENT.md 祖父条款） |
+| `family` | 可选。语义家族 ID（同来源/同数据/同一类信号聚为一个家族，如 `gtaa-allocation`），过渡期用它近似 N_eff；试验矩阵攒够后用收益相关 >0.8 聚类校验/合并 |
+| `relatives` | 可选。同家族其他条目 id 数组，替代 notes 里自由文本的「亲戚：」点名 |
 | `claim` | 一句话 claim，必须具体到可证伪 |
 | `baseline` | 对照基准，如 SPY buy-hold |
-| `result` | 回测数字：sample / strategy / baseline / excess_pp（累计，win 门槛用）/ excess_ann_pp（年化，pp/年）/ sharpe / baseline_sharpe（页面展示列：策略/基准并列）/ trades / max_dd |
-| `trials` | 可选。这个点子跑出过结论的版本数：每一组不同的规则或参数算一个；同一组规则换时间窗口、换成本假设重跑不算新版本，对照基准也不算。整数 ≥ 0，没回测写 0。数不清就不填这个字段，不要写 null。lyra 读它来算多重检验的 N |
+| `result` | 回测数字：sample / strategy / baseline / excess_pp（累计，win 门槛用）/ excess_ann_pp（年化，pp/年）/ sharpe / baseline_sharpe（页面展示列：策略/基准并列）/ trades / max_dd；新门数字见下面各行（都在 `result` 内，除注明外） |
+| `result.alpha_t` | 全窗口 alpha t（OLS 与 Newey-West 取较小者）；win 门槛 t ≥ max(3.0, Bonferroni 单侧 5% N_eff) |
+| `result.n_eff` | 有效试验数；过渡期用语义家族数近似 |
+| `result.bonferroni_threshold` | Bonferroni 单侧 5% 门槛（家族 ≈450 → 3.69，≈50 → 3.09，≈20 → 3.0） |
+| `result.gate_tier` | 新门档位：`win` / `provisional`（3.0 ≤ t < Bonferroni 门槛）/ `candidate` / `killed`；`verdict` 取值不动，档位走这个字段 |
+| `result.dsr` | Deflated Sharpe Ratio；≥ 0.95 为目标硬门，试验矩阵攒够之前仅报告 |
+| `result.spa_p` | Hansen SPA p 值；< 0.05 为目标硬门，试验矩阵攒够之前仅报告 |
+| `result.pbo` | CSCV 的 Probability of Backtest Overfitting；试验矩阵攒够之前仅报告，阈值另定 |
+| `result.holdout_t` | 留出段 alpha t；硬门 t ≥ 1.0 |
+| `result.holdout_sharpe` | 留出段 Sharpe；硬门 > 0 |
+| `result.ff_alpha_ann` | FF5+Mom alpha，年化 |
+| `result.ff_alpha_t` | FF5+Mom alpha 的 NW t；< 2.0 → `factor_tilt=true` |
+| `result.factor_tilt` | 布尔。true = 因子 tilt：标签强制「只当组合零件」，不能算「可替代 SPY」 |
+| `result.cost_stress_tier` | 压力测试档位：10bps 单边下（硬门）与 20bps 下（日度/低流动腿，仅降级标注）的 tier |
+| `result.borrow_fee_ann` | 空头腿借券费，年化；下限 0.5%/年，实际费率能拿到时用实际的；> 5%/年或 IBKR 显示不可借 → killed |
+| `result.turnover_per_year` | 年化换手率 |
+| `result.cost_drag_bps_per_year` | 年化成本拖累，bps/年 |
+| `result.segments` | 分段 Sharpe：screen / holdout / full / bear / non_bear，各含 n / sharpe / spy_sharpe（`gate.py` 的 `evaluate()` 输出原样存入） |
+| `deployment` | 可选。`research_win`（两关都过）/ `deployable`（research win + 冻结代码纸面跑 + 预定 kill 条件 + 成交对账）/ null；没有真钱上场之前不算 deployable |
+| `incubation` | 可选。考察期对象：开始日、冻结代码的 git 引用、kill 条件引用、每月对账小结；记录在 `trading-ideas/backtests/incubation/<id>/`，执行人 agent（muse），每月复核，deployable 由独立复核判定 |
+| `trials` | 可选。这个点子跑出过结论的版本数：每一组不同的规则或参数算一个；同一组规则换时间窗口、换成本假设重跑不算新版本，对照基准也不算。整数 ≥ 0，没回测写 0。数不清就不填这个字段，不要写 null。lyra 读它来算多重检验的 N；新门下它与 `family` 一起 feeding N_eff 的估计 |
 | `priority` | high / medium / low（只对 backlog/in_progress 有意义） |
 | `tags` | 标签数组 |
 | `note_url` | 已发布笔记的相对链接，无则 null |
