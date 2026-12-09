@@ -87,6 +87,7 @@ body.digest-page { background-color: var(--bg);
     <a href="#wins">3 · 成功的理由</a>
     <a href="#next">4 · 下一个探索方向</a>
     <a href="#extra">5 · 我还想到的</a>
+    <a href="#sources">6 · 点子都是哪挖的</a>
     <a href="#method">方法与口径</a>
     <a href="#changelog">变更日志</a>
     <h4>点子库</h4>
@@ -98,7 +99,7 @@ body.digest-page { background-color: var(--bg);
     <h1>点子库每日简报 · 每天更新</h1>
     <p>每天重读 <code>catalog.json</code>，汇总最值得深挖的 5 条、常败死因、成功共性与下一步方向。不做新回测、不改判，只做复盘与排序。</p>
     <div class="post-meta">
-      <span class="date">Last update: 2026-12-08 17:05（美国太平洋时间）</span>
+      <span class="date">Last update: 2026-12-08 19:02（美国太平洋时间）</span>
       <span class="tag-pill">meta</span>
       <span class="tag-pill">daily</span>
       <span class="tag-pill">digest</span>
@@ -106,7 +107,7 @@ body.digest-page { background-color: var(--bg);
     </div>
   </header>
 
-  <div class="callout"><strong>Last update: 2026-12-08 17:05（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-08）/ HEAD <code>e85565d</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
+  <div class="callout"><strong>Last update: 2026-12-08 19:02（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-09）/ HEAD <code>cc3edb4</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
 
   <p><strong>本简报不在 catalog 表格里。</strong>它是点子库页表格上方的 overview 卡片，点那张卡片进全文；catalog 的 452 条不含本简报。</p>
 
@@ -115,10 +116,10 @@ body.digest-page { background-color: var(--bg);
   <table>
     <tr><th>口径</th><th>条数</th><th>备注</th></tr>
     <tr><td>点子总数</td><td><strong>452</strong></td><td>catalog.json v2，2026-12-06</td></tr>
-    <tr><td>已发布</td><td><strong>13</strong></td><td>win 4 · fail 4 · inconclusive 1 · 资料型（verdict null）4</td></tr>
-    <tr><td>已杀</td><td><strong>366</strong></td><td>verdict fail 334 · verdict 字面为 killed 6（r69–r74，实为 fail）</td></tr>
+    <tr><td>已发布</td><td><strong>13</strong></td><td>win 1 · fail 4 · inconclusive 1 · 资料型（verdict null）4 · legacy_win 3</td></tr>
+    <tr><td>已杀</td><td><strong>366</strong></td><td>verdict fail 360 · verdict 字面为 killed 6（r69–r74，实为 fail）</td></tr>
     <tr><td>待扒 / blocked</td><td><strong>73</strong></td><td>全部 verdict blocked，进行中 0</td></tr>
-    <tr><td>跑赢 baseline（win）</td><td><strong>4 / 452</strong></td><td>命中率约 0.9%，见第 3 节</td></tr>
+    <tr><td>跑赢 baseline（win）</td><td><strong>1 / 452</strong></td><td>命中率约 0.2%，见第 3 节</td></tr>
   </table>
   <p><strong>README 的 103 条已过时</strong>（2026-10-31 口径：已发布 12 · 已杀 81 · 待扒 10）。catalog 从 103 条长到 452 条，中间的增量主要是 2026-11 → 12 的每日挖掘轮次。本简报不在 catalog 里，不占总数——README 统计由 <code>node scripts/build-readme.js</code> 从 catalog 自动生成，见第 5 节的说明。</p>
   </section>
@@ -197,15 +198,20 @@ body.digest-page { background-color: var(--bg);
 
   <section class="digest-sec">
   <h2 class="sec" id="wins">3 · 成功的理由</h2>
-  <p>4 条 win 是怎么得出的：现行合规门 v2026-12-09（2026-12-09 生效，见 AGENT.md）：全窗口对 SPY 的 alpha（两边都先减国库券利率）t 值（取 OLS 与 Newey-West 较小者）≥ max(3.0, Bonferroni 单侧 N_eff)，N_eff=450 时门槛 3.69；留出段（月度 70/30、日度/日内 80/20）alpha &gt; 0 且 alpha t ≥ 1.0 且留出段 Sharpe &gt; 0；成本单边 5bps 基准，10bps 单边压力测试是硬门；FF5+Mom 二次验证（FF alpha t &lt; 2.0 降级为 factor tilt）。软门是 LESSONS.md 第七节的 kill-gate（非单事件主导、近十年有效、非 knife-edge、非年代偏差、驱动独立可交易）。已发布 win 多按历史规则定：3 条按 v2026-09 门（双维度跑赢 + 超额 ≥ 10pp），1 条（r76）按 v2026-12-09 重算仍为 win；r104 按 v2026-12-08 判的 win 已于 2026-12-09 按新门重算降为 killed（见下文"被撤下的 win"）。</p>
+  <p>现行门下只有 1 条 win（r76-smileslope），是怎么得出的：现行合规门 v2026-12-09（2026-12-09 生效，见 AGENT.md）：全窗口对 SPY 的 alpha（两边都先减国库券利率）t 值（取 OLS 与 Newey-West 较小者）≥ max(3.0, Bonferroni 单侧 N_eff)，N_eff=450 时门槛 3.69；留出段（月度 70/30、日度/日内 80/20）alpha &gt; 0 且 alpha t ≥ 1.0 且留出段 Sharpe &gt; 0；成本单边 5bps 基准，10bps 单边压力测试是硬门；FF5+Mom 二次验证（FF alpha t &lt; 2.0 降级为 factor tilt）。软门是 LESSONS.md 第七节的 kill-gate（非单事件主导、近十年有效、非 knife-edge、非年代偏差、驱动独立可交易）。另有 3 条旧 win（momentum-regime-overlay、r3-fallen-angels、r5-cef-discount-quintile）按 v2026-09 门（双维度跑赢 + 超额 ≥ 10pp）判的 win，2026-12-09 起改记 legacy_win——旧门 win、未按现行门复核，不计入 win 数；r104 按 v2026-12-08 判的 win 已于 2026-12-09 按新门重算降为 killed（见下文"被撤下的 win"）。</p>
+  <p><strong>现行门 win（1 条）：</strong></p>
+  <table>
+    <tr><th>win</th><th>怎么赢的</th><th>数字</th><th>保留意见</th></tr>
+    <tr><td>SmileSlope<br>r76-smileslope</td><td>个股期权波动率微笑斜率截面多空（Yan 2011），OSAP 官方多空月收益序列作回测输入</td><td>+424.32% 对 SPY +354.60%，Sharpe 1.594 对 0.651，205 次月度调仓，最大回撤 −11.80%；新门 v2026-12-09 重算：全窗口 alpha t=6.34（门 3.69），留出段（70/30，62 个月）alpha 年化 +8.73%、t=2.36、Sharpe 1.00</td><td><strong>保留意见：</strong>旧门"留出段仅过 +0.016"的薄裕度在新门下已不存在；FF alpha t=5.99，不 tilt；成本 5/10/20bps 三档均过 win。剩余警告：212 个 OSAP 组合里筛出的 top-1，存在选择偏差；OSAP 序列止于 2023-01，信号未经独立重建</td></tr>
+  </table>
+  <p><strong>legacy_win（旧门 win，未按现行门复核，不计入 win 数，3 条）：</strong></p>
   <table>
     <tr><th>win</th><th>怎么赢的</th><th>数字</th><th>保留意见</th></tr>
     <tr><td>动量熊市 Overlay<br>momentum-regime-overlay</td><td>11 个 GICS 行业 ETF，过去 6 个月动量；≥6 个行业为负则下月等权持有动量 top3，否则 100% SPY</td><td>+387.81% 对 SPY +366.94%，Sharpe 0.966 对 0.911，28 笔，最大回撤 −29.66%</td><td>边际薄（10 年超额 +20pp）；72% 熊市信号是误伤；formation 只认 6 个月；QQQ 为核心时失败（−88.12pp）</td></tr>
     <tr><td>堕落天使反转<br>r3-fallen-angels</td><td>债券被踢出 IG 指数，被动基金被迫抛售后的反转（ANGL 对 HYG）</td><td>+152.30% 对 +90.73%，Sharpe 0.745 对 0.616，1 笔（buy-hold），最大回撤 −29.31%</td><td>2023–2025 溢价约 −0.2pp，正在消失；现在进场是接套利者填平后的残羹</td></tr>
     <tr><td>CEF 折价五分位<br>r5-cef-discount-quintile</td><td>做多折价最深五分位 CEF（universe 250 只），月度调仓</td><td>+548.63% 对等权 CEF buy-hold +192.55%，Sharpe 0.99 对 0.64，176 笔，最大回撤 −26.73%</td><td>原始回测脚本不在仓库里，仓库里的 backtest.py 是按笔记规则重建的，真实数据复现待做；universe 有幸存者偏差</td></tr>
-    <tr><td>SmileSlope<br>r76-smileslope</td><td>个股期权波动率微笑斜率截面多空（Yan 2011），OSAP 官方多空月收益序列作回测输入</td><td>+424.32% 对 SPY +354.60%，Sharpe 1.594 对 0.651，205 次月度调仓，最大回撤 −11.80%；新门 v2026-12-09 重算：全窗口 alpha t=6.34（门 3.69），留出段（70/30，62 个月）alpha 年化 +8.73%、t=2.36、Sharpe 1.00</td><td><strong>保留意见：</strong>旧门"留出段仅过 +0.016"的薄裕度在新门下已不存在；FF alpha t=5.99，不 tilt；成本 5/10/20bps 三档均过 win。剩余警告：212 个 OSAP 组合里筛出的 top-1，存在选择偏差；OSAP 序列止于 2023-01，信号未经独立重建</td></tr>
   </table>
-  <p><strong>共性（LESSONS.md 第二节）：</strong>（1）不靠预测价格——4 条里没有一条赢在预测涨跌，2 条靠被迫的对手盘（被动基金调仓、指数剔除、折价恐慌），1 条靠可观测的 regime 切换，1 条靠可重复测量的期权曲面状态；（2）都过至少一轮熊市，最短 10.6 年；（3）频率诚实——CEF 176 次调仓、SmileSlope 205 次，次数够多才能摊薄噪声。样本只有 4 条，这是事后分组，不是“某类成功率高”的定论。</p>
+  <p><strong>共性（LESSONS.md 第二节）：</strong>（1）不靠预测价格——历史上出过 win 的 4 条里没有一条赢在预测涨跌：2 条靠被迫的对手盘（r3 指数剔除、r5 折价恐慌），1 条靠可观测的 regime 切换（momentum-regime-overlay），1 条靠可重复测量的期权曲面状态（r76）；（2）都过至少一轮熊市，最短 10.6 年；（3）频率诚实——CEF 176 次调仓、SmileSlope 205 次，次数够多才能摊薄噪声。注意：只有 r76 是现行门下的 win，其余 3 条是 legacy_win（旧门 win，未按现行门复核）；样本只有 4 条，这是事后分组，不是"某类成功率高"的定论。</p>
   <p><strong>三条被撤下的 win（诚实记录）：</strong></p>
   <ul class="tight">
     <li><strong>r104 Adaptive Asset Allocation，2026-12-09 由 win 改为 killed：</strong>按 v2026-12-08 判 win 时 t=3.11、留出段 alpha 年化仅 +0.02%（t=0.006）；新门 v2026-12-09 重算（月度 70/30，留出段 68 个月）：留出段 alpha 年化 −0.01%（t=−0.00）不过硬门，且全窗口 t=3.12 &lt; Bonferroni 门槛 3.69（N_eff=450，差 0.57）。教训：留出段 alpha 接近 0 的 win 在新门下站不住——点估计为正不够，还要 t ≥ 1.0。</li>
@@ -233,12 +239,37 @@ body.digest-page { background-color: var(--bg);
     <li><strong>每日新增 / 改动日志：</strong>每天 catalog.json 的新增条目、状态翻转（published / killed / backlog 之间）、verdict 改动（win ↔ fail、撤回），按日期记一笔，见文末变更日志。本简报每天更新时先对一遍这个日志，再改数字。</li>
     <li><strong>门径变化追踪：</strong>2026-12-08 起现行门改为「全窗口对 SPY 的 alpha（两边都先减国库券利率）t 值 ≥ 3 算 win、2 到 3 记候选 + 留出段 alpha &gt; 0」，另加标签（全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 →「可替代 SPY」，否则「只当组合零件」）；影响 2026-12-08 起新测的条目。此前：2026-12-05 起 SPY + 0.2 且绝对值 &gt; 0.6（两段都过），再之前 +0.5。旧条目不自动翻案（AGENT.md）。门每次变，都要在本节记一笔“哪天、从什么变到什么、影响哪些条目”，不要悄悄改判。</li>
     <li><strong>门径变化追踪（续）：</strong>2026-12-09 起现行门改为 v2026-12-09（全窗口 alpha t ≥ max(3.0, Bonferroni 单侧 N_eff)，N_eff=450 时门槛 3.69；留出段须同时满足 alpha &gt; 0、alpha t ≥ 1.0、Sharpe &gt; 0；月度切分改为 70/30；10bps 单边压力测试是硬门；FF5+Mom 二次验证；DSR/SPA/PBO 仅报告）。影响：祖父条款执行，r76 与 r104 按新门重算——r76 仍为 win（t=6.34、留出段 alpha t=2.36），r104 由 win 降为 killed（留出段 alpha −0.01%、t=3.12 &lt; 3.69），win 由 5 条变为 4 条；其余 3 条 2026-09 的 win 只打标签、不重算。此后任何新门版本发布，旧 win 只打标签、不自动重算，重算须单独立项。</li>
+    <li><strong>门径变化追踪（再续）：</strong>2026-12-09（Ying 定）：3 条 2026-09 的 win（momentum-regime-overlay、r3-fallen-angels、r5-cef-discount-quintile）改记 legacy_win（旧门 win、未按现行门复核），不计入 win 数；win 由 4 条变为 1 条；考察期（12 个月纸面跑）改为交接清单（handoff），deployment 不再有 deployable；RULES-daily-hunt.md 合规标准同步到新门；点子库页与 README 的 win 统计单列 legacy_win。</li>
     <li><strong>成本 / 换手瓶颈清单：</strong>把“毛信号过、成本后不过”的条目单独列一表（r64b 是头一条），每条写毛 Sharpe、成本后 Sharpe、每笔成本、年换手。成本是全库第二常见的隐形死因，不该散落在各条 notes 里。</li>
     <li><strong>64 条 blocked 的数据缺口地图：</strong>64 条待扒的 notes 关键词出现次数（同一条可命中多个）：数据 45、窗口 44、交易数 22、样本 16、FRED 9、EDGAR 7、期权 5、CBOE 4、OptionMetrics 2、CFTC 1、13F 2。缺口最大头是“免费长历史拿不到”（FRED / CFTC / CBOE 分项、个股期权量、EDGAR 客户图谱、13F 全量解析）。下一步先按数据源分簇，而不是按条目逐条看。</li>
     <li><strong>多重检验计数：</strong>每条 win / 接近过门的条目，都要写“从多少个候选里筛出来的”（SmileSlope 是 212 选 1；r82 有 time_constant = 85 的调参嫌疑在案）。筛得越多，门越要收紧，不能只报过门的那一个。</li>
-    <li><strong>诚实声明：</strong>4 / 452 ≈ 0.9% 的命中率。win ≠ 实盘推荐——4 条 win 各自带警告（见第 3 节），收录 ≠ 推荐实盘；本简报是复盘与排序，不是投资建议。</li>
+        <li><strong>诚实声明：</strong>1 / 452 ≈ 0.2% 的命中率（另有 3 条 legacy_win，未按现行门复核，不计入）。win ≠ 实盘推荐——仅有的 1 条 win 也带警告（见第 3 节），收录 ≠ 推荐实盘；本简报是复盘与排序，不是投资建议。</li>
   </ul>
   </section>
+
+  <!-- SOURCES-SECTION:START -->
+  <section class="digest-sec">
+  <h2 class="sec" id="sources">6 · 点子都是哪挖的</h2>
+  <p>按 catalog.json 每条登记的 <code>source</code> 现算；点子库页的来源统计卡片是同一份数据、由 JS 实时算的，这里是每天早上快照下来的表。</p>
+  <table>
+    <tr><th>来源</th><th>一共</th><th>占比</th><th>win 数</th><th>最近一次挖到</th><th>30 天新增</th></tr>
+    <tr><td>论文</td><td><strong>173</strong></td><td>38.3%</td><td>1</td><td>2026-12-08</td><td>134</td></tr>
+    <tr><td>量化博客</td><td><strong>108</strong></td><td>23.9%</td><td>0</td><td>2026-12-08</td><td>86</td></tr>
+    <tr><td>自研</td><td><strong>72</strong></td><td>15.9%</td><td>0</td><td>2026-12-03</td><td>33</td></tr>
+    <tr><td>TradingView 脚本</td><td><strong>42</strong></td><td>9.3%</td><td>0</td><td>2026-12-06</td><td>7</td></tr>
+    <tr><td>指数/行业资料</td><td><strong>20</strong></td><td>4.4%</td><td>0</td><td>2026-12-04</td><td>19</td></tr>
+    <tr><td>其他</td><td><strong>17</strong></td><td>3.8%</td><td>0</td><td>2026-12-08</td><td>16</td></tr>
+    <tr><td>书</td><td><strong>12</strong></td><td>2.7%</td><td>0</td><td>2026-12-04</td><td>12</td></tr>
+    <tr><td>GitHub</td><td><strong>5</strong></td><td>1.1%</td><td>0</td><td>2026-11-17</td><td>5</td></tr>
+    <tr><td>Reddit</td><td><strong>2</strong></td><td>0.4%</td><td>0</td><td>2026-11-14</td><td>1</td></tr>
+    <tr><td>新闻</td><td><strong>1</strong></td><td>0.2%</td><td>0</td><td>2026-09-25</td><td>0</td></tr>
+    <tr><td>合计</td><td><strong>452</strong></td><td>100.0%</td><td>1</td><td>—</td><td>313</td></tr>
+  </table>
+  <p>注：win 数只计现行门下的 win；2026-12-09 起另有 3 条旧 win 改记 legacy_win（论文 1 条、自研 2 条），不计入 win 数。</p>
+  <p><strong>该去翻了：</strong>30 天新增为 0 的来源：新闻（最近一次 2026-09-25，74 天前）。（规则：30 天新增为 0 的来源，按距最近一次挖到天数从大到小列前 3）</p>
+  <p><strong>常驻提醒：</strong>小红书 0 条、X 0 条——catalog 里还没有这两个 source 取值；reddit 2 条、书 12 条。这四个地方数量少就一直挂着提醒；只有小红书/X 出现非零取值、或 reddit/书明显起来时才改口径，改了会在变更日志记一笔。</p>
+  </section>
+  <!-- SOURCES-SECTION:END -->
 
   <section class="digest-sec">
   <h2 class="sec" id="method">方法与口径</h2>
@@ -247,7 +278,7 @@ body.digest-page { background-color: var(--bg);
     <li>基准：默认 SPY buy-hold；Sharpe 口径 rf = 0（平均收益 / 标准差 × √年化）；成本单边 5bps 基准（另有说明的除外），10bps 单边压力测试是硬门，空头腿另扣借券费（GC 下限 0.5%/年）。</li>
     <li>现行合规门 v2026-12-09（2026-12-09 起）：全窗口对 SPY 的 alpha（两边都先减国库券利率）t 值（取 OLS 与 Newey-West 较小者）≥ max(3.0, Bonferroni 单侧 N_eff)，N_eff=450 时门槛 3.69；留出段（月度 70/30、日度/日内 80/20）alpha &gt; 0 且 alpha t ≥ 1.0 且留出段 Sharpe &gt; 0；FF5+Mom 二次验证（FF alpha t &lt; 2.0 降级为 factor tilt）；累计 / 超额只报告、不作过关条件。已发布 win 多按历史规则定，见第 3 节与第 5 节门径变化追踪。</li>
     <li>排序：点子库页按 lastUpdate（date_updated || date_added）从新到旧，同日再按 date_added、再按 id 升序。本简报不在表格里，不参与这个排序；它固定在表格上方的 overview 卡片里。</li>
-    <li>每日更新流程：重读 catalog.json → 重算总数 / 各状态 / verdict 计数 → 检查 top5 五条的 status / verdict / date_updated 有无变化 → 检查有无新增 win / 新增 published / catalog updated 变化 → 更新本页 Last update（精确到分钟）、快照数字与受影响章节 → 更新点子库页上方卡片（DAILY-DIGEST-CARD markers 之间）→ 在变更日志追加一行 → 跑 <code>node scripts/build-readme.js</code> → 验证 JSON、卡片在表格之前、catalog 里没有 00-daily-digest → 直接 push（bot 账号），不再问。</li>
+    <li>每日更新流程：重读 catalog.json → 重算总数 / 各状态 / verdict 计数 → 检查 top5 五条的 status / verdict / date_updated 有无变化 → 检查有无新增 win / 新增 published / catalog updated 变化 → 重算来源表（计数/占比/win 数/最近一次/30 天新增）、更新 §6 与卡片来源行、给出该去翻的推荐 → 更新本页 Last update（精确到分钟）、快照数字与受影响章节 → 更新点子库页上方卡片（DAILY-DIGEST-CARD markers 之间）→ 在变更日志追加一行 → 跑 <code>node scripts/build-readme.js</code> → 验证 JSON、卡片在表格之前、catalog 里没有 00-daily-digest → 直接 push（bot 账号），不再问。</li>
     <li>网站核对说明：点子库页是 JS 渲染，2026-12-06 爬取时表体仍为“加载中…”，未能逐行比对线上与仓库；线上门径说明与 catalog 一致。</li>
   </ul>
   </section>
@@ -259,6 +290,10 @@ body.digest-page { background-color: var(--bg);
     <li><strong>2026-12-07（muse，每日更新）：</strong>catalog 437 条（已发布 13 · 已杀 356 · 待扒 68；win 4）。top5 与 win 名单无变化。</li>
     <li><strong>2026-12-08 08:59（muse，每日更新）：</strong>catalog 452 条（已发布 14 · 已杀 365 · 待扒 73；win 5）。新增 win：['r104-adaptive-asset-allocation']（正文第 3 节与卡片需人工改写） 已发布数变化：13 -> 14（检查有无新增 published）</li>
     <li><strong>2026-12-08 17:05（muse，每日更新）：</strong>catalog 452 条（已发布 13 · 已杀 366 · 待扒 73；win 4）。已发布数变化：14 -> 13（检查有无新增 published）</li>
+    <li><strong>2026-12-08 18:58（muse，每日更新）：</strong>catalog 452 条（已发布 13 · 已杀 366 · 待扒 73；win 1）。win 减少：['r5-cef-discount-quintile', 'r3-fallen-angels', 'momentum-regime-overlay']（正文第 3 节与卡片需人工改写）</li>
+    <li><strong>2026-12-08 19:02（muse，每日更新）：</strong>catalog 452 条（已发布 13 · 已杀 366 · 待扒 73；win 1）。top5 与 win 名单无变化。</li>
+  
+  
   
   
   
