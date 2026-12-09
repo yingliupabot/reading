@@ -123,6 +123,27 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .digest-card-note { font-size: 13.5px; line-height: 1.7; margin: 12px 0 0; color: var(--text); }
 .digest-card-note b { font-weight: 600; }
 .digest-card-next { font-size: 13.5px; line-height: 1.7; margin: 8px 0 0; color: var(--muted); }
+.src-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-top: 18px; }
+.src-card h2 { margin: 0; font-size: 18px; }
+.src-card h3 { margin: 16px 0 6px; font-size: 14px; }
+.src-card p, .src-card li { font-size: 13.5px; line-height: 1.8; }
+.src-card .src-lead { margin: 6px 0 0; }
+.src-card .src-sub { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
+.src-card ul { margin: 0; padding-left: 20px; }
+.src-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px 28px; margin-top: 12px; align-items: start; }
+.src-tablewrap { overflow-x: auto; }
+table.src-t { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+table.src-t caption { text-align: left; font-weight: 600; font-size: 14px; padding: 0 0 6px; }
+table.src-t th, table.src-t td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+table.src-t th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+table.src-t th:first-child, table.src-t td:first-child { text-align: left; white-space: normal; }
+table.src-t tbody tr.src-row { cursor: pointer; }
+table.src-t tbody tr.src-row:hover { background: var(--accent-soft); }
+table.src-t td.src-win { color: var(--green); font-weight: 700; }
+table.src-t td.src-zero { color: var(--muted); }
+table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
+.src-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 28px; }
+@media (max-width: 640px) { .src-card { padding: 14px; } table.src-t th, table.src-t td { padding: 6px 5px; } }
 @media (max-width: 640px) { .digest-card { padding: 16px; } .digest-card-head h2 { font-size: 17px; } .digest-card-snap { line-height: 2.2; } }
 </style>
 </head>
@@ -229,6 +250,11 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
         <option value="paper">论文</option>
         <option value="blog">博客</option>
         <option value="self">自研</option>
+        <option value="industry">指数 / 行业资料</option>
+        <option value="book">书</option>
+        <option value="github">GitHub</option>
+        <option value="news">新闻</option>
+        <option value="other">其他</option>
         <option value="lyra">lyra</option>
       </select>
       <select id="f-verdict">
@@ -273,7 +299,41 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
       </table>
     </div>
     <p id="lyra-error" class="load-error" hidden>lyra-killed.json 没加载出来：这次表里没有 lyra 杀的点子。</p>
-    <p id="no-result" class="no-result" hidden>没有匹配的点子，换个关键词试试。</p> <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-12-08 起）：一道门加一个标签。门 = 策略扣成本收益对同期 SPY buy-and-hold 回归，策略和 SPY 都先减国库券利率，全窗口 alpha 的 t 值 ≥ 3 才算 win、2 到 3 记「候选」（留在表里，不算 win）、不到 2 判 killed，且留出段（后 20%，分割点事先定死）alpha &gt; 0。标签 = 全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 SPY 的标「可替代 SPY」，否则「只当组合零件」。累计/超额只报告、不作过关条件。此前的门：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、筛选段与留出段两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2。表中已发布的 win 是按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的。<br>
+    <p id="no-result" class="no-result" hidden>没有匹配的点子，换个关键词试试。</p>
+
+    <!-- SOURCES-CARD:START -->
+    <section class="src-card" id="sources" aria-label="点子都是哪挖的">
+      <h2>🧭 这些点子都是哪挖的</h2>
+      <p class="src-lead">一句话：<b>几乎全是别人公开发表过的东西</b>，这里做的是搬运加验证，不是原创。来源这么公开，大部分死掉不奇怪：发表过的要么已经被套利掉，要么当初就是挑出来的好看数字。</p>
+      <div class="src-tables" id="src-rows"><span class="src-sub">加载中…</span></div>
+      <p class="src-sub" id="src-foot">数字按 catalog.json 每条登记的 <code>source</code> 实时统计；点一行可以把上面的表筛到这个来源，再点一次取消。</p>
+      <h3>每天实际去翻的 8 类地方</h3>
+      <div class="src-grid">
+        <ul>
+          <li><b>A 学术与复现库</b>：<a href="https://papers.ssrn.com/" target="_blank" rel="noopener">SSRN</a>、<a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a> q-fin、NBER 和央行工作论文、期刊老文章；Open Source Asset Pricing（212 个异象组合）、Ken French 数据库、AQR 数据集、<a href="https://quantpedia.com/" target="_blank" rel="noopener">Quantpedia</a>。</li>
+          <li><b>B 量化博客与聚合</b>：Quantocracy 每日聚合、Alpha Architect、Concretum、Robot Wealth、Quantified Strategies、Allocate Smartly、BestFolio 等。</li>
+          <li><b>C 规则写死的指数方法论</b>：CBOE 期权指数、标普 / Nasdaq / MSCI 的策略指数规则文件、系统化 ETF 的招募说明书。</li>
+          <li><b>D 社区与代码</b>：<a href="https://www.tradingview.com/scripts/" target="_blank" rel="noopener">TradingView 公开脚本</a>、<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> 上的交易系统仓库、QuantConnect 论坛与策略库、Quantopian 存档、Reddit、Hacker News、X、Substack。</li>
+        </ul>
+        <ul>
+          <li><b>E 书、播客、比赛</b>：Connors、Carver、Crabel、Clenow、Antonacci 这些写死规则的书；Flirting with Models、Top Traders Unplugged 等播客；交易比赛冠军拆解。</li>
+          <li><b>F 中文圈与非美市场</b>：聚宽、米筐、果仁网、雪球、集思录的策略帖；基准仍是同期 SPY。</li>
+          <li><b>G 本站自己的素材</b>：<a href="../读blog/">读 Blog</a> 和 Knowledge Vault 里带规则的文章、差一点过门的旧条目的死因。</li>
+          <li><b>H 另类与事件数据</b>：情绪指数、VIX 期限结构、能源库存、FOMC 与宏观公布日、指数调整、crypto 链上与衍生品数据。</li>
+        </ul>
+      </div>
+      <h3>怎么挖</h3>
+      <ul>
+        <li>两条线各跑各的：<b>muse</b>（Muse 的每日点子挖掘）和 <b>claude</b>（Claude 的每日一轮），共用同一张表、同一个编号序列、同一道门；表里「更新者」列写的是谁最后改的这一行。</li>
+        <li>每轮至少翻 4 类，其中至少 2 类是最近两周没翻过的，免得老逛同一两处。</li>
+        <li>动手前先查重：这张表和 lyra 杀过的清单里已经有的、或者同家族亲戚已经死过的，不重复测。</li>
+        <li>「自研」不是凭空想的：大多是某条死了之后按死因改的抢救版，或者把两个已有信号拼在一起。</li>
+        <li>要付费或注册才拿得到的数据不自行开通，记成待扒、等人定。</li>
+      </ul>
+    </section>
+    <!-- SOURCES-CARD:END -->
+
+    <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-12-08 起）：一道门加一个标签。门 = 策略扣成本收益对同期 SPY buy-and-hold 回归，策略和 SPY 都先减国库券利率，全窗口 alpha 的 t 值 ≥ 3 才算 win、2 到 3 记「候选」（留在表里，不算 win）、不到 2 判 killed，且留出段（后 20%，分割点事先定死）alpha &gt; 0。标签 = 全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 SPY 的标「可替代 SPY」，否则「只当组合零件」。累计/超额只报告、不作过关条件。此前的门：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、筛选段与留出段两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2。表中已发布的 win 是按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的。<br>
       最后更新：这一行最后一次变动的日期。取 catalog.json 的 <code>date_updated</code>，没有就是加入日期；lyra 杀的点子取 lyra-killed.json 里它的 <code>date_updated</code>，两个都有取较晚的。表按它从新到旧排。<br>
       更新者：这一行最后一次变动是谁写进来的。取 catalog.json 的 <code>updated_by</code>（<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude）；最后一次变动来自 lyra-killed.json 的写 <b>lyra</b>；没写的显示「—」。2026-11-30 之前的行按 git 提交历史回填。<br>
       谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的。先列判词：哪一段没过门、差多少（差得多的排前面），再给一句机制原因；判词和分段 Sharpe 优先读条目的 <code>result.segments</code> 和 <code>kill_reason</code>，旧条目没有这两个字段的从备注里解析，同一条里有多组数字、分不清以谁为准的不显示分段、只标「见备注」，全文在「备注 / 死因」里。门显示的是当时判它用的门（2026-12-05 之前是 SPY+0.5，2026-12-05 到 12-07 是 SPY+0.2），不替旧条目按新门改判。待扒的行写的是卡在哪（数据、窗口、交易数）。<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
@@ -756,6 +816,65 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
       "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 跑赢 baseline <b>" + c.win + "</b>";
   }
 
+  // 表下面「点子都是哪挖的」卡片：按 source 实时统计
+  var SRC_LABEL = { paper: "论文", blog: "量化博客", self: "自研（抢救 / 拼合）", tradingview: "TradingView 脚本", industry: "指数 / 行业资料", book: "书", github: "GitHub", reddit: "Reddit", news: "新闻", other: "其他", lyra: "lyra 杀的清单" };
+  var HOST_LABEL = { "github.com": "GitHub 仓库", "bestfolio.app": "BestFolio", "quantpedia.com": "Quantpedia", "doi.org": "期刊论文（DOI）", "ideas.repec.org": "RePEc 论文库", "econpapers.repec.org": "RePEc 论文库", "papers.ssrn.com": "SSRN", "tradingview.com": "TradingView", "arxiv.org": "arXiv", "jstor.org": "JSTOR 期刊", "nber.org": "NBER", "fred.stlouisfed.org": "FRED 数据", "cxoadvisory.com": "CXO Advisory", "quantconnect.com": "QuantConnect", "cboe.com": "CBOE", "ww2.cboe.com": "CBOE", "huggingface.co": "Open Source Asset Pricing", "am.lombardodier.com": "Lombard Odier（基金公司研究）", "valuewalk.com": "ValueWalk", "concretumgroup.com": "Concretum", "youtube.com": "YouTube", "en.wikipedia.org": "Wikipedia" };
+  function sources() {
+    var box = document.getElementById("src-rows");
+    if (!box) return;
+    function blank() { return { n: 0, win: 0, cand: 0, killed: 0, backlog: 0 }; }
+    function add(o, it) {
+      o.n++;
+      if (it.verdict === "win") o.win++;
+      else if (it.status === "candidate" || it.verdict === "candidate") o.cand++;
+      else if (it.status === "killed" || (it.status === "published" && (it.verdict === "fail" || it.verdict === "inconclusive"))) o.killed++;
+      else if (it.status === "backlog" || it.status === "in_progress") o.backlog++;
+    }
+    var cat = {}, site = {}, by = {}, all = blank(), noUrl = blank();
+    ideas.forEach(function (it) {
+      var k = it.source || "other";
+      add(cat[k] = cat[k] || blank(), it); add(all, it);
+      if (it.lyraOnly) return;
+      var b = it.updated_by || "none"; by[b] = (by[b] || 0) + 1;
+      var m = /^https?:\/\/([^\/]+)/.exec(it.source_url || "");
+      if (!m) { add(noUrl, it); return; }
+      var h = m[1].replace(/^www\./, ""), name = HOST_LABEL[h] || h;
+      add(site[name] = site[name] || blank(), it);
+    });
+    function cells(o) {
+      var tested = o.win + o.cand + o.killed;
+      return "<td>" + o.n + "</td><td>" + tested + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td><td>" + o.cand + "</td><td>" + o.killed + "</td><td>" + o.backlog + "</td>";
+    }
+    var head = "<thead><tr><th>来源</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
+    var ck = Object.keys(cat).sort(function (a, b) { return cat[b].n - cat[a].n; });
+    var t1 = '<div class="src-tablewrap"><table class="src-t"><caption>按来源类别</caption>' + head + "<tbody>" + ck.map(function (k) {
+      return '<tr class="src-row" data-src="' + esc(k) + '" title="点一下把上面的表筛到这个来源"><td>' + esc(SRC_LABEL[k] || k) + "</td>" + cells(cat[k]) + "</tr>";
+    }).join("") + "</tbody><tfoot><tr><td>合计</td>" + cells(all) + "</tr></tfoot></table></div>";
+    var sk = Object.keys(site).sort(function (a, b) { return site[b].win - site[a].win || site[b].n - site[a].n; });
+    var top = sk.filter(function (k) { return site[k].win > 0 || site[k].n >= 5; });
+    var rest = blank();
+    sk.forEach(function (k) { if (top.indexOf(k) < 0) ["n", "win", "cand", "killed", "backlog"].forEach(function (f) { rest[f] += site[k][f]; }); });
+    var t2 = '<div class="src-tablewrap"><table class="src-t"><caption>按具体出处（看每条登记的原文链接是哪个站）</caption>' + head + "<tbody>" + top.map(function (k) {
+      return "<tr><td>" + esc(k) + "</td>" + cells(site[k]) + "</tr>";
+    }).join("") + "<tr><td>其余 " + (sk.length - top.length) + " 个站（每个不到 5 条）</td>" + cells(rest) + "</tr>" +
+      "<tr><td>没登记链接（多为自研和早期条目）</td>" + cells(noUrl) + "</tr></tbody></table></div>";
+    box.innerHTML = t1 + t2;
+    var foot = document.getElementById("src-foot");
+    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是跑赢（win）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但没跑赢或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。左表按每条的 <code>source</code> 字段，「lyra 杀的清单」是只在 lyra 那边、这里没重测的；右表不含 lyra 那些。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点左表一行可以把上面的大表筛到这个来源，再点一次取消。";
+    box.onclick = function (e) {
+      var t = e.target.closest ? e.target.closest(".src-row") : null;
+      if (!t) return;
+      var sel = document.getElementById("f-source"), k = t.getAttribute("data-src");
+      var has = false;
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === k) has = true;
+      if (!has) return;
+      sel.value = sel.value === k ? "" : k;
+      render();
+      var tb = document.querySelector(".table-scroll");
+      if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  }
+
   ["search", "f-status", "f-source", "f-verdict", "f-kind", "f-killer", "f-by"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", render);
     document.getElementById(id).addEventListener("change", render);
@@ -783,6 +902,7 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
     });
     stats();
     render();
+    sources();
   }).catch(function () {
     document.getElementById("idea-body").innerHTML = '<tr><td colspan="12" style="color:var(--muted)">catalog.json 加载失败</td></tr>';
   });
