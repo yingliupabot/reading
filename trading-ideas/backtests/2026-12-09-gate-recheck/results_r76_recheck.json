@@ -1,0 +1,254 @@
+{
+ "id": "r76-smileslope",
+ "gate_version": "v2026-12-09",
+ "recheck_date": "2026-12-09",
+ "n_eff": 450,
+ "n_eff_note": "库级语义家族数近似（全库约 450 条试验≈450 个家族）；本地家族内计数仅作上下文：OSAP 全猎场筛 212 个组合（N=212→门槛 3.48），不进 verdict；实测 t 远高于两者，结论不依赖 N_eff 在 100–450 间的取法。",
+ "input": {
+  "source": "trading-ideas/options/smileslope/equity_monthly.csv",
+  "window": "2006-01-31→2023-01-31",
+  "n_months": 205,
+  "split_index": 143,
+  "split_date": "2017-12-31",
+  "split_rule": "月度 70/30，int(0.7*n) 向下取整",
+  "strategy_series": "strat_post（OSAP 多空月收益 − 10bp/月，单边 5bps×双腿）",
+  "spy_series": "spy_ret（Yahoo SPY 月收益）",
+  "bear_mask": "月末收盘回撤 ≥20% 的月份（CSV bear 列，25 个月）",
+  "self_financing": true,
+  "borrow_fee": "空头腿按 GC 下限 0.5%/年计提（0.5%/12/月，空头名义 1.0），各成本档相同；实际费率无历史序列，以 IBKR 快照为准，未查到不可借证据，short_available=True",
+  "turnover_per_year": 24.0,
+  "turnover_note": "按引擎 flat 成本模型推导：双腿每月全仓轮动，每月 Σ|Δw|=2，年换手 24；cost_drag_bps_per_year = 24 × cost_bps",
+  "rf_source": "cache",
+  "rf_periods_filled": 0,
+  "ff_factors": "Ken French 月度 FF5+Mom（factors.py），last_date=2026-10-01，补值 0 期",
+  "dsr_spa_pbo": null,
+  "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够（历史 391 个 results JSON 无一含收益序列；本次只新存 r76/r104 两条 returns_*.csv），新门下三项仅报告、不进判定。"
+ },
+ "cross_check_rf0": {
+  "t_ols": 7.067431640164079,
+  "t_nw": 6.6634520081435396,
+  "anchor": "test_gate.py r76 锚定 t_ols=7.07，复现一致"
+ },
+ "base_5bps": {
+  "gate_version": "v2026-12-09",
+  "tier": "win",
+  "reason": "全窗口 alpha t 值 6.34 ≥ 3.69（N_eff=450），留出段 alpha 年化 8.73%、t=2.36、Sharpe=1.00",
+  "label": "可替代 SPY",
+  "full": {
+   "n": 205,
+   "alpha_per_period": 0.008406961330252954,
+   "alpha_annual": 0.10088353596303545,
+   "beta": -0.0728575576611381,
+   "corr": -0.18204597548681453,
+   "t_ols": 6.696557840411618,
+   "t_nw": 6.338559025734137,
+   "nw_lag": 4,
+   "t_gate": 6.338559025734137,
+   "excess_over_tbill": true
+  },
+  "holdout": {
+   "n": 62,
+   "alpha_per_period": 0.007275898200240115,
+   "alpha_annual": 0.08731077840288137,
+   "beta": -0.042763487007585456,
+   "corr": -0.09590383649555938,
+   "t_ols": 2.3623170627905856,
+   "t_nw": 2.381823560553239,
+   "nw_lag": 3,
+   "t_gate": 2.3623170627905856,
+   "excess_over_tbill": true
+  },
+  "segments": {
+   "screen": {
+    "n": 143,
+    "sharpe": 1.9326227528040951,
+    "spy_sharpe": 0.6649329202293542,
+    "gate": 0.6649329202293542
+   },
+   "holdout": {
+    "n": 62,
+    "sharpe": 1.0026427082200429,
+    "spy_sharpe": 0.6364994132035747,
+    "gate": 0.6364994132035747
+   },
+   "full": {
+    "n": 205,
+    "sharpe": 1.513684345270348,
+    "spy_sharpe": 0.6510543556937571,
+    "gate": 0.6510543556937571
+   },
+   "gate_version": "v2026-12-09",
+   "vs_spy": true,
+   "bear": {
+    "n": 25,
+    "sharpe": 1.9204064587900593,
+    "spy_sharpe": -0.46278478522245664,
+    "gate": -0.46278478522245664
+   },
+   "non_bear": {
+    "n": 180,
+    "sharpe": 1.449594130257469,
+    "spy_sharpe": 0.9749745214321325,
+    "gate": 0.9749745214321325
+   }
+  },
+  "rf_periods_filled": 0,
+  "sharpe_convention": "rf=0",
+  "self_financing": true,
+  "n_eff": 450,
+  "bonferroni_threshold": 3.692314726024294,
+  "win_threshold": 3.692314726024294,
+  "ff": {
+   "ff_alpha_ann": 0.08864105844632444,
+   "ff_alpha_t": 5.986957997995751,
+   "ff_alpha_t_ols": 5.986957997995751,
+   "ff_alpha_t_nw": 6.534690691419121,
+   "betas": {
+    "Mkt-RF": -0.0723075911305881,
+    "SMB": 0.04487392328950098,
+    "HML": 0.05727376449348049,
+    "RMW": 0.33221066812551164,
+    "CMA": -0.061033223843450723,
+    "Mom": 0.012558195543371217
+   },
+   "factor_names": [
+    "Mkt-RF",
+    "SMB",
+    "HML",
+    "RMW",
+    "CMA",
+    "Mom"
+   ],
+   "holdout": {
+    "ff_alpha_ann": 0.08232573757706536,
+    "ff_alpha_t": 2.4435005162840833,
+    "ff_alpha_t_ols": 2.4435005162840833,
+    "ff_alpha_t_nw": 3.0043051219835433,
+    "betas": {
+     "Mkt-RF": -0.10806202763341388,
+     "SMB": -0.01751875800181107,
+     "HML": 0.20254375316920714,
+     "RMW": 0.46571002406241685,
+     "CMA": -0.25513801692089766,
+     "Mom": 0.046398258538592786
+    }
+   },
+   "factor_tilt": false,
+   "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+  },
+  "factor_tilt": false,
+  "nw_sensitivity": {
+   "andrews_bandwidth": 2.124069693595357,
+   "andrews_lag": 1,
+   "t_andrews": 6.301294238982845,
+   "qs_bandwidth": 2.0552358137380105,
+   "t_qs": 6.2551929926684675,
+   "t_prewhitened": 6.240969920547127,
+   "block_bootstrap_p": 0.005,
+   "block_bootstrap_B": 199,
+   "block_length": 6
+  },
+  "dsr": null,
+  "spa_p": null,
+  "pbo": null,
+  "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+  "cost_sensitivity": null,
+  "cost_drag_bps_per_year": 120.0,
+  "turnover_per_year": 24.0,
+  "cost_bps": 5,
+  "borrow_fee_ann": 0.005,
+  "has_short_leg": true,
+  "short_available": true,
+  "rf_source": "cache"
+ },
+ "cost_sensitivity": {
+  "5bps": {
+   "screen": 1.9326227528040951,
+   "holdout": 1.0026427082200429,
+   "full": 1.513684345270348,
+   "bear": 1.9204064587900593,
+   "non_bear": 1.449594130257469,
+   "t_gate": 6.338559025734137,
+   "t_ols": 6.696557840411618,
+   "t_nw": 6.338559025734137,
+   "holdout_alpha_ann_pct": 8.731077840288137,
+   "holdout_t": 2.3623170627905856,
+   "holdout_sharpe": 1.0026427082200429,
+   "tier": "win",
+   "label": "可替代 SPY",
+   "factor_tilt": false,
+   "ff_alpha_ann": 0.08864105844632444,
+   "ff_alpha_t": 5.986957997995751
+  },
+  "10bps": {
+   "screen": 1.6990310628247167,
+   "holdout": 0.8573198284297787,
+   "full": 1.3210528707177416,
+   "bear": 1.764152543061165,
+   "non_bear": 1.2494381463370685,
+   "t_gate": 5.5845934992216675,
+   "t_ols": 5.9000086977013195,
+   "t_nw": 5.5845934992216675,
+   "holdout_alpha_ann_pct": 7.531077840288139,
+   "holdout_t": 2.0376400266670425,
+   "holdout_sharpe": 0.8573198284297787,
+   "tier": "win",
+   "label": "可替代 SPY",
+   "factor_tilt": false,
+   "ff_alpha_ann": 0.07664105844632452,
+   "ff_alpha_t": 5.176458921888119
+  },
+  "20bps": {
+   "screen": 1.2318476828659601,
+   "holdout": 0.5666740688492503,
+   "full": 0.9357899216125288,
+   "bear": 1.4516447116033762,
+   "non_bear": 0.8491261784962679,
+   "t_gate": 4.076662446196729,
+   "t_ols": 4.306910412280724,
+   "t_nw": 4.076662446196729,
+   "holdout_alpha_ann_pct": 5.131077840288137,
+   "holdout_t": 1.388285954419955,
+   "holdout_sharpe": 0.5666740688492503,
+   "tier": "win",
+   "label": "可替代 SPY",
+   "factor_tilt": false,
+   "ff_alpha_ann": 0.05264105844632449,
+   "ff_alpha_t": 3.5554607696728433
+  },
+  "cost_verdict": "win",
+  "note": "5/10/20bps 三档均过"
+ },
+ "cost_tiers_full": {
+  "5bps": {
+   "tier": "win",
+   "reason": "全窗口 alpha t 值 6.34 ≥ 3.69（N_eff=450），留出段 alpha 年化 8.73%、t=2.36、Sharpe=1.00",
+   "t_gate": 6.338559025734137,
+   "holdout_alpha_ann_pct": 8.731077840288137,
+   "holdout_t": 2.3623170627905856,
+   "holdout_sharpe": 1.0026427082200429,
+   "ff_alpha_t": 5.986957997995751,
+   "factor_tilt": false
+  },
+  "10bps": {
+   "tier": "win",
+   "reason": "全窗口 alpha t 值 5.58 ≥ 3.69（N_eff=450），留出段 alpha 年化 7.53%、t=2.04、Sharpe=0.86",
+   "t_gate": 5.5845934992216675,
+   "holdout_alpha_ann_pct": 7.531077840288139,
+   "holdout_t": 2.0376400266670425,
+   "holdout_sharpe": 0.8573198284297787,
+   "ff_alpha_t": 5.176458921888119,
+   "factor_tilt": false
+  },
+  "20bps": {
+   "tier": "win",
+   "reason": "全窗口 alpha t 值 4.08 ≥ 3.69（N_eff=450），留出段 alpha 年化 5.13%、t=1.39、Sharpe=0.57",
+   "t_gate": 4.076662446196729,
+   "holdout_alpha_ann_pct": 5.131077840288137,
+   "holdout_t": 1.388285954419955,
+   "holdout_sharpe": 0.5666740688492503,
+   "ff_alpha_t": 3.5554607696728433,
+   "factor_tilt": false
+  }
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "id": "r104-adaptive-asset-allocation",
+ "gate_version": "v2026-12-09",
+ "recheck_date": "2026-12-09",
+ "n_eff": 450,
+ "n_eff_note": "库级语义家族数近似（全库约 450 条试验≈450 个家族）；本地家族内计数仅作上下文：来源 quant-100 仓库共 100 条规则（N=100→门槛 3.29），不进 verdict；实测 t=3.11 低于 3.29 与 3.69 两者，结论不依赖 N_eff 在 100–450 间的取法。",
+ "input": {
+  "source": "trading-ideas/portfolio/adaptive-asset-allocation/equity_monthly.csv",
+  "window": "2008-02-29→2026-11-30",
+  "n_months": 226,
+  "split_index": 158,
+  "split_date": "2021-04-30",
+  "split_rule": "月度 70/30，int(0.7*n) 向下取整（旧 80/20 切分 split=180 已作废，仅作交叉核对；backtest_r104.py:77 的历史脚本不动）",
+  "strategy_series": "strategy_monthly（引擎月收益，单边 5bps 已按 |Δw| 计入）",
+  "spy_series": "spy_monthly",
+  "bear_mask": "月末 SPY 收盘回撤 ≥20% 的月份（CSV bear 列，28 个月）",
+  "self_financing": false,
+  "cost_tiers_method": "逐月 |Δw| 精确调整：r_c = r_5 − (c−5bps)×|Δw|，|Δw| 取自 weights_r104.csv（226 行，首月 prev=0）；与引擎按 |Δw| 收费的模型完全一致，不是估算。0343 轮 _work/ 面板缓存不在仓库里，价格重跑不可行。",
+  "turnover_per_year": 9.334606318579942,
+  "turnover_note": "mean|Δw|×12 = 0.7779×12；cost_drag_bps_per_year = turnover × cost_bps",
+  "rf_source": "cache",
+  "rf_periods_filled": 2,
+  "rf_filled_note": "factors.py 口径计补值 2 期（2026-10 与 2026-11）：其中 2026-10 用的是该月已公布的因子/RF 值，真正 last-value 补的只有 2026-11 一期（月度文件止于 2026-10，行日期为 2026-10-01，期尾 2026-10-31 > 该日期故被计为补值——计数口径的 artefact，值本身不是补的）。",
+  "ff_factors": "Ken French 月度 FF5+Mom（factors.py），last_date=2026-10-01，补值 2 期",
+  "dsr_spa_pbo": null,
+  "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够（见 r76 同款说明），新门下三项仅报告、不进判定。来源方自算 DSR（100 次试验）0.90 未过 0.95，仅作旁证、不进 verdict。",
+  "old_gate_numbers": "results_r104.json（v2026-12-08，80/20 切分）：t_ols 3.11、t_nw 3.11、留出段 alpha 年化 +0.02%、留出段 t=0.006、DSR（来源方）0.90。"
+ },
+ "cross_check_old_split_180": {
+  "t_ols": 3.124508278642359,
+  "t_nw": 3.1191393807732197,
+  "holdout_alpha_ann_pct": 0.054461485293472084,
+  "holdout_t": 0.013630368125599892,
+  "note": "旧切分重跑对照 results_r104.json；RF 口径由日度复利改为月度 RF 列，微小差异属口径差"
+ },
+ "base_5bps": {
+  "gate_version": "v2026-12-09",
+  "tier": "killed",
+  "reason": "留出段 alpha 年化 -0.01%，不为正",
+  "label": "可替代 SPY",
+  "full": {
+   "n": 226,
+   "alpha_per_period": 0.004843455068307191,
+   "alpha_annual": 0.05812146081968629,
+   "beta": 0.2703953550725546,
+   "corr": 0.46959646885865564,
+   "t_ols": 3.124508278642359,
+   "t_nw": 3.1191393807732197,
+   "nw_lag": 4,
+   "t_gate": 3.1191393807732197,
+   "excess_over_tbill": true
+  },
+  "holdout": {
+   "n": 68,
+   "alpha_per_period": -1.1418119664401453e-05,
+   "alpha_annual": -0.00013701743597281744,
+   "beta": 0.4667680094061865,
+   "corr": 0.7032844895599016,
+   "t_ols": -0.004459166310287806,
+   "t_nw": -0.00495097136727268,
+   "nw_lag": 3,
+   "t_gate": -0.00495097136727268,
+   "excess_over_tbill": true
+  },
+  "segments": {
+   "screen": {
+    "n": 158,
+    "sharpe": 1.301762403390204,
+    "spy_sharpe": 0.7227383847043625,
+    "gate": 0.7227383847043625
+   },
+   "holdout": {
+    "n": 68,
+    "sharpe": 0.7937341737857764,
+    "spy_sharpe": 0.8789691544077521,
+    "gate": 0.8789691544077521
+   },
+   "full": {
+    "n": 226,
+    "sharpe": 1.1265596394008415,
+    "spy_sharpe": 0.7699953811633851,
+    "gate": 0.7699953811633851
+   },
+   "gate_version": "v2026-12-09",
+   "vs_spy": true,
+   "bear": {
+    "n": 28,
+    "sharpe": 0.8494123187741408,
+    "spy_sharpe": -0.6450166570481651,
+    "gate": -0.6450166570481651
+   },
+   "non_bear": {
+    "n": 198,
+    "sharpe": 1.20964061884486,
+    "spy_sharpe": 1.2227140993346977,
+    "gate": 1.2227140993346977
+   }
+  },
+  "rf_periods_filled": 2,
+  "sharpe_convention": "rf=0",
+  "self_financing": false,
+  "n_eff": 450,
+  "bonferroni_threshold": 3.692314726024294,
+  "win_threshold": 3.692314726024294,
+  "ff": {
+   "ff_alpha_ann": 0.05296404117722582,
+   "ff_alpha_t": 2.766696887993449,
+   "ff_alpha_t_ols": 2.766696887993449,
+   "ff_alpha_t_nw": 2.8809361387246146,
+   "betas": {
+    "Mkt-RF": 0.2876809700121148,
+    "SMB": -0.042770352454176236,
+    "HML": -0.0633041957070661,
+    "RMW": 0.05217062548341145,
+    "CMA": 0.07486447358015541,
+    "Mom": 0.025617528493836444
+   },
+   "factor_names": [
+    "Mkt-RF",
+    "SMB",
+    "HML",
+    "RMW",
+    "CMA",
+    "Mom"
+   ],
+   "holdout": {
+    "ff_alpha_ann": -0.0015575269231892439,
+    "ff_alpha_t": -0.05104947507958995,
+    "ff_alpha_t_ols": -0.04690397874828323,
+    "ff_alpha_t_nw": -0.05104947507958995,
+    "betas": {
+     "Mkt-RF": 0.443916839588879,
+     "SMB": -0.06528158698283486,
+     "HML": 0.1104040894984268,
+     "RMW": 0.11163111429090292,
+     "CMA": -0.18175160193423442,
+     "Mom": -0.06907447109155504
+    }
+   },
+   "factor_tilt": false,
+   "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+  },
+  "factor_tilt": false,
+  "nw_sensitivity": {
+   "andrews_bandwidth": 0.20872481606644186,
+   "andrews_lag": 0,
+   "t_andrews": 3.0531240355999727,
+   "qs_bandwidth": 0.4971715843904799,
+   "t_qs": 3.0535475681780677,
+   "t_prewhitened": 3.091677250894054,
+   "block_bootstrap_p": 0.005,
+   "block_bootstrap_B": 199,
+   "block_length": 6
+  },
+  "dsr": null,
+  "spa_p": null,
+  "pbo": null,
+  "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+  "cost_sensitivity": null,
+  "cost_drag_bps_per_year": 46.67303159289971,
+  "turnover_per_year": 9.334606318579942,
+  "cost_bps": 5,
+  "borrow_fee_ann": null,
+  "has_short_leg": false,
+  "short_available": true,
+  "rf_source": "cache"
+ },
+ "cost_sensitivity": {
+  "5bps": {
+   "screen": 1.301762403390204,
+   "holdout": 0.7937341737857764,
+   "full": 1.1265596394008415,
+   "bear": 0.8494123187741408,
+   "non_bear": 1.20964061884486,
+   "t_gate": 3.1191393807732197,
+   "t_ols": 3.124508278642359,
+   "t_nw": 3.1191393807732197,
+   "holdout_alpha_ann_pct": -0.013701743597281744,
+   "holdout_t": -0.00495097136727268,
+   "holdout_sharpe": 0.7937341737857764,
+   "tier": "killed",
+   "label": "可替代 SPY",
+   "factor_tilt": false,
+   "ff_alpha_ann": 0.05296404117722582,
+   "ff_alpha_t": 2.766696887993449
+  },
+  "10bps": {
+   "screen": 1.2489172051200912,
+   "holdout": 0.7412852076117423,
+   "full": 1.0737847465647914,
+   "bear": 0.8220748731915325,
+   "non_bear": 1.1496967522299593,
+   "t_gate": 2.850325260984751,
+   "t_ols": 2.8701896207068054,
+   "t_nw": 2.850325260984751,
+   "holdout_alpha_ann_pct": -0.5446299566107877,
+   "holdout_t": -0.19623084984131473,
+   "holdout_sharpe": 0.7412852076117423,
+   "tier": "killed",
+   "label": "可替代 SPY",
+   "factor_tilt": false,
+   "ff_alpha_ann": 0.04815346704878253,
+   "ff_alpha_t": 2.516108116168498
+  },
+  "20bps": {
+   "screen": 1.1425712070763463,
+   "holdout": 0.6365264710311391,
+   "full": 0.9679346990346634,
+   "bear": 0.7669555706564759,
+   "non_bear": 1.0296787668493603,
+   "t_gate": 2.3194004631152967,
+   "t_ols": 2.3601373617038366,
+   "t_nw": 2.3194004631152967,
+   "holdout_alpha_ann_pct": -1.6064863826378069,
+   "holdout_t": -0.5751912977222963,
+   "holdout_sharpe": 0.6365264710311391,
+   "tier": "killed",
+   "label": "只当组合零件",
+   "factor_tilt": false,
+   "ff_alpha_ann": 0.0385323187918958,
+   "ff_alpha_t": 2.013422264549057
+  },
+  "cost_verdict": "killed",
+  "note": "10bps 压力测试下 tier=killed，不算 win"
+ },
+ "cost_tiers_full": {
+  "5bps": {
+   "tier": "killed",
+   "reason": "留出段 alpha 年化 -0.01%，不为正",
+   "t_gate": 3.1191393807732197,
+   "holdout_alpha_ann_pct": -0.013701743597281744,
+   "holdout_t": -0.00495097136727268,
+   "holdout_sharpe": 0.7937341737857764,
+   "ff_alpha_t": 2.766696887993449,
+   "factor_tilt": false
+  },
+  "10bps": {
+   "tier": "killed",
+   "reason": "留出段 alpha 年化 -0.54%，不为正",
+   "t_gate": 2.850325260984751,
+   "holdout_alpha_ann_pct": -0.5446299566107877,
+   "holdout_t": -0.19623084984131473,
+   "holdout_sharpe": 0.7412852076117423,
+   "ff_alpha_t": 2.516108116168498,
+   "factor_tilt": false
+  },
+  "20bps": {
+   "tier": "killed",
+   "reason": "留出段 alpha 年化 -1.61%，不为正",
+   "t_gate": 2.3194004631152967,
+   "holdout_alpha_ann_pct": -1.6064863826378069,
+   "holdout_t": -0.5751912977222963,
+   "holdout_sharpe": 0.6365264710311391,
+   "ff_alpha_t": 2.013422264549057,
+   "factor_tilt": false
+  }
+ }
+}
