@@ -1,0 +1,4 @@
+r125 full alpha 2.102%/yr t_ols 4.53 t_nw 4.71 t_gate 4.53 sharpe(rf=0) 1.85
+r125 holdout alpha 0.710%/yr t_ols 0.69 t_nw 0.72 t_gate 0.69 sharpe(rf=0) 2.62
+r125b full alpha 1.460%/yr t_ols 3.86 t_nw 4.13 t_gate 3.86 sharpe(rf=0) 1.87
+r125b holdout alpha 0.748%/yr t_ols 0.93 t_nw 1.00 t_gate 0.93 sharpe(rf=0) 3.36
