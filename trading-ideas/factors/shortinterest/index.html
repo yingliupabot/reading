@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShortInterest 做空比率截面多空 · Trading Ideas</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){var t;try{t=localStorage.getItem('ti-theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+<a class="brand" href="../../../index.html"><span class="logo-dot">📈</span><span class="brand-text">Trading Ideas</span></a>
+<div class="nav-links">
+<a href="../../../index.html">首页</a>
+<a href="../../" class="active">Trading Ideas</a>
+<a href="../../../读blog/">读 Blog</a>
+<a href="../../../notes.html">读书笔记</a>
+<a href="../../../世界地图/" target="_blank" rel="noopener">世界地图</a>
+</div>
+<div class="nav-actions">
+<button id="sidebar-toggle" class="icon-btn hamburger" aria-label="菜单">☰</button>
+<button id="theme-toggle" class="icon-btn" aria-label="切换主题"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+</div>
+</div></nav>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<h4>本页目录</h4>
+<ul>
+<li><a href="#tldr">一句话结论</a></li>
+<li><a href="#what">策略是什么</a></li>
+<li><a href="#logic">为什么可能有效</a></li>
+<li><a href="#data">数据与回测设置</a></li>
+<li><a href="#results">回测结果</a></li>
+<li><a href="#robustness">缺陷与保留</a></li>
+<li><a href="#trade">实盘建议</a></li>
+<li><a href="#source">代码与复现</a></li>
+<li><a href="#next">接手的人下一步</a></li>
+</ul>
+<h4>全站</h4>
+<ul>
+<li><a href="../../../index.html">🏠 首页</a></li>
+<li><a href="../../">📈 Trading Ideas · 点子库</a></li>
+<li><a href="../../../读blog/">📖 读 Blog</a></li>
+<li><a href="../../../notes.html">📚 读书笔记</a></li>
+<li><a href="../../../世界地图/" target="_blank" rel="noopener">🗺 世界地图</a></li>
+</ul>
+</aside>
+<main class="content">
+<header class="top">
+<h1>ShortInterest 做空比率截面多空</h1>
+<p class="sub">截面因子 · 做空比率 · 多空 · 2026-12-10 · 状态：已发布</p>
+<p>点子库 r129 · Dechow et al. (2001) 的做空比率信号，用 Open Source Asset Pricing 官方发布的多空月收益序列回测</p>
+</header>
+
+<section id="tldr">
+<h2 class="sec">一句话结论</h2>
+<p><strong>🔴 一句话结论：合规，但不是可以无脑冲的 win。</strong>每月做多「做空比率最低」的五分之一股票、做空「做空比率最高」的五分之一。</p>
+<p>2006-01 → 2025-12 扣成本后全窗口 alpha 年化 <strong>+14.22%</strong>，t_ols 5.25 / t_nw <strong>4.59</strong>（win 门 3.69）；留出段 alpha 年化 +18.01%、t=2.89、Sharpe 0.59；10bps 成本档也过 win，20bps 档降级。</p>
+<p>保留有四条，每条都够分量：全窗口 Sharpe 0.58 <strong>不及同期 SPY 0.77</strong>，标签只能是「只当组合零件」；做空腿的真实借券费未知，模型只按 GC 下限 0.5%/年扣；数据停在 2025-12；它是从 212 个组合里筛出来的第 2 名。<strong>定位：diversifier（卫星配置），不作核心仓。</strong></p>
+</section>
+
+<section id="what">
+<h2 class="sec">策略是什么</h2>
+<ul>
+<li><strong>信号</strong>：每月末，取 Compustat 的做空股数（short interest）除以流通股数（shares outstanding），就是做空比率。做空数据是双周公布、有 4 天滞后，取每月中旬的观测，保证回测时数据已经公布、没有前视。</li>
+<li><strong>分组</strong>：全部股票按做空比率排序分五组，等权。做多做空比率<strong>最低</strong>的一组，做空比率<strong>最高</strong>的一组。</li>
+<li><strong>持有与再平衡</strong>：持有 1 个月，每月末重新排序换仓。窗口内共 240 次月度调仓，多空两条腿各 240 腿。</li>
+<li><strong>基准</strong>：同期 SPY buy-and-hold（Yahoo 复权月收益），每一段都重新算。</li>
+<li><strong>成本</strong>：单边 5bps。月频全仓轮动，两条腿合计按 10bp/月从月收益里逐月扣；空头腿另按 0.5%/年（GC 下限）扣借券费。另算 20bp/月一档做敏感性。</li>
+</ul>
+<p>信号定义照抄 Open Source Asset Pricing（下称 OSAP）对这篇论文的复现说明。规则在跑之前写进了 PRE_REGISTER_osap_rescreen.md（批量筛的预注册），跑完没有改过口径。</p>
+</section>
+
+<section id="logic">
+<h2 class="sec">为什么可能有效</h2>
+<p>出处是 Dechow, Hutton, Meulbroek &amp; Sloan 2001 年发在 Journal of Financial Economics 的论文。OSAP 记录的原论文组合利差是 0.35%/月（文献数字，样本 1976–1993，只作参照，不是本页的回测结果）。</p>
+<p>论文的推理是：做空比率高的股票，说明很多人愿意付成本去做空它——要么是基本面被看空，要么是卖空约束下看空的观点没法充分体现在价格里；这类股票之后一个月平均表现更差。反过来，做空比率最低的股票相对干净。</p>
+<p><strong>解读（不是回测事实）</strong>：换成白话，做空比率高 = 市场在为这只股票的下跌付保费；这类股票之后一个月平均跑输。本页的回测只检验了「这个排序在 2006 年以后还赚不赚钱」，没有检验背后是卖空约束还是别的原因。</p>
+</section>
+
+<section id="data">
+<h2 class="sec">数据与回测设置</h2>
+<p><strong>最重要的一条口径：回测输入不是我们自己算的信号。</strong>做空比率要 Compustat 的个股做空数据，是付费数据，没有免费路径。本页用的是 OSAP（Chen &amp; Zimmermann）官方发布的多空月收益序列，我们只做了扣成本、分段和算门。先例是 CBOE 期权指数家族（PUT、BXM 等），同样用第三方发布的规则策略收益序列作输入；r76 SmileSlope 也是同一口径。</p>
+<ul>
+<li><strong>策略收益</strong>：OSAP <code>PredictorLSretWide.parquet</code>（2026.10 版）的 <code>ShortInterest</code> 列，成本前、单位是 %/月。来源：<a href="https://huggingface.co/datasets/OpenSourceAP/CrossSection">HuggingFace · OpenSourceAP/CrossSection</a>。</li>
+<li><strong>窗口</strong>：2006-01 → 2025-12，240 个月（20 年，满足月频策略至少 15 年的下限）。OSAP 这一列到 2025-12 为止，所以窗口到不了 2026。</li>
+<li><strong>分割点</strong>：动手前定死在 2019-12 / 2020-01。筛选段 2006-01 → 2019-12（168 个月），留出段 2020-01 → 2025-12（72 个月）。月度策略按 70/30 切分。</li>
+<li><strong>熊市段</strong>：窗口内 SPY 月末收盘从高点回撤 ≥ 20% 的月份，合并计算，共 25 个月。</li>
+<li><strong>Sharpe</strong>：rf = 0，月收益均值 / 标准差 × √12。</li>
+<li><strong>熊市段口径和别的条目不一样</strong>：这条只有月频收益、没有日频序列，熊市段 Sharpe 按月收益 √12 算，不能和点子库里日频策略的熊市段数字（日收益 √252）直接比。2020-03 没进熊市段，因为按月末收盘算回撤没到 −20%。</li>
+<li><strong>合规门</strong>：v2026-12-09。第一关：全窗口 alpha（策略与 SPY 都先减国库券利率再回归）的 t 值取 OLS 与 Newey-West 较小者，≥ 3.69 才算 win（N_eff=450 的 Bonferroni 门）；第二关：留出段 alpha t ≥ 1.0 且 Sharpe &gt; 0；另加 10bps 单边成本压力测试（硬门）与 FF5+Mom 二次验证。</li>
+</ul>
+</section>
+
+<section id="results">
+<h2 class="sec">回测结果</h2>
+<p>以下全部是扣 10bp/月成本 + 0.5%/年借券费之后的数字（单边 5bps 档）。</p>
+<table>
+<tr><th>分段</th><th>月数</th><th>策略 Sharpe</th><th>SPY Sharpe</th></tr>
+<tr><td>筛选段 2006-01 → 2019-12</td><td>168</td><td><strong>0.580</strong></td><td>0.698</td></tr>
+<tr><td>留出段 2020-01 → 2025-12</td><td>72</td><td><strong>0.587</strong></td><td>0.905</td></tr>
+<tr><td>熊市段（25 个月合并）</td><td>25</td><td><strong>0.460</strong></td><td>−0.463</td></tr>
+<tr><td>非熊市段</td><td>215</td><td>0.607</td><td>1.078</td></tr>
+<tr><td>全窗口 2006-01 → 2025-12</td><td>240</td><td>0.579</td><td>0.766</td></tr>
+</table>
+<p>策略的 Sharpe 每一分段都低于 SPY——这条过门靠的不是 Sharpe，是扣掉 SPY 之后的 alpha 显著（见下表）。熊市段是唯一跑赢 SPY 的一段。</p>
+<div style="overflow-x:auto">
+<table>
+<tr><th>分段</th><th>策略累计收益</th><th>SPY 累计收益</th><th>策略年化</th><th>SPY 年化</th><th>策略最大回撤</th><th>SPY 最大回撤</th></tr>
+<tr><td>全窗口（240 个月）</td><td><strong>+341.36%</strong></td><td>+693.38%</td><td>7.71%</td><td>10.91%</td><td>−27.72%</td><td>−50.78%</td></tr>
+<tr><td>筛选段（168 个月）</td><td>+161.96%</td><td>+243.15%</td><td>7.12%</td><td>9.21%</td><td>−20.13%</td><td>−50.78%</td></tr>
+<tr><td>留出段（72 个月）</td><td>+68.48%</td><td>+131.21%</td><td>9.08%</td><td>14.99%</td><td>−27.72%</td><td>−23.93%</td></tr>
+<tr><td>熊市段（25 个月合并）</td><td>+17.37%</td><td>−26.90%</td><td>—</td><td>—</td><td>−10.73%</td><td>−35.74%</td></tr>
+</table>
+</div>
+<ul>
+<li>全窗口累计超额 −352.02 个百分点，折成年化超额约 −3.20 个百分点/年。累计和超额只报告，不是过关条件——这条的累计收益是输给 SPY 的，过门靠的是 alpha 的显著性（低 beta：全窗口 beta −0.58）。</li>
+<li>年化是用累计收益和月数折算的复合年化（例：全窗口 (1 + 3.4136)^(12/240) − 1）。</li>
+<li>策略最大回撤 −27.72% 出现在留出段：净值高点在 2021-11，低点在 2022-10。</li>
+<li>扣成本后月均收益 0.711%/月（全窗口）；240 个月里 95 个月为负。</li>
+</ul>
+<p><img src="assets/equity.png" alt="ShortInterest 多空（扣 10bp/月成本 + 借券费）与 SPY 的累计净值（对数轴）和回撤，2006-01 到 2025-12；阴影是 25 个熊市月，虚线是筛选段与留出段的分割点"></p>
+<p>图上两条线都是<strong>累计</strong>净值（1 美元变成多少），不是年化。逐月数字在 <a href="equity_monthly.csv">equity_monthly.csv</a>。</p>
+<h3>合规门数字（alpha-t 门）</h3>
+<table>
+<tr><th>检验</th><th>单边 5bps</th><th>单边 10bps</th><th>单边 20bps</th></tr>
+<tr><td>全窗口 alpha 年化</td><td>+14.22%</td><td>+13.05%</td><td>+10.62%</td></tr>
+<tr><td>全窗口 t（OLS / NW）</td><td>5.25 / 4.59</td><td>4.81 / 4.21</td><td>— / 3.43</td></tr>
+<tr><td>留出段 alpha 年化</td><td>+18.01%</td><td>+16.87%</td><td>—</td></tr>
+<tr><td>留出段 t</td><td>2.89</td><td>2.70</td><td>2.31</td></tr>
+<tr><td>留出段 Sharpe</td><td>0.59</td><td>0.52</td><td>0.38</td></tr>
+<tr><td>判定</td><td><strong>win</strong></td><td><strong>win</strong></td><td>降级（provisional）</td></tr>
+</table>
+<p>FF5+Mom 二次验证：FF6 alpha 年化 +13.0%、t_ols 5.30 / t_nw 4.30，factor_tilt=false。因子暴露：Mkt-RF −0.477、SMB −0.599、HML +0.153、RMW +0.176、CMA +0.022、Mom −0.031。</p>
+<h3>成本敏感性（Sharpe，借券费已扣）</h3>
+<table>
+<tr><th>分段</th><th>0bp/月</th><th>10bp/月（本页口径）</th><th>20bp/月</th></tr>
+<tr><td>筛选段</td><td>0.669</td><td><strong>0.580</strong></td><td>0.491</td></tr>
+<tr><td>留出段</td><td>0.656</td><td><strong>0.587</strong></td><td>0.519</td></tr>
+<tr><td>全窗口</td><td>0.661</td><td><strong>0.579</strong></td><td>0.498</td></tr>
+</table>
+<p>成本翻倍到 20bp/月，全窗口 t 掉到 3.43：按 win 门（3.69）<strong>不过</strong>，只算 provisional——这就是 20bps 档降级标注的来由。换手率 24/年、年化成本拖累 170bp/年（5bps 档，含借券费）。</p>
+<h3>独立复核</h3>
+<p><code>recheck_shortinterest.py</code> 是另写的一份脚本：不 import 共用 lib，也不 import gate.py，用 statsmodels OLS + HAC（Newey-West）独立算，独立重拉 Yahoo SPY 月线、独立复利 Ken French 日度 RF，重算全部数字。</p>
+<p>5bps t_gate 4.60（OLS 5.26 / NW 4.60）、alpha 年化 +14.25%、留出段 alpha 年化 +18.07%、t=2.90，与主回测一致（t 差 0.01，源于 RF 复利口径的微小差异）；10bps t_gate 4.21、alpha 年化 +13.05%、留出段 t=2.70。复核覆盖的是「同一份 OSAP 序列有没有算对」，不覆盖「OSAP 的序列本身对不对」。</p>
+</section>
+
+<section id="robustness">
+<h2 class="sec">缺陷与保留</h2>
+<ul>
+<li><strong>Sharpe 不及 SPY。</strong>全窗口 0.58 对 0.77，筛选段、留出段、非熊市段全部低于 SPY。这条不是「比 SPY 强」，是「扣掉 SPY 之后剩下的 alpha 显著」——低 beta（−0.58）策略的典型画像。标签只能是「只当组合零件」。</li>
+<li><strong>对成本敏感。</strong>20bp/月下全窗口 t 掉到 3.43，不过 win 线（见上表）。</li>
+<li><strong>做空腿的真实借券费未知。</strong>模型只按 GC 下限 0.5%/年扣。做空比率最高的股票恰恰是最难借、最贵的，实际费率可能远高于下限，甚至有个别股票借不到——按交接清单，实际借券费 &gt;5%/年或不可借就不交。</li>
+<li><strong>信号不是自己重建的。</strong>输入是 OSAP 发布的收益序列。OSAP 的选股池、做空数据取数、缺失值处理我们都没独立验证过，要验证得买 Compustat。</li>
+<li><strong>2025-12 之后没有数据。</strong>最近一年这个信号还灵不灵，本页一个字都说不了。交接清单第 2 项（数据新鲜度）因此过不了。</li>
+<li><strong>212 选 1。</strong>这一轮把 OSAP 的 212 个多空组合全筛了一遍，t ≥ 2.0 的有 46 个、过 win 线的算上本条只有 3 个（含已收录的 r76）。筛得越多，碰巧过门的概率越大，这条的显著性要打折。筛选表在 <code>osap_rescreen_v2026-12-09.csv</code>。</li>
+<li><strong>等权五分位。</strong>组合是等权的，小市值股票占的权重比市值加权时高，真实冲击成本可能高于 5bps。OSAP 序列不给持仓明细，这一点量不出来。</li>
+<li><strong>熊市段是月频口径。</strong>25 个熊市月、按 √12 年化，样本小，且和日频条目不可比（见上）。</li>
+</ul>
+</section>
+
+<section id="trade">
+<h2 class="sec">实盘建议</h2>
+<p><strong>🔴 低 —— diversifier（卫星配置），不可作核心，不是无脑冲。</strong>过门是事实，但 Sharpe 不及 SPY、做空腿借券费未知、2025 年后无数据、信号没有独立重建，四条里任何一条单独拿出来都够让人停手。</p>
+<ul>
+<li>它有吸引力的地方是和大盘的关系：beta −0.58，全窗口最大回撤 −27.72% 对 SPY −50.78%，熊市段 25 个月累计 +17.37% 对 SPY −26.90%。这是把它归为 diversifier 的理由。</li>
+<li>真要做，先解决三件事：拿到 Compustat 做空数据自己算信号；等 OSAP 出新版、用 2026 年的数据做一次真正的样本外；按实际借券费率重算做空腿。</li>
+<li>散户很难原样执行：每月要同时持有一整个五分位的多头和另一个五分位的空头（数百只股票），逐月换仓。</li>
+<li><strong>不推荐实盘。</strong>本笔记仅作学习交流，收录 = 按规则过了门，不等于建议下单。</li>
+</ul>
+</section>
+
+<section id="source">
+<h2 class="sec">代码与复现</h2>
+<p>回测代码和结果都在仓库 <a href="https://github.com/yingliupabot/reading/tree/main/trading-ideas/backtests/2026-12-10">trading-ideas/backtests/2026-12-10/</a>，数据文件不进仓库。</p>
+<ul>
+<li>规则：PRE_REGISTER_osap_rescreen.md（批量筛的预注册：212 个异象、t ≥ 2.0 进库、成本与分割点都写死在跑之前）</li>
+<li>批量筛：screen_osap_v2026-12-09.py → osap_rescreen_v2026-12-09.csv（207 条实测，5 条窗口 &lt;15 年除外）</li>
+<li>独立复核：recheck_shortinterest.py → recheck_shortinterest_5bps.json、recheck_shortinterest_10bps.json、recheck_shortinterest_ff6.json</li>
+<li>本页的图和逐月序列：make_chart_shortinterest.py → equity_monthly.csv、assets/equity.png。它只重画主回测算过的东西，并断言期末净值、最大回撤、熊市月数和 catalog 里的数字一致。</li>
+<li>交接清单：<a href="https://github.com/yingliupabot/reading/tree/main/trading-ideas/backtests/handoff/r129-shortinterest">trading-ideas/backtests/handoff/r129-shortinterest/HANDOFF.md</a>（状态 blocked_no_data：数据新鲜度与下单能力两项过不了）</li>
+</ul>
+<p>复现顺序：先跑 screen_osap_v2026-12-09.py（需要 OSAP 的 parquet，见脚本里的路径说明），然后 recheck_shortinterest.py。SPY 月线是脚本自己从 Yahoo 拉的；Yahoo 的复权价会微调，重跑时 SPY 的数字可能在小数点后第 6 位浮动，策略的数字不变。</p>
+<ul>
+<li>论文：Dechow, Hutton, Meulbroek &amp; Sloan (2001). Journal of Financial Economics.</li>
+<li>数据：Chen &amp; Zimmermann, Open Source Asset Pricing，2026.10 版。</li>
+<li>点子库条目：<a href="../../">点子库</a>里搜 <code>r129-shortinterest</code>，备注里有同家族亲戚（r5、r22、r76）和差别。</li>
+</ul>
+</section>
+
+<section id="next">
+<h2 class="sec">接手的人下一步</h2>
+<ul>
+<li><strong>独立重建信号。</strong>用 Compustat（或别的个股做空数据来源）按上面的定义自己算做空比率，重排五分位，看能不能复现 OSAP 的月收益序列。对不上就先查选股池和做空数据取数口径。这一步需要付费数据，要不要买还没定。</li>
+<li><strong>补 2026 年的样本外。</strong>OSAP 出新版时先看 ShortInterest 列有没有延长；延长了就原样重跑，分割点不动，新增月份全部算留出。</li>
+<li><strong>做空腿成本。</strong>拿到持仓后按真实借券费率重算，并单独报多头腿和空头腿各贡献多少。</li>
+<li><strong>市值加权版。</strong>OSAP 发布的是等权。换成市值加权或剔除最小市值，看收益是不是集中在难交易的小票上。</li>
+<li><strong>多重检验。</strong>对 212 选 1 做 Deflated Sharpe 之类的折扣，看折完还剩多少。</li>
+<li><strong>别做的事</strong>：不要回头调分割点、窗口或五分位阈值去把 20bps 档做过。那样留出段就不再是留出段。</li>
+</ul>
+</section>
+
+<footer>trading-ideas · 内容仅作学习交流，不构成投资建议</footer>
+</main>
+</div>
+<script src="../../../theme.js"></script>
+</body>
+</html>
