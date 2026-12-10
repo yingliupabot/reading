@@ -1,0 +1,192 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 0.03，离 2 差 1.97",
+ "label": "只当组合零件",
+ "full": {
+  "n": 240,
+  "alpha_per_period": 5.0415407120554226e-05,
+  "alpha_annual": 0.0006049848854466507,
+  "beta": 0.9706770191639906,
+  "corr": 0.8778001359892936,
+  "t_ols": 0.0327296871557808,
+  "t_nw": 0.03291582352740838,
+  "nw_lag": 4,
+  "t_gate": 0.0327296871557808,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 72,
+  "alpha_per_period": 0.0030912903746063035,
+  "alpha_annual": 0.03709548449527564,
+  "beta": 0.9081716363029431,
+  "corr": 0.8089568737025927,
+  "t_ols": 0.8996481872704637,
+  "t_nw": 0.9829461262689619,
+  "nw_lag": 3,
+  "t_gate": 0.8996481872704637,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 168,
+   "sharpe": 0.5032627871529811,
+   "spy_sharpe": 0.6474243142784792,
+   "gate": 0.6474243142784792
+  },
+  "holdout": {
+   "n": 72,
+   "sharpe": 1.0175612429607568,
+   "spy_sharpe": 0.9586055195718864,
+   "gate": 0.9586055195718864
+  },
+  "full": {
+   "n": 240,
+   "sharpe": 0.6552539723742926,
+   "spy_sharpe": 0.7389944701802422,
+   "gate": 0.7389944701802422
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 28,
+   "sharpe": -0.6670256529910256,
+   "spy_sharpe": -0.6446776132300569,
+   "gate": -0.6446776132300569
+  },
+  "non_bear": {
+   "n": 212,
+   "sharpe": 1.0812327225196259,
+   "spy_sharpe": 1.1560638978151707,
+   "gate": 1.1560638978151707
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": null,
+ "factor_tilt": null,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.0956983673270537,
+  "andrews_lag": 0,
+  "t_andrews": 0.03252333180360548,
+  "qs_bandwidth": 1.2593433010765622,
+  "t_qs": 0.03271976510047069,
+  "t_prewhitened": 0.03280914838943055,
+  "block_bootstrap_p": 0.975,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "5bps": {
+   "screen": 0.5032627871529811,
+   "holdout": 1.0175612429607568,
+   "full": 0.6552539723742926,
+   "bear": -0.6670256529910256,
+   "non_bear": 1.0812327225196259,
+   "t_gate": 0.0327296871557808,
+   "holdout_alpha_ann_pct": 3.709548449527564,
+   "tier": "killed"
+  },
+  "10bps": {
+   "screen": 0.4737576728649042,
+   "holdout": 0.9884157627303061,
+   "full": 0.6258058399332794,
+   "bear": -0.6862456719687514,
+   "non_bear": 1.0468589321017627,
+   "t_gate": -0.23825627732559088,
+   "holdout_alpha_ann_pct": 3.2198080968275837,
+   "tier": "killed"
+  },
+  "20bps": {
+   "screen": 0.41470247853436654,
+   "holdout": 0.9299935193774783,
+   "full": 0.5668404051875912,
+   "bear": -0.7246978472849884,
+   "non_bear": 0.9779626665617377,
+   "t_gate": -0.7790322236718217,
+   "holdout_alpha_ann_pct": 2.240327391427676,
+   "tier": "killed"
+  },
+  "cost_verdict": "killed",
+  "note": "10bps 压力测试下 tier=killed，不算 win"
+ },
+ "cost_drag_bps_per_year": 49.71248551788249,
+ "turnover_per_year": 9.942497103576498,
+ "cost_bps": 5,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "Ken French daily RF to 2021-11-30 (GitHub copy fernando-duarte/ERP) + FRED DTB3/252 after (GitHub copy eitank123/InverterModel)",
+ "strategy": "r181b-sp500-residual-momentum-long",
+ "frequency": "monthly",
+ "window": {
+  "start": "2006-12-29",
+  "end": "2026-11-30",
+  "n_periods": 240,
+  "split_index": 168,
+  "split_date": "2020-12-31"
+ },
+ "cumulative": {
+  "strategy_total": 5.821339361969222,
+  "spy_total": 6.5219946796833135,
+  "holdout_strategy": 1.5365362125713422,
+  "holdout_spy": 1.195378134940369
+ },
+ "annualized": {
+  "strategy": 0.10076213731534178,
+  "spy": 0.10615669207674872
+ },
+ "max_drawdown": {
+  "strategy": -0.5436876153276574,
+  "spy": -0.5079798268921221
+ },
+ "cost": "5bps one-way per unit turnover (base); stress tiers in cost_sensitivity when present",
+ "trades": {
+  "rebalances_with_change": 4685,
+  "turnover_per_year": 9.942497103576498
+ },
+ "variant": "r181b",
+ "rebalances": 240,
+ "avg_leg_size": 48.75416666666667,
+ "stock_entries": 4685,
+ "gross_0bps": {
+  "t_gate": 0.3024435473356179,
+  "alpha_annual": 0.005593159120983208,
+  "holdout_alpha_annual": 0.04199288802227523,
+  "holdout_t": 1.0178132528068708,
+  "sharpe": 0.6846787387621533,
+  "tier": "killed"
+ },
+ "yearly_net": {
+  "2006": 0.022568777980133126,
+  "2007": -0.027103639955475378,
+  "2008": -0.3987030597679152,
+  "2009": 0.26838484707655996,
+  "2010": 0.18098354745568468,
+  "2011": 0.010567117603584641,
+  "2012": 0.11956140010655969,
+  "2013": 0.3807479744490281,
+  "2014": 0.13023212067162904,
+  "2015": 0.07364379824391531,
+  "2016": 0.07285250867138204,
+  "2017": 0.16816909158068905,
+  "2018": -0.031551607200733245,
+  "2019": 0.22028636463520734,
+  "2020": 0.10909929982210209,
+  "2021": 0.2380532854181161,
+  "2022": -0.014340196698879426,
+  "2023": 0.16121203138715923,
+  "2024": 0.1755293745235289,
+  "2025": 0.12634810601192625,
+  "2026": 0.30296536099166405
+ },
+ "notes_impl": "只做多、全额投入（策略侧扣 RF）；等权（无市值数据）；退市/价格中断后收益记 0；残差为 36 个月 CAPM（SPY）回归残差，分数 = h−12…h−2 残差和 / 残差标准差；F = 调仓日前一天"
+}
