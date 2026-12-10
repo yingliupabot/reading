@@ -1,8 +1,11 @@
 # 交接清单（handoff）
 
 > 2026-12-09 Ying 定：删掉原「考察期」（月度 12 个月纸面跑等），改成这份交接清单。
+>
 > 本库只用回测判定：过了合规门（AGENT.md 合规门 v2026-12-09）就是 **research win**，不在这里设纸面跑或等待期。
+>
 > 小资金上线在别处做。research win 交给下一步之前，按本清单逐项核对；核对的是「交得出去」，不是再考一遍。
+>
 > 记录位置：`trading-ideas/backtests/handoff/<id>/HANDOFF.md`；catalog 里对应条目写 `handoff` 字段。
 
 ## 清单（每项写「过 / 不过 / 不适用」加一句依据）
@@ -21,10 +24,11 @@
 7. **风险说明**：最大回撤、熊市段 Sharpe 对 SPY、FF6 因子暴露（`factor_tilt`）、标签（可替代 SPY / 只当组合零件）、已知警告（几选一的选择偏差、样本或数据缺口）。
 8. **交接记录**：交接日期、交给哪里；catalog `handoff.status` 写 `ready`（全部核对过）/ `blocked_<原因>`（哪一项过不了）/ `handed_off`（已交出）。
 
-## 当前状态（2026-12-09）
+## 当前状态（2026-12-10）
 
 | 策略 | handoff.status | 卡在哪 |
 |---|---|---|
 | r76-smileslope | blocked_no_data | 第 2 项：OSAP 序列止于 2023-01；第 4 项：信号未经独立重建 |
+| r129-shortinterest | blocked_no_data | 第 2 项：OSAP 序列止于 2025-12；第 5 项：空头可借性与实际借券费未知、散户无工具原样执行 |
 
 momentum-regime-overlay、r3-fallen-angels、r5-cef-discount-quintile 是「旧门 win，未按现行门复核」（catalog `verdict: legacy_win`），不算 research win，不走交接清单；要交接须先按现行门重算并过门。
