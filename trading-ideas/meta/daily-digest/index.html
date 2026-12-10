@@ -99,7 +99,7 @@ body.digest-page { background-color: var(--bg);
     <h1>点子库每日简报 · 每天更新</h1>
     <p>每天重读 <code>catalog.json</code>，汇总最值得深挖的 5 条、常败死因、成功共性与下一步方向。不做新回测、不改判，只做复盘与排序。</p>
     <div class="post-meta">
-      <span class="date">Last update: 2026-12-09 08:50（美国太平洋时间）</span>
+      <span class="date">Last update: 2026-12-10 08:50（美国太平洋时间）</span>
       <span class="tag-pill">meta</span>
       <span class="tag-pill">daily</span>
       <span class="tag-pill">digest</span>
@@ -107,7 +107,7 @@ body.digest-page { background-color: var(--bg);
     </div>
   </header>
 
-  <div class="callout"><strong>Last update: 2026-12-09 08:50（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-09）/ HEAD <code>03a964c</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
+  <div class="callout"><strong>Last update: 2026-12-10 08:50（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-10）/ HEAD <code>d2c844e</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
 
   <p><strong>本简报不在 catalog 表格里。</strong>它是点子库页表格上方的 overview 卡片，点那张卡片进全文；catalog 的 452 条不含本简报。</p>
 
@@ -115,11 +115,11 @@ body.digest-page { background-color: var(--bg);
   <h2 class="sec" id="snapshot">0 · 本期快照</h2>
   <table>
     <tr><th>口径</th><th>条数</th><th>备注</th></tr>
-    <tr><td>点子总数</td><td><strong>462</strong></td><td>catalog.json v2，2026-12-06</td></tr>
-    <tr><td>已发布</td><td><strong>13</strong></td><td>win 1 · fail 4 · inconclusive 1 · 资料型（verdict null）4 · legacy_win 3</td></tr>
-    <tr><td>已杀</td><td><strong>373</strong></td><td>verdict fail 367 · verdict 字面为 killed 6（r69–r74，实为 fail）</td></tr>
-    <tr><td>待扒 / blocked</td><td><strong>76</strong></td><td>全部 verdict blocked，进行中 0</td></tr>
-    <tr><td>跑赢 baseline（win）</td><td><strong>1 / 462</strong></td><td>命中率约 0.2%，见第 3 节</td></tr>
+    <tr><td>点子总数</td><td><strong>529</strong></td><td>catalog.json v2，2026-12-06</td></tr>
+    <tr><td>已发布</td><td><strong>14</strong></td><td>win 2 · fail 4 · inconclusive 1 · 资料型（verdict null）4 · legacy_win 3</td></tr>
+    <tr><td>已杀</td><td><strong>401</strong></td><td>verdict fail 395 · verdict 字面为 killed 6（r69–r74，实为 fail）</td></tr>
+    <tr><td>待扒 / blocked</td><td><strong>86</strong></td><td>全部 verdict blocked，进行中 0</td></tr>
+    <tr><td>跑赢 baseline（win）</td><td><strong>2 / 529</strong></td><td>命中率约 0.4%，见第 3 节</td></tr>
   </table>
   <p><strong>README 的 103 条已过时</strong>（2026-10-31 口径：已发布 12 · 已杀 81 · 待扒 10）。catalog 从 103 条长到 452 条，中间的增量主要是 2026-11 → 12 的每日挖掘轮次。本简报不在 catalog 里，不占总数——README 统计由 <code>node scripts/build-readme.js</code> 从 catalog 自动生成，见第 5 节的说明。</p>
   </section>
@@ -243,7 +243,7 @@ body.digest-page { background-color: var(--bg);
     <li><strong>成本 / 换手瓶颈清单：</strong>把“毛信号过、成本后不过”的条目单独列一表（r64b 是头一条），每条写毛 Sharpe、成本后 Sharpe、每笔成本、年换手。成本是全库第二常见的隐形死因，不该散落在各条 notes 里。</li>
     <li><strong>64 条 blocked 的数据缺口地图：</strong>64 条待扒的 notes 关键词出现次数（同一条可命中多个）：数据 45、窗口 44、交易数 22、样本 16、FRED 9、EDGAR 7、期权 5、CBOE 4、OptionMetrics 2、CFTC 1、13F 2。缺口最大头是“免费长历史拿不到”（FRED / CFTC / CBOE 分项、个股期权量、EDGAR 客户图谱、13F 全量解析）。下一步先按数据源分簇，而不是按条目逐条看。</li>
     <li><strong>多重检验计数：</strong>每条 win / 接近过门的条目，都要写“从多少个候选里筛出来的”（SmileSlope 是 212 选 1；r82 有 time_constant = 85 的调参嫌疑在案）。筛得越多，门越要收紧，不能只报过门的那一个。</li>
-        <li><strong>诚实声明：</strong>1 / 462 ≈ 0.2% 的命中率（另有 3 条 legacy_win，未按现行门复核，不计入）。win ≠ 实盘推荐——仅有的 1 条 win 也带警告（见第 3 节），收录 ≠ 推荐实盘；本简报是复盘与排序，不是投资建议。</li>
+        <li><strong>诚实声明：</strong>2 / 529 ≈ 0.4% 的命中率（另有 3 条 legacy_win，未按现行门复核，不计入）。win ≠ 实盘推荐——仅有的 1 条 win 也带警告（见第 3 节），收录 ≠ 推荐实盘；本简报是复盘与排序，不是投资建议。</li>
   </ul>
   </section>
 
@@ -253,20 +253,20 @@ body.digest-page { background-color: var(--bg);
   <p>按 catalog.json 每条登记的 <code>source</code> 现算；点子库页的来源统计卡片是同一份数据、由 JS 实时算的，这里是每天早上快照下来的表。</p>
   <table>
     <tr><th>来源</th><th>一共</th><th>占比</th><th>win 数</th><th>最近一次挖到</th><th>30 天新增</th></tr>
-    <tr><td>论文</td><td><strong>178</strong></td><td>38.5%</td><td>1</td><td>2026-12-09</td><td>136</td></tr>
-    <tr><td>量化博客</td><td><strong>111</strong></td><td>24.0%</td><td>0</td><td>2026-12-09</td><td>82</td></tr>
-    <tr><td>自研</td><td><strong>72</strong></td><td>15.6%</td><td>0</td><td>2026-12-03</td><td>33</td></tr>
-    <tr><td>TradingView 脚本</td><td><strong>42</strong></td><td>9.1%</td><td>0</td><td>2026-12-06</td><td>7</td></tr>
-    <tr><td>指数/行业资料</td><td><strong>20</strong></td><td>4.3%</td><td>0</td><td>2026-12-04</td><td>19</td></tr>
-    <tr><td>其他</td><td><strong>19</strong></td><td>4.1%</td><td>0</td><td>2026-12-09</td><td>18</td></tr>
-    <tr><td>书</td><td><strong>12</strong></td><td>2.6%</td><td>0</td><td>2026-12-04</td><td>12</td></tr>
-    <tr><td>GitHub</td><td><strong>5</strong></td><td>1.1%</td><td>0</td><td>2026-11-17</td><td>5</td></tr>
+    <tr><td>论文</td><td><strong>237</strong></td><td>44.8%</td><td>2</td><td>2026-12-10</td><td>193</td></tr>
+    <tr><td>量化博客</td><td><strong>115</strong></td><td>21.7%</td><td>0</td><td>2026-12-10</td><td>82</td></tr>
+    <tr><td>自研</td><td><strong>72</strong></td><td>13.6%</td><td>0</td><td>2026-12-03</td><td>33</td></tr>
+    <tr><td>TradingView 脚本</td><td><strong>42</strong></td><td>7.9%</td><td>0</td><td>2026-12-06</td><td>6</td></tr>
+    <tr><td>其他</td><td><strong>21</strong></td><td>4.0%</td><td>0</td><td>2026-12-10</td><td>20</td></tr>
+    <tr><td>指数/行业资料</td><td><strong>20</strong></td><td>3.8%</td><td>0</td><td>2026-12-04</td><td>19</td></tr>
+    <tr><td>书</td><td><strong>12</strong></td><td>2.3%</td><td>0</td><td>2026-12-04</td><td>12</td></tr>
+    <tr><td>GitHub</td><td><strong>7</strong></td><td>1.3%</td><td>0</td><td>2026-12-10</td><td>6</td></tr>
     <tr><td>Reddit</td><td><strong>2</strong></td><td>0.4%</td><td>0</td><td>2026-11-14</td><td>1</td></tr>
     <tr><td>新闻</td><td><strong>1</strong></td><td>0.2%</td><td>0</td><td>2026-09-25</td><td>0</td></tr>
-    <tr><td>合计</td><td><strong>462</strong></td><td>100.0%</td><td>1</td><td>—</td><td>313</td></tr>
+    <tr><td>合计</td><td><strong>529</strong></td><td>100.0%</td><td>2</td><td>—</td><td>372</td></tr>
   </table>
   <p>注：win 数只计现行门下的 win；2026-12-09 起另有 3 条旧 win 改记 legacy_win（论文 1 条、自研 2 条），不计入 win 数。</p>
-  <p><strong>该去翻了：</strong>30 天新增为 0 的来源：新闻（最近一次 2026-09-25，75 天前）。（规则：30 天新增为 0 的来源，按距最近一次挖到天数从大到小列前 3）</p>
+  <p><strong>该去翻了：</strong>30 天新增为 0 的来源：新闻（最近一次 2026-09-25，76 天前）。（规则：30 天新增为 0 的来源，按距最近一次挖到天数从大到小列前 3）</p>
   <p><strong>常驻提醒：</strong>小红书 0 条、X 0 条——catalog 里还没有这两个 source 取值；reddit 2 条、书 12 条。这四个地方数量少就一直挂着提醒；只有小红书/X 出现非零取值、或 reddit/书明显起来时才改口径，改了会在变更日志记一笔。</p>
   </section>
   <!-- SOURCES-SECTION:END -->
@@ -293,6 +293,8 @@ body.digest-page { background-color: var(--bg);
     <li><strong>2026-12-08 18:58（muse，每日更新）：</strong>catalog 452 条（已发布 13 · 已杀 366 · 待扒 73；win 1）。win 减少：['r5-cef-discount-quintile', 'r3-fallen-angels', 'momentum-regime-overlay']（正文第 3 节与卡片需人工改写）</li>
     <li><strong>2026-12-08 19:02（muse，每日更新）：</strong>catalog 452 条（已发布 13 · 已杀 366 · 待扒 73；win 1）。top5 与 win 名单无变化。</li>
     <li><strong>2026-12-09 08:50（muse，每日更新）：</strong>catalog 462 条（已发布 13 · 已杀 373 · 待扒 76；win 1）。top5 与 win 名单无变化。</li>
+    <li><strong>2026-12-10 08:50（muse，每日更新）：</strong>catalog 529 条（已发布 14 · 已杀 401 · 待扒 86；win 2）。新增 win：['r129-shortinterest']（正文第 3 节、第 5 节诚实声明与卡片需人工改写） 已发布数变化：13 -> 14（检查有无新增 published）</li>
+  
   
   
   
