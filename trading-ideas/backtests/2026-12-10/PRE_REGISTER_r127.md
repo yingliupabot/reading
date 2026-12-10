@@ -1,0 +1,21 @@
+# PRE_REGISTER — r127 FOMC 会前左尾风险 → 会后持有 SPX（SKEW 代理版）
+
+- 日期：2026-12-10；轮次：daily-idea-digging 2026-12-10 03:43 PT；门：v2026-12-09（N_eff=450，win 门槛 t≥3.69）。
+- 来源：H 类猎手 2026-12-10。《Tail Risk Around FOMC Announcements》，Journal of Financial and Quantitative Analysis 2026 年 3 月刊 Vol. 61 No. 2, pp. 640–672（https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/tail-risk-around-fomc-announcements/567F3B47420074A6521C31755E7AE587）。摘要确认：会前测得的期权隐含偏度/峰度稳健预测会后收益，预测力持续至多 1 周。
+- 亲戚/家族：r18-fomc-drift（killed，无条件会前漂移：决议日前一日收盘买、决议日收盘卖）、r67-spy-fomc-cycle-even-weeks（killed，偶数周持有）、r3-announcement-day-premium（killed）、r55-polymarket-uncertain-fomc-drift（backlog，Polymarket 不确定性条件版）。本条条件变量是期权隐含偏度（SKEW 代理），与 r55 的预测市场不确定性不同、与 r18 的无条件版不同，不算重复。family：fomc-event；relatives：r18-fomc-drift, r67-spy-fomc-cycle-even-weeks, r3-announcement-day-premium, r55-polymarket-uncertain-fomc-drift；trials：1（本版）。
+- 规则（写死，跑前定）：
+  - 标的：SPY（ETF）与现金（国库券利率）。
+  - 会议日：FOMC 议息会公告日（会议第二天），`_work/fomc_calendar.csv`（189 个日期 2003→2026-09-16，经 Fed 日历核对；本轮补 2026-10-28、2026-12-09 两场，共 191 个日期）。
+  - 信号日：公告日前第 2 个交易日收盘。信号变量：CBOE SKEW 指数收盘价（Yahoo ^SKEW，日线，1990-01-02 起拉全历史作中位数基准）。
+  - 触发：信号日 SKEW > 该日之前过去 5 年（1260 个交易日）SKEW 日收盘价的滚动中位数（不含信号日当日；2006 年起算时已有 16 年历史，无冷启动问题）。高于中位数 = 左尾风险异常高。
+    - 修正说明（2026-12-10，跑回测前、未见任何门结果）：原定 expanding 中位数经触发率诊断失效——SKEW 长期上漂，expanding 中位数被早期低值拖住，触发率 150/167（90%），策略退化为近乎无条件会后持有（即已杀的 r18），失去“条件版”意义。改用 5 年滚动中位数（“相对自身近期历史”的平稳版），修正理由与原版触发率如实记入 notes；修正发生在见门结果之前，不属事后挑段。
+  - 执行：触发时，公告日收盘买入 SPY，持有 5 个交易日，第 5 个交易日收盘卖出；不触发时这 5 天持现金（计 RF）。无止损。会议间隔 ≥28 天，5 日持有永不重叠。
+  - 成本：单边 5bps，进出各一次；10bps 压力档同法重算。空头腿无（只做多/现金）。
+- 频率/窗口：事件驱动，日频收益序列；窗口 2006-01-01→2026-12-09（封顶 20 年，日频 10–20 年下限满足；窗口内含 2008/2020/2022 熊市）。会议 167 场；触发约半数时交易数约 167 笔（每触发事件进出 2 笔），≥100 下限。
+- 分割点（动手前定死）：按事件顺序切——前 80% 事件为筛选段（int(0.8×167)=133 场）、后 20% 为留出段（34 场）。日收益序列上的 split_index = 第 134 场事件的公告日收盘建仓日（首次进入留出段事件的买入日）在日序列中的下标。取整 int() 向下取整。
+- 回归设定：策略与同期 SPY buy-and-hold 日收益各减 Ken French 日度 RF（官网 2026-12-10 直下，至 2026-10-30，之后末值补），回归策略超额 = alpha + beta × SPY 超额；t 取 OLS 与 Newey-West（lag=floor(4×(T/100)^(2/9))）较小者；evaluate(n_eff=450)。
+- 试验账本：本条 1 个版本；来源 JFQ 论文 1 篇。OSAP 212 批量筛是另一批（见 PRE_REGISTER_osap_rescreen.md），不混入本条试验数。
+- 成本压力测试计划：5bps 基准 + 10bps 硬门 + 20bps 标注；换手率与年化成本拖累照常报告。
+- 救援规则：若 killed，按死因写诊断；抢救只做一次（机制调整须另立 PRE_REGISTER 与新 id），不可救（无信号、幅度<成本）则放弃并写理由。
+- 先验风险：SKEW 是 30 天期权隐含偏度代理，不是论文的 7 天无模型矩；中位数触发是本轮定的代理阈值（论文未给阈值）；无条件会前漂移已证伪（r18），本条赌的是条件版；事件仅 167 场，留出段 34 场统计功效弱。
+- 数据版本：SPY/GLD/IEF/TLT/DBC/BIL 日线 Yahoo Adj Close（`_work/panel_main.csv`，2006-01-04→2026-12-09）；^SKEW Yahoo 日线（1990 起，本轮现拉）；FOMC 日历见上；RF 见 gate.py（Ken French 官网直下）。

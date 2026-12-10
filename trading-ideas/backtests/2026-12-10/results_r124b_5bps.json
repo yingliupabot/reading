@@ -1,0 +1,119 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.58，离 2 差 0.42",
+ "label": "只当组合零件",
+ "full": {
+  "n": 5266,
+  "alpha_per_period": 0.00019444035676260314,
+  "alpha_annual": 0.048998969904175994,
+  "beta": 0.027452085011647177,
+  "corr": 0.037284189141827816,
+  "t_ols": 1.5824458319416455,
+  "t_nw": 1.6385066220551672,
+  "nw_lag": 9,
+  "t_gate": 1.5824458319416455,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1054,
+  "alpha_per_period": 0.0003085628718099787,
+  "alpha_annual": 0.07775784369611463,
+  "beta": 0.1353188302521691,
+  "corr": 0.12792848620519276,
+  "t_ols": 0.9370631000055093,
+  "t_nw": 0.9747799226593796,
+  "nw_lag": 6,
+  "t_gate": 0.9370631000055093,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4212,
+   "sharpe": 0.38216188364088327,
+   "spy_sharpe": 0.5143218586481272,
+   "gate": 0.5143218586481272
+  },
+  "holdout": {
+   "n": 1054,
+   "sharpe": 0.8410679285122106,
+   "spy_sharpe": 1.1799602470529795,
+   "gate": 1.1799602470529795
+  },
+  "full": {
+   "n": 5266,
+   "sharpe": 0.4908024971134451,
+   "spy_sharpe": 0.6246096105436207,
+   "gate": 0.6246096105436207
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": 0.6542700443550037,
+   "spy_sharpe": -0.43753520499750576,
+   "gate": -0.43753520499750576
+  },
+  "non_bear": {
+   "n": 4693,
+   "sharpe": 0.4674142735677852,
+   "spy_sharpe": 0.9935502841630222,
+   "gate": 0.9935502841630222
+  }
+ },
+ "rf_periods_filled": 27,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": null,
+ "factor_tilt": null,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.47528460159593,
+  "andrews_lag": 0,
+  "t_andrews": 1.5651450882328442,
+  "qs_bandwidth": 1.5271176377597815,
+  "t_qs": 1.5735062818764876,
+  "t_prewhitened": 1.6403269255315776,
+  "block_bootstrap_p": 0.095,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": null,
+ "cost_drag_bps_per_year": 26.75474166121648,
+ "turnover_per_year": 5.350948332243297,
+ "cost_bps": null,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "Ken French official direct download 2026-12-10 (through 2026-10-30, last-value filled after)",
+ "window": {
+  "start": "2006-01-04",
+  "end": "2026-12-09",
+  "n_periods": 5266,
+  "split_index": 4212,
+  "split_date": "2022-09-28"
+ },
+ "cumulative": {
+  "strategy_total": 2.4622781596809897,
+  "spy_total": 7.351053138316301
+ },
+ "annualized": {
+  "strategy": 0.06123291784102958,
+  "spy": 0.10690194857013635
+ },
+ "max_drawdown": {
+  "strategy": -0.36190692421382276,
+  "spy": -0.5518946070685675
+ },
+ "cost": "5bps one-way",
+ "strategy": "r124b-gld-ief-momentum-regime-daily",
+ "cost_bps_one_way": 5,
+ "trades": 112,
+ "switches": 112
+}

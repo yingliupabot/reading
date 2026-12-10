@@ -1,0 +1,22 @@
+# PRE_REGISTER — r128 EWA/EWC 配对交易（澳大利亚 vs 加拿大 ETF）
+
+- 日期：2026-12-10；轮次：daily-idea-digging 2026-12-10 03:43 PT；门：v2026-12-09（N_eff=450，win 门槛 t≥3.69）。
+- 来源：D 类猎手 2026-12-10。hmaquant Substack《216 Quant Books Ep.2 Pairs Trading》（约 2026-11-27，https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading），GitHub 复核表 HMphysics/Strategies-OMA-Quant（verdict "Middle ground"）。
+- 亲戚/家族：r7-goog-dualclass-pair（同股不同权配对，机制与标的不同）、r15-gatev-pairs（Gatev 距离法截面配对，机制与标的不同）、r24-country-momentum（国家 ETF 动量轮动，动量非配对）。family：pairs-efa；relatives：r7-goog-dualclass-pair, r15-gatev-pairs, r24-country-momentum；trials：1（本版）。
+- 规则（写死，跑前定；按来源全文）：
+  - 标的：EWA（澳大利亚 ETF）/ EWC（加拿大 ETF），Yahoo 日线 Adj Close。
+  - 对冲比：每日收盘后，对 log(EWA) ~ log(EWC) 做过去 2 年（504 个交易日）滚动 OLS 回归，斜率 β 即对冲比（截距不用于价差，因 z-score 会消掉水平）。
+  - 价差：spread = log(EWA) − β·log(EWC)。z-score：价差过去 6 个月（126 个交易日）的滚动均值/标准差（均用截至当日收盘的数据）。
+  - 入场：z > +1 → 做空价差（卖 EWA、买 EWC）；z < −1 → 做多价差（买 EWA、卖 EWC）。次日收盘成交。
+  - 出场：持仓期间 z 穿 0 → 平仓，次日收盘成交。
+  - 仓位：总敞口恒为 1、无杠杆。多头腿权重 1/(1+β)、空头腿 β/(1+β)（按当日 β）。价差日收益 = w_long·r_long − w_short·r_short（做多价差；做空取负）。
+  - 成本：本库基准单边 5bps（作者原文用 10bps/边，另作压力档）；10bps 压力档同法重算；20bps 只标注。空头腿按 GC 下限 0.5%/年扣借券费（按空头名义）。
+- 频率/窗口：日频；窗口 2006-01-01→2026-12-09（作者原文 2000-06→2025-12，25 年；本库封顶最早 2006）。预热：2 年回归 + 6 月 z-score，策略生效约 2008-07→2026-12（约 18.4 年，含 2008/2020/2022 熊市，满足 daily 10–20 年）。
+- 分割点（动手前定死）：策略收益序列 80/20，split_index=int(0.8×n)。
+- 回归设定：同 r127（Ken French 日度 RF，gate.evaluate(n_eff=450)，t 取 OLS/NW 较小者）。自融资多空：策略收益本身已是多空价差收益，策略一侧不扣 RF、只扣 SPY 一侧（gate.py self_financing=True）。
+- 交易数：待实测核对；作者未发表精确值，估计 100–200 次往返。若实测 <100 则按规则判 blocked（探索性数字，不算合规）。
+- 试验账本：本条 1 个版本；来源 1 篇。作者自报：Sharpe 0.60、CAGR 6.6%、对 SPY alpha 4.7%/年、t=3.3（落在 3–3.69 暂定带，须按门重算；作者是否扣 rf、是否 Newey-West 未说明）。作者自家 DSR 0.98、P(overfitting) 0.54–0.64；对冲窗口 1 年/3 年时 Sharpe 跌至 0.36–0.39（2 年窗口是唯一好格）；同系列换标的即失效（Ep5/Ep7 "Not accepted"）——留出段表现是关键。
+- 成本压力测试计划：5bps 基准 + 10bps 硬门 + 20bps 标注；换手率与年化成本拖累照常报告。
+- 救援规则：若 killed，按死因写诊断；抢救只做一次（机制调整须另立 PRE_REGISTER 与新 id），不可救则放弃并写理由。
+- 先验风险：自报 t=3.3 本就不到 win 线；2 年窗口是唯一好格（过拟合嫌疑）；2026 年至今几乎无收益；单配对、换标的即失效。
+- 数据版本：EWA/EWC/SPY Yahoo Adj Close（本轮现拉）；RF 见 gate.py。
