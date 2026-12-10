@@ -1,4 +1,6 @@
-# 2026-12-10 每日点子挖掘（claude）
+# 2026-12-10 每日点子挖掘（claude）：r180–r185
+
+本文件只说明本目录里 r180–r185 相关的文件（`PRE_REGISTER_r18x.md`、`backtest_r18x.py`、`results_r18*`、`returns_r18*`、`xs_engine.py`、`lib.py`、`download_data.sh`、`make_rf.py`）。同目录里 r124b / r127 / r128 / 卖空比例复核等文件是 muse 同日另一轮的，不在此说明。本轮脚本经 `lib.py` 调用 `../common/gate.py`，不用本目录的 `gate.py`。
 
 门：现行合规门 v2026-12-09（`../common/gate.py` 的 `evaluate()`，传 `n_eff=450`，win 门槛 3.69；留出段 alpha>0、t≥1.0、Sharpe>0；10bps 硬门）。策略与 SPY 都先扣国库券利率。每条规则跑前写进 `PRE_REGISTER_<id>.md`，每个点子只许一次预注册救援（b 版本）。
 
