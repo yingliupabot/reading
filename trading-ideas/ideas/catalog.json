@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=待扒 in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline legacy_win=旧门 win、未按现行门复核(不计入 win 数，2026-12-09 Ying 定) fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
  "ideas": [
   {
@@ -17076,6 +17076,42 @@
     "r3-monthend-rebalance-reversal"
    ],
    "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "USDJPY buy-hold",
+   "date_added": "2026-12-10",
+   "updated_by": "claude",
+   "date_updated": "2026-12-10",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r126-usdjpy-gotobi-tokyo-fix",
+   "title": "日本付款日（gotobi）USDJPY 东京定盘时段（Revelio-Trading AI 交易比赛，Claude 组）：付款日 9:30 买、9:55 平仓并转空到 10:30",
+   "claim": "日本付款日（每月 5、10、15、20、25、30 号，遇周末提前到周五）东京 9:55 定盘前进口商集中买美元，USDJPY 在 9:30–9:55 系统性上涨、定盘后到 10:30 回落；按这两段时段交易扣点差后仍有正期望。",
+   "source": "github",
+   "source_name": "Revelio-Trading/ai-trading-contest（GitHub，2026-12-04 创建，MIT）",
+   "source_url": "https://github.com/Revelio-Trading/ai-trading-contest",
+   "status": "backlog",
+   "verdict": null,
+   "tags": [
+    "fx",
+    "usdjpy",
+    "intraday",
+    "calendar",
+    "seasonality",
+    "untested"
+   ],
+   "result": null,
+   "notes": "2026-12-10 新点子（claude，读 Blog 12-09 交易类那篇提名，Ying 2026-12-10 说放进 backlog；未测）。\n查重：catalog.json 和 lyra-killed.json 里搜 USDJPY、gotobi、付款日、定盘都没有同类条目；本库唯一的日元相关条目是月末美元对冲流（做空 EUR/JPY/GBP 篮子），规则不同。\n规则草稿（照仓库里 Claude 组的写法）：东京时间；付款日 = 每月 5、10、15、20、25、30 日，遇周六、周日提前到前一个周五（月末日按 30 日处理，2 月取最后一个工作日要在 PRE_REGISTER 里钉死）；9:30 市价买 USDJPY，9:55 平仓并同时做空，10:30 平空；每段止损 0.5%；不加仓。仓库的完整版本还有伦敦 9:00 做空 EURUSD、13:00 平仓（止损 1%），以及某条规则近期纸面盈亏为负就暂停的开关；本条只收付款日 USDJPY 两段，EURUSD 那条另算。\n仓库自报（2021-01-01→2026-11-27 样本外，三条规则合计，不是本条单独数字）：年化 +34.7%、最大回撤 22.7%、Calmar 1.53；成本翻倍后年化 +24.0%（Calmar 0.81），约 4 倍成本时不再赚钱；三条规则中有一条 2022 年起失效被暂停，仓库没说明是哪条。\n先验风险：时段很窄，结果对点差、滑点和定盘时刻成交价极敏感；仓库固定点差、不算滑点；用了杠杆（上限 1:30），仓位倍数是训练期挑的；策略由大模型写，模型训练语料可能覆盖 2020 年以后，有知识泄露风险；付款日效应在外汇圈流传多年，可能已被套利。\n测试要求：需要 USDJPY 1 到 5 分钟数据（仓库不带价格数据）；先单独测付款日 USDJPY 两段，对照“非付款日同时段”做安慰剂；按真实点差和 0.2 到 0.5 点滑点做成本压力测试。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": null,
+   "family": "fx-calendar-flow",
+   "relatives": [],
+   "trials": null,
    "deployment": null
   }
  ]
