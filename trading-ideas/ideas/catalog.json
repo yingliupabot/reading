@@ -22998,6 +22998,763 @@
    ],
    "trials": 1,
    "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r186-sp500-salience-theory",
+   "title": "显著性理论 ST（Cosemans & Frehen 2021）：S&P 500 上月日收益显著加权，ST 最低 10% 多、最高 10% 空",
+   "claim": "散户按显著性理论追捧上月「显眼上涨」的股票，ST 高的下月跑输；原文 1931–2015 十分位高减低 等权 −1.91%/月（t −13），市值加权 −0.80%/月（t −5.2）。",
+   "source": "paper",
+   "source_name": "Cosemans & Frehen (2021) Salience theory and stock prices: Empirical evidence, JFE 140(2)",
+   "source_url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:140:y:2021:i:2:p:460-483",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "salience",
+    "behavioral",
+    "cross-sectional",
+    "monthly",
+    "sp500"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.243,
+    "baseline_sharpe": 0.739,
+    "strategy": "-51.57%",
+    "baseline": "+652.20%",
+    "excess_pp": -703.77,
+    "max_dd": "-58.36%",
+    "trades": 20294,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.034,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.802,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.243,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.197,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.255,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -1.53,
+    "holdout_t": -2.41,
+    "holdout_sharpe": -0.802,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 40.8,
+    "cost_drag_bps_per_year": 203.8
+   },
+   "notes": "2026-12-11 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r186.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。\n家族 xs-salience-sp500 库里首次；近亲是彩票股 MAX（r12、r165、r178）和特质波动（r172），都用上月日收益的极端部分。本条 1 个版本 + 1 个预注册救援（r186b）；来源只用基线参数 θ=0.1、δ=0.7，不扫参。\n规则：每月 D，F=D−1；用 F−20…F 共 21 个日收益，参照收益 = 当日合格成分股等权平均（原文用 CRSP 全市场等权，是偏离）；显著度 |r−r̄|/(|r|+|r̄|+0.1)，每只股票按显著度排名，权重 0.7^名次 归一到均值 1，ST = mean(ω·r) − mean(r)。ST 最低 10% 等权做多、最高 10% 等权做空，持有一个月；零成本，借券 GC 0.5%/年，成本单边 5bps。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -3.87%、beta 0.10、相关 0.13，t_ols -1.43、t_nw -1.53，取 t=-1.53，离 2 差 3.53；留出段 alpha 年化 -11.13%（t=-2.41）、Sharpe -0.80；10bps 下 t -2.33（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.03 对 SPY 0.65；留出段 -0.80 对 0.96；熊市段 -0.20 对 -0.64；非熊市段 -0.26 对 1.16；全窗口 -0.24 对 0.74。累计 -51.57%（累计）对 SPY +652.20%（累计），年化 -3.56% 对 +10.62%，最大回撤 -58.4% 对 -50.8%；换手 40.8 倍/年，年化成本拖累约 204bps。\n0bps 毛版：t -0.53、alpha 年化 -1.34%，留出段 alpha -8.64%（t -1.87）。\n死因：第一关，t −1.53，离 2 差 3.53，方向和原文相反，而且留出段更差（alpha −11%/年）。机制诊断：ST 与上月收益正相关，原文的超额有很大一块来自小盘股的一月反转；2006 年后 S&P 500 大盘股的一月收益偏延续（r180、r184 已见），显著性效应在大盘股里被延续盖过。\n抢救：r186b（只做多 ST 最低 10%），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11/（PRE_REGISTER_r186.md、backtest_r186.py、results_r186-sp500-salience-theory.json、returns_r186-sp500-salience-theory.csv；共用 lib.py、common_run.py；截面版另用 xs_engine.py；独立复核 recheck_r186_r189.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-salience-sp500",
+   "relatives": [
+    "r186b-sp500-salience-theory-long",
+    "r12-max-lottery",
+    "r165-maxret",
+    "r178-max-ivol-composite",
+    "r172-idiovol3f",
+    "r180-sp500-asymmetric-residual-reversal"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r186b-sp500-salience-theory-long",
+   "title": "显著性理论 ST 多头腿单独版（r186 的抢救）：S&P 500 ST 最低 10% 等权做多",
+   "claim": "r186 的预注册救援：去掉空头腿，只拿不被散户追捧的低 ST 股。",
+   "source": "paper",
+   "source_name": "Cosemans & Frehen (2021) Salience theory and stock prices: Empirical evidence, JFE 140(2)",
+   "source_url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:140:y:2021:i:2:p:460-483",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "salience",
+    "behavioral",
+    "cross-sectional",
+    "monthly",
+    "sp500",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.485,
+    "baseline_sharpe": 0.739,
+    "strategy": "+470.47%",
+    "baseline": "+652.20%",
+    "excess_pp": -181.73,
+    "max_dd": "-71.65%",
+    "trades": 10364,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.461,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.568,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.485,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.221,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.766,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -1.58,
+    "holdout_t": -1.3,
+    "holdout_sharpe": 0.568,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 20.9,
+    "cost_drag_bps_per_year": 104.7
+   },
+   "notes": "2026-12-11 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r186.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。\nr186 的唯一预注册救援（PRE_REGISTER_r186.md §14）：只做多 ST 最低 10%，全额投入，策略侧扣 RF，其余与 r186 相同。同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -3.64%、beta 1.40、相关 0.90，t_ols -1.51、t_nw -1.58，取 t=-1.58，离 2 差 3.58；留出段 alpha 年化 -4.57%（t=-1.30）、Sharpe 0.57；10bps 下 t -2.04（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.46 对 SPY 0.65；留出段 0.57 对 0.96；熊市段 -0.22 对 -0.64；非熊市段 0.77 对 1.16；全窗口 0.48 对 0.74。累计 +470.47%（累计）对 SPY +652.20%（累计），年化 +9.10% 对 +10.62%，最大回撤 -71.7% 对 -50.8%；换手 20.9 倍/年，年化成本拖累约 105bps。\n0bps 毛版：t -1.13、alpha 年化 -2.60%，留出段 alpha -3.53%（t -1.00）。\n死因：第一关，t −1.58，离 2 差 3.58；beta 1.40，低 ST 股多是上月大跌、波动大的股票，熊市段（−0.22）和 2008 年（−49%）都比 SPY 差，扣掉高 beta 后没有 alpha。不再抢救：两个方向都不行，属于信号本身在大盘股里不成立。\n代码：trading-ideas/backtests/2026-12-11/（PRE_REGISTER_r186.md、backtest_r186.py、results_r186b-sp500-salience-theory-long.json、returns_r186b-sp500-salience-theory-long.csv；共用 lib.py、common_run.py；截面版另用 xs_engine.py；独立复核 recheck_r186_r189.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-salience-sp500",
+   "relatives": [
+    "r186-sp500-salience-theory",
+    "r12-max-lottery",
+    "r165-maxret"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r187-sp500-connected-peer-momentum",
+   "title": "关联同业动量（Ali & Hirshleifer 2020 思路，同业 = 过去一年收益相关最高的 20 只）：S&P 500 同业上月收益十分位多空",
+   "claim": "关联公司上月的消息会慢慢传到本公司，同业上月涨得多的股票下月跑赢；原文用分析师共同覆盖定义关联公司，统一解释行业、供应链等各种动量外溢。",
+   "source": "paper",
+   "source_name": "Ali & Hirshleifer (2020) Shared analyst coverage: Unifying momentum spillover effects, JFE 136(3)",
+   "source_url": "https://www.nber.org/papers/w25201",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "momentum-spillover",
+    "peer",
+    "cross-sectional",
+    "monthly",
+    "sp500"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.04,
+    "baseline_sharpe": 0.739,
+    "strategy": "-35.26%",
+    "baseline": "+652.20%",
+    "excess_pp": -687.46,
+    "max_dd": "-73.38%",
+    "trades": 19734,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.08,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.049,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.04,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 1.117,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.159,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.88,
+    "holdout_t": -0.08,
+    "holdout_sharpe": -0.049,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 39.9,
+    "cost_drag_bps_per_year": 199.6
+   },
+   "notes": "2026-12-11 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r187.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。\n没有分析师覆盖数据，同业用「F−272…F−21 日收益相关最高的 20 只同成分股」代替（与 r184 同一定义），是对原文的偏离。亲戚：r184（同一同业定义，信号是自身减同业，做反转，killed）；本条只用同业收益本身，不是 r184 的反向。披露：本条是看过 r184 结果后选的，选题不完全盲，见预注册 §2。本条 1 个版本 + 1 个预注册救援（r187b）。\n规则：每月 D，F=D−1；同业收益 = 20 只同业 F−21→F 收益等权平均；最高 10% 等权做多、最低 10% 等权做空，持有一个月；零成本，借券 GC 0.5%/年，成本单边 5bps。同业收益与自身上月收益平均相关 0.43。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 4.92%、beta -0.40、相关 -0.24，t_ols 0.88、t_nw 0.95，取 t=0.88，离 2 差 1.12；留出段 alpha 年化 -0.81%（t=-0.08）、Sharpe -0.05；10bps 下 t 0.53（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.08 对 SPY 0.65；留出段 -0.05 对 0.96；熊市段 1.12 对 -0.64；非熊市段 -0.16 对 1.16；全窗口 0.04 对 0.74。累计 -35.26%（累计）对 SPY +652.20%（累计），年化 -2.15% 对 +10.62%，最大回撤 -73.4% 对 -50.8%；换手 39.9 倍/年，年化成本拖累约 200bps。\n0bps 毛版：t 1.33、alpha 年化 7.39%，留出段 alpha 1.66%（t 0.15）。\n死因：第一关，t 0.88，离 2 差 1.12；毛版 t 1.33，alpha 主要来自 2007–2009（熊市段 Sharpe 1.12），2015 年以后多数年份亏钱，留出段 alpha 为负。机制诊断：相关同业基本是同一行业，信号接近行业一月动量，大盘股里历来弱，熊市里的收益是负 beta（−0.40）带来的，不稳定。\n抢救：r187b（只做多同业收益最高 10%），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11/（PRE_REGISTER_r187.md、backtest_r187.py、results_r187-sp500-connected-peer-momentum.json、returns_r187-sp500-connected-peer-momentum.csv；共用 lib.py、common_run.py；截面版另用 xs_engine.py；独立复核 recheck_r186_r189.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-peer-momentum-sp500",
+   "relatives": [
+    "r187b-sp500-connected-peer-momentum-long",
+    "r184-sp500-peer-relative-reversal",
+    "r184b-sp500-peer-relative-reversal-long",
+    "r13-industry-momentum",
+    "r138-indretbig"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r187b-sp500-connected-peer-momentum-long",
+   "title": "关联同业动量多头腿单独版（r187 的抢救）：S&P 500 同业上月收益最高 10% 等权做多",
+   "claim": "r187 的预注册救援：只拿同业上月最强的股票。",
+   "source": "paper",
+   "source_name": "Ali & Hirshleifer (2020) Shared analyst coverage: Unifying momentum spillover effects, JFE 136(3)",
+   "source_url": "https://www.nber.org/papers/w25201",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "momentum-spillover",
+    "peer",
+    "cross-sectional",
+    "monthly",
+    "sp500",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.465,
+    "baseline_sharpe": 0.739,
+    "strategy": "+327.70%",
+    "baseline": "+652.20%",
+    "excess_pp": -324.5,
+    "max_dd": "-59.24%",
+    "trades": 10026,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.385,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.631,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.465,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.251,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.655,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.38,
+    "holdout_t": 0.09,
+    "holdout_sharpe": 0.631,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 20.2,
+    "cost_drag_bps_per_year": 101.0
+   },
+   "notes": "2026-12-11 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r187.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。\nr187 的唯一预注册救援（PRE_REGISTER_r187.md §14）：只做多同业收益最高 10%，全额投入，策略侧扣 RF，其余与 r187 相同。同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -1.14%、beta 0.91、相关 0.70，t_ols -0.35、t_nw -0.38，取 t=-0.38，离 2 差 2.38；留出段 alpha 年化 0.68%（t=0.09）、Sharpe 0.63；10bps 下 t -0.71（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.39 对 SPY 0.65；留出段 0.63 对 0.96；熊市段 -0.25 对 -0.64；非熊市段 0.66 对 1.16；全窗口 0.46 对 0.74。累计 +327.70%（累计）对 SPY +652.20%（累计），年化 +7.54% 对 +10.62%，最大回撤 -59.2% 对 -50.8%；换手 20.2 倍/年，年化成本拖累约 101bps。\n0bps 毛版：t -0.05、alpha 年化 -0.14%，留出段 alpha 1.63%（t 0.23）。\n死因：第一关，t −0.38，离 2 差 2.38；多头腿本身没有超额（毛版 alpha −0.14%/年），r187 的那点 alpha 来自空头腿在 2008 年的表现。不再抢救。\n代码：trading-ideas/backtests/2026-12-11/（PRE_REGISTER_r187.md、backtest_r187.py、results_r187b-sp500-connected-peer-momentum-long.json、returns_r187b-sp500-connected-peer-momentum-long.csv；共用 lib.py、common_run.py；截面版另用 xs_engine.py；独立复核 recheck_r186_r189.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-peer-momentum-sp500",
+   "relatives": [
+    "r187-sp500-connected-peer-momentum",
+    "r184-sp500-peer-relative-reversal"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r188-sp500-stock-split-drift",
+   "title": "拆股后漂移（Ikenberry, Rankine & Stice 1996）：持有除权日后 12 个月内的 S&P 500 拆股成分股，等权月调",
+   "claim": "管理层用拆股传递对前景的信心，拆股股之后一年跑赢（原文公告后一年超额 +7.93%，三年 +12.15%，1975–1990）。",
+   "source": "paper",
+   "source_name": "Ikenberry, Rankine & Stice (1996) What do stock splits really signal? JFQA 31(3)（经 r22-stock-split 引用的综述工作稿）",
+   "source_url": "https://mpra.ub.uni-muenchen.de/53888/1/MPRA_paper_53888.pdf",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "event",
+    "stock-split",
+    "monthly",
+    "sp500",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.689,
+    "baseline_sharpe": 0.739,
+    "strategy": "+848.20%",
+    "baseline": "+652.20%",
+    "excess_pp": 196.0,
+    "max_dd": "-51.29%",
+    "trades": 293,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.596,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.915,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.689,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.186,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.973,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.41,
+    "holdout_t": 0.59,
+    "holdout_sharpe": 0.915,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 3.2,
+    "cost_drag_bps_per_year": 16.1
+   },
+   "notes": "2026-12-11 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r188.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。\n回头测 backlog：r22-stock-split（2026-11-18 记 blocked，理由是没有拆股数据、估计事件不到 100 起）是同一机制、同一来源链接。本轮价格面板带 stock_splits 列，窗口内成分股正向拆股 264 起，入场 293 次，够 100 笔下限，属于「backlog 有新数据」；r22-stock-split 条目本身没改。本条 1 个版本 + 1 个预注册救援（r188b）。\n规则：每月末持有除权日在之前 252 个交易日内、除权日当天是时点成分的全部拆股股（stock_splits>1.01），等权；只做多、全额投入，空仓月持现金（实际没有空仓月，平均持仓 13.6 只、最少 3 只）；成本单边 5bps。入场在除权日后第一个月末，不含公告段跳涨。\n数据缺口：面板里来自 CRSP 的行多数不标拆股，可能漏掉后来退市公司的事件（方向是幸存者偏差，会高估）。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 0.83%、beta 1.10、相关 0.88，t_ols 0.41、t_nw 0.41，取 t=0.41，离 2 差 1.59；留出段 alpha 年化 2.78%（t=0.59）、Sharpe 0.92；10bps 下 t 0.33（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.60 对 SPY 0.65；留出段 0.92 对 0.96；熊市段 -0.19 对 -0.64；非熊市段 0.97 对 1.16；全窗口 0.69 对 0.74。累计 +848.20%（累计）对 SPY +652.20%（累计），年化 +11.90% 对 +10.62%，最大回撤 -51.3% 对 -50.8%；换手 3.2 倍/年，年化成本拖累约 16bps。\n0bps 毛版：t 0.49、alpha 年化 0.99%，留出段 alpha 2.93%（t 0.62）。\n死因：第一关，t 0.41，离 2 差 1.59；beta 1.10、相关 0.88，年化 11.90% 对 SPY 10.62% 的那点多出来的收益几乎全是高 beta 带来的。机制诊断：除权日之后没有可交易的漂移，和 Fama et al. (1969)、Lakonishok & Lev (1987) 一致；拆股股是前期大涨股，只是动量和高 beta 暴露。\n抢救：r188b（持有 36 个月），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11/（PRE_REGISTER_r188.md、backtest_r188.py、results_r188-sp500-stock-split-drift.json、returns_r188-sp500-stock-split-drift.csv；共用 lib.py、common_run.py；截面版另用 xs_engine.py；独立复核 recheck_r186_r189.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "event-stock-split",
+   "relatives": [
+    "r188b-sp500-stock-split-drift-3y",
+    "r22-stock-split",
+    "r22-div-init",
+    "r22-spinoff"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r188b-sp500-stock-split-drift-3y",
+   "title": "拆股后漂移三年版（r188 的抢救）：持有除权日后 36 个月内的 S&P 500 拆股成分股",
+   "claim": "r188 的预注册救援：按原文三年口径（+12.15%）拉长持有期。",
+   "source": "paper",
+   "source_name": "Ikenberry, Rankine & Stice (1996) What do stock splits really signal? JFQA 31(3)（经 r22-stock-split 引用的综述工作稿）",
+   "source_url": "https://mpra.ub.uni-muenchen.de/53888/1/MPRA_paper_53888.pdf",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "event",
+    "stock-split",
+    "monthly",
+    "sp500",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.741,
+    "baseline_sharpe": 0.739,
+    "strategy": "+885.50%",
+    "baseline": "+652.20%",
+    "excess_pp": 233.31,
+    "max_dd": "-50.57%",
+    "trades": 337,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.641,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 1.008,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.741,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.382,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 1.159,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.67,
+    "holdout_t": 0.75,
+    "holdout_sharpe": 1.008,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 1.4,
+    "cost_drag_bps_per_year": 7.2
+   },
+   "notes": "2026-12-11 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r188.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。\nr188 的唯一预注册救援（PRE_REGISTER_r188.md §14）：持有期改为 756 个交易日，其余与 r188 相同。同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 0.87%、beta 1.09、相关 0.95，t_ols 0.67、t_nw 0.69，取 t=0.67，离 2 差 1.33；留出段 alpha 年化 2.06%（t=0.75）、Sharpe 1.01；10bps 下 t 0.62（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.64 对 SPY 0.65；留出段 1.01 对 0.96；熊市段 -0.38 对 -0.64；非熊市段 1.16 对 1.16；全窗口 0.74 对 0.74。累计 +885.50%（累计）对 SPY +652.20%（累计），年化 +12.12% 对 +10.62%，最大回撤 -50.6% 对 -50.8%；换手 1.4 倍/年，年化成本拖累约 7bps。\n0bps 毛版：t 0.73、alpha 年化 0.94%，留出段 alpha 2.14%（t 0.78）。\n死因：第一关，t 0.67，离 2 差 1.33；持仓更分散后 beta 1.09、相关 0.95，几乎就是一个高 beta 的 S&P 500 子集。不再抢救。\n代码：trading-ideas/backtests/2026-12-11/（PRE_REGISTER_r188.md、backtest_r188.py、results_r188b-sp500-stock-split-drift-3y.json、returns_r188b-sp500-stock-split-drift-3y.csv；共用 lib.py、common_run.py；截面版另用 xs_engine.py；独立复核 recheck_r186_r189.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "event-stock-split",
+   "relatives": [
+    "r188-sp500-stock-split-drift",
+    "r22-stock-split"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r189-spy-industry-lead-timing",
+   "title": "行业领先大盘（Hong, Torous & Valkanov 2007）：9 只行业 ETF 各做预测回归、组合预测，均值方差仓位择时 SPY",
+   "claim": "行业消息逐步扩散到大盘，零售、金融、石油、金属等行业上月收益能预测下月大盘（1946–2002）。",
+   "source": "paper",
+   "source_name": "Hong, Torous & Valkanov (2007) Do industries lead stock markets? JFE 83(2)",
+   "source_url": "https://escholarship.org/content/qt6x49x543/qt6x49x543.pdf",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "market-timing",
+    "predictive-regression",
+    "sector-etf",
+    "monthly",
+    "spy"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.564,
+    "baseline_sharpe": 0.739,
+    "strategy": "+257.49%",
+    "baseline": "+652.20%",
+    "excess_pp": -394.71,
+    "max_dd": "-31.34%",
+    "trades": 202,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.354,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 1.094,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.564,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.49,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.834,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.18,
+    "holdout_t": 0.87,
+    "holdout_sharpe": 1.094,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.1,
+    "cost_drag_bps_per_year": 25.6
+   },
+   "notes": "2026-12-11 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r189.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。\n家族 ts-spy-predictive-regression 库里首次（用预测回归择时 SPY）。交易化口径取自股权溢价预测文献的标准做法（Campbell & Thompson 2008；Rapach, Strauss & Zhou 2010 预测组合），只用一组参数。本条 1 个版本 + 1 个预注册救援（r189b）。\n规则：月末 t，对 9 只 Select Sector SPDR 各用 1999-02…t 扩张窗口 OLS（SPY 下月超额收益 ~ 行业本月收益 + SPY 本月超额收益），9 个预测等权平均得 f；σ² = 过去 60 个月 SPY 超额收益方差；仓位 w = clip(f/(3σ²), 0, 1.5)，余额按 RF；成本单边 5bps×|Δw|。平均仓位 0.77，空仓 42 个月，满 1.5 倍 44 个月。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -0.35%、beta 0.62、相关 0.74，t_ols -0.18、t_nw -0.18，取 t=-0.18，离 2 差 2.18；留出段 alpha 年化 1.86%（t=0.87）、Sharpe 1.09；10bps 下 t -0.31（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.35 对 SPY 0.65；留出段 1.09 对 0.96；熊市段 -0.49 对 -0.64；非熊市段 0.83 对 1.16；全窗口 0.56 对 0.74。累计 +257.49%（累计）对 SPY +652.20%（累计），年化 +6.58% 对 +10.62%，最大回撤 -31.3% 对 -50.8%；换手 5.1 倍/年，年化成本拖累约 26bps。\n0bps 毛版：t -0.05、alpha 年化 -0.09%，留出段 alpha 2.07%（t 0.97）。\n死因：第一关，t −0.18，离 2 差 2.18；回撤小（−31% 对 −51%），但那是平均只有 0.77 倍仓位换来的，扣掉 beta 后没有 alpha；2008 年仍亏 30%，2015、2018、2022 都判错。机制诊断：行业领先大盘在更新的样本里不成立（与 Tse 2015 复核一致），预测回归样本外 R² 接近零（Goyal & Welch 2008）。\n抢救：r189b（只用原文点名的四个行业），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11/（PRE_REGISTER_r189.md、backtest_r189.py、results_r189-spy-industry-lead-timing.json、returns_r189-spy-industry-lead-timing.csv；共用 lib.py、common_run.py；截面版另用 xs_engine.py；独立复核 recheck_r186_r189.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "ts-spy-predictive-regression",
+   "relatives": [
+    "r189b-spy-industry-lead-timing-htv4",
+    "r11-cape-alloc",
+    "r99-spy-breadth-200d-regime",
+    "r12-corr-accel-overlay"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r189b-spy-industry-lead-timing-htv4",
+   "title": "行业领先大盘四行业版（r189 的抢救）：只用原文点名的 XLY/XLF/XLE/XLB 做组合预测择时 SPY",
+   "claim": "r189 的预注册救援：只用 Hong, Torous & Valkanov 在 1946–2002 样本里点名的领先行业，对本窗口是样本外。",
+   "source": "paper",
+   "source_name": "Hong, Torous & Valkanov (2007) Do industries lead stock markets? JFE 83(2)",
+   "source_url": "https://escholarship.org/content/qt6x49x543/qt6x49x543.pdf",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "market-timing",
+    "predictive-regression",
+    "sector-etf",
+    "monthly",
+    "spy"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.57,
+    "baseline_sharpe": 0.739,
+    "strategy": "+260.89%",
+    "baseline": "+652.20%",
+    "excess_pp": -391.31,
+    "max_dd": "-30.08%",
+    "trades": 201,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.394,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 1.024,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.57,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.432,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.827,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.12,
+    "holdout_t": 0.44,
+    "holdout_sharpe": 1.024,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.3,
+    "cost_drag_bps_per_year": 26.7
+   },
+   "notes": "2026-12-11 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r189.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。\nr189 的唯一预注册救援（PRE_REGISTER_r189.md §14）：组合预测只用 XLY（零售/服务）、XLF（金融）、XLE（石油）、XLB（金属/材料），其余与 r189 相同。同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -0.24%、beta 0.61、相关 0.73，t_ols -0.12、t_nw -0.12，取 t=-0.12，离 2 差 2.12；留出段 alpha 年化 0.92%（t=0.44）、Sharpe 1.02；10bps 下 t -0.25（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.39 对 SPY 0.65；留出段 1.02 对 0.96；熊市段 -0.43 对 -0.64；非熊市段 0.83 对 1.16；全窗口 0.57 对 0.74。累计 +260.89%（累计）对 SPY +652.20%（累计），年化 +6.63% 对 +10.62%，最大回撤 -30.1% 对 -50.8%；换手 5.3 倍/年，年化成本拖累约 27bps。\n0bps 毛版：t 0.01、alpha 年化 0.03%，留出段 alpha 1.11%（t 0.53）。\n死因：第一关，t −0.12，离 2 差 2.12；和 r189 几乎一样，说明原文点名的行业在 2006 年后也没有领先作用。不再抢救。\n代码：trading-ideas/backtests/2026-12-11/（PRE_REGISTER_r189.md、backtest_r189.py、results_r189b-spy-industry-lead-timing-htv4.json、returns_r189b-spy-industry-lead-timing-htv4.csv；共用 lib.py、common_run.py；截面版另用 xs_engine.py；独立复核 recheck_r186_r189.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "ts-spy-predictive-regression",
+   "relatives": [
+    "r189-spy-industry-lead-timing"
+   ],
+   "trials": 1,
+   "deployment": null
   }
  ]
 }
