@@ -25969,6 +25969,1960 @@
    "trials": null,
    "deployment": null,
    "date_updated": "2026-12-11"
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r223-country-52wh-momentum",
+   "title": "国家 ETF 52 周高点动量（Liu, Liu & Ma 2011）：11 只国家 ETF 按收盘/52 周最高排序，多前 3、空后 3",
+   "claim": "离 52 周高点越近的市场后续越强（锚定效应），原文在 20 个国家里成立。",
+   "source": "paper",
+   "source_name": "Liu, Liu & Ma (2011) \"The 52-week high momentum strategy in international stock markets\", Journal of International Money and Finance 30(1): 180–204",
+   "source_url": "https://ideas.repec.org/a/eee/jimfin/v30y2011i1p180-204.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "52-week-high",
+    "country-etf",
+    "cross-sectional",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.687,
+    "baseline_sharpe": 0.739,
+    "strategy": "-87.13%",
+    "baseline": "+652.20%",
+    "excess_pp": -739.33,
+    "max_dd": "-89.39%",
+    "trades": 560,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.978,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.152,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.687,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -1.727,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.532,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -2.84,
+    "holdout_t": -0.37,
+    "holdout_sharpe": -0.152,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 18.7,
+    "cost_drag_bps_per_year": 93.3
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r223.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 xs-country-etf；亲戚 [r24-country-momentum, r13-52wh-gh, r9-spy-52wh]。本条 1 个版本 + 1 个预注册救援（r223b-country-52wh-momentum-long）。\nUniverse：SPY、EWA、EWC、EWG、EWH、EWJ、EWS、EWU、EWY、EWT、EWZ（11 只，最晚 EWT 2000-06 上市）\n规则：每个月末 t，各 ETF 邻近度 = 当日复权收盘 / 过去 252 个交易日最高复权收盘。做多邻近度最高 3 只、做空最低 3 只，各腿等权，美元中性。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -8.73%、beta -0.06、相关 -0.07，t_ols -2.84、t_nw -2.64，取 t=-2.84，离 2 差 4.84；留出段 alpha 年化 -2.18%（t=-0.37）、Sharpe -0.15；10bps 下 t -3.13（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.98 对 SPY 0.65；留出段 -0.15 对 0.96；熊市段 -1.73 对 -0.64；非熊市段 -0.53 对 1.16；全窗口 -0.69 对 0.74。累计 -87.13%（累计）对 SPY +652.20%（累计），年化 -9.74% 对 +10.62%，最大回撤 -89.4% 对 -50.8%；换手 18.7 倍/年，年化成本拖累约 93bps。\n0bps 毛版：t -2.38、alpha 年化 -7.31%，留出段 alpha -0.84%（t -0.14）。\n死因：第一关，t −2.84，方向与原文相反：靠近 52 周高点的国家下月反而跑输，2009、2016 年空头腿上的巴西、韩国等反弹亏得最多。国家层面更像均值回复；但事后把方向翻过来不算预注册，不作候选。\n抢救：r223b（只做多前 3），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r223.md、backtest_etf.py r223、results_r223-country-52wh-momentum.json、returns_r223-country-52wh-momentum.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-country-etf",
+   "relatives": [
+    "r223b-country-52wh-momentum-long",
+    "r24-country-momentum",
+    "r13-52wh-gh",
+    "r9-spy-52wh"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r223b-country-52wh-momentum-long",
+   "title": "国家 ETF 52 周高点动量多头版（r223 的抢救）：只做多邻近度最高 3 只",
+   "claim": "r223 的预注册救援：去掉空头腿。",
+   "source": "paper",
+   "source_name": "Liu, Liu & Ma (2011) \"The 52-week high momentum strategy in international stock markets\", Journal of International Money and Finance 30(1): 180–204",
+   "source_url": "https://ideas.repec.org/a/eee/jimfin/v30y2011i1p180-204.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "52-week-high",
+    "country-etf",
+    "cross-sectional",
+    "monthly",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.256,
+    "baseline_sharpe": 0.739,
+    "strategy": "+80.01%",
+    "baseline": "+652.20%",
+    "excess_pp": -572.19,
+    "max_dd": "-58.17%",
+    "trades": 325,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.098,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.69,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.256,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.795,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.58,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -3.0,
+    "holdout_t": -0.38,
+    "holdout_sharpe": 0.69,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 10.8,
+    "cost_drag_bps_per_year": 54.2
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r223.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr223 的唯一预注册救援（PRE_REGISTER_r223.md §14）：r223b：只做多邻近度最高 3 只、等权满仓（不做空），其余全同。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -6.54%、beta 0.98、相关 0.84，t_ols -3.00、t_nw -2.90，取 t=-3.00，离 2 差 5.00；留出段 alpha 年化 -1.55%（t=-0.38）、Sharpe 0.69；10bps 下 t -3.24（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.10 对 SPY 0.65；留出段 0.69 对 0.96；熊市段 -0.80 对 -0.64；非熊市段 0.58 对 1.16；全窗口 0.26 对 0.74。累计 +80.01%（累计）对 SPY +652.20%（累计），年化 +2.98% 对 +10.62%，最大回撤 -58.2% 对 -50.8%；换手 10.8 倍/年，年化成本拖累约 54bps。\n0bps 毛版：t -2.75、alpha 年化 -6.00%，留出段 alpha -1.05%（t -0.26）。\n死因：第一关，t −3.00；只做多的版本 beta 0.98，2006 年后美国以外的国家整体跑输 SPY，alpha −6.5%/年。不再抢救。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r223.md、backtest_etf.py r223b、results_r223b-country-52wh-momentum-long.json、returns_r223b-country-52wh-momentum-long.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-country-etf",
+   "relatives": [
+    "r223-country-52wh-momentum"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r224-industry-etf-52wh",
+   "title": "行业 ETF 52 周高点（Hong, Jordan & Liu 2015）：美国细分行业 ETF 邻近度最高 1/5 多、最低 1/5 空",
+   "claim": "行业层面的 52 周高点邻近度能解释并预测 52 周高点效应，邻近度高的行业后续跑赢。",
+   "source": "paper",
+   "source_name": "Hong, Jordan & Liu (2015) \"Industry information and the 52-week high effect\", Pacific-Basin Finance Journal 32: 111–130",
+   "source_url": "https://ideas.repec.org/a/eee/pacfin/v32y2015icp111-130.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "52-week-high",
+    "industry-etf",
+    "cross-sectional",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.019,
+    "baseline_sharpe": 0.739,
+    "strategy": "-35.70%",
+    "baseline": "+652.20%",
+    "excess_pp": -687.9,
+    "max_dd": "-57.18%",
+    "trades": 932,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.156,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.545,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.019,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.006,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.025,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 1.13,
+    "holdout_t": -1.1,
+    "holdout_sharpe": -0.545,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 18.8,
+    "cost_drag_bps_per_year": 94.0
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r224.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 xs-industry-etf；亲戚 [r6-sector-xsmom-top3, r19-industry-momentum, r13-52wh-gh]。本条 1 个版本 + 1 个预注册救援（r224b-industry-etf-52wh-long）。\nUniverse：美国细分行业 ETF 动态池：XLB、XLE、XLF、XLI、XLK、XLP、XLU、XLV、XLY（1998-12 起），加 IYZ、IYR、IYT、IBB、SOXX、IGV、ITB、ITA、IAI、IAK、IAT、IHF、IEO、IEZ、IHI、IHE（2006-05 才上市的在满 252 个交易日后进池）。\n规则：每个月末，各 ETF 邻近度 = 收盘 / 过去 252 日最高收盘；池内按邻近度排序，做多最高 1/5、做空最低 1/5（向下取整，至少 3 只），各腿等权，美元中性。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 4.85%、beta -0.54、相关 -0.43，t_ols 1.22、t_nw 1.13，取 t=1.13，离 2 差 0.87；留出段 alpha 年化 -6.13%（t=-1.10）、Sharpe -0.55；10bps 下 t 0.91（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.16 对 SPY 0.65；留出段 -0.55 对 0.96；熊市段 0.01 对 -0.64；非熊市段 -0.03 对 1.16；全窗口 -0.02 对 0.74。累计 -35.70%（累计）对 SPY +652.20%（累计），年化 -2.18% 对 +10.62%，最大回撤 -57.2% 对 -50.8%；换手 18.8 倍/年，年化成本拖累约 94bps。\n0bps 毛版：t 1.46、alpha 年化 6.28%，留出段 alpha -4.63%（t -0.83）。\n死因：第一关，t 1.13，离 2 差 0.87；全窗口 alpha +4.85%/年但 beta −0.54，收益主要来自熊市时空头腿上的高 beta 行业下跌，留出段 alpha −6.13%/年。\n抢救：r224b（只做多前 1/5），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r224.md、backtest_etf.py r224、results_r224-industry-etf-52wh.json、returns_r224-industry-etf-52wh.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-industry-etf",
+   "relatives": [
+    "r224b-industry-etf-52wh-long",
+    "r6-sector-xsmom-top3",
+    "r19-industry-momentum",
+    "r13-52wh-gh"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r224b-industry-etf-52wh-long",
+   "title": "行业 ETF 52 周高点多头版（r224 的抢救）：只做多邻近度最高 1/5",
+   "claim": "r224 的预注册救援：去掉空头腿。",
+   "source": "paper",
+   "source_name": "Hong, Jordan & Liu (2015) \"Industry information and the 52-week high effect\", Pacific-Basin Finance Journal 32: 111–130",
+   "source_url": "https://ideas.repec.org/a/eee/pacfin/v32y2015icp111-130.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "52-week-high",
+    "industry-etf",
+    "cross-sectional",
+    "monthly",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.773,
+    "baseline_sharpe": 0.739,
+    "strategy": "+669.01%",
+    "baseline": "+652.20%",
+    "excess_pp": 16.81,
+    "max_dd": "-42.81%",
+    "trades": 633,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.743,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.835,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.773,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.571,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 1.097,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 1.08,
+    "holdout_t": 0.34,
+    "holdout_sharpe": 0.835,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 12.8,
+    "cost_drag_bps_per_year": 63.9
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r224.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr224 的唯一预注册救援（PRE_REGISTER_r224.md §14）：r224b：只做多最高 1/5，等权满仓。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 2.02%、beta 0.79、相关 0.83，t_ols 1.08、t_nw 1.17，取 t=1.08，离 2 差 0.92；留出段 alpha 年化 1.56%（t=0.34）、Sharpe 0.83；10bps 下 t 0.74（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.74 对 SPY 0.65；留出段 0.83 对 0.96；熊市段 -0.57 对 -0.64；非熊市段 1.10 对 1.16；全窗口 0.77 对 0.74。累计 +669.01%（累计）对 SPY +652.20%（累计），年化 +10.74% 对 +10.62%，最大回撤 -42.8% 对 -50.8%；换手 12.8 倍/年，年化成本拖累约 64bps。\n0bps 毛版：t 1.42、alpha 年化 2.66%，留出段 alpha 2.27%（t 0.49）。\n死因：第一关，t 1.08，离 2 差 0.92；alpha +2.02%/年、beta 0.79，Sharpe 0.77 略高于 SPY 0.74，留出段 alpha +1.56%/年（t 0.34），有一点优势但远到不了 2。本轮最接近的之一。不再抢救。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r224.md、backtest_etf.py r224b、results_r224b-industry-etf-52wh-long.json、returns_r224b-industry-etf-52wh-long.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-industry-etf",
+   "relatives": [
+    "r224-industry-etf-52wh"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r225-country-long-term-reversal",
+   "title": "国家长期反转（Balvers, Wu & Gilliland 2000）：过去 36 个月最差 3 国 ETF 多、最好 3 国空",
+   "claim": "国家股市相对世界有均值回复，半衰期 3 年多，做多长期输家国家、做空赢家国家有超额。",
+   "source": "paper",
+   "source_name": "Balvers, Wu & Gilliland (2000) \"Mean reversion across national stock markets and parametric contrarian investment strategies\", Journal of Finance 55(2): 745–772",
+   "source_url": "https://doi.org/10.1111/0022-1082.00226",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "long-term-reversal",
+    "country-etf",
+    "cross-sectional",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.242,
+    "baseline_sharpe": 0.739,
+    "strategy": "-59.07%",
+    "baseline": "+652.20%",
+    "excess_pp": -711.27,
+    "max_dd": "-63.33%",
+    "trades": 206,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.351,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.032,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.242,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.014,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.285,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.72,
+    "holdout_t": 0.37,
+    "holdout_sharpe": -0.032,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 6.9,
+    "cost_drag_bps_per_year": 34.3
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r225.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 xs-country-etf；亲戚 [r16-debondt-thaler-3y, r24-country-value-momentum, r24-country-momentum]。本条 1 个版本 + 1 个预注册救援（r225b-country-long-term-reversal-60m）。\nUniverse：SPY、EWA、EWC、EWG、EWH、EWJ、EWS、EWU、EWY、EWT、EWZ（11 只，最晚 EWT 2000-06 上市）\n规则：每个月末，各 ETF 过去 36 个月复权收益（t−36 到 t）。做多最低 3 只、做空最高 3 只，等权，美元中性，月度重排。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -2.32%、beta -0.12、相关 -0.13，t_ols -0.72、t_nw -0.70，取 t=-0.72，离 2 差 2.72；留出段 alpha 年化 2.44%（t=0.37）、Sharpe -0.03；10bps 下 t -0.83（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.35 对 SPY 0.65；留出段 -0.03 对 0.96；熊市段 0.01 对 -0.64；非熊市段 -0.29 对 1.16；全窗口 -0.24 对 0.74。累计 -59.07%（累计）对 SPY +652.20%（累计），年化 -4.37% 对 +10.62%，最大回撤 -63.3% 对 -50.8%；换手 6.9 倍/年，年化成本拖累约 34bps。\n0bps 毛版：t -0.46、alpha 年化 -1.48%，留出段 alpha 3.25%（t 0.50）。\n死因：第一关，t −0.72；36 个月输家国家多数继续输（巴西、香港等），只在留出段有 +2.44%/年。\n抢救：r225b（60 个月），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r225.md、backtest_etf.py r225、results_r225-country-long-term-reversal.json、returns_r225-country-long-term-reversal.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-country-etf",
+   "relatives": [
+    "r225b-country-long-term-reversal-60m",
+    "r16-debondt-thaler-3y",
+    "r24-country-value-momentum",
+    "r24-country-momentum"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r225b-country-long-term-reversal-60m",
+   "title": "国家长期反转 60 个月版（r225 的抢救）",
+   "claim": "r225 的预注册救援：形成期拉长到 60 个月。",
+   "source": "paper",
+   "source_name": "Balvers, Wu & Gilliland (2000) \"Mean reversion across national stock markets and parametric contrarian investment strategies\", Journal of Finance 55(2): 745–772",
+   "source_url": "https://doi.org/10.1111/0022-1082.00226",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "long-term-reversal",
+    "country-etf",
+    "cross-sectional",
+    "monthly",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.136,
+    "baseline_sharpe": 0.739,
+    "strategy": "-44.89%",
+    "baseline": "+652.20%",
+    "excess_pp": -697.09,
+    "max_dd": "-56.85%",
+    "trades": 173,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.232,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.025,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.136,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.2,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.125,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.0,
+    "holdout_t": 0.43,
+    "holdout_sharpe": 0.025,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.8,
+    "cost_drag_bps_per_year": 28.8
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r225.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr225 的唯一预注册救援（PRE_REGISTER_r225.md §14）：r225b：形成期改为 60 个月（原文半衰期 3 年以上，更长窗口），其余全同。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 0.01%、beta -0.20、相关 -0.22，t_ols 0.00、t_nw 0.00，取 t=0.00，离 2 差 2.00；留出段 alpha 年化 3.14%（t=0.43）、Sharpe 0.03；10bps 下 t -0.09（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.23 对 SPY 0.65；留出段 0.03 对 0.96；熊市段 -0.20 对 -0.64；非熊市段 -0.12 对 1.16；全窗口 -0.14 对 0.74。累计 -44.89%（累计）对 SPY +652.20%（累计），年化 -2.94% 对 +10.62%，最大回撤 -56.8% 对 -50.8%；换手 5.8 倍/年，年化成本拖累约 29bps。\n0bps 毛版：t 0.25、alpha 年化 0.81%，留出段 alpha 3.86%（t 0.53）。\n死因：第一关，t 0.00。不再抢救：两个形成期都没有反转收益，国家 ETF 只有 11 只也太少。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r225.md、backtest_etf.py r225b、results_r225b-country-long-term-reversal-60m.json、returns_r225b-country-long-term-reversal-60m.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-country-etf",
+   "relatives": [
+    "r225-country-long-term-reversal"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r226-cross-asset-etf-skewness",
+   "title": "跨资产 ETF 偏度（Fernandez-Perez et al. 2018 移植）：35 只跨资产 ETF 按 12 个月日收益偏度，多低 1/5、空高 1/5",
+   "claim": "投资者偏好正偏度，高偏度资产被高估；原文在商品期货里低偏度减高偏度显著为正。",
+   "source": "paper",
+   "source_name": "Fernandez-Perez, Frijns, Fuertes & Miffre (2018) \"The skewness of commodity futures returns\", Journal of Banking & Finance 86: 143–158",
+   "source_url": "https://econpapers.repec.org/RePEc:eee:jbfina:v:86:y:2018:i:c:p:143-158",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "skewness",
+    "multi-asset-etf",
+    "cross-sectional",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.059,
+    "baseline_sharpe": 0.739,
+    "strategy": "-0.41%",
+    "baseline": "+652.20%",
+    "excess_pp": -652.61,
+    "max_dd": "-32.82%",
+    "trades": 722,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.1,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.043,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.059,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.867,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.215,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.06,
+    "holdout_t": -0.12,
+    "holdout_sharpe": -0.043,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 10.4,
+    "cost_drag_bps_per_year": 52.1
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r226.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 xs-multi-asset-etf；亲戚 [r186-sp500-salience-theory, r165-maxret, r80-skew-dispersion-timing]。本条 1 个版本 + 1 个预注册救援（r226b-cross-asset-etf-skewness-long）。\nUniverse：跨资产 ETF 动态池（满 252 个交易日进池）：SPY、QQQ、IWM、MDY、EFA、EEM、EWJ、EWU、EWG、EWC、EWA、EWH、EWS、EWY、EWT、EWZ、TLT、IEF、SHY、LQD、AGG、TIP、GLD、SLV、VNQ、HYG，加 9 只 SPDR 行业 ETF（共 35 只）。\n规则：每个月末，各 ETF 过去 252 个交易日日收益的样本偏度；做多偏度最低 1/5、做空最高 1/5（向下取整），等权，美元中性。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -0.17%、beta 0.09、相关 0.12，t_ols -0.06、t_nw -0.06，取 t=-0.06，离 2 差 2.06；留出段 alpha 年化 -0.59%（t=-0.12）、Sharpe -0.04；10bps 下 t -0.26（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.10 对 SPY 0.65；留出段 -0.04 对 0.96；熊市段 -0.87 对 -0.64；非熊市段 0.21 对 1.16；全窗口 0.06 对 0.74。累计 -0.41%（累计）对 SPY +652.20%（累计），年化 -0.02% 对 +10.62%，最大回撤 -32.8% 对 -50.8%；换手 10.4 倍/年，年化成本拖累约 52bps。\n0bps 毛版：t 0.31、alpha 年化 0.86%，留出段 alpha 0.45%（t 0.08）。\n死因：第一关，t −0.06；低偏度和高偏度两腿收益几乎一样，跨资产池里波动率差异盖过了偏度信号。\n抢救：r226b（只做多低偏度），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r226.md、backtest_etf.py r226、results_r226-cross-asset-etf-skewness.json、returns_r226-cross-asset-etf-skewness.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-multi-asset-etf",
+   "relatives": [
+    "r226b-cross-asset-etf-skewness-long",
+    "r186-sp500-salience-theory",
+    "r165-maxret",
+    "r80-skew-dispersion-timing"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r226b-cross-asset-etf-skewness-long",
+   "title": "跨资产 ETF 偏度多头版（r226 的抢救）：只做多偏度最低 1/5",
+   "claim": "r226 的预注册救援：去掉空头腿。",
+   "source": "paper",
+   "source_name": "Fernandez-Perez, Frijns, Fuertes & Miffre (2018) \"The skewness of commodity futures returns\", Journal of Banking & Finance 86: 143–158",
+   "source_url": "https://econpapers.repec.org/RePEc:eee:jbfina:v:86:y:2018:i:c:p:143-158",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "skewness",
+    "multi-asset-etf",
+    "cross-sectional",
+    "monthly",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.656,
+    "baseline_sharpe": 0.739,
+    "strategy": "+412.19%",
+    "baseline": "+652.20%",
+    "excess_pp": -240.01,
+    "max_dd": "-32.09%",
+    "trades": 398,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.641,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.692,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.656,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.408,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.942,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.24,
+    "holdout_t": -0.35,
+    "holdout_sharpe": 0.692,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.7,
+    "cost_drag_bps_per_year": 28.6
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r226.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr226 的唯一预注册救援（PRE_REGISTER_r226.md §14）：r226b：只做多偏度最低 1/5，等权满仓。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 0.50%、beta 0.73、相关 0.80，t_ols 0.26、t_nw 0.24，取 t=0.24，离 2 差 1.76；留出段 alpha 年化 -1.31%（t=-0.35）、Sharpe 0.69；10bps 下 t 0.10（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.64 对 SPY 0.65；留出段 0.69 对 0.96；熊市段 -0.41 对 -0.64；非熊市段 0.94 对 1.16；全窗口 0.66 对 0.74。累计 +412.19%（累计）对 SPY +652.20%（累计），年化 +8.51% 对 +10.62%，最大回撤 -32.1% 对 -50.8%；换手 5.7 倍/年，年化成本拖累约 29bps。\n0bps 毛版：t 0.38、alpha 年化 0.79%，留出段 alpha -0.99%（t -0.26）。\n死因：第一关，t 0.24；低偏度组多是债券和防御板块，beta 0.73，没有 alpha。不再抢救。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r226.md、backtest_etf.py r226b、results_r226b-cross-asset-etf-skewness-long.json、returns_r226b-cross-asset-etf-skewness-long.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-multi-asset-etf",
+   "relatives": [
+    "r226-cross-asset-etf-skewness"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r227-country-sector-seasonality",
+   "title": "国家与行业收益季节性（Keloharju, Linnainmaa & Nyberg 2016）：20 只国家/行业 ETF 按过去同月平均收益，多前 4、空后 4",
+   "claim": "过去同一日历月表现好的资产下一个同月继续好，行业、国家、商品之间都有。",
+   "source": "paper",
+   "source_name": "Keloharju, Linnainmaa & Nyberg (2016) \"Return seasonalities\", Journal of Finance 71(4): 1557–1590",
+   "source_url": "https://doi.org/10.1111/jofi.12398",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "seasonality",
+    "country-etf",
+    "sector-etf",
+    "cross-sectional",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.507,
+    "baseline_sharpe": 0.739,
+    "strategy": "-67.00%",
+    "baseline": "+652.20%",
+    "excess_pp": -719.2,
+    "max_dd": "-69.01%",
+    "trades": 1593,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.413,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.732,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.507,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -1.305,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.376,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -2.42,
+    "holdout_t": -1.58,
+    "holdout_sharpe": -0.732,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 39.8,
+    "cost_drag_bps_per_year": 199.1
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r227.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 xs-seasonality-etf；亲戚 [r63-sp500-return-seasonality, r176-global-seasonality-ensemble, r15-piard-seasonality]。本条 1 个版本 + 1 个预注册救援（r227b-country-sector-seasonality-long）。\nUniverse：国家 ETF（SPY、EWA、EWC、EWG、EWH、EWJ、EWS、EWU、EWY、EWT、EWZ（11 只，最晚 EWT 2000-06 上市））+ 9 只 SPDR 行业 ETF，共 20 只；需至少 5 个同月历史才进池。\n规则：每个月末 t，对下个月的日历月 m，算各 ETF 过去所有年份（最多 20 年）同月 m 的平均复权月收益；做多最高 4 只、做空最低 4 只，等权，美元中性，只持有一个月。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -5.36%、beta 0.03、相关 0.05，t_ols -2.37、t_nw -2.42，取 t=-2.42，离 2 差 4.42；留出段 alpha 年化 -6.44%（t=-1.58）、Sharpe -0.73；10bps 下 t -3.32（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.41 对 SPY 0.65；留出段 -0.73 对 0.96；熊市段 -1.30 对 -0.64；非熊市段 -0.38 对 1.16；全窗口 -0.51 对 0.74。累计 -67.00%（累计）对 SPY +652.20%（累计），年化 -5.39% 对 +10.62%，最大回撤 -69.0% 对 -50.8%；换手 39.8 倍/年，年化成本拖累约 199bps。\n0bps 毛版：t -1.29、alpha 年化 -2.88%，留出段 alpha -3.87%（t -0.95）。\n死因：第一关，t −2.42，方向与原文相反；ETF 历史短，同月样本只有 5–20 个，信号噪声大；留出段 alpha −6.44%/年。\n抢救：r227b（只做多前 4），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r227.md、backtest_etf.py r227、results_r227-country-sector-seasonality.json、returns_r227-country-sector-seasonality.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-seasonality-etf",
+   "relatives": [
+    "r227b-country-sector-seasonality-long",
+    "r63-sp500-return-seasonality",
+    "r176-global-seasonality-ensemble",
+    "r15-piard-seasonality"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r227b-country-sector-seasonality-long",
+   "title": "国家与行业收益季节性多头版（r227 的抢救）：只做多前 4",
+   "claim": "r227 的预注册救援：去掉空头腿。",
+   "source": "paper",
+   "source_name": "Keloharju, Linnainmaa & Nyberg (2016) \"Return seasonalities\", Journal of Finance 71(4): 1557–1590",
+   "source_url": "https://doi.org/10.1111/jofi.12398",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "seasonality",
+    "country-etf",
+    "sector-etf",
+    "cross-sectional",
+    "monthly",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.403,
+    "baseline_sharpe": 0.739,
+    "strategy": "+208.40%",
+    "baseline": "+652.20%",
+    "excess_pp": -443.8,
+    "max_dd": "-58.62%",
+    "trades": 763,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.285,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.769,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.403,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.53,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.747,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -1.8,
+    "holdout_t": -0.01,
+    "holdout_sharpe": 0.769,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 19.1,
+    "cost_drag_bps_per_year": 95.4
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r227.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr227 的唯一预注册救援（PRE_REGISTER_r227.md §14）：r227b：只做多最高 4 只，等权满仓。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -4.01%、beta 1.00、相关 0.84，t_ols -1.80、t_nw -1.72，取 t=-1.80，离 2 差 3.80；留出段 alpha 年化 -0.03%（t=-0.01）、Sharpe 0.77；10bps 下 t -2.22（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.28 对 SPY 0.65；留出段 0.77 对 0.96；熊市段 -0.53 对 -0.64；非熊市段 0.75 对 1.16；全窗口 0.40 对 0.74。累计 +208.40%（累计）对 SPY +652.20%（累计），年化 +5.79% 对 +10.62%，最大回撤 -58.6% 对 -50.8%；换手 19.1 倍/年，年化成本拖累约 95bps。\n0bps 毛版：t -1.37、alpha 年化 -3.05%，留出段 alpha 0.97%（t 0.22）。\n死因：第一关，t −1.80。不再抢救。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r227.md、backtest_etf.py r227b、results_r227b-country-sector-seasonality-long.json、returns_r227b-country-sector-seasonality-long.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-seasonality-etf",
+   "relatives": [
+    "r227-country-sector-seasonality"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r228-sector-dispersion-timing",
+   "title": "行业收益离散度择时 SPY（Maio 2016）：9 只行业 ETF 月收益横截面标准差高于 80 分位时持现金",
+   "claim": "横截面收益离散度越高，下月股权溢价越低。",
+   "source": "paper",
+   "source_name": "Maio (2016) \"Cross-sectional return dispersion and the equity premium\", Journal of Financial Markets 29: 87–109",
+   "source_url": "https://ideas.repec.org/a/eee/finmar/v29y2016icp87-109.html",
+   "status": "backlog",
+   "verdict": "blocked",
+   "tags": [
+    "market-timing",
+    "dispersion",
+    "sector-etf",
+    "monthly",
+    "spy"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.678,
+    "baseline_sharpe": 0.739,
+    "strategy": "+409.43%",
+    "baseline": "+652.20%",
+    "excess_pp": -242.77,
+    "max_dd": "-45.22%",
+    "trades": 25,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.671,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.703,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.678,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.479,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 1.071,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.07,
+    "holdout_t": -0.66,
+    "holdout_sharpe": 0.703,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 2.5,
+    "cost_drag_bps_per_year": 12.8
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r228.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n交易次数（预注册口径：ETF 层面开仓/翻向次数）25 < 100，按规则判 blocked；以下数字是探索性的，不算合规、不记 win。blocked 不救。\n家族 ts-spy-macro-signal；亲戚 [r80-skew-dispersion-timing, r189-spy-industry-lead-timing, r99-spy-breadth-200d-regime]。本条 1 个版本。\nUniverse：SPY 与 XLB、XLE、XLF、XLI、XLK、XLP、XLU、XLV、XLY（1998-12 起）；RF 计息。\n规则：每个月末，算 9 只行业 ETF 当月复权收益的横截面标准差 D_t；与 1999-01 以来扩张窗口的 D 比较：D_t 高于扩张窗口 80 分位时下月持现金（RF），否则满仓 SPY。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 0.10%、beta 0.76、相关 0.87，t_ols 0.07、t_nw 0.07，取 t=0.07，离 2 差 1.93；留出段 alpha 年化 -1.59%（t=-0.66）、Sharpe 0.70；10bps 下 t -0.02（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.67 对 SPY 0.65；留出段 0.70 对 0.96；熊市段 -0.48 对 -0.64；非熊市段 1.07 对 1.16；全窗口 0.68 对 0.74。累计 +409.43%（累计）对 SPY +652.20%（累计），年化 +8.48% 对 +10.62%，最大回撤 -45.2% 对 -50.8%；换手 2.5 倍/年，年化成本拖累约 13bps。\n0bps 毛版：t 0.15、alpha 年化 0.23%，留出段 alpha -1.39%（t -0.58）。\n探索性结论：t 0.07，持现金 38 个月，回撤 −45% 对 −51%，留出段 alpha −1.59%/年；就算交易数够也过不了第一关。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r228.md、backtest_etf.py r228、results_r228-sector-dispersion-timing.json、returns_r228-sector-dispersion-timing.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "ts-spy-macro-signal",
+   "relatives": [
+    "r80-skew-dispersion-timing",
+    "r189-spy-industry-lead-timing",
+    "r99-spy-breadth-200d-regime"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r229-monetary-sector-rotation",
+   "title": "货币环境行业轮动（Conover, Jensen, Johnson & Mercer 2008）：放松期持周期行业 ETF、紧缩期持防御行业 ETF",
+   "claim": "美联储放松期周期性行业跑赢、紧缩期防御性行业跑赢。",
+   "source": "paper",
+   "source_name": "Conover, Jensen, Johnson & Mercer (2008) \"Sector rotation and monetary conditions\", Journal of Investing 17(1): 34–46（摘要：https://www.cxoadvisory.com/economic-indicators/sector-rotation-based-on-monetary-policy/ ）。原文：美联储放松期周期性行业跑赢、紧缩期防御性行业跑赢，按货币环境在两组行业间轮动可提高收益。",
+   "source_url": "https://www.cxoadvisory.com/economic-indicators/sector-rotation-based-on-monetary-policy/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sector-rotation",
+    "monetary-policy",
+    "sector-etf",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.658,
+    "baseline_sharpe": 0.739,
+    "strategy": "+586.73%",
+    "baseline": "+652.20%",
+    "excess_pp": -65.47,
+    "max_dd": "-57.50%",
+    "trades": 126,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.535,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 1.018,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.658,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.511,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 1.065,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.18,
+    "holdout_t": 0.81,
+    "holdout_sharpe": 1.018,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 2.8,
+    "cost_drag_bps_per_year": 14.0
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r229.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 macro-sector-rotation；亲戚 [r22-inflation-compass, r4-floating-rate-hike-hedge, r5-mortgage-homebuilder-rotation]。本条 1 个版本 + 1 个预注册救援（r229b-monetary-sector-rotation-ls）。\nUniverse：XLB、XLE、XLF、XLI、XLK、XLP、XLU、XLV、XLY（1998-12 起）；短端利率用本库 RF 序列（Ken French 1 个月国库券到 2021-11，之后 FRED DTB3）年化。\n规则：货币状态：月末短端利率比过去 6 个月最高点低 ≥0.25 个百分点 → 放松；比过去 6 个月最低点高 ≥0.25 个百分点 → 紧缩；否则沿用上月状态（初始按 2006 年前的最后一次判定）。放松期等权持有周期组 XLY、XLK、XLI、XLB、XLF；紧缩期等权持有防御组 XLP、XLU、XLV、XLE。满仓、只做多。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -0.28%、beta 1.01、相关 0.91，t_ols -0.18、t_nw -0.17，取 t=-0.18，离 2 差 2.18；留出段 alpha 年化 3.06%（t=0.81）、Sharpe 1.02；10bps 下 t -0.27（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.54 对 SPY 0.65；留出段 1.02 对 0.96；熊市段 -0.51 对 -0.64；非熊市段 1.07 对 1.16；全窗口 0.66 对 0.74。累计 +586.73%（累计）对 SPY +652.20%（累计），年化 +10.11% 对 +10.62%，最大回撤 -57.5% 对 -50.8%；换手 2.8 倍/年，年化成本拖累约 14bps。\n0bps 毛版：t -0.09、alpha 年化 -0.15%，留出段 alpha 3.11%（t 0.82）。\n死因：第一关，t −0.18；beta 1.01，2008 年降息期持周期行业大亏。按预注册口径交易 126 次够 100，但 20 年里货币状态只切换 28 次，有效独立判断很少。\n抢救：r229b（多空版），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r229.md、backtest_etf.py r229、results_r229-monetary-sector-rotation.json、returns_r229-monetary-sector-rotation.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "macro-sector-rotation",
+   "relatives": [
+    "r229b-monetary-sector-rotation-ls",
+    "r22-inflation-compass",
+    "r4-floating-rate-hike-hedge",
+    "r5-mortgage-homebuilder-rotation"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r229b-monetary-sector-rotation-ls",
+   "title": "货币环境行业轮动多空版（r229 的抢救）",
+   "claim": "r229 的预注册救援：按状态多一组、空另一组，美元中性。",
+   "source": "paper",
+   "source_name": "Conover, Jensen, Johnson & Mercer (2008) \"Sector rotation and monetary conditions\", Journal of Investing 17(1): 34–46（摘要：https://www.cxoadvisory.com/economic-indicators/sector-rotation-based-on-monetary-policy/ ）。原文：美联储放松期周期性行业跑赢、紧缩期防御性行业跑赢，按货币环境在两组行业间轮动可提高收益。",
+   "source_url": "https://www.cxoadvisory.com/economic-indicators/sector-rotation-based-on-monetary-policy/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sector-rotation",
+    "monetary-policy",
+    "sector-etf",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.016,
+    "baseline_sharpe": 0.739,
+    "strategy": "-15.50%",
+    "baseline": "+652.20%",
+    "excess_pp": -667.7,
+    "max_dd": "-40.68%",
+    "trades": 252,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.056,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.062,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.016,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.03,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.027,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.77,
+    "holdout_t": 0.21,
+    "holdout_sharpe": 0.062,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.6,
+    "cost_drag_bps_per_year": 28.0
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r229.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr229 的唯一预注册救援（PRE_REGISTER_r229.md §14）：r229b：多空版，放松期多周期组、空防御组，紧缩期反过来，美元中性。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -1.92%、beta 0.18、相关 0.24，t_ols -0.76、t_nw -0.77，取 t=-0.77，离 2 差 2.77；留出段 alpha 年化 1.12%（t=0.21）、Sharpe 0.06；10bps 下 t -0.88（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.06 对 SPY 0.65；留出段 0.06 对 0.96；熊市段 0.03 对 -0.64；非熊市段 -0.03 对 1.16；全窗口 -0.02 对 0.74。累计 -15.50%（累计）对 SPY +652.20%（累计），年化 -0.84% 对 +10.62%，最大回撤 -40.7% 对 -50.8%；换手 5.6 倍/年，年化成本拖累约 28bps。\n0bps 毛版：t -0.46、alpha 年化 -1.15%，留出段 alpha 1.73%（t 0.32）。\n死因：第一关，t −0.77。不再抢救。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r229.md、backtest_etf.py r229b、results_r229b-monetary-sector-rotation-ls.json、returns_r229b-monetary-sector-rotation-ls.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "macro-sector-rotation",
+   "relatives": [
+    "r229-monetary-sector-rotation"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r230-country-turn-of-month",
+   "title": "国家 ETF 月末效应（McConnell & Xu 2008）：月末最后 1 日到下月第 3 日持 10 国等权篮子，其余持现金",
+   "claim": "35 个国家中 30 个的股票收益集中在月末转折窗口。",
+   "source": "paper",
+   "source_name": "McConnell & Xu (2008) \"Equity returns at the turn of the month\", Financial Analysts Journal 64(2): 49–64",
+   "source_url": "https://doi.org/10.2469/faj.v64.n2.11",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "calendar",
+    "turn-of-month",
+    "country-etf",
+    "daily"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.367,
+    "baseline_sharpe": 0.739,
+    "strategy": "+78.87%",
+    "baseline": "+652.20%",
+    "excess_pp": -573.33,
+    "max_dd": "-20.76%",
+    "trades": 2400,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.279,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.653,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.367,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.361,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.381,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.2,
+    "holdout_t": -0.3,
+    "holdout_sharpe": 0.653,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r230.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 calendar-tom；亲戚 [r6-tom-spy, r8-tom-fill-tlt, r13-tom-day1]。本条 1 个版本 + 1 个预注册救援（r230b-country-turn-of-month-wide）。\nUniverse：10 只国家 ETF（EWA、EWC、EWG、EWH、EWJ、EWS、EWU、EWY、EWT、EWZ），等权；其余时间持 RF。\n规则：每月倒数第 2 个交易日收盘买入等权国家篮子，持有到下月第 3 个交易日收盘（覆盖月末最后一日到下月第 3 日共 4 个交易日收益），其余交易日持现金按 RF 计息。日频引擎，月度聚合评估。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -0.37%、beta 0.22、相关 0.37，t_ols -0.19、t_nw -0.20，取 t=-0.20，离 2 差 2.20；留出段 alpha 年化 -0.77%（t=-0.30）、Sharpe 0.65；10bps 下 t -0.84（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.28 对 SPY 0.65；留出段 0.65 对 0.96；熊市段 0.36 对 -0.64；非熊市段 0.38 对 1.16；全窗口 0.37 对 0.74。累计 +78.87%（累计）对 SPY +652.20%（累计），年化 +2.95% 对 +10.62%，最大回撤 -20.8% 对 -50.8%；换手 24.0 倍/年，年化成本拖累约 120bps。\n0bps 毛版：t 0.43、alpha 年化 0.83%，留出段 alpha 0.43%（t 0.16）。\n死因：第一关，t −0.20；毛版 t 0.43，国家 ETF 的月末效应很弱，每月进出两次的成本又吃掉一部分。\n抢救：r230b（加宽窗口），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r230.md、backtest_etf.py r230、results_r230-country-turn-of-month.json、returns_r230-country-turn-of-month.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "calendar-tom",
+   "relatives": [
+    "r230b-country-turn-of-month-wide",
+    "r6-tom-spy",
+    "r8-tom-fill-tlt",
+    "r13-tom-day1"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r230b-country-turn-of-month-wide",
+   "title": "国家 ETF 月末效应加宽窗口版（r230 的抢救）：月末最后 2 日到下月第 4 日",
+   "claim": "r230 的预注册救援：窗口加宽。",
+   "source": "paper",
+   "source_name": "McConnell & Xu (2008) \"Equity returns at the turn of the month\", Financial Analysts Journal 64(2): 49–64",
+   "source_url": "https://doi.org/10.2469/faj.v64.n2.11",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "calendar",
+    "turn-of-month",
+    "country-etf",
+    "daily"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.337,
+    "baseline_sharpe": 0.739,
+    "strategy": "+85.70%",
+    "baseline": "+652.20%",
+    "excess_pp": -566.5,
+    "max_dd": "-35.49%",
+    "trades": 2400,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.219,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.694,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.337,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.203,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.505,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.57,
+    "holdout_t": -0.07,
+    "holdout_sharpe": 0.694,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r230.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr230 的唯一预注册救援（PRE_REGISTER_r230.md §14）：r230b：窗口加宽为月末最后 2 日到下月第 4 日（倒数第 3 日收盘买入、第 4 日收盘卖出），其余全同。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -1.18%、beta 0.34、相关 0.47，t_ols -0.54、t_nw -0.57，取 t=-0.57，离 2 差 2.57；留出段 alpha 年化 -0.19%（t=-0.07）、Sharpe 0.69；10bps 下 t -1.16（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.22 对 SPY 0.65；留出段 0.69 对 0.96；熊市段 -0.20 对 -0.64；非熊市段 0.51 对 1.16；全窗口 0.34 对 0.74。累计 +85.70%（累计）对 SPY +652.20%（累计），年化 +3.14% 对 +10.62%，最大回撤 -35.5% 对 -50.8%；换手 24.0 倍/年，年化成本拖累约 120bps。\n0bps 毛版：t 0.01、alpha 年化 0.03%，留出段 alpha 1.01%（t 0.30）。\n死因：第一关，t −0.57。不再抢救；与美股版 r6-tom-spy 结论一致。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r230.md、backtest_etf.py r230b、results_r230b-country-turn-of-month-wide.json、returns_r230b-country-turn-of-month-wide.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "calendar-tom",
+   "relatives": [
+    "r230-country-turn-of-month"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r231-style-etf-momentum",
+   "title": "风格 ETF 动量（Chen & De Bondt 2004）：14 只规模/价值成长 ETF 按 6 个月收益，多前 3、空后 3",
+   "claim": "风格组合有动量，过去 3–12 个月最强的风格继续跑赢最弱的。",
+   "source": "paper",
+   "source_name": "Chen & De Bondt (2004) \"Style momentum within the S&P-500 index\", Journal of Empirical Finance 11(4): 483–507",
+   "source_url": "https://ideas.repec.org/a/eee/empfin/v11y2004i4p483-507.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "style-momentum",
+    "style-etf",
+    "cross-sectional",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.088,
+    "baseline_sharpe": 0.739,
+    "strategy": "-24.14%",
+    "baseline": "+652.20%",
+    "excess_pp": -676.34,
+    "max_dd": "-37.10%",
+    "trades": 487,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.061,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.135,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.088,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.494,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.008,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.04,
+    "holdout_t": -0.09,
+    "holdout_sharpe": -0.135,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 16.2,
+    "cost_drag_bps_per_year": 81.2
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r231.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 xs-style-etf；亲戚 [r19-factor-momentum, r9-iwm-spy-relmom, r6-sector-xsmom-top3]。本条 1 个版本 + 1 个预注册救援（r231b-style-etf-momentum-12m-long）。\nUniverse：风格 ETF 14 只：IWB、IWM、IWD、IWF、IWN、IWO、IJH、IJR、IJS、IJT、IJJ、IJK、IVE、IVW（2000 年起）。\n规则：每个月末，各 ETF 过去 6 个月复权收益；做多最高 3 只、做空最低 3 只，等权，美元中性。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -0.10%、beta -0.08、相关 -0.12，t_ols -0.04、t_nw -0.04，取 t=-0.04，离 2 差 2.04；留出段 alpha 年化 -0.38%（t=-0.09）、Sharpe -0.13；10bps 下 t -0.40（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.06 对 SPY 0.65；留出段 -0.13 对 0.96；熊市段 -0.49 对 -0.64；非熊市段 -0.01 对 1.16；全窗口 -0.09 对 0.74。累计 -24.14%（累计）对 SPY +652.20%（累计），年化 -1.37% 对 +10.62%，最大回撤 -37.1% 对 -50.8%；换手 16.2 倍/年，年化成本拖累约 81bps。\n0bps 毛版：t 0.50、alpha 年化 1.20%，留出段 alpha 0.91%（t 0.18）。\n死因：第一关，t −0.04；风格 ETF 之间相关很高，前 3 与后 3 的价差小，动量信号几乎不赚钱。\n抢救：r231b（12 个月、只做多），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r231.md、backtest_etf.py r231、results_r231-style-etf-momentum.json、returns_r231-style-etf-momentum.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-style-etf",
+   "relatives": [
+    "r231b-style-etf-momentum-12m-long",
+    "r19-factor-momentum",
+    "r9-iwm-spy-relmom",
+    "r6-sector-xsmom-top3"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r231b-style-etf-momentum-12m-long",
+   "title": "风格 ETF 动量 12 个月多头版（r231 的抢救）：只做多 12 个月收益前 3",
+   "claim": "r231 的预注册救援：形成期 12 个月、只做多。",
+   "source": "paper",
+   "source_name": "Chen & De Bondt (2004) \"Style momentum within the S&P-500 index\", Journal of Empirical Finance 11(4): 483–507",
+   "source_url": "https://ideas.repec.org/a/eee/empfin/v11y2004i4p483-507.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "style-momentum",
+    "style-etf",
+    "cross-sectional",
+    "monthly",
+    "long-only"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.572,
+    "baseline_sharpe": 0.739,
+    "strategy": "+440.70%",
+    "baseline": "+652.20%",
+    "excess_pp": -211.49,
+    "max_dd": "-55.81%",
+    "trades": 159,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.521,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.711,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.572,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.73,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.979,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -1.35,
+    "holdout_t": -1.08,
+    "holdout_sharpe": 0.711,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.3,
+    "cost_drag_bps_per_year": 26.5
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r231.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr231 的唯一预注册救援（PRE_REGISTER_r231.md §14）：r231b：形成期 12 个月、只做多最高 3 只，等权满仓。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -1.94%、beta 1.07、相关 0.93，t_ols -1.35、t_nw -1.34，取 t=-1.35，离 2 差 3.35；留出段 alpha 年化 -2.51%（t=-1.08）、Sharpe 0.71；10bps 下 t -1.53（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.52 对 SPY 0.65；留出段 0.71 对 0.96；熊市段 -0.73 对 -0.64；非熊市段 0.98 对 1.16；全窗口 0.57 对 0.74。累计 +440.70%（累计）对 SPY +652.20%（累计），年化 +8.80% 对 +10.62%，最大回撤 -55.8% 对 -50.8%；换手 5.3 倍/年，年化成本拖累约 26bps。\n0bps 毛版：t -1.17、alpha 年化 -1.67%，留出段 alpha -2.30%（t -1.00）。\n死因：第一关，t −1.35；beta 1.07，选出的风格多是小盘/成长的高 beta 组合，扣掉 beta 后为负。不再抢救。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r231.md、backtest_etf.py r231b、results_r231b-style-etf-momentum-12m-long.json、returns_r231b-style-etf-momentum-12m-long.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-style-etf",
+   "relatives": [
+    "r231-style-etf-momentum"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r232-us-lead-international",
+   "title": "美国领先国际（Rapach, Strauss & Zhou 2013）：SPY 上月超额收益为正时下月持 10 国 ETF 等权篮子，否则现金",
+   "claim": "美国市场上月收益能预测其他国家下月收益，信息向外扩散慢。",
+   "source": "paper",
+   "source_name": "Rapach, Strauss & Zhou (2013) \"International stock return predictability: what is the role of the United States?\", Journal of Finance 68(4): 1633–1662",
+   "source_url": "https://doi.org/10.1111/jofi.12041",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "market-timing",
+    "lead-lag",
+    "country-etf",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.288,
+    "baseline_sharpe": 0.739,
+    "strategy": "+77.68%",
+    "baseline": "+652.20%",
+    "excess_pp": -574.52,
+    "max_dd": "-33.86%",
+    "trades": 510,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.249,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.386,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.288,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.155,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.425,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.76,
+    "holdout_t": -0.71,
+    "holdout_sharpe": 0.386,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.2,
+    "cost_drag_bps_per_year": 25.8
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r232.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n家族 ts-intl-etf；亲戚 [r4-dollar-em-rotation, r24-country-momentum, r189-spy-industry-lead-timing]。本条 1 个版本 + 1 个预注册救援（r232b-us-lead-international-3m）。\nUniverse：10 只国家 ETF（EWA、EWC、EWG、EWH、EWJ、EWS、EWU、EWY、EWT、EWZ）等权篮子；SPY 只作信号；现金按 RF。\n规则：每个月末，若 SPY 当月超额收益（减 RF）> 0，下月等权持有 10 只国家 ETF；否则持现金。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -1.93%、beta 0.42、相关 0.50，t_ols -0.76、t_nw -0.76，取 t=-0.76，离 2 差 2.76；留出段 alpha 年化 -3.09%（t=-0.71）、Sharpe 0.39；10bps 下 t -0.86（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.25 对 SPY 0.65；留出段 0.39 对 0.96；熊市段 -0.15 对 -0.64；非熊市段 0.43 对 1.16；全窗口 0.29 对 0.74。累计 +77.68%（累计）对 SPY +652.20%（累计），年化 +2.92% 对 +10.62%，最大回撤 -33.9% 对 -50.8%；换手 5.2 倍/年，年化成本拖累约 26bps。\n0bps 毛版：t -0.66、alpha 年化 -1.68%，留出段 alpha -2.80%（t -0.65）。\n死因：第一关，t −0.76；国家篮子 2010 年后长期跑输 SPY，择时也没有补回来，留出段 alpha −3.09%/年。\n抢救：r232b（3 个月信号），killed，见该条。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r232.md、backtest_etf.py r232、results_r232-us-lead-international.json、returns_r232-us-lead-international.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "ts-intl-etf",
+   "relatives": [
+    "r232b-us-lead-international-3m",
+    "r4-dollar-em-rotation",
+    "r24-country-momentum",
+    "r189-spy-industry-lead-timing"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r232b-us-lead-international-3m",
+   "title": "美国领先国际 3 个月信号版（r232 的抢救）",
+   "claim": "r232 的预注册救援：信号改为 SPY 过去 3 个月超额收益。",
+   "source": "paper",
+   "source_name": "Rapach, Strauss & Zhou (2013) \"International stock return predictability: what is the role of the United States?\", Journal of Finance 68(4): 1633–1662",
+   "source_url": "https://doi.org/10.1111/jofi.12041",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "market-timing",
+    "lead-lag",
+    "country-etf",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.541,
+    "baseline_sharpe": 0.739,
+    "strategy": "+240.06%",
+    "baseline": "+652.20%",
+    "excess_pp": -412.14,
+    "max_dd": "-30.48%",
+    "trades": 220,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.447,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.817,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.541,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.772,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.502,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.54,
+    "holdout_t": 0.5,
+    "holdout_sharpe": 0.817,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 2.2,
+    "cost_drag_bps_per_year": 11.0
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r232.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\nr232 的唯一预注册救援（PRE_REGISTER_r232.md §14）：r232b：信号改为 SPY 过去 3 个月超额收益 > 0，其余全同。 同家族第 2 个版本。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 1.37%、beta 0.41、相关 0.49，t_ols 0.54、t_nw 0.54，取 t=0.54，离 2 差 1.46；留出段 alpha 年化 2.15%（t=0.50）、Sharpe 0.82；10bps 下 t 0.49（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.45 对 SPY 0.65；留出段 0.82 对 0.96；熊市段 0.77 对 -0.64；非熊市段 0.50 对 1.16；全窗口 0.54 对 0.74。累计 +240.06%（累计）对 SPY +652.20%（累计），年化 +6.31% 对 +10.62%，最大回撤 -30.5% 对 -50.8%；换手 2.2 倍/年，年化成本拖累约 11bps。\n0bps 毛版：t 0.58、alpha 年化 1.48%，留出段 alpha 2.24%（t 0.52）。\n死因：第一关，t 0.54；留出段 alpha +2.15%/年（t 0.50），方向对但太弱。不再抢救。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r232.md、backtest_etf.py r232b、results_r232b-us-lead-international-3m.json、returns_r232b-us-lead-international-3m.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "ts-intl-etf",
+   "relatives": [
+    "r232-us-lead-international"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r233-country-dividend-carry",
+   "title": "国家 ETF 股息率 carry（Koijen, Moskowitz, Pedersen & Vrugt 2018 简化）：派息率最高 3 国多、最低 3 国空",
+   "claim": "股票指数 carry 近似股息率减利率，高 carry 国家跑赢低 carry 国家。",
+   "source": "paper",
+   "source_name": "Koijen, Moskowitz, Pedersen & Vrugt (2018) \"Carry\", Journal of Financial Economics 127(2): 197–225",
+   "source_url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:127:y:2018:i:2:p:197-225",
+   "status": "backlog",
+   "verdict": "blocked",
+   "tags": [
+    "carry",
+    "dividend-yield",
+    "country-etf",
+    "cross-sectional",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.069,
+    "baseline_sharpe": 0.739,
+    "strategy": "-24.25%",
+    "baseline": "+652.20%",
+    "excess_pp": -676.45,
+    "max_dd": "-40.13%",
+    "trades": 97,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.18,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.105,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.069,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.282,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.035,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.42,
+    "holdout_t": 0.73,
+    "holdout_sharpe": 0.105,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 3.2,
+    "cost_drag_bps_per_year": 16.2
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r233.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n交易次数（预注册口径：ETF 层面开仓/翻向次数）97 < 100，按规则判 blocked；以下数字是探索性的，不算合规、不记 win。blocked 不救。\n家族 xs-country-etf；亲戚 [r24-country-value-momentum, r10-fx-carry-g10, r19-commodity-carry]。本条 1 个版本。\nUniverse：SPY、EWA、EWC、EWG、EWH、EWJ、EWS、EWU、EWY、EWT、EWZ（11 只，最晚 EWT 2000-06 上市）\n规则：每个月末，各 ETF 过去 12 个月现金分红合计 / 当日未复权收盘价；做多最高 3 只、做空最低 3 只，等权，美元中性。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -0.91%、beta 0.01、相关 0.02，t_ols -0.36、t_nw -0.42，取 t=-0.42，离 2 差 2.42；留出段 alpha 年化 4.20%（t=0.73）、Sharpe 0.10；10bps 下 t -0.50（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.18 对 SPY 0.65；留出段 0.10 对 0.96；熊市段 -0.28 对 -0.64；非熊市段 -0.03 对 1.16；全窗口 -0.07 对 0.74。累计 -24.25%（累计）对 SPY +652.20%（累计），年化 -1.38% 对 +10.62%，最大回撤 -40.1% 对 -50.8%；换手 3.2 倍/年，年化成本拖累约 16bps。\n0bps 毛版：t -0.11、alpha 年化 -0.25%，留出段 alpha 4.86%（t 0.84）。\n探索性结论：t −0.42，留出段 alpha +4.20%/年（t 0.73）；国家派息率排名变化慢，窗口内只开仓 97 次。就算交易数够也过不了第一关。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r233.md、backtest_etf.py r233、results_r233-country-dividend-carry.json、returns_r233-country-dividend-carry.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "xs-country-etf",
+   "relatives": [
+    "r24-country-value-momentum",
+    "r10-fx-carry-g10",
+    "r19-commodity-carry"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-11",
+   "updated_by": "claude",
+   "date_updated": "2026-12-11",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r234-momentum-turning-points-spy",
+   "title": "动量拐点择时 SPY（Goulding, Harvey & Mazzoleni 2023）：1 个月与 12 个月动量都正满仓、分歧半仓、都负现金",
+   "claim": "快慢动量分歧时用中间速度能改善时序动量，美股上尤其明显。",
+   "source": "paper",
+   "source_name": "Goulding, Harvey & Mazzoleni (2023) \"Momentum turning points\", Journal of Financial Economics 149(3): 378–406",
+   "source_url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:149:y:2023:i:3:p:378-406",
+   "status": "backlog",
+   "verdict": "blocked",
+   "tags": [
+    "market-timing",
+    "trend",
+    "spy",
+    "monthly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.839,
+    "baseline_sharpe": 0.739,
+    "strategy": "+353.88%",
+    "baseline": "+652.20%",
+    "excess_pp": -298.32,
+    "max_dd": "-18.28%",
+    "trades": 15,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.772,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.991,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.839,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.326,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 1.05,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 1.01,
+    "holdout_t": 0.18,
+    "holdout_sharpe": 0.991,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 2.9,
+    "cost_drag_bps_per_year": 14.4
+   },
+   "notes": "2026-12-11 第二轮加测新点子（claude，用户要求多测；完整流程，规则跑前写进 PRE_REGISTER_r234.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 12 个新家族，按 RULES 仍传 450，按实际加 12 个约 462，门槛约 3.70，不影响结论）。\n交易次数（预注册口径：ETF 层面开仓/翻向次数）15 < 100，按规则判 blocked；以下数字是探索性的，不算合规、不记 win。blocked 不救。\n家族 ts-spy-trend；亲戚 [p5-tsmom-etf, r21-trend-vol-target, r66-tlt-sma20-trend]。本条 1 个版本。\nUniverse：SPY；现金按 RF。\n规则：每个月末，慢信号 = SPY 过去 12 个月超额收益符号，快信号 = 过去 1 个月超额收益符号；两者都为正持 1 倍 SPY，一正一负持 0.5 倍，都为负持现金。\n窗口 2006-12→2026-11（240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 1.57%、beta 0.50、相关 0.80，t_ols 1.21、t_nw 1.01，取 t=1.01，离 2 差 0.99；留出段 alpha 年化 0.39%（t=0.18）、Sharpe 0.99；10bps 下 t 0.91（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.77 对 SPY 0.65；留出段 0.99 对 0.96；熊市段 -0.33 对 -0.64；非熊市段 1.05 对 1.16；全窗口 0.84 对 0.74。累计 +353.88%（累计）对 SPY +652.20%（累计），年化 +7.86% 对 +10.62%，最大回撤 -18.3% 对 -50.8%；换手 2.9 倍/年，年化成本拖累约 14bps。\n0bps 毛版：t 1.10、alpha 年化 1.71%，留出段 alpha 0.55%（t 0.25）。\n探索性结论：按预注册的开仓口径只有 15 次（SPY 仓位在 0/0.5/1 之间变化 110 次）；t 1.01，最大回撤 −18% 对 SPY −51%，Sharpe 0.84 对 0.74，但留出段 alpha 只有 +0.39%/年（t 0.18）。即使改用调仓次数计数，t 也到不了 2。\n代码：trading-ideas/backtests/2026-12-11-1020/（PRE_REGISTER_r234.md、backtest_etf.py r234、results_r234-momentum-turning-points-spy.json、returns_r234-momentum-turning-points-spy.csv；共用 etf_engine.py、lib.py；独立复核 recheck_r223_r234.py，全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "ts-spy-trend",
+   "relatives": [
+    "p5-tsmom-etf",
+    "r21-trend-vol-target",
+    "r66-tlt-sma20-trend"
+   ],
+   "trials": 1,
+   "deployment": null
   }
  ]
 }
