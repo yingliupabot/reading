@@ -1,0 +1,177 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.83，离 2 差 0.17",
+ "label": "只当组合零件",
+ "full": {
+  "n": 4154,
+  "alpha_per_period": 0.00016273600713121364,
+  "alpha_annual": 0.041009473797065835,
+  "beta": -0.038456712290692384,
+  "corr": -0.07221178299377476,
+  "t_ols": 1.8345774176799006,
+  "t_nw": 1.8308855937861475,
+  "nw_lag": 9,
+  "t_gate": 1.8308855937861475,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 831,
+  "alpha_per_period": 4.710926337658501e-05,
+  "alpha_annual": 0.011871534370899424,
+  "beta": 0.0056808908273876055,
+  "corr": 0.023005239220558298,
+  "t_ols": 0.5541096687979251,
+  "t_nw": 0.5704930876885566,
+  "nw_lag": 6,
+  "t_gate": 0.5541096687979251,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 3323,
+   "sharpe": 0.42084491932765944,
+   "spy_sharpe": 0.8033538306696114,
+   "gate": 0.8033538306696114
+  },
+  "holdout": {
+   "n": 831,
+   "sharpe": 0.32202615788132755,
+   "spy_sharpe": 1.013879749101669,
+   "gate": 1.013879749101669
+  },
+  "full": {
+   "n": 4154,
+   "sharpe": 0.3970042601446094,
+   "spy_sharpe": 0.8416687547802528,
+   "gate": 0.8416687547802528
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 56,
+   "sharpe": 1.1504551307039552,
+   "spy_sharpe": -1.0788156188554134,
+   "gate": -1.0788156188554134
+  },
+  "non_bear": {
+   "n": 4098,
+   "sharpe": 0.40030531026035354,
+   "spy_sharpe": 0.96788541094901,
+   "gate": 0.96788541094901
+  }
+ },
+ "rf_periods_filled": 27,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.04097119963085512,
+  "ff_alpha_t": 1.8184097430336592,
+  "ff_alpha_t_ols": 1.8452606379440415,
+  "ff_alpha_t_nw": 1.8184097430336592,
+  "betas": {
+   "Mkt-RF": -0.034396041251403,
+   "SMB": -0.0920836463047253,
+   "HML": -0.059793066502472,
+   "RMW": -0.03575391744053113,
+   "CMA": 0.0584571477234107,
+   "Mom": -0.03350882618608834
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.016752097496256075,
+   "ff_alpha_t": 0.7763092964248377,
+   "ff_alpha_t_ols": 0.7763092964248377,
+   "ff_alpha_t_nw": 0.8173780945857151,
+   "betas": {
+    "Mkt-RF": -0.014001775633956845,
+    "SMB": 0.007123739921774137,
+    "HML": -0.013307531403473209,
+    "RMW": -0.01638773634735641,
+    "CMA": -0.0008544435136806864,
+    "Mom": -0.009883252208742947
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 11.349555267502259,
+  "andrews_lag": 10,
+  "t_andrews": 1.8238487220947845,
+  "qs_bandwidth": 4.343842720802015,
+  "t_qs": 1.9407882103533742,
+  "t_prewhitened": 1.860545185772596,
+  "block_bootstrap_p": 0.105,
+  "block_bootstrap_B": 199,
+  "block_length": 16
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": null,
+ "cost_drag_bps_per_year": 120.11555127587867,
+ "turnover_per_year": 24.023110255175734,
+ "cost_bps": 5,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth",
+ "window": {
+  "start": "2010-06-03",
+  "end": "2026-12-10",
+  "n_periods": 4154,
+  "split_index": 3323,
+  "split_date": "2023-08-16"
+ },
+ "cumulative": {
+  "strategy_total": 0.693877890149021,
+  "spy_total": 7.38457792183676
+ },
+ "annualized": {
+  "strategy": 0.03248796898932049,
+  "spy": 0.13768609879113503
+ },
+ "max_drawdown": {
+  "strategy": -0.17219776504728235,
+  "spy": -0.33717280281106476
+ },
+ "cost": "5bps one-way",
+ "rf_filled_periods": 27,
+ "trades": {
+  "expiries_in_window": 234,
+  "window_days": 1385,
+  "round_trips": 198
+ },
+ "window_days_in": 1385,
+ "stress": {
+  "10": {
+   "tier": "killed",
+   "reason": "全窗口 alpha t 值 1.29，离 2 差 0.71",
+   "t_gate": 1.2948201466606624,
+   "holdout_t": -0.015059049926221734,
+   "holdout_sharpe": 0.009790561465975773,
+   "holdout_alpha_ann": -0.00031311620311214587
+  },
+  "20": {
+   "tier": "killed",
+   "reason": "全窗口 alpha t 值 0.22，离 2 差 1.78",
+   "t_gate": 0.2185443283406168,
+   "holdout_t": -1.1839473492379515,
+   "holdout_sharpe": -0.6021069436526413,
+   "holdout_alpha_ann": -0.024682417351135303
+  }
+ }
+}
