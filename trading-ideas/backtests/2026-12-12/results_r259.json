@@ -1,0 +1,181 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -1.96，离 2 差 3.96",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.654533871446159,
+  "spy": -0.5078481193614117
+ },
+ "full": {
+  "n": 250,
+  "alpha_per_period": -0.0031887825293619334,
+  "alpha_annual": -0.0382653903523432,
+  "beta": 0.03945868567149703,
+  "corr": 0.06757315078479459,
+  "t_ols": -1.955998266512607,
+  "t_nw": -1.843752420493614,
+  "nw_lag": 4,
+  "t_gate": -1.955998266512607,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 75,
+  "alpha_per_period": -0.0034450953100499592,
+  "alpha_annual": -0.04134114372059951,
+  "beta": 0.026025047136408762,
+  "corr": 0.05243639712302768,
+  "t_ols": -1.3104022760429173,
+  "t_nw": -1.2696607539800362,
+  "nw_lag": 3,
+  "t_gate": -1.3104022760429173,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 175,
+   "sharpe": -0.35469156696956555,
+   "spy_sharpe": 0.6571038061218999,
+   "gate": 0.6571038061218999
+  },
+  "holdout": {
+   "n": 75,
+   "sharpe": -0.4982716263058049,
+   "spy_sharpe": 1.0432505676421615,
+   "gate": 1.0432505676421615
+  },
+  "full": {
+   "n": 250,
+   "sharpe": -0.3914046512317163,
+   "spy_sharpe": 0.7759646193988433,
+   "gate": 0.7759646193988433
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": 0.1737965356823451,
+   "spy_sharpe": -0.4627847713759646,
+   "gate": -0.4627847713759646
+  },
+  "non_bear": {
+   "n": 225,
+   "sharpe": -0.47359337631461107,
+   "spy_sharpe": 1.0752976108822967,
+   "gate": 1.0752976108822967
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.028893347992462813,
+  "ff_alpha_t": -1.471172856293281,
+  "ff_alpha_t_ols": -1.471172856293281,
+  "ff_alpha_t_nw": -1.363343420988717,
+  "betas": {
+   "Mkt-RF": 0.014816589498766216,
+   "SMB": -0.06376470068334483,
+   "HML": 0.09837846065223319,
+   "RMW": -0.19851922258982452,
+   "CMA": -0.18474682948604668,
+   "Mom": 0.009805722590283828
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.03870653556893608,
+   "ff_alpha_t": -1.269496061051741,
+   "ff_alpha_t_ols": -1.269496061051741,
+   "ff_alpha_t_nw": -1.2391060693782363,
+   "betas": {
+    "Mkt-RF": 0.013794553533911624,
+    "SMB": -0.07788727793096714,
+    "HML": 0.09448038259997489,
+    "RMW": -0.13534632285956064,
+    "CMA": -0.2614715211359818,
+    "Mom": 0.09231468263860601
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 2.5821165176725467,
+  "andrews_lag": 2,
+  "t_andrews": -1.8732831955032347,
+  "qs_bandwidth": 2.3451886535677207,
+  "t_qs": -1.8584183724009107,
+  "t_prewhitened": -1.8051491301152576,
+  "block_bootstrap_p": 0.085,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -2.5693979726706795,
+   "tier": "killed",
+   "holdout_t": -1.69076977189136,
+   "holdout_alpha_annual": -0.053341143720599504
+  },
+  "20": {
+   "t_gate": -3.796197384986827,
+   "tier": "killed",
+   "holdout_t": -2.4515047635882454,
+   "holdout_alpha_annual": -0.07734114372059951
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2026-10-31",
+  "n_periods": 250,
+  "split_index": 175,
+  "split_date": "2020-08-31"
+ },
+ "cumulative": {
+  "strategy_total": -0.5489909179528993,
+  "spy_total": 7.861074759160973
+ },
+ "annualized": {
+  "strategy": -0.03749965511777187,
+  "spy": 0.11039972928571151
+ },
+ "meta": {
+  "id": "r259-kf-asiapac-ex-japan-smb",
+  "region": "Asia_Pacific_ex_Japan",
+  "factor": "SMB",
+  "n_months": 250,
+  "trades_legs": 500,
+  "source_file": "Asia_Pacific_ex_Japan_5_Factors/Mom CSV"
+ }
+}
