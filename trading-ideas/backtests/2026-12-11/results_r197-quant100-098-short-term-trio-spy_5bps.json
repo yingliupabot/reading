@@ -2,7 +2,7 @@
  "gate_version": "v2026-12-09",
  "tier": "killed",
  "reason": "全窗口 alpha t 值 1.62，离 2 差 0.38",
- "label": "可替代 SPY",
+ "label": "只当组合零件",
  "full": {
   "n": 4757,
   "alpha_per_period": 0.00018366666060972475,
