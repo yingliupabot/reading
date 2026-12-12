@@ -1,12 +1,12 @@
 {
-  "catalog_head": "5233c36d9f0d8c28036b4e198540401b79f92ab3",
+  "catalog_head": "4559af7d1c56ff823a63d076300dc2be71e7c73c",
   "catalog_updated": "2026-12-12",
   "catalog_version": 2,
   "date_added": "2026-12-06",
   "date_updated": "2026-12-12",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-12 08:50（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-12 15:12（美国太平洋时间）。",
   "snapshot": {
     "total": 665,
     "published": 14,
@@ -64,7 +64,7 @@
       "date_updated": "2026-12-05"
     }
   },
-  "last_update_time": "2026-12-12 08:50",
+  "last_update_time": "2026-12-12 15:12",
   "gate_version": "v2026-12-09",
   "sources": {
     "paper": {
@@ -155,5 +155,33 @@
       "reddit": 2,
       "book": 15
     }
+  },
+  "gate": {
+    "version": "v2026-12-09",
+    "n_eff": 450,
+    "threshold": 3.69,
+    "tested": 542,
+    "implied_threshold": 3.74,
+    "win": 2,
+    "win_ids": [
+      "r129-shortinterest",
+      "r76-smileslope"
+    ],
+    "provisional": 17,
+    "prov_holdout_pass": 17,
+    "prov_t_range": [
+      3.01,
+      3.66
+    ],
+    "nearest": {
+      "id": "r131-earningsstreak",
+      "t": 3.66,
+      "short": 0.03
+    },
+    "candidate": 20,
+    "fail": 499,
+    "blocked": 96,
+    "legacy_win": 3,
+    "other": 28
   }
 }

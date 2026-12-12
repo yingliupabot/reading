@@ -99,7 +99,7 @@ body.digest-page { background-color: var(--bg);
     <h1>点子库每日简报 · 每天更新</h1>
     <p>每天重读 <code>catalog.json</code>，汇总最值得深挖的 5 条、常败死因、成功共性与下一步方向。不做新回测、不改判，只做复盘与排序。</p>
     <div class="post-meta">
-      <span class="date">Last update: 2026-12-12 08:50（美国太平洋时间）</span>
+      <span class="date">Last update: 2026-12-12 15:12（美国太平洋时间）</span>
       <span class="tag-pill">meta</span>
       <span class="tag-pill">daily</span>
       <span class="tag-pill">digest</span>
@@ -107,7 +107,7 @@ body.digest-page { background-color: var(--bg);
     </div>
   </header>
 
-  <div class="callout"><strong>Last update: 2026-12-12 08:50（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-12）/ HEAD <code>5233c36</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
+  <div class="callout"><strong>Last update: 2026-12-12 15:12（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-12）/ HEAD <code>4559af7</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
 
   <p><strong>本简报不在 catalog 表格里。</strong>它是点子库页表格上方的 overview 卡片，点那张卡片进全文；catalog 的 452 条不含本简报。</p>
 
@@ -121,6 +121,20 @@ body.digest-page { background-color: var(--bg);
     <tr><td>待扒 / blocked</td><td><strong>119</strong></td><td>全部 verdict blocked，进行中 0</td></tr>
     <tr><td>跑赢 baseline（win）</td><td><strong>2 / 665</strong></td><td>命中率约 0.3%，见第 3 节</td></tr>
   </table>
+<!-- GATE-SECTION:START -->
+  <p><strong>合规门（现行 v2026-12-09）：</strong>全窗口 alpha t ≥ max(3.0, Bonferroni 3.69 @ N_eff=450）；留出段 alpha t ≥ 1.0 且 Sharpe &gt; 0；FF alpha t &lt; 2.0 降 factor tilt；10bps 成本硬门。过门情况按 verdict 分档：</p>
+  <table>
+    <tr><th>档位</th><th>条数</th><th>说明</th></tr>
+    <tr><td>过了（win）</td><td><strong>2</strong></td><td>r129-shortinterest、r76-smileslope</td></tr>
+    <tr><td>差一点（provisional）</td><td><strong>17</strong></td><td>留出段硬门过 17/17 条，卡全窗口 Bonferroni（t 3.01–3.66）；最近一条 r131-earningsstreak 差 0.03</td></tr>
+    <tr><td>近门（candidate）</td><td><strong>20</strong></td><td>全窗口 t 在 2–3</td></tr>
+    <tr><td>没过（fail）</td><td><strong>499</strong></td><td>回测过、没过门（含 verdict 字面 killed）</td></tr>
+    <tr><td>没测成（blocked）</td><td><strong>96</strong></td><td>卡在数据 / 窗口 / 交易数</td></tr>
+    <tr><td>旧门 win（legacy_win）</td><td><strong>3</strong></td><td>未按现行门复核，不计入 win</td></tr>
+    <tr><td>资料型 / 待定</td><td><strong>28</strong></td><td>verdict null + inconclusive</td></tr>
+  </table>
+  <p>已回测 542 条。门槛随试验数涨：挖得越多，Bonferroni 门槛越高——现行门按 N_eff=450 取 3.69，按已回测条数算约 3.74。涨得慢（1000 条约 3.89），但方向是往上；门槛要不要跟上试验数另行决定，不自动改门。</p>
+  <!-- GATE-SECTION:END -->
   <p><strong>README 的 103 条已过时</strong>（2026-10-31 口径：已发布 12 · 已杀 81 · 待扒 10）。catalog 从 103 条长到 452 条，中间的增量主要是 2026-11 → 12 的每日挖掘轮次。本简报不在 catalog 里，不占总数——README 统计由 <code>node scripts/build-readme.js</code> 从 catalog 自动生成，见第 5 节的说明。</p>
   </section>
 
@@ -297,6 +311,8 @@ body.digest-page { background-color: var(--bg);
     <li><strong>2026-12-10 08:50（muse，每日更新）：</strong>catalog 529 条（已发布 14 · 已杀 401 · 待扒 86；win 2）。新增 win：['r129-shortinterest']（正文第 3 节、第 5 节诚实声明与卡片需人工改写） 已发布数变化：13 -> 14（检查有无新增 published）</li>
     <li><strong>2026-12-11 08:50（muse，每日更新）：</strong>catalog 570 条（已发布 14 · 已杀 421 · 待扒 104；win 2）。top5 与 win 名单无变化。</li>
     <li><strong>2026-12-12 08:50（muse，每日更新）：</strong>catalog 665 条（已发布 14 · 已杀 495 · 待扒 119；win 2）。新 source 取值：['community']（已写入来源表，请人工确认中文名与归类） 常驻提醒数字变了：书 12→15（口径是否调整请人工决定，改了要在变更日志记一笔）</li>
+    <li><strong>2026-12-12 15:12（muse，每日更新）：</strong>catalog 665 条（已发布 14 · 已杀 495 · 待扒 119；win 2）。top5 与 win 名单无变化。</li>
+  
   
   
   
