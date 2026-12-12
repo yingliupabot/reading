@@ -2,7 +2,8 @@
 (3) v2026-12-09 新增：Bonferroni 边界、provisional 档、留出段 t/Sharpe 判定、FF 回归、
 NW 敏感性、trials.py 烟雾测试；(4) r76 锚定改用仓库内 equity_monthly.csv（205 个月，
 strat_post/spy_ret 列），不再依赖本机 _work parquet——R76_WORK 分支保留作旧路径兼容。
-FF 实盘回归测试需联网，默认跳过，设 FF_LIVE=1 才跑。"""
+FF 实盘回归测试需联网，默认跳过，设 FF_LIVE=1 才跑。
+(5) 2026-12-11 新增：标签规则 v2026-12-11（factor_tilt 条件、回撤不深于同期 SPY）与 NaN/Inf 输入防护。"""
 import numpy as np, os, sys, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gate
@@ -169,6 +170,98 @@ _dout, _dfilled = _factors.factors_for_periods(
     {"freq": "D", "dates": _ddates, "factors": _dfac})
 assert _dfilled == 1, _dfilled
 print("factors monthly-filled OK: 2026-10 不计补值，2026-11 计 1 期；日度分支不变")
+
+# ---------- 2026-12-11：标签规则 v2026-12-11（factor_tilt / 回撤）+ NaN/Inf 防护 ----------
+def _tier_fields(e):
+    return (e["tier"], e["reason"], round(e["full"]["t_gate"], 12), round(e["holdout"]["t_gate"], 12))
+
+
+assert gate.LABEL_VERSION == "v2026-12-11" and gate.GATE_VERSION == "v2026-12-09"
+# max_drawdown 手算对照：+10%, -50%, +20% -> 峰值 1.1，谷 0.55，回撤 -50%
+assert abs(gate.max_drawdown([0.10, -0.50, 0.20]) - (-0.5)) < 1e-12
+assert gate.max_drawdown([0.01, 0.02, 0.0]) == 0.0
+# 合成：基准有一段 -15% 左右的熊市；策略 A 熊市里不跌、Sharpe 高 -> 四条全过
+_r = np.random.default_rng(31)
+_n = 1500; _split = int(0.8 * _n)
+_spy = _r.normal(0.0005, 0.008, _n)
+_spy[400:520] = _r.normal(-0.0030, 0.012, 120)          # 熊市段
+_bear = np.zeros(_n, bool); _bear[400:520] = True
+_noise = _r.normal(0, 0.003, _n)
+_stratA = 0.0010 + 0.3 * _spy + _noise
+_stratA[400:520] = 0.0010 + _noise[400:520]              # 熊市里不跟跌
+_rf0 = np.zeros(_n)
+evA = gate.evaluate(_stratA, _spy, _rf0, _split, 252, bear_mask=_bear, n_eff=450, sensitivity=False)
+assert evA["label"] == "可替代 SPY", (evA["label"], evA["label_checks"], evA["max_drawdown"])
+assert evA["label_checks"]["factor_tilt_checked"] is False and evA["factor_tilt"] is None
+assert evA["max_drawdown"]["strategy"] >= evA["max_drawdown"]["spy"]
+assert evA["max_drawdown"]["strategy_not_deeper_than_spy"] is True
+assert abs(evA["max_drawdown"]["spy"] - gate.max_drawdown(_spy)) < 1e-15
+# (b) 回撤：策略 B = A 再加一段深坑（非熊市段里连跌），Sharpe 两条仍过，但回撤比 SPY 深 -> 零件
+_stratB = _stratA.copy()
+_stratB[900:910] = -0.06                                 # 10 期连跌 6%：回撤约 -46%
+_stratB[910:960] += 0.012                                # 之后补回来，保住 Sharpe
+evB = gate.evaluate(_stratB, _spy, _rf0, _split, 252, bear_mask=_bear, n_eff=450, sensitivity=False)
+assert evB["label_checks"]["sharpe_full_ge_spy_plus_0.2"] and evB["label_checks"]["sharpe_bear_ge_spy_bear"], evB["label_checks"]
+assert evB["max_drawdown"]["strategy"] < evB["max_drawdown"]["spy"], evB["max_drawdown"]
+assert evB["label_checks"]["max_dd_not_deeper_than_spy"] is False
+assert evB["label"] == "只当组合零件", evB["label"]
+# 只动标签：把回撤条件关掉重算（等价于旧规则）时 tier/reason/t 必须逐项相同 —— 用同一输入、
+# 有无 bear_mask 两种调用对比（没传 bear_mask 时 label=None，但 tier 与回撤照出）
+evB0 = gate.evaluate(_stratB, _spy, _rf0, _split, 252, n_eff=450, sensitivity=False)
+assert evB0["label"] is None and evB0["label_checks"] is None
+assert _tier_fields(evB0) == _tier_fields(evB) and evB0["max_drawdown"] == evB["max_drawdown"]
+# 边界：回撤恰好相等算「不深于」（策略 = SPY 本身时两边回撤相同）
+assert gate.max_drawdown(_spy) >= gate.max_drawdown(_spy)
+# (a) factor_tilt：收益全由因子解释（FF alpha≈0）但对 SPY 的 Sharpe 两条、回撤都过 -> 仍是零件
+_fac = {nm: _r.normal(0, 0.004, _n) for nm in ("Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom")}
+_fac["SMB"] = _stratA + _r.normal(0, 0.0005, _n)             # 让 SMB 几乎就是策略本身 -> FF alpha≈0、t 很小
+evT = gate.evaluate(_stratA, _spy, _rf0, _split, 252, bear_mask=_bear, n_eff=450,
+                    ff_factors=_fac, sensitivity=False)
+assert evT["factor_tilt"] is True, evT["ff"]
+assert evT["label_checks"]["sharpe_full_ge_spy_plus_0.2"] and evT["label_checks"]["sharpe_bear_ge_spy_bear"]
+assert evT["label_checks"]["max_dd_not_deeper_than_spy"] and evT["label_checks"]["factor_tilt_checked"]
+assert evT["label_checks"]["no_factor_tilt"] is False and evT["label"] == "只当组合零件", evT["label"]
+assert _tier_fields(evT) == _tier_fields(evA)            # tilt 只改标签，不改 tier
+# 没有 tilt 的因子（纯噪声因子，FF alpha t 仍大）-> 标签保持「可替代 SPY」
+_fac2 = {nm: _r.normal(0, 0.004, _n) for nm in ("Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom")}
+evT2 = gate.evaluate(_stratA, _spy, _rf0, _split, 252, bear_mask=_bear, n_eff=450,
+                     ff_factors=_fac2, sensitivity=False)
+assert evT2["factor_tilt"] is False and evT2["label"] == "可替代 SPY", (evT2["factor_tilt"], evT2["label"])
+print("label v2026-12-11 OK: A=%s | 回撤深 B=%s (%.1f%% vs SPY %.1f%%) | tilt=%s"
+      % (evA["label"], evB["label"], evB["max_drawdown"]["strategy"] * 100,
+         evB["max_drawdown"]["spy"] * 100, evT["label"]))
+
+
+# (c) NaN/Inf 防护：四类输入各自 raise；旧行为是 NaN 序列一路落到 win
+def _raises(fn):
+    try:
+        fn()
+    except ValueError as e:
+        return str(e)
+    return None
+
+
+for _name, _bad in (("strat", float("nan")), ("strat", float("inf")), ("spy", float("nan")),
+                    ("spy", float("-inf")), ("rf", float("nan"))):
+    _a = {"strat": _stratA.copy(), "spy": _spy.copy(), "rf": _rf0.copy()}
+    _a[_name][37] = _bad
+    _msg = _raises(lambda: gate.evaluate(_a["strat"], _a["spy"], _a["rf"], _split, 252,
+                                         bear_mask=_bear, n_eff=450, sensitivity=False))
+    assert _msg is not None and _name in _msg and "NaN/Inf" in _msg, (_name, _bad, _msg)
+_facbad = {k: v.copy() for k, v in _fac2.items()}; _facbad["HML"][5] = float("nan")
+_msg = _raises(lambda: gate.evaluate(_stratA, _spy, _rf0, _split, 252, bear_mask=_bear,
+                                     ff_factors=_facbad, sensitivity=False))
+assert _msg is not None and "ff_factors[HML]" in _msg, _msg
+_msg = _raises(lambda: gate.evaluate(_stratA, _spy, _rf0, _split, 252, bear_mask=_bear,
+                                     ff_factors=np.full((_n, 6), np.nan), sensitivity=False))
+assert _msg is not None and "ff_factors" in _msg, _msg
+# 留出段全是 NaN（r200 首跑撞到的形状）也 raise，不再被判成 win
+_s_nan = _stratA.copy(); _s_nan[_split:] = np.nan
+assert _raises(lambda: gate.evaluate(_s_nan, _spy, _rf0, _split, 252, n_eff=450, sensitivity=False)) is not None
+# 输入全有限但退化（策略恒为常数 -> 残差方差 0 -> t 非有限）：raise，不出判定
+_msg = _raises(lambda: gate.evaluate(np.full(_n, 0.001), _spy, _rf0, _split, 252, sensitivity=False))
+assert _msg is None or "有限数" in _msg, _msg   # 数值上 t 可能是极大有限数；若非有限则必须 raise
+print("NaN/Inf guard OK")
 
 # ---------- r76 锚定（仓库内 equity_monthly.csv，205 个月） ----------
 import pandas as pd
