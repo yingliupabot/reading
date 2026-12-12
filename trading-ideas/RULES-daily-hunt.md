@@ -10,7 +10,7 @@
 - 第二关（留出段不塌）：切分比例按频率定：**月度策略 70/30，日度和日内 80/20**；分割点动手前定死、写进 PRE_REGISTER，取整一律 int() 向下取整，不许事后挑段。留出段上单独做同样的回归，**留出段 alpha > 0、alpha t ≥ 1.0、留出段 Sharpe > 0 三项都满足才过**，任一不满足判 killed。
 - 成本：基准单边 5bps 计入净值；**10bps 单边压力测试是硬门**，不过判 killed；20bps 不过只降级标注。空头腿扣借券费：费率取 max（实际费率、0.5%/年），费率 >5%/年或不可借判 killed。每腿价差用 `trading-ideas/backtests/common/spreads.csv`。报告换手率和年化成本拖累。
 - FF 二次验证：每个 win 加报 FF5+Mom alpha 及其 NW t。FF alpha t < 2.0 → `factor_tilt=true`，标签强制「只当组合零件」。
-- 标签（只影响评级，不影响过不过）：全窗口 Sharpe ≥ 同期 SPY Sharpe + 0.2 且熊市段 Sharpe ≥ 同期 SPY 熊市段 Sharpe，且没有 factor_tilt →「可替代 SPY」；否则 →「只当组合零件」。标签写在 notes 开头和 ready_to_trade 里。
+- 标签（只影响评级，不影响过不过）：全窗口 Sharpe ≥ 同期 SPY Sharpe + 0.2 且熊市段 Sharpe ≥ 同期 SPY 熊市段 Sharpe，且没有 factor_tilt、且策略全窗口最大回撤不深于同期 SPY 最大回撤（2026-12-11 用户批准加这一条）→「可替代 SPY」；否则 →「只当组合零件」。标签以 `common/gate.py` 的输出为准；输入含 NaN/Inf 时 gate 直接报错、不出判定（2026-12-11）。标签写在 notes 开头和 ready_to_trade 里。
 - 两关都过 = 合规（research win），当场算 win，**不设纸面跑或等待期**，小资金上线在别处做。research win 交出去之前按 `trading-ideas/backtests/handoff/README.md` 的交接清单核对（数据新鲜度、冻结代码、独立复现、能不能下单、预定 kill 条件等），清单不是第二道门。
 - 试验次数与预注册：PRE_REGISTER 按 `trading-ideas/backtests/common/PRE_REGISTER_TEMPLATE.md` 写全项（预分析计划）；catalog 记 `family`、`relatives`、`trials`，notes 写明同家族试过几个版本、来源里是从多少个候选里挑的。DSR、SPA、PBO、walk-forward 有就报，只报告、不进判定。
 - 旧条目不自动翻案：旧门判的条目 verdict 和已发布数字原样不动，只打 `gate_version` 标签；重算须单独立项。**例外（2026-12-09 用户定）**：按 v2026-09 旧门判的 3 条 win（momentum-regime-overlay、r3-fallen-angels、r5-cef-discount-quintile）改记 `legacy_win`（旧门 win，未按现行门复核），不计入 win 数；要升回 win 须按现行门重算并过门。
