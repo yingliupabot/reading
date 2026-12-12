@@ -1,0 +1,182 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 2.86，在 2 到 3 之间，离 3 差 0.14；但 10bps 压力档 t=2.62 不过硬门，判 killed",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.2951324324461392,
+  "spy": -0.5518945618355788
+ },
+ "full": {
+  "n": 5157,
+  "alpha_per_period": 0.0002590390304652164,
+  "alpha_annual": 0.06527783567723454,
+  "beta": -0.12339631714905433,
+  "corr": -0.22590402864922057,
+  "t_ols": 2.8634802854605725,
+  "t_nw": 2.9802727291393025,
+  "nw_lag": 9,
+  "t_gate": 2.8634802854605725,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1032,
+  "alpha_per_period": 0.00020526326654372743,
+  "alpha_annual": 0.05172634316901931,
+  "beta": 0.09226139707005238,
+  "corr": 0.14147521240324148,
+  "t_ols": 1.0208758044801425,
+  "t_nw": 1.0713327747245074,
+  "nw_lag": 6,
+  "t_gate": 1.0208758044801425,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4125,
+   "sharpe": 0.5507974760094548,
+   "spy_sharpe": 0.5226407543093406,
+   "gate": 0.5226407543093406
+  },
+  "holdout": {
+   "n": 1032,
+   "sharpe": 1.0806865954989733,
+   "spy_sharpe": 1.2075738423411202,
+   "gate": 1.2075738423411202
+  },
+  "full": {
+   "n": 5157,
+   "sharpe": 0.6543673749395151,
+   "spy_sharpe": 0.632743162883559,
+   "gate": 0.632743162883559
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": 0.27161221094464927,
+   "spy_sharpe": -0.4375352779001533,
+   "gate": -0.4375352779001533
+  },
+  "non_bear": {
+   "n": 4584,
+   "sharpe": 0.765621558346517,
+   "spy_sharpe": 1.0100982879537541,
+   "gate": 1.0100982879537541
+  }
+ },
+ "rf_periods_filled": 20,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.0645490551339728,
+  "ff_alpha_t": 2.8585044534696937,
+  "ff_alpha_t_ols": 2.8585044534696937,
+  "ff_alpha_t_nw": 2.9503001931888857,
+  "betas": {
+   "Mkt-RF": -0.12491791720865493,
+   "SMB": 0.0785090423497992,
+   "HML": -0.11733835432626921,
+   "RMW": 0.004305806818164543,
+   "CMA": -0.006772517612400726,
+   "Mom": -0.017440046647696335
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.0671712540171199,
+   "ff_alpha_t": 1.3452050018238004,
+   "ff_alpha_t_ols": 1.3452050018238004,
+   "ff_alpha_t_nw": 1.4206147058300609,
+   "betas": {
+    "Mkt-RF": 0.0759809465185101,
+    "SMB": 0.09718226877073505,
+    "HML": -0.07474543578654114,
+    "RMW": 0.029850939753133205,
+    "CMA": -0.0002336389380813899,
+    "Mom": -0.07860825739812079
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.309830867220044,
+  "andrews_lag": 0,
+  "t_andrews": 2.823627318185356,
+  "qs_bandwidth": 1.4434066971311668,
+  "t_qs": 2.7858350868456783,
+  "t_prewhitened": 2.9759206474289117,
+  "block_bootstrap_p": 0.01,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 2.6172390402769983,
+   "tier": "killed",
+   "holdout_t": 0.8776398838768433,
+   "holdout_alpha_annual": 0.04446349532327254
+  },
+  "20": {
+   "t_gate": 2.123713970930369,
+   "tier": "killed",
+   "holdout_t": 0.5904822457685306,
+   "holdout_alpha_annual": 0.029937799631778964
+  }
+ },
+ "cost_drag_bps_per_year": 55.951134380453745,
+ "turnover_per_year": 11.19022687609075,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "tier_before_10bps": "candidate",
+ "window": {
+  "start": "2006-06-01",
+  "end": "2026-11-30",
+  "n_periods": 5157,
+  "split_index": 4125,
+  "split_date": "2022-10-19"
+ },
+ "cumulative": {
+  "strategy_total": 2.677331435969099,
+  "spy_total": 7.358311150283411
+ },
+ "annualized": {
+  "strategy": 0.06570035241355732,
+  "spy": 0.10932779191580244
+ },
+ "meta": {
+  "id": "r279-uso-tlt-longonly-rescue",
+  "in_market_frac": 0.45161915842544115,
+  "trades_legs": 229,
+  "turnover_total_oneway": 229.0,
+  "turnover_per_year": 11.19022687609075,
+  "n_days": 5157
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 0.36，离 2 差 1.64",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.38488017267642793,
+  "spy": -0.5078481193614117
+ },
+ "full": {
+  "n": 250,
+  "alpha_per_period": 0.0006254397393711715,
+  "alpha_annual": 0.007505276872454058,
+  "beta": -0.09445863080453824,
+  "corr": -0.18505756643569962,
+  "t_ols": 0.44559027011644103,
+  "t_nw": 0.3562359163102277,
+  "nw_lag": 4,
+  "t_gate": 0.3562359163102277,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 75,
+  "alpha_per_period": 0.006377191010270195,
+  "alpha_annual": 0.07652629212324234,
+  "beta": -0.21271371503327371,
+  "corr": -0.295145108704975,
+  "t_ols": 1.7459212152077732,
+  "t_nw": 1.5755334989974092,
+  "nw_lag": 3,
+  "t_gate": 1.5755334989974092,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 175,
+   "sharpe": -0.4256192948176505,
+   "spy_sharpe": 0.6571038061218999,
+   "gate": 0.6571038061218999
+  },
+  "holdout": {
+   "n": 75,
+   "sharpe": 0.4409461156150294,
+   "spy_sharpe": 1.0432505676421615,
+   "gate": 1.0432505676421615
+  },
+  "full": {
+   "n": 250,
+   "sharpe": -0.024894925520331845,
+   "spy_sharpe": 0.7759646193988433,
+   "gate": 0.7759646193988433
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": -0.2599096284537449,
+   "spy_sharpe": -0.4627847713759646,
+   "gate": -0.4627847713759646
+  },
+  "non_bear": {
+   "n": 225,
+   "sharpe": -0.0003106884509365205,
+   "spy_sharpe": 1.0752976108822967,
+   "gate": 1.0752976108822967
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.006328942900241126,
+  "ff_alpha_t": -1.032743280956925,
+  "ff_alpha_t_ols": -1.032743280956925,
+  "ff_alpha_t_nw": -0.8955370673402843,
+  "betas": {
+   "Mkt-RF": -0.03595481706888919,
+   "SMB": -0.00604428105023724,
+   "HML": 0.13054365283724226,
+   "RMW": 0.09659253754544896,
+   "CMA": 0.8481550614342139,
+   "Mom": 0.004468854239616873
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.020577520560713942,
+   "ff_alpha_t": 1.548668501171756,
+   "ff_alpha_t_ols": 1.548668501171756,
+   "ff_alpha_t_nw": 1.8063057127145685,
+   "betas": {
+    "Mkt-RF": -0.051624103219583384,
+    "SMB": -0.05605928397383088,
+    "HML": 0.13325842991027434,
+    "RMW": 0.08314064269961471,
+    "CMA": 0.8520876803399975,
+    "Mom": -0.033639902444817224
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 3.4398244411097894,
+  "andrews_lag": 2,
+  "t_andrews": 0.3787631570072797,
+  "qs_bandwidth": 2.912162814656782,
+  "t_qs": 0.3659596892211561,
+  "t_prewhitened": 0.34418716155359064,
+  "block_bootstrap_p": 0.795,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -0.26685289917185095,
+   "tier": "killed",
+   "holdout_t": 1.328475900054539,
+   "holdout_alpha_annual": 0.06452629212324233
+  },
+  "20": {
+   "t_gate": -1.6917392377484366,
+   "tier": "killed",
+   "holdout_t": 0.834360702168799,
+   "holdout_alpha_annual": 0.04052629212324232
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2026-10-31",
+  "n_periods": 250,
+  "split_index": 175,
+  "split_date": "2020-08-31"
+ },
+ "cumulative": {
+  "strategy_total": -0.09528992024598215,
+  "spy_total": 7.861074759160973
+ },
+ "annualized": {
+  "strategy": -0.004795221580821685,
+  "spy": 0.11039972928571151
+ },
+ "meta": {
+  "id": "r267-kf-north-america-cma",
+  "region": "North_America",
+  "factor": "CMA",
+  "n_months": 250,
+  "trades_legs": 500,
+  "source_file": "North_America_5_Factors/Mom CSV"
+ }
+}
