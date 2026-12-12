@@ -2,7 +2,7 @@
  "gate_version": "v2026-12-09",
  "tier": "provisional",
  "reason": "全窗口 alpha t 值 3.12 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.57；须补齐 DSR/SPA 后才能升 win",
- "label": "可替代 SPY",
+ "label": "只当组合零件",
  "full": {
   "n": 2499,
   "alpha_per_period": 0.0035408235325265075,
