@@ -1,0 +1,134 @@
+{
+ "r239-kf-developed-smb": {
+  "tier": "killed",
+  "t": -2.5820843558639623
+ },
+ "r240-kf-developed-hml": {
+  "tier": "killed",
+  "t": -0.4421673331798292
+ },
+ "r241-kf-developed-rmw": {
+  "tier": "killed",
+  "t": 1.567927728872938
+ },
+ "r242-kf-developed-cma": {
+  "tier": "killed",
+  "t": 0.6372058928682559
+ },
+ "r243-kf-developed-wml": {
+  "tier": "killed",
+  "t": 1.6101328434917352
+ },
+ "r244-kf-developed-ex-us-smb": {
+  "tier": "killed",
+  "t": -1.3986711596105843
+ },
+ "r245-kf-developed-ex-us-hml": {
+  "tier": "killed",
+  "t": 1.0152323015621214
+ },
+ "r246-kf-developed-ex-us-rmw": {
+  "tier": "killed",
+  "t": 0.5891969157248506
+ },
+ "r247-kf-developed-ex-us-cma": {
+  "tier": "killed",
+  "t": 1.0341952872877591
+ },
+ "r248-kf-developed-ex-us-wml": {
+  "tier": "killed",
+  "t": 2.9947959368689747
+ },
+ "r249-kf-europe-smb": {
+  "tier": "killed",
+  "t": -1.0733594292030844
+ },
+ "r250-kf-europe-hml": {
+  "tier": "killed",
+  "t": -0.4759349520761658
+ },
+ "r251-kf-europe-rmw": {
+  "tier": "killed",
+  "t": 1.4211050141914938
+ },
+ "r252-kf-europe-cma": {
+  "tier": "killed",
+  "t": 0.028955312171411732
+ },
+ "r253-kf-europe-wml": {
+  "tier": "killed",
+  "t": 3.7828091667490544
+ },
+ "r254-kf-japan-smb": {
+  "tier": "killed",
+  "t": -0.3237218465205405
+ },
+ "r255-kf-japan-hml": {
+  "tier": "killed",
+  "t": 1.8492362029668363
+ },
+ "r256-kf-japan-rmw": {
+  "tier": "killed",
+  "t": -2.5211254410499193
+ },
+ "r257-kf-japan-cma": {
+  "tier": "killed",
+  "t": 1.5583268349955117
+ },
+ "r258-kf-japan-wml": {
+  "tier": "killed",
+  "t": -0.34855593275520735
+ },
+ "r259-kf-asiapac-ex-japan-smb": {
+  "tier": "killed",
+  "t": -1.955998266512607
+ },
+ "r260-kf-asiapac-ex-japan-hml": {
+  "tier": "candidate",
+  "t": 2.8390415349688416
+ },
+ "r261-kf-asiapac-ex-japan-rmw": {
+  "tier": "killed",
+  "t": 0.9296733158735487
+ },
+ "r262-kf-asiapac-ex-japan-cma": {
+  "tier": "killed",
+  "t": 1.7419577858386035
+ },
+ "r263-kf-asiapac-ex-japan-wml": {
+  "tier": "provisional",
+  "t": 3.056315917716425
+ },
+ "r264-kf-north-america-smb": {
+  "tier": "killed",
+  "t": -2.5393152942067494
+ },
+ "r265-kf-north-america-hml": {
+  "tier": "killed",
+  "t": -1.1771481599969382
+ },
+ "r266-kf-north-america-rmw": {
+  "tier": "killed",
+  "t": 1.3528800210782963
+ },
+ "r267-kf-north-america-cma": {
+  "tier": "killed",
+  "t": 0.3562359163102277
+ },
+ "r268-kf-north-america-wml": {
+  "tier": "killed",
+  "t": 0.7092082748829995
+ },
+ "r269-kf-emerging-smb": {
+  "tier": "killed",
+  "t": -1.5773487907542045
+ },
+ "r270-kf-emerging-rmw": {
+  "tier": "killed",
+  "t": 1.6394349059651498
+ },
+ "r271-kf-emerging-cma": {
+  "tier": "killed",
+  "t": 1.6856797499026845
+ }
+}

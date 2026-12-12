@@ -1,0 +1,182 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "provisional",
+ "reason": "全窗口 alpha t 值 3.63 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.06；须补齐 DSR/SPA 后才能升 win",
+ "label": "可替代 SPY",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": true,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.11628923260068225,
+  "spy": -0.4179551095843774
+ },
+ "full": {
+  "n": 222,
+  "alpha_per_period": 0.006100574955186338,
+  "alpha_annual": 0.07320689946223606,
+  "beta": 0.25077294225637414,
+  "corr": 0.4191055354347164,
+  "t_ols": 3.6292676207137426,
+  "t_nw": 4.165447998232445,
+  "nw_lag": 4,
+  "t_gate": 3.6292676207137426,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 67,
+  "alpha_per_period": 0.005970787302273893,
+  "alpha_annual": 0.07164944762728673,
+  "beta": 0.27004815695675677,
+  "corr": 0.4621156769154778,
+  "t_ols": 2.1138038022616263,
+  "t_nw": 2.12822344727211,
+  "nw_lag": 3,
+  "t_gate": 2.1138038022616263,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 155,
+   "sharpe": 1.1105287996159712,
+   "spy_sharpe": 0.7431766048556688,
+   "gate": 0.7431766048556688
+  },
+  "holdout": {
+   "n": 67,
+   "sharpe": 1.4832282785111643,
+   "spy_sharpe": 0.8291597281589621,
+   "gate": 0.8291597281589621
+  },
+  "full": {
+   "n": 222,
+   "sharpe": 1.2173625058231092,
+   "spy_sharpe": 0.7698497458190364,
+   "gate": 0.7698497458190364
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": 0.5742364222955652,
+   "spy_sharpe": -0.4627827572944755,
+   "gate": -0.4627827572944755
+  },
+  "non_bear": {
+   "n": 197,
+   "sharpe": 1.4092634770768513,
+   "spy_sharpe": 1.09348757191056,
+   "gate": 1.09348757191056
+  }
+ },
+ "rf_periods_filled": 1,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.06692136558653569,
+  "ff_alpha_t": 3.3709573406507167,
+  "ff_alpha_t_ols": 3.3709573406507167,
+  "ff_alpha_t_nw": 3.9742907162042997,
+  "betas": {
+   "Mkt-RF": 0.29951659845048834,
+   "SMB": 0.021075755729810373,
+   "HML": -0.03933472287932514,
+   "RMW": -0.03823526850214918,
+   "CMA": 0.17033797071611745,
+   "Mom": 0.14907304903166496
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.07954812533571379,
+   "ff_alpha_t": 2.2393557845311207,
+   "ff_alpha_t_ols": 2.2393557845311207,
+   "ff_alpha_t_nw": 2.572814456412435,
+   "betas": {
+    "Mkt-RF": 0.240000345352358,
+    "SMB": 0.08794225627276898,
+    "HML": -0.0413964878675345,
+    "RMW": -0.051804294477365766,
+    "CMA": -0.004720252467284275,
+    "Mom": 0.15294524496116726
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.61077936755618,
+  "andrews_lag": 0,
+  "t_andrews": 3.6631620714667625,
+  "qs_bandwidth": 0.8978697408662855,
+  "t_qs": 3.6630920435747036,
+  "t_prewhitened": 4.183661906194494,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 3.4189604347526883,
+   "tier": "provisional",
+   "holdout_t": 2.0023540711341576,
+   "holdout_alpha_annual": 0.06792413192816815
+  },
+  "20": {
+   "t_gate": 2.9978968799665187,
+   "tier": "candidate",
+   "holdout_t": 1.7674354984307177,
+   "holdout_alpha_annual": 0.06047350052993143
+  }
+ },
+ "cost_drag_bps_per_year": 40.810810810810814,
+ "turnover_per_year": 8.162162162162163,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": true,
+ "window": {
+  "start": "2008-06-30",
+  "end": "2026-11-30",
+  "n_periods": 222,
+  "split_index": 155,
+  "split_date": "2021-05-31"
+ },
+ "cumulative": {
+  "strategy_total": 6.49195041531297,
+  "spy_total": 6.313584139577454
+ },
+ "annualized": {
+  "strategy": 0.11500136664942118,
+  "spy": 0.11355005549242292
+ },
+ "meta": {
+  "id": "r214-haa-gated-triplet",
+  "decisions": 222,
+  "canary_off_months": 59,
+  "trades_legs": 375,
+  "turnover_total_oneway": 151.00000000000003,
+  "turnover_per_year": 8.162162162162163,
+  "n_months": 222
+ }
+}

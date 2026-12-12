@@ -1,0 +1,181 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "provisional",
+ "reason": "全窗口 alpha t 值 3.61 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.08；须补齐 DSR/SPA 后才能升 win",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": true,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.490802823983992,
+  "spy": -0.3371725882604555
+ },
+ "full": {
+  "n": 2738,
+  "alpha_per_period": 0.0014283123728615827,
+  "alpha_annual": 0.35993471796111887,
+  "beta": 1.2794354702898607,
+  "corr": 0.5698130500352397,
+  "t_ols": 3.6078901141864335,
+  "t_nw": 3.635584318006533,
+  "nw_lag": 8,
+  "t_gate": 3.6078901141864335,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 548,
+  "alpha_per_period": 0.001721039391137627,
+  "alpha_annual": 0.433701926566682,
+  "beta": 1.3881403649290696,
+  "corr": 0.5389320516776192,
+  "t_ols": 1.724322407134439,
+  "t_nw": 1.7102649909701888,
+  "nw_lag": 5,
+  "t_gate": 1.7102649909701888,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 2190,
+   "sharpe": 1.3800297490928957,
+   "spy_sharpe": 0.8830771026827108,
+   "gate": 0.8830771026827108
+  },
+  "holdout": {
+   "n": 548,
+   "sharpe": 1.3918186246615643,
+   "spy_sharpe": 0.825172648393754,
+   "gate": 0.825172648393754
+  },
+  "full": {
+   "n": 2738,
+   "sharpe": 1.3811355860516619,
+   "spy_sharpe": 0.8719262128477808,
+   "gate": 0.8719262128477808
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 56,
+   "sharpe": -0.16171199933924874,
+   "spy_sharpe": -1.0788175281695143,
+   "gate": -1.0788175281695143
+  },
+  "non_bear": {
+   "n": 2682,
+   "sharpe": 1.455090933321992,
+   "spy_sharpe": 1.0640646344044336,
+   "gate": 1.0640646344044336
+  }
+ },
+ "rf_periods_filled": 20,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.434705392712645,
+  "ff_alpha_t": 4.804420888987772,
+  "ff_alpha_t_ols": 4.823707582089129,
+  "ff_alpha_t_nw": 4.804420888987772,
+  "betas": {
+   "Mkt-RF": 1.1721325326656018,
+   "SMB": 0.17120116105882277,
+   "HML": -0.10226561045470593,
+   "RMW": -0.05429197920911778,
+   "CMA": -0.7531455567564069,
+   "Mom": 0.6304535715435141
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.7377315498997393,
+   "ff_alpha_t": 3.2251314038369765,
+   "ff_alpha_t_ols": 3.2251314038369765,
+   "ff_alpha_t_nw": 3.257129148065615,
+   "betas": {
+    "Mkt-RF": 0.9139707899414182,
+    "SMB": 0.18267513200599578,
+    "HML": -0.027289215588316817,
+    "RMW": -0.2923658799797314,
+    "CMA": -0.589597926925957,
+    "Mom": 0.7558576295255884
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.122545426440347,
+  "andrews_lag": 0,
+  "t_andrews": 3.6321869565410525,
+  "qs_bandwidth": 1.2970235935176972,
+  "t_qs": 3.6450235118521133,
+  "t_prewhitened": 3.6390346986677926,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 14
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 3.5506052911441994,
+   "tier": "provisional",
+   "holdout_t": 1.6780454025647773,
+   "holdout_alpha_annual": 0.42576902276393075
+  },
+  "20": {
+   "t_gate": 3.435750952962728,
+   "tier": "provisional",
+   "holdout_t": 1.613593849246073,
+   "holdout_alpha_annual": 0.40990321515842826
+  }
+ },
+ "cost_drag_bps_per_year": 57.52373995617239,
+ "turnover_per_year": 11.504747991234478,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": true,
+ "window": {
+  "start": "2016-01-11",
+  "end": "2026-11-30",
+  "n_periods": 2738,
+  "split_index": 2190,
+  "split_date": "2024-09-24"
+ },
+ "cumulative": {
+  "strategy_total": 167.44169802226796,
+  "spy_total": 3.5410462266862357
+ },
+ "annualized": {
+  "strategy": 0.6029424618835812,
+  "spy": 0.14943205986835384
+ },
+ "meta": {
+  "id": "r237-tech-top2-weekly-momentum",
+  "fridays": 551,
+  "trades_legs": 250,
+  "turnover_total_oneway": 125.0,
+  "turnover_per_year": 11.504747991234478,
+  "n_days": 2738
+ }
+}
