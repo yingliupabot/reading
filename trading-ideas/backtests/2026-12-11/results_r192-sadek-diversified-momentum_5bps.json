@@ -2,7 +2,7 @@
  "gate_version": "v2026-12-09",
  "tier": "killed",
  "reason": "留出段 alpha t 值 0.83，低于 1.0（alpha 年化 2.97%）",
- "label": "可替代 SPY",
+ "label": "只当组合零件",
  "full": {
   "n": 238,
   "alpha_per_period": 0.0035008621759080438,
