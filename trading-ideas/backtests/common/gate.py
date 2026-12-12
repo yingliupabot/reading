@@ -21,8 +21,17 @@
   DSR / SPA / PBO 目前只报告、不进判定（矩阵攒够之前算不出，见 common/trials.py
   docstring）；evaluate() 输出里 dsr/spa_p/pbo 初期为 None。
 
-标签（不影响过不过）：全窗口 Sharpe >= SPY Sharpe + 0.2 且熊市段 Sharpe >= SPY 熊市段 Sharpe
-  ->「可替代 SPY」，否则「只当组合零件」。Sharpe 口径仍是 rf=0。
+标签（不影响过不过；标签规则 v2026-12-11，用户批准）：四条同时满足 ->「可替代 SPY」，否则「只当组合零件」：
+  (1) 全窗口 Sharpe >= SPY Sharpe + 0.2；(2) 熊市段 Sharpe >= SPY 熊市段 Sharpe；
+  (3) 没有 factor_tilt（FF 全窗口 alpha t < 2.0 即 tilt；没传 ff_factors 或 FF 回归没算成时
+      factor_tilt=None，本条不拦，输出里 label_checks.factor_tilt_checked=False 留痕）；
+  (4) 策略全窗口最大回撤不深于同期 SPY buy-and-hold 最大回撤（同一条逐期收益序列上复利算，
+      与 common_bt.max_dd 同公式；两边回撤写在输出的 max_drawdown 里）。
+  Sharpe 口径仍是 rf=0。标签只影响评级，tier（win/provisional/candidate/killed）判定一行没动。
+
+输入防护（2026-12-11）：strat / spy / rf / ff_factors 里有 NaN 或 Inf，evaluate() 直接 raise ValueError，
+  不出判定；全窗口或留出段 alpha t 算出来不是有限数（如残差方差为 0）同样 raise。
+  原因：NaN 的比较全为 False；全窗口 t 是 NaN 而留出段干净且过关时，旧代码会落到最后的 else 分支被判成 win。
 
 只依赖 numpy（+ 标准库）。用法：
 
@@ -40,7 +49,8 @@ import numpy as np
 
 FF_URL = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip"
 FRED_DTB3_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3"
-GATE_VERSION = "v2026-12-09"
+GATE_VERSION = "v2026-12-09"      # tier 判定版本；2026-12-11 的补丁只动标签与输入防护，判定没变
+LABEL_VERSION = "v2026-12-11"     # 标签规则版本：+ factor_tilt 条件、+ 回撤不深于同期 SPY
 T_WIN, T_CANDIDATE = 3.0, 2.0
 HOLDOUT_T_MIN = 1.0
 FF_TILT_T = 2.0
@@ -458,6 +468,23 @@ def _as_factor_arrays(ff_factors, n):
     return None, a
 
 
+def max_drawdown(rets):
+    """逐期简单收益复利后的最大回撤（负数或 0）。与 common_bt.max_dd 同公式。"""
+    w = np.cumprod(1.0 + np.asarray(rets, float))
+    peak = np.maximum.accumulate(w)
+    return float(np.min(w / peak - 1.0))
+
+
+def _require_finite(name, arr):
+    """输入里有 NaN/Inf 直接报错，不出判定（2026-12-11）。"""
+    a = np.asarray(arr, float)
+    bad = ~np.isfinite(a)
+    if bad.any():
+        first = np.argwhere(bad)[0].tolist()
+        raise ValueError("gate.evaluate 输入 %s 含 NaN/Inf：共 %d 个，第一个在下标 %s。"
+                         "不出判定——先修输入。" % (name, int(bad.sum()), first))
+
+
 # ---------- 判定 ----------
 def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, rf_filled=0,
              self_financing=False, n_eff=None, ff_factors=None, factor_names=None,
@@ -478,10 +505,21 @@ def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, 
       > 5%/年或不可借时直接判 killed（GC 下限 0.5%/年由调用方在计提时执行）。
     rf_source：RF 来源字符串（"cache"/"dartmouth"/"fred-dtb3"），写进输出备查。"""
     strat = np.asarray(strat, float); spy = np.asarray(spy, float); rf = np.asarray(rf, float)
+    # 输入防护（2026-12-11）：NaN/Inf 直接 raise，不出判定
+    _require_finite("strat", strat); _require_finite("spy", spy); _require_finite("rf", rf)
+    if ff_factors is not None:
+        if isinstance(ff_factors, dict):
+            for _k, _v in ff_factors.items():
+                _require_finite("ff_factors[%s]" % (_k,), _v)
+        else:
+            _require_finite("ff_factors", ff_factors)
     y = strat + rf if self_financing else strat   # alpha_test 内部会统一减 rf
     full = alpha_test(y, spy, rf, periods_per_year)
     ho = alpha_test(y[split_index:], spy[split_index:], rf[split_index:], periods_per_year)
     t = full["t_gate"]
+    if not (math.isfinite(t) and math.isfinite(ho["t_gate"])):
+        raise ValueError("alpha t 值不是有限数（全窗口 %r，留出段 %r）：输入退化（如残差方差为 0），"
+                         "不出判定。" % (t, ho["t_gate"]))
     t_win = win_threshold(n_eff)
     bonf = bonferroni_one_sided(n_eff) if n_eff is not None else None
     seg = {}
@@ -496,13 +534,10 @@ def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, 
     put("screen", idx < split_index); put("holdout", idx >= split_index); put("full", idx >= 0)
     seg["gate_version"] = GATE_VERSION
     seg["vs_spy"] = True
-    label = None
     if bear_mask is not None:
         bm = np.asarray(bear_mask, bool)
         put("bear", bm); put("non_bear", ~bm)
-        replace_ok = (seg["full"]["sharpe"] >= seg["full"]["spy_sharpe"] + 0.2
-                      and seg["bear"]["sharpe"] >= seg["bear"]["spy_sharpe"])
-        label = "可替代 SPY" if replace_ok else "只当组合零件"
+    # 标签在 FF 回归之后算（要用 factor_tilt），见下方「标签」一段
     ho_sharpe = seg["holdout"]["sharpe"]
     if has_short_leg and (not short_available or
                           (borrow_fee_ann is not None and borrow_fee_ann > BORROW_KILL)):
@@ -567,6 +602,25 @@ def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, 
                       "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"}
         except Exception as e:  # 因子对不齐时不让整个判定炸掉，但要留痕
             ff_out = {"error": "FF 回归未算：%r" % (e,)}
+    # 标签（规则 v2026-12-11；只影响评级，不影响 tier）：
+    #   Sharpe 两条 + 没有 factor_tilt + 最大回撤不深于同期 SPY，四条全过才是「可替代 SPY」。
+    #   回撤在全窗口、同一条逐期序列上算，没传 bear_mask 时也照算照报。
+    mdd_s, mdd_b = max_drawdown(strat), max_drawdown(spy)
+    max_dd_out = {"strategy": mdd_s, "spy": mdd_b,
+                  "strategy_not_deeper_than_spy": bool(mdd_s >= mdd_b)}
+    label, label_checks = None, None
+    if bear_mask is not None:
+        label_checks = {
+            "sharpe_full_ge_spy_plus_0.2": bool(seg["full"]["sharpe"] >= seg["full"]["spy_sharpe"] + 0.2),
+            "sharpe_bear_ge_spy_bear": bool(seg["bear"]["sharpe"] >= seg["bear"]["spy_sharpe"]),
+            "no_factor_tilt": bool(factor_tilt is not True),
+            "factor_tilt_checked": bool(factor_tilt is not None),
+            "max_dd_not_deeper_than_spy": bool(mdd_s >= mdd_b)}
+        replace_ok = (label_checks["sharpe_full_ge_spy_plus_0.2"]
+                      and label_checks["sharpe_bear_ge_spy_bear"]
+                      and label_checks["no_factor_tilt"]
+                      and label_checks["max_dd_not_deeper_than_spy"])
+        label = "可替代 SPY" if replace_ok else "只当组合零件"
     # NW 敏感性（仅报告）
     sens = None
     if sensitivity:
@@ -580,6 +634,8 @@ def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, 
     if turnover_per_year is not None and cost_bps is not None:
         cost_drag = float(turnover_per_year) * float(cost_bps)
     return {"gate_version": GATE_VERSION, "tier": tier, "reason": reason, "label": label,
+            "label_version": LABEL_VERSION, "label_checks": label_checks,
+            "max_drawdown": max_dd_out,
             "full": full, "holdout": ho, "segments": seg, "rf_periods_filled": int(rf_filled),
             "sharpe_convention": "rf=0", "self_financing": bool(self_financing),
             "n_eff": n_eff, "bonferroni_threshold": bonf, "win_threshold": float(t_win),
