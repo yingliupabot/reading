@@ -1,0 +1,16 @@
+id,t_full,t_full_json,alpha,alpha_json,t_hold,t_hold_json,alpha_hold,alpha_hold_json
+r294-utilities-beta-rotation,-0.01,-0.01,-0.02,-0.02,0.35,0.35,1.97,1.97
+r294b-utilities-beta-rotation-ief,2.5,2.5,6.32,6.32,0.06,0.06,0.27,0.27
+r295-dow-theory-confirmation-spy,1.21,1.21,2.48,2.48,-1.06,-1.06,-4.17,-4.17
+r295b-dow-theory-confirmation-weekly,1.47,1.47,3.03,3.03,-1.25,-1.25,-5.0,-5.0
+r296-dynamic-speed-momentum-etf,1.25,1.25,2.52,2.52,0.62,0.62,2.76,2.76
+r296b-dynamic-speed-momentum-etf-long,0.84,0.84,1.42,1.42,0.1,0.1,0.4,0.4
+r297-regime-optimal-exposure-spy,0.46,0.46,0.6,0.6,-0.7,-0.7,-1.65,-1.65
+r297b-regime-optimal-exposure-2state,1.33,1.33,2.4,2.4,0.02,0.02,0.07,0.07
+r298-tsmom-boundaries-spy,1.2,1.2,2.59,2.59,1.34,1.34,3.24,3.24
+r299-sp500-short-term-momentum,0.09,0.09,0.38,0.38,0.29,0.29,2.28,2.28
+r299b-sp500-short-term-momentum-long,-0.69,-0.69,-1.59,-1.59,0.23,0.23,1.29,1.29
+r300-sp500-price-delay,-1.5,-1.5,-3.64,-3.64,-1.66,-1.66,-9.84,-9.84
+r300b-sp500-price-delay-long,-0.31,-0.31,-0.58,-0.58,-0.3,-0.3,-1.34,-1.34
+r301-asset-class-ma-distance-rotation,1.12,1.12,3.46,3.46,0.15,0.15,1.37,1.37
+r301b-asset-class-ma-distance-rotation-ew,1.44,1.44,3.26,3.26,-0.01,-0.01,-0.07,-0.07
