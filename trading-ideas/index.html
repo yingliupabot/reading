@@ -109,10 +109,14 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .digest-card > * { position: relative; z-index: 1; }
 .digest-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; justify-content: space-between; }
 .digest-card-head h2 { margin: 0; font-size: 19px; }
-.digest-card-head a { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; color: #fff;
+.digest-card-head h2 a { color: inherit; text-decoration: none; }
+.digest-card-head h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.digest-card-head a.digest-card-more { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; color: #fff;
   background: linear-gradient(135deg, #0d419d, #1f6feb); box-shadow: 0 4px 12px rgba(31,111,235,0.35); text-decoration: none;
   transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.digest-card-head a:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(31,111,235,0.45); text-decoration: none; }
+.digest-card-head a.digest-card-more:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(31,111,235,0.45); text-decoration: none; }
+.digest-card { transition: box-shadow 0.18s ease; }
+.digest-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.14); }
 .digest-card-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
 .digest-card-snap { font-size: 14px; line-height: 2.1; margin-top: 12px; }
 .digest-card-snap b { font-size: 16px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--border); border-radius: 999px; padding: 2px 11px; white-space: nowrap; }
@@ -218,10 +222,10 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     <!-- DAILY-DIGEST-CARD:START -->
     <section class="digest-card" aria-label="点子库每日简报">
       <div class="digest-card-head">
-        <h2>📋 点子库每日简报 · 每天更新</h2>
-        <a href="meta/daily-digest/">阅读全文 →</a>
+        <h2><a href="meta/daily-digest/">📋 点子库每日简报 · 每天更新</a></h2>
+        <a class="digest-card-more" href="meta/daily-digest/">阅读全文 →</a>
       </div>
-      <p class="digest-card-meta">Last update: 2026-12-12 15:12（美国太平洋时间） · 维护者 muse · 数据 catalog.json v2</p>
+      <p class="digest-card-meta">Last update: 2026-12-12 15:34（美国太平洋时间） · 维护者 muse · 数据 catalog.json v2</p>
       <p class="digest-card-snap">共 <b>665</b> 条 · 已发布 <b>14</b> · 已杀 <b>495</b> · 待扒 <b>119</b> · 跑赢 baseline <b>2</b> 条</p>
       <p class="digest-card-src">来源：来源最多 paper 327 条；最久没翻：news（78 天前）；小红书、X 还是 0 条。</p>
       <ol class="digest-card-top5">
