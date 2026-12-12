@@ -7,55 +7,48 @@
 <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
 <link rel="stylesheet" href="../../../styles.css">
 <style>
-/* ---- 点子库每日简报专属样式（只作用于本页，不改全站 styles.css）---- */
-body.digest-page { background-color: var(--bg);
-  background-image:
-    radial-gradient(880px 460px at 16% -4%, rgba(31,111,235,0.16), transparent 62%),
-    radial-gradient(760px 480px at 96% 6%, rgba(63,185,80,0.10), transparent 60%),
-    radial-gradient(700px 520px at 50% 112%, rgba(88,166,255,0.07), transparent 62%);
-  background-attachment: fixed; }
-:root[data-theme="light"] body.digest-page { background-image:
-    radial-gradient(880px 460px at 16% -4%, rgba(9,105,218,0.10), transparent 62%),
-    radial-gradient(760px 480px at 96% 6%, rgba(26,127,55,0.08), transparent 60%),
-    radial-gradient(700px 520px at 50% 112%, rgba(196,181,253,0.22), transparent 62%); }
-/* hero 横幅：柔和渐变 + 图表网格线 + 顶部渐变条 */
-.digest-page .top { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; padding: 28px 28px 22px; margin-top: 6px;
-  background: linear-gradient(135deg, rgba(13,65,157,0.14), rgba(31,111,235,0.10) 55%, rgba(63,185,80,0.12)); }
-.digest-page .top::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(88,166,255,0.08) 0 1px, transparent 1px 54px),
-    repeating-linear-gradient(0deg, rgba(88,166,255,0.08) 0 1px, transparent 1px 54px); }
-.digest-page .top::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, #0d419d, #1f6feb, #3fb950); }
-.digest-page .top > * { position: relative; z-index: 1; }
-.digest-page .top h1 { font-size: clamp(26px, 4.5vw, 36px);
-  background: linear-gradient(120deg, var(--text) 35%, var(--accent) 75%, var(--green));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent; }
-.digest-page .post-meta .date { display: inline-block; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-weight: 600; padding: 3px 12px; border-radius: 999px; }
-.digest-page .callout { border: 1px solid var(--border); border-left: 3px solid var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-/* 每节一张圆角卡片 */
-.digest-page .digest-sec { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin-top: 22px; box-shadow: 0 2px 14px rgba(0,0,0,0.08); }
-.digest-page .digest-sec h2.sec { border-top: none; padding-top: 0; margin: 0 0 12px; }
-.digest-page .digest-sec h2.sec::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: linear-gradient(135deg, var(--accent), var(--green)); margin-right: 10px; vertical-align: 1px; }
-/* 表格：渐变表头 + 圆角 + 阴影 */
-.digest-page .digest-sec table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-.digest-page .digest-sec table th, .digest-page .digest-sec table td { border: none; border-bottom: 1px solid var(--border); }
+/* ---- 点子库每日简报：编辑式排版（克制、重阅读；只作用于本页）---- */
+body.digest-page { background: var(--bg); }
+.digest-page .content { max-width: 780px; }
+.digest-page .content p, .digest-page .content li { font-size: 15.5px; line-height: 1.85; }
+.digest-page .content p { margin: 10px 0; }
+.digest-page .content code { font-size: 0.92em; }
+
+/* 页首：无卡片框，标题 + 导语 + 元信息，底下一道细线 */
+.digest-page .top { padding: 34px 0 22px; border-bottom: 1px solid var(--border); }
+.digest-page .top h1 { font-size: clamp(27px, 4.2vw, 36px); line-height: 1.25; letter-spacing: -0.02em; color: var(--text); margin: 0 0 10px; }
+.digest-page .top p { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 620px; margin: 0 0 16px; }
+.digest-page .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.digest-page .post-meta .date { display: inline-block; background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent); font-weight: 600; padding: 3px 12px; border-radius: 999px; font-size: 13px; }
+
+/* callout：浅底 + 左侧细条，无阴影 */
+.digest-page .callout { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin-top: 22px; font-size: 14.5px; line-height: 1.75; }
+
+/* 章节：细线分隔 + 大间距，不用卡片盒 */
+.digest-page .digest-sec { margin-top: 42px; padding-top: 26px; border-top: 1px solid var(--border); }
+.digest-page .digest-sec h2.sec { border-top: none; padding-top: 0; margin: 0 0 14px; font-size: 21px; letter-spacing: -0.01em; scroll-margin-top: 76px; }
+.digest-page .digest-sec h2.sec::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); margin-right: 10px; vertical-align: 2px; }
+.digest-page .digest-sec h3 { scroll-margin-top: 76px; }
+
+/* 表格：数据表风——表头小字 muted + 粗底边，行间细线，数字等宽 */
+.digest-page .digest-sec table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.digest-page .digest-sec table th { text-align: left; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+.digest-page .digest-sec table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.65; }
 .digest-page .digest-sec table tr:last-child td { border-bottom: none; }
-.digest-page .digest-sec table th { background: linear-gradient(135deg, #0d419d, #1f6feb 60%, #2f9e44); color: #fff; font-weight: 600; white-space: nowrap; }
-.digest-page .digest-sec table tr:nth-child(even) td { background: var(--panel-2); }
-.digest-page h2#snapshot + table td:nth-child(2) strong { color: var(--accent); font-size: 17px; }
-/* top5 每条一张卡：左边彩条 + hover 上浮 */
-.digest-page .top5-card { position: relative; overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px 16px 22px; margin-top: 14px; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
-.digest-page .top5-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--green)); }
-.digest-page .top5-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); }
+.digest-page .digest-sec table tr:hover td { background: var(--accent-soft); }
+.digest-page h2#snapshot + table td:nth-child(2) strong { color: var(--accent); font-size: 16px; }
+
+/* top5：细线分隔的条目，左侧小色标 */
+.digest-page .top5-card { position: relative; padding: 18px 0 18px 18px; border-top: 1px solid var(--border); }
+.digest-page .top5-card::before { content: ""; position: absolute; left: 0; top: 24px; width: 3px; height: 18px; border-radius: 2px; background: var(--accent); }
 .digest-page .top5-card h3 { margin: 0 0 8px; font-size: 16.5px; }
 .digest-page .top5-card p { margin: 8px 0; font-size: 14.5px; }
+
 @media (max-width: 640px) {
-  .digest-page .top { padding: 20px 18px 16px; }
+  .digest-page .top { padding: 22px 0 16px; }
   .digest-page .top h1 { font-size: 25px; }
-  .digest-page .digest-sec { padding: 16px; margin-top: 16px; }
-  .digest-page .top5-card { padding: 14px 14px 14px 18px; }
+  .digest-page .digest-sec { margin-top: 30px; padding-top: 20px; }
+  .digest-page .top5-card { padding: 14px 0 14px 16px; }
   .digest-page .digest-sec table th, .digest-page .digest-sec table td { padding: 7px 8px; font-size: 13px; }
 }
 </style>
@@ -99,7 +92,7 @@ body.digest-page { background-color: var(--bg);
     <h1>点子库每日简报 · 每天更新</h1>
     <p>每天重读 <code>catalog.json</code>，汇总最值得深挖的 5 条、常败死因、成功共性与下一步方向。不做新回测、不改判，只做复盘与排序。</p>
     <div class="post-meta">
-      <span class="date">Last update: 2026-12-12 15:12（美国太平洋时间）</span>
+      <span class="date">Last update: 2026-12-12 15:34（美国太平洋时间）</span>
       <span class="tag-pill">meta</span>
       <span class="tag-pill">daily</span>
       <span class="tag-pill">digest</span>
@@ -107,7 +100,7 @@ body.digest-page { background-color: var(--bg);
     </div>
   </header>
 
-  <div class="callout"><strong>Last update: 2026-12-12 15:12（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-12）/ HEAD <code>4559af7</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
+  <div class="callout"><strong>Last update: 2026-12-12 15:34（美国太平洋时间）</strong> · 数据口径：<code>catalog.json</code> v2（updated 2026-12-12）/ HEAD <code>6f19502</code> · 维护者：muse · 每日更新。数字全部来自 catalog.json 本身，README 里的旧数不作数。</div>
 
   <p><strong>本简报不在 catalog 表格里。</strong>它是点子库页表格上方的 overview 卡片，点那张卡片进全文；catalog 的 452 条不含本简报。</p>
 
@@ -312,6 +305,8 @@ body.digest-page { background-color: var(--bg);
     <li><strong>2026-12-11 08:50（muse，每日更新）：</strong>catalog 570 条（已发布 14 · 已杀 421 · 待扒 104；win 2）。top5 与 win 名单无变化。</li>
     <li><strong>2026-12-12 08:50（muse，每日更新）：</strong>catalog 665 条（已发布 14 · 已杀 495 · 待扒 119；win 2）。新 source 取值：['community']（已写入来源表，请人工确认中文名与归类） 常驻提醒数字变了：书 12→15（口径是否调整请人工决定，改了要在变更日志记一笔）</li>
     <li><strong>2026-12-12 15:12（muse，每日更新）：</strong>catalog 665 条（已发布 14 · 已杀 495 · 待扒 119；win 2）。top5 与 win 名单无变化。</li>
+    <li><strong>2026-12-12 15:34（muse，每日更新）：</strong>catalog 665 条（已发布 14 · 已杀 495 · 待扒 119；win 2）。top5 与 win 名单无变化。</li>
+  
   
   
   

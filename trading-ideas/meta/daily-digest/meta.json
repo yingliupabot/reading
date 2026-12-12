@@ -1,12 +1,12 @@
 {
-  "catalog_head": "4559af7d1c56ff823a63d076300dc2be71e7c73c",
+  "catalog_head": "6f19502b02a8e46fa7be50aabab904f4ee10c5ea",
   "catalog_updated": "2026-12-12",
   "catalog_version": 2,
   "date_added": "2026-12-06",
   "date_updated": "2026-12-12",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-12 15:12（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-12 15:34（美国太平洋时间）。",
   "snapshot": {
     "total": 665,
     "published": 14,
@@ -64,7 +64,7 @@
       "date_updated": "2026-12-05"
     }
   },
-  "last_update_time": "2026-12-12 15:12",
+  "last_update_time": "2026-12-12 15:34",
   "gate_version": "v2026-12-09",
   "sources": {
     "paper": {
