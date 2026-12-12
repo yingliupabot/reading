@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=待扒 in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline legacy_win=旧门 win、未按现行门复核(不计入 win 数，2026-12-09 Ying 定) fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
  "ideas": [
   {
@@ -25632,11 +25632,73 @@
    "aliases": [],
    "date_added": "2026-12-11",
    "updated_by": "muse",
-   "status": "backlog",
-   "verdict": null,
+   "status": "killed",
+   "verdict": "fail",
    "claim": "每年固定 4 次换仓：1 月 SPY→GLD、4 月 GLD→SPY、5 月 SPY→TLT、10 月 TLT→SPY，满仓轮换。",
    "baseline": "SPY buy-hold",
-   "result": null,
+   "result": {
+    "sample": "2006-01-03->2026-11-30",
+    "sharpe": 0.816,
+    "baseline_sharpe": 0.632,
+    "strategy": "+1464.21%",
+    "baseline": "+759.37%",
+    "excess_pp": 704.84,
+    "excess_ann_pp": 3.23,
+    "max_dd": "-37.40%",
+    "trades": 167,
+    "segments": {
+     "screen": {
+      "n": 4208,
+      "sharpe": 0.837,
+      "spy_sharpe": 0.537,
+      "gate": 0.537
+     },
+     "holdout": {
+      "n": 1052,
+      "sharpe": 0.737,
+      "spy_sharpe": 1.114,
+      "gate": 1.114
+     },
+     "full": {
+      "n": 5260,
+      "sharpe": 0.816,
+      "spy_sharpe": 0.632,
+      "gate": 0.632
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": 0.548,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4687,
+      "sharpe": 0.926,
+      "spy_sharpe": 1.004,
+      "gate": 1.004
+     }
+    },
+    "alpha_t": 2.58,
+    "alpha_ols": 2.58,
+    "alpha_nw": 2.88,
+    "alpha_ann": 9.62,
+    "holdout_t": 0.09,
+    "holdout_sharpe": 0.737,
+    "holdout_alpha_ann": 0.66,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0969,
+    "ff_alpha_t": 2.59,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 8.0,
+    "cost_drag_bps_per_year": 40.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
    "priority": null,
    "tags": [
     "calendar",
@@ -25646,7 +25708,7 @@
     "gld"
    ],
    "note_url": null,
-   "notes": "2026-12-11 新点子（muse，全猎场第十二轮，类别 B；12-10 轮候选，D 社交实读全文）。\n状态：backlog——指数版 1980→2026 有 188 笔、CAGR 11.7%，但 1980–2004 段用指数/重建收益而非可交易 ETF；ETF 版单独只有约 84 笔 <100。MaxDD −68%（1980 年代初金价崩盘段），即使过门也只能标组合零件。\n下一步：PRE_REGISTER 同时测全窗口版与 ETF 版并披露差异；核 4 个换仓日是否事后挑选。",
+   "notes": "留出段 alpha t 值 0.09，低于 1.0（alpha 年化 0.66%）。标签「只当组合零件」。全窗口 alpha 年化 +9.62%、t_ols 2.58 / t_nw 2.88（门 3.69）、beta 0.33、相关 0.35；留出段 alpha 年化 +0.66%、t=0.09、Sharpe 0.74；10bps 档 killed（t=2.47、留出段 t=0.03），20bps 档 killed（t=2.26，降级标注）。\n\n2026-12-12 实测（muse，全猎场第九轮，类别 B；原 backlog r213）。亲戚：r227-country-sector-seasonality（claude 季节性截面版 killed）——本条是三资产日历轮动。规则：1-3 月 GLD、4 月 SPY、5-9 月 TLT、10-12 月 SPY，月末收盘切换（作者开盘执行，披露差异）。窗口 2006-01-03→2026-11-30 日频 5260 天，80/20，167 腿。缺陷：切换月份是作者在 1980-2026 全样本上挑的，整窗对规则选择都是样本内；留出段 alpha 塌到接近 0 即季节性衰减/事后挑选的证据。抢救：放弃——改月份等于重新挑参数，收敛到季节性家族已杀条目。代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.84 对 SPY 0.54；留出段 0.74 对 1.11；熊市段 0.55 对 -0.44；非熊市段 0.93 对 1.00；全窗口 0.82 对 0.63。\n\n累计（累计收益）+1464.2% 对 SPY +759.4%，年化 +14.08% 对 +10.86%，最大回撤 -37.4% 对 SPY -55.2%。换手 8.0/年、成本拖累 40bp/年。FF6 alpha 年化 +9.69%、t=2.59，factor_tilt=false。RF 补值 20 期（dartmouth-daily）。",
    "ready_to_trade": null,
    "trade_role": null,
    "key_flaw": null,
@@ -25658,7 +25720,7 @@
    ],
    "trials": null,
    "deployment": null,
-   "date_updated": "2026-12-11"
+   "date_updated": "2026-12-12"
   },
   {
    "id": "r214-haa-gated-triplet",
@@ -25670,11 +25732,73 @@
    "aliases": [],
    "date_added": "2026-12-11",
    "updated_by": "muse",
-   "status": "backlog",
-   "verdict": null,
+   "status": "provisional",
+   "verdict": "provisional",
    "claim": "10 只资产中取 3/6/12 月动量胜过国库券者、取前 5 名、再取过去 1 年彼此相关性最低的 3 只、各 1/3；HAA 的 TIPS 金丝雀决定是否投资。",
    "baseline": "SPY buy-hold",
-   "result": null,
+   "result": {
+    "sample": "2008-06-30->2026-11-30",
+    "sharpe": 1.217,
+    "baseline_sharpe": 0.77,
+    "strategy": "+649.20%",
+    "baseline": "+631.36%",
+    "excess_pp": 17.84,
+    "excess_ann_pp": 0.15,
+    "max_dd": "-11.63%",
+    "trades": 375,
+    "segments": {
+     "screen": {
+      "n": 155,
+      "sharpe": 1.111,
+      "spy_sharpe": 0.743,
+      "gate": 0.743
+     },
+     "holdout": {
+      "n": 67,
+      "sharpe": 1.483,
+      "spy_sharpe": 0.829,
+      "gate": 0.829
+     },
+     "full": {
+      "n": 222,
+      "sharpe": 1.217,
+      "spy_sharpe": 0.77,
+      "gate": 0.77
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.574,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 197,
+      "sharpe": 1.409,
+      "spy_sharpe": 1.093,
+      "gate": 1.093
+     }
+    },
+    "alpha_t": 3.63,
+    "alpha_ols": 3.63,
+    "alpha_nw": 4.17,
+    "alpha_ann": 7.32,
+    "holdout_t": 2.11,
+    "holdout_sharpe": 1.483,
+    "holdout_alpha_ann": 7.16,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0669,
+    "ff_alpha_t": 3.37,
+    "factor_tilt": false,
+    "cost_stress_tier": "provisional",
+    "turnover_per_year": 8.16,
+    "cost_drag_bps_per_year": 40.8,
+    "gate_tier": "provisional",
+    "label": "可替代 SPY"
+   },
    "priority": null,
    "tags": [
     "haa",
@@ -25683,8 +25807,8 @@
     "monthly"
    ],
    "note_url": null,
-   "notes": "2026-12-11 新点子（muse，全猎场第十二轮，类别 B；12-10 轮候选 C8）。\n状态：backlog——规则完整、数据免费（Yahoo），本轮测试量已满（15 条完整回测），未排上。已发表：1974–2026-11 CAGR 15.3%、Sharpe 0.98、MaxDD −22.6%；作者自述不胜父母（HAA 标准版 16.2%/年、Sharpe 1.07），不作拒因。\n下一步：下轮优先测；父母 r17-haa 与 r18-triplet 皆 killed，本条是组合变体。",
-   "ready_to_trade": null,
+   "notes": "全窗口 alpha t 值 3.63 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.06；须补齐 DSR/SPA 后才能升 win。标签「可替代 SPY」。全窗口 alpha 年化 +7.32%、t_ols 3.63 / t_nw 4.17（门 3.69）、beta 0.25、相关 0.42；留出段 alpha 年化 +7.16%、t=2.11、Sharpe 1.48；10bps 档 provisional（t=3.42、留出段 t=2.00），20bps 档 candidate（t=3.00，降级标注）。\n\n2026-12-12 实测（muse，全猎场第九轮，类别 B；原 backlog r214，下轮优先条）。亲戚：r17-haa（killed，父母一）、r18-triplet（killed，父母二）、r195-haa-simple-upgrade（候选，同作者升级版）——本条是 Triplet 选股 + HAA TIP 金丝雀的组合。规则对策略页逐项核对：TIP 1/3/6/12 月收益和≤0 时持 IEF/BIL 较好者（59/222 月关仓）；否则 10 资产按 3/6/12 月均值动量胜 BIL 者取前 5、最低相关三元组各 1/3。窗口 2008-06→2026-11 共 222 月，70/30，375 腿。独立复核 recheck_r214.py（全新脚本、statsmodels OLS+HAC、独立拉 Yahoo）：alpha 年化 +7.22%、t_ols 3.59/t_nw 4.13、留出段 t 2.15，与主回测（+7.32%、t 3.63、留出段 t 2.11）接近，差为日聚合 vs 月近似口径。暂定不算 win、不写研读笔记页、不给交易建议；离门差 0.06，升 win 只能靠更长窗口/新数据，不可调参。代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 1.11 对 SPY 0.74；留出段 1.48 对 0.83；熊市段 0.57 对 -0.46；非熊市段 1.41 对 1.09；全窗口 1.22 对 0.77。\n\n累计（累计收益）+649.2% 对 SPY +631.4%，年化 +11.50% 对 +11.36%，最大回撤 -11.6% 对 SPY -41.8%。换手 8.2/年、成本拖累 41bp/年。FF6 alpha 年化 +6.69%、t=3.37，factor_tilt=false。RF 补值 1 期（dartmouth-monthly）。",
+   "ready_to_trade": "低（暂定，未过 Bonferroni 门，不给交易建议）",
    "trade_role": null,
    "key_flaw": null,
    "gate_version": "v2026-12-09",
@@ -25695,7 +25819,7 @@
    ],
    "trials": null,
    "deployment": null,
-   "date_updated": "2026-12-11"
+   "date_updated": "2026-12-12"
   },
   {
    "id": "r215-cpavlov-insider-opportunistic",
@@ -27923,6 +28047,5044 @@
    ],
    "trials": 1,
    "deployment": null
+  },
+  {
+   "id": "r235-uso-tlt-position-timing",
+   "title": "USO 位置择时 TLT 多空（notfinancial）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "notfinancial Substack〈Crude Awakening〉",
+   "source_url": "https://notfinancial.substack.com/p/crude-awakening-using-uso-to-time",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "TLT 与 USO 同在各自均线下做多 TLT、同在上方做空 TLT、不一致保持。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-06-01->2026-11-30",
+    "sharpe": 0.516,
+    "baseline_sharpe": 0.633,
+    "strategy": "+282.46%",
+    "baseline": "+735.83%",
+    "excess_pp": -453.37,
+    "excess_ann_pp": -4.16,
+    "max_dd": "-35.71%",
+    "trades": 229,
+    "segments": {
+     "screen": {
+      "n": 4125,
+      "sharpe": 0.357,
+      "spy_sharpe": 0.523,
+      "gate": 0.523
+     },
+     "holdout": {
+      "n": 1032,
+      "sharpe": 1.168,
+      "spy_sharpe": 1.208,
+      "gate": 1.208
+     },
+     "full": {
+      "n": 5157,
+      "sharpe": 0.516,
+      "spy_sharpe": 0.633,
+      "gate": 0.633
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": -0.198,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4584,
+      "sharpe": 0.665,
+      "spy_sharpe": 1.01,
+      "gate": 1.01
+     }
+    },
+    "alpha_t": 1.87,
+    "alpha_ols": 1.87,
+    "alpha_nw": 1.97,
+    "alpha_ann": 6.12,
+    "holdout_t": 1.58,
+    "holdout_sharpe": 1.168,
+    "holdout_alpha_ann": 11.35,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.061,
+    "ff_alpha_t": 1.86,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 22.33,
+    "cost_drag_bps_per_year": 111.7,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "oil-bond-timing"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.87，离 2 差 0.13。标签「只当组合零件」。全窗口 alpha 年化 +6.12%、t_ols 1.87 / t_nw 1.97（门 3.69）、beta -0.02、相关 -0.02；留出段 alpha 年化 +11.35%、t=1.58、Sharpe 1.17；10bps 档 killed（t=1.52、留出段 t=1.38），20bps 档 killed（t=0.84，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r190-wti-bno-uso-spread、r4-crude-inventory-surprise（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-06-01→2026-11-30，5157 期，分割点 2022-10-19，229 腿。缺陷：参数 14/30 作者选定；空头腿逆长期债牛。 抢救/放弃：抢救 r279（只多/现金版）已测，仍 killed，家族放弃。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.36 对 SPY 0.52；留出段 1.17 对 1.21；熊市段 -0.20 对 -0.44；非熊市段 0.67 对 1.01；全窗口 0.52 对 0.63。\n\n累计（累计收益）+282.5% 对 SPY +735.8%，年化 +6.77% 对 +10.93%，最大回撤 -35.7% 对 SPY -55.2%。换手 22.3/年、成本拖累 112bp/年。FF6 alpha 年化 +6.10%、t=1.86，factor_tilt=true。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "参数 14/30 作者选定；空头腿逆长期债牛。",
+   "gate_version": "v2026-12-09",
+   "family": "oil-bond-timing",
+   "relatives": [
+    "r190-wti-bno-uso-spread",
+    "r4-crude-inventory-surprise"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r236-msft-dip-buy-ibs-atr",
+   "title": "MSFT 回调买入 IBS+ATR 深度门（EmpiricaLab）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "EmpiricaLab EL-R-2026-334",
+   "source_url": "https://empiricalab.substack.com/p/microsoft-pullback-rule",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "provisional",
+   "verdict": "provisional",
+   "claim": "MSFT 收盘低于 10 日高−1×ATR(25) 且 IBS<0.3 买入，收盘破前高卖出。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-03->2026-11-30",
+    "sharpe": 0.949,
+    "baseline_sharpe": 0.632,
+    "strategy": "+3578.93%",
+    "baseline": "+759.37%",
+    "excess_pp": 2819.56,
+    "excess_ann_pp": 8.0,
+    "max_dd": "-28.61%",
+    "trades": 1071,
+    "segments": {
+     "screen": {
+      "n": 4208,
+      "sharpe": 0.886,
+      "spy_sharpe": 0.537,
+      "gate": 0.537
+     },
+     "holdout": {
+      "n": 1052,
+      "sharpe": 1.224,
+      "spy_sharpe": 1.114,
+      "gate": 1.114
+     },
+     "full": {
+      "n": 5260,
+      "sharpe": 0.949,
+      "spy_sharpe": 0.632,
+      "gate": 0.632
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": 0.706,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4687,
+      "sharpe": 1.06,
+      "spy_sharpe": 1.004,
+      "gate": 1.004
+     }
+    },
+    "alpha_t": 3.08,
+    "alpha_ols": 3.08,
+    "alpha_nw": 3.16,
+    "alpha_ann": 11.22,
+    "holdout_t": 1.35,
+    "holdout_sharpe": 1.224,
+    "holdout_alpha_ann": 10.99,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.1106,
+    "ff_alpha_t": 3.09,
+    "factor_tilt": false,
+    "cost_stress_tier": "candidate",
+    "turnover_per_year": 51.31,
+    "cost_drag_bps_per_year": 256.6,
+    "gate_tier": "provisional",
+    "label": "可替代 SPY"
+   },
+   "priority": null,
+   "tags": [
+    "ibs-dip"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 3.08 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.61；须补齐 DSR/SPA 后才能升 win。标签「可替代 SPY」。全窗口 alpha 年化 +11.22%、t_ols 3.08 / t_nw 3.16（门 3.69）、beta 0.61、相关 0.58；留出段 alpha 年化 +10.99%、t=1.35、Sharpe 1.22；10bps 档 candidate（t=2.38、留出段 t=1.03），20bps 档 killed（t=0.97，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r196-quant100-033-ibs-spy、r238-snapback-gradea-ibs-spy（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-03→2026-11-30，5260 期，分割点 2022-09-21，1071 腿。缺陷：单票事后选（MSFT 幸存赢家）；换手极高，10bps 档降为候选。 抢救/放弃：暂定不救；升 win 只能靠更长窗口，不调参。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.89 对 SPY 0.54；留出段 1.22 对 1.11；熊市段 0.71 对 -0.44；非熊市段 1.06 对 1.00；全窗口 0.95 对 0.63。\n\n累计（累计收益）+3578.9% 对 SPY +759.4%，年化 +18.85% 对 +10.86%，最大回撤 -28.6% 对 SPY -55.2%。换手 51.3/年、成本拖累 257bp/年。FF6 alpha 年化 +11.06%、t=3.09，factor_tilt=false。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": "低（暂定，未过 Bonferroni 门，不给交易建议）",
+   "trade_role": null,
+   "key_flaw": "单票事后选（MSFT 幸存赢家）；换手极高，10bps 档降为候选。",
+   "gate_version": "v2026-12-09",
+   "family": "ibs-dip",
+   "relatives": [
+    "r196-quant100-033-ibs-spy",
+    "r238-snapback-gradea-ibs-spy"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r237-tech-top2-weekly-momentum",
+   "title": "六只科技龙头 Top-2 周频轮动（Masterful Capital）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "Masterful Capital quant 页",
+   "source_url": "https://www.masterfulcapital.com/quant.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "provisional",
+   "verdict": "provisional",
+   "claim": "META/AMZN/GOOGL/TSLA/NVDA/MU 周五按 6 月动量排名、200 日线上前 2 各 50%。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2016-01-11->2026-11-30",
+    "sharpe": 1.381,
+    "baseline_sharpe": 0.872,
+    "strategy": "+16744.17%",
+    "baseline": "+354.10%",
+    "excess_pp": 16390.07,
+    "excess_ann_pp": 45.35,
+    "max_dd": "-49.08%",
+    "trades": 250,
+    "segments": {
+     "screen": {
+      "n": 2190,
+      "sharpe": 1.38,
+      "spy_sharpe": 0.883,
+      "gate": 0.883
+     },
+     "holdout": {
+      "n": 548,
+      "sharpe": 1.392,
+      "spy_sharpe": 0.825,
+      "gate": 0.825
+     },
+     "full": {
+      "n": 2738,
+      "sharpe": 1.381,
+      "spy_sharpe": 0.872,
+      "gate": 0.872
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 56,
+      "sharpe": -0.162,
+      "spy_sharpe": -1.079,
+      "gate": -1.079
+     },
+     "non_bear": {
+      "n": 2682,
+      "sharpe": 1.455,
+      "spy_sharpe": 1.064,
+      "gate": 1.064
+     }
+    },
+    "alpha_t": 3.61,
+    "alpha_ols": 3.61,
+    "alpha_nw": 3.64,
+    "alpha_ann": 35.99,
+    "holdout_t": 1.71,
+    "holdout_sharpe": 1.392,
+    "holdout_alpha_ann": 43.37,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.4347,
+    "ff_alpha_t": 4.8,
+    "factor_tilt": false,
+    "cost_stress_tier": "provisional",
+    "turnover_per_year": 11.5,
+    "cost_drag_bps_per_year": 57.5,
+    "gate_tier": "provisional",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "tech-leaders-momentum"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 3.61 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.08；须补齐 DSR/SPA 后才能升 win。标签「只当组合零件」。全窗口 alpha 年化 +35.99%、t_ols 3.61 / t_nw 3.64（门 3.69）、beta 1.28、相关 0.57；留出段 alpha 年化 +43.37%、t=1.71、Sharpe 1.39；10bps 档 provisional（t=3.55、留出段 t=1.68），20bps 档 provisional（t=3.44，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r206-alphapilot-tech-leaders-short-nasdaq（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2016-01-11→2026-11-30，2738 期，分割点 2024-09-24，250 腿。缺陷：6 只池子 2026 年事后挑赢家（一阶缺陷）；窗口 2016 起无 2008 熊市；最大回撤深于 SPY。 抢救/放弃：暂定不救；池子选择偏差无法靠改规则修复。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 1.38 对 SPY 0.88；留出段 1.39 对 0.83；熊市段 -0.16 对 -1.08；非熊市段 1.46 对 1.06；全窗口 1.38 对 0.87。\n\n累计（累计收益）+16744.2% 对 SPY +354.1%，年化 +60.29% 对 +14.94%，最大回撤 -49.1% 对 SPY -33.7%。换手 11.5/年、成本拖累 58bp/年。FF6 alpha 年化 +43.47%、t=4.80，factor_tilt=false。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": "低（暂定，未过 Bonferroni 门，不给交易建议）",
+   "trade_role": null,
+   "key_flaw": "6 只池子 2026 年事后挑赢家（一阶缺陷）；窗口 2016 起无 2008 熊市；最大回撤深于 SPY。",
+   "gate_version": "v2026-12-09",
+   "family": "tech-leaders-momentum",
+   "relatives": [
+    "r206-alphapilot-tech-leaders-short-nasdaq"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r238-snapback-gradea-ibs-spy",
+   "title": "Snapback Grade-A IBS 上升趋势回撤 SPY（AlgoNexta）",
+   "kind": "strategy",
+   "source": "community",
+   "source_name": "TradingView AlgoNexta〈Snapback IBS〉",
+   "source_url": "https://www.tradingview.com/script/zYIviiA6-Snapback-IBS-Mean-Reversion-Strategy-in-an-Uptrend-AlgoNexta/",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "SPY IBS<0.2+200 日线上+深度回撤带入场，1% 风险仓位，1R 平半。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-03->2026-11-30",
+    "sharpe": 1.503,
+    "baseline_sharpe": 0.632,
+    "strategy": "+75.11%",
+    "baseline": "+759.37%",
+    "excess_pp": -684.26,
+    "excess_ann_pp": -8.13,
+    "max_dd": "-3.08%",
+    "trades": 304,
+    "segments": {
+     "screen": {
+      "n": 4208,
+      "sharpe": 1.019,
+      "spy_sharpe": 0.537,
+      "gate": 0.537
+     },
+     "holdout": {
+      "n": 1052,
+      "sharpe": 3.48,
+      "spy_sharpe": 1.114,
+      "gate": 1.114
+     },
+     "full": {
+      "n": 5260,
+      "sharpe": 1.503,
+      "spy_sharpe": 0.632,
+      "gate": 0.632
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": -0.446,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4687,
+      "sharpe": 1.66,
+      "spy_sharpe": 1.004,
+      "gate": 1.004
+     }
+    },
+    "alpha_t": 1.82,
+    "alpha_ols": 1.82,
+    "alpha_nw": 1.85,
+    "alpha_ann": 0.69,
+    "holdout_t": 1.25,
+    "holdout_sharpe": 3.48,
+    "holdout_alpha_ann": 1.1,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0069,
+    "ff_alpha_t": 1.83,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.46,
+    "cost_drag_bps_per_year": 27.3,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "ibs-dip"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.82，离 2 差 0.18。标签「只当组合零件」。全窗口 alpha 年化 +0.69%、t_ols 1.82 / t_nw 1.85（门 3.69）、beta 0.02、相关 0.26；留出段 alpha 年化 +1.10%、t=1.25、Sharpe 3.48；10bps 档 killed（t=1.10、留出段 t=0.92），20bps 档 killed（t=-0.35，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r196-quant100-033-ibs-spy、r236-msft-dip-buy-ibs-atr（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-03→2026-11-30，5260 期，分割点 2022-09-21，304 腿。缺陷：1% 风险仓位使 alpha 相对 SPY 太小。 抢救/放弃：抢救 r280（全仓版）已测，仍 killed，家族放弃。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 1.02 对 SPY 0.54；留出段 3.48 对 1.11；熊市段 -0.45 对 -0.44；非熊市段 1.66 对 1.00；全窗口 1.50 对 0.63。\n\n累计（累计收益）+75.1% 对 SPY +759.4%，年化 +2.72% 对 +10.86%，最大回撤 -3.1% 对 SPY -55.2%。换手 5.5/年、成本拖累 27bp/年。FF6 alpha 年化 +0.69%、t=1.83，factor_tilt=true。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "1% 风险仓位使 alpha 相对 SPY 太小。",
+   "gate_version": "v2026-12-09",
+   "family": "ibs-dip",
+   "relatives": [
+    "r196-quant100-033-ibs-spy",
+    "r236-msft-dip-buy-ibs-atr"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r239-kf-developed-smb",
+   "title": "Ken French 发达市场 SMB 规模因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达市场股票 SMB 规模 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.568,
+    "baseline_sharpe": 0.776,
+    "strategy": "-48.99%",
+    "baseline": "+786.11%",
+    "excess_pp": -835.1,
+    "excess_ann_pp": -14.22,
+    "max_dd": "-53.94%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.532,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.642,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.568,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.138,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.645,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -2.58,
+    "alpha_ols": -2.58,
+    "alpha_nw": -2.45,
+    "alpha_ann": -3.13,
+    "holdout_t": -1.37,
+    "holdout_sharpe": -0.642,
+    "holdout_alpha_ann": -3.53,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0214,
+    "ff_alpha_t": -2.47,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -2.58，离 2 差 4.58。标签「只当组合零件」。全窗口 alpha 年化 -3.13%、t_ols -2.58 / t_nw -2.45（门 3.69）、beta 0.00、相关 0.01；留出段 alpha 年化 -3.53%、t=-1.37、Sharpe -0.64；10bps 档 killed（t=-3.57、留出段 t=-1.83），20bps 档 killed（t=-5.55，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.53 对 SPY 0.66；留出段 -0.64 对 1.04；熊市段 0.14 对 -0.46；非熊市段 -0.65 对 1.08；全窗口 -0.57 对 0.78。\n\n累计（累计收益）-49.0% 对 SPY +786.1%，年化 -3.18% 对 +11.04%，最大回撤 -53.9% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -2.14%、t=-2.47，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r240-kf-developed-hml",
+   "title": "Ken French 发达市场 HML 价值因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达市场股票 HML 价值 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.134,
+    "baseline_sharpe": 0.776,
+    "strategy": "-27.23%",
+    "baseline": "+786.11%",
+    "excess_pp": -813.34,
+    "excess_ann_pp": -12.55,
+    "max_dd": "-59.24%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.707,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.639,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.134,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.494,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.097,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -0.44,
+    "alpha_ols": -0.44,
+    "alpha_nw": -0.34,
+    "alpha_ann": -0.85,
+    "holdout_t": 2.37,
+    "holdout_sharpe": 0.639,
+    "holdout_alpha_ann": 10.69,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0013,
+    "ff_alpha_t": 0.15,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -0.44，离 2 差 2.44。标签「只当组合零件」。全窗口 alpha 年化 -0.85%、t_ols -0.44 / t_nw -0.34（门 3.69）、beta -0.03、相关 -0.05；留出段 alpha 年化 +10.69%、t=2.37、Sharpe 0.64；10bps 档 killed（t=-1.06、留出段 t=2.11），20bps 档 killed（t=-2.31，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.71 对 SPY 0.66；留出段 0.64 对 1.04；熊市段 -0.49 对 -0.46；非熊市段 -0.10 对 1.08；全窗口 -0.13 对 0.78。\n\n累计（累计收益）-27.2% 对 SPY +786.1%，年化 -1.51% 对 +11.04%，最大回撤 -59.2% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +0.13%、t=0.15，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r241-kf-developed-rmw",
+   "title": "Ken French 发达市场 RMW 盈利因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达市场股票 RMW 盈利 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.269,
+    "baseline_sharpe": 0.776,
+    "strategy": "+27.02%",
+    "baseline": "+786.11%",
+    "excess_pp": -759.09,
+    "excess_ann_pp": -9.89,
+    "max_dd": "-21.13%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.639,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.209,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.269,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.895,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.209,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.57,
+    "alpha_ols": 1.57,
+    "alpha_nw": 1.57,
+    "alpha_ann": 1.63,
+    "holdout_t": -0.69,
+    "holdout_sharpe": -0.209,
+    "holdout_alpha_ann": -1.49,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.004,
+    "ff_alpha_t": -0.77,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.57，离 2 差 0.43。标签「只当组合零件」。全窗口 alpha 年化 +1.63%、t_ols 1.57 / t_nw 1.57（门 3.69）、beta -0.04、相关 -0.12；留出段 alpha 年化 -1.49%、t=-0.69、Sharpe -0.21；10bps 档 killed（t=0.41、留出段 t=-1.25），20bps 档 killed（t=-1.90，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.64 对 SPY 0.66；留出段 -0.21 对 1.04；熊市段 0.89 对 -0.46；非熊市段 0.21 对 1.08；全窗口 0.27 对 0.78。\n\n累计（累计收益）+27.0% 对 SPY +786.1%，年化 +1.15% 对 +11.04%，最大回撤 -21.1% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -0.40%、t=-0.77，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r242-kf-developed-cma",
+   "title": "Ken French 发达市场 CMA 投资因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达市场股票 CMA 投资 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.062,
+    "baseline_sharpe": 0.776,
+    "strategy": "-11.18%",
+    "baseline": "+786.11%",
+    "excess_pp": -797.29,
+    "excess_ann_pp": -11.61,
+    "max_dd": "-40.04%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.401,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.391,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.062,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.021,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.076,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 0.64,
+    "alpha_ols": 0.85,
+    "alpha_nw": 0.64,
+    "alpha_ann": 1.09,
+    "holdout_t": 1.91,
+    "holdout_sharpe": 0.391,
+    "holdout_alpha_ann": 6.4,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0014,
+    "ff_alpha_t": 0.16,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 0.64，离 2 差 1.36。标签「只当组合零件」。全窗口 alpha 年化 +1.09%、t_ols 0.85 / t_nw 0.64（门 3.69）、beta -0.15、相关 -0.36；留出段 alpha 年化 +6.40%、t=1.91、Sharpe 0.39；10bps 档 killed（t=-0.08、留出段 t=1.55），20bps 档 killed（t=-1.96，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.40 对 SPY 0.66；留出段 0.39 对 1.04；熊市段 0.02 对 -0.46；非熊市段 -0.08 对 1.08；全窗口 -0.06 对 0.78。\n\n累计（累计收益）-11.2% 对 SPY +786.1%，年化 -0.57% 对 +11.04%，最大回撤 -40.0% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +0.14%、t=0.16，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r243-kf-developed-wml",
+   "title": "Ken French 发达市场 WML 动量因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达市场股票 WML 动量 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.183,
+    "baseline_sharpe": 0.776,
+    "strategy": "+35.12%",
+    "baseline": "+786.11%",
+    "excess_pp": -750.98,
+    "excess_ann_pp": -9.58,
+    "max_dd": "-44.45%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.283,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.04,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.183,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.815,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.426,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.61,
+    "alpha_ols": 1.61,
+    "alpha_nw": 1.85,
+    "alpha_ann": 4.18,
+    "holdout_t": 0.08,
+    "holdout_sharpe": -0.04,
+    "holdout_alpha_ann": 0.39,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0129,
+    "ff_alpha_t": 1.41,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.61，离 2 差 0.39。标签「只当组合零件」。全窗口 alpha 年化 +4.18%、t_ols 1.61 / t_nw 1.85（门 3.69）、beta -0.20、相关 -0.25；留出段 alpha 年化 +0.39%、t=0.08、Sharpe -0.04；10bps 档 killed（t=1.15、留出段 t=-0.22），20bps 档 killed（t=0.22，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.28 对 SPY 0.66；留出段 -0.04 对 1.04；熊市段 -0.81 对 -0.46；非熊市段 0.43 对 1.08；全窗口 0.18 对 0.78。\n\n累计（累计收益）+35.1% 对 SPY +786.1%，年化 +1.46% 对 +11.04%，最大回撤 -44.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +1.29%、t=1.41，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r244-kf-developed-ex-us-smb",
+   "title": "Ken French 发达除美国 SMB 规模因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达除美国股票 SMB 规模 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.406,
+    "baseline_sharpe": 0.776,
+    "strategy": "-38.97%",
+    "baseline": "+786.11%",
+    "excess_pp": -825.08,
+    "excess_ann_pp": -13.38,
+    "max_dd": "-40.44%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.245,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.819,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.406,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.283,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.505,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -1.4,
+    "alpha_ols": -1.4,
+    "alpha_nw": -1.37,
+    "alpha_ann": -1.69,
+    "holdout_t": -1.93,
+    "holdout_sharpe": -0.819,
+    "holdout_alpha_ann": -3.68,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0131,
+    "ff_alpha_t": -1.1,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -1.40，离 2 差 3.40。标签「只当组合零件」。全窗口 alpha 年化 -1.69%、t_ols -1.40 / t_nw -1.37（门 3.69）、beta -0.05、相关 -0.15；留出段 alpha 年化 -3.68%、t=-1.93、Sharpe -0.82；10bps 档 killed（t=-2.39、留出段 t=-2.56），20bps 档 killed（t=-4.38，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.24 对 SPY 0.66；留出段 -0.82 对 1.04；熊市段 0.28 对 -0.46；非熊市段 -0.50 对 1.08；全窗口 -0.41 对 0.78。\n\n累计（累计收益）-39.0% 对 SPY +786.1%，年化 -2.34% 对 +11.04%，最大回撤 -40.4% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -1.31%、t=-1.10，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r245-kf-developed-ex-us-hml",
+   "title": "Ken French 发达除美国 HML 价值因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达除美国股票 HML 价值 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.234,
+    "baseline_sharpe": 0.776,
+    "strategy": "+37.78%",
+    "baseline": "+786.11%",
+    "excess_pp": -748.33,
+    "excess_ann_pp": -9.49,
+    "max_dd": "-45.50%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.418,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 1.244,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.234,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.161,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.273,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.02,
+    "alpha_ols": 1.3,
+    "alpha_nw": 1.02,
+    "alpha_ann": 2.28,
+    "holdout_t": 4.07,
+    "holdout_sharpe": 1.244,
+    "holdout_alpha_ann": 15.6,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0312,
+    "ff_alpha_t": 2.29,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.02，离 2 差 0.98。标签「只当组合零件」。全窗口 alpha 年化 +2.28%、t_ols 1.30 / t_nw 1.02（门 3.69）、beta -0.04、相关 -0.08；留出段 alpha 年化 +15.60%、t=4.07、Sharpe 1.24；10bps 档 killed（t=0.48、留出段 t=3.75），20bps 档 killed（t=-0.75，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.42 对 SPY 0.66；留出段 1.24 对 1.04；熊市段 -0.16 对 -0.46；非熊市段 0.27 对 1.08；全窗口 0.23 对 0.78。\n\n累计（累计收益）+37.8% 对 SPY +786.1%，年化 +1.55% 对 +11.04%，最大回撤 -45.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +3.12%、t=2.29，factor_tilt=false。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r246-kf-developed-ex-us-rmw",
+   "title": "Ken French 发达除美国 RMW 盈利因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达除美国股票 RMW 盈利 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.123,
+    "baseline_sharpe": 0.776,
+    "strategy": "+9.28%",
+    "baseline": "+786.11%",
+    "excess_pp": -776.83,
+    "excess_ann_pp": -10.61,
+    "max_dd": "-25.54%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.554,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.707,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.123,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.549,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.077,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 0.59,
+    "alpha_ols": 0.64,
+    "alpha_nw": 0.59,
+    "alpha_ann": 0.6,
+    "holdout_t": -2.43,
+    "holdout_sharpe": -0.707,
+    "holdout_alpha_ann": -3.94,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0036,
+    "ff_alpha_t": -0.43,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 0.59，离 2 差 1.41。标签「只当组合零件」。全窗口 alpha 年化 +0.60%、t_ols 0.64 / t_nw 0.59（门 3.69）、beta -0.01、相关 -0.03；留出段 alpha 年化 -3.94%、t=-2.43、Sharpe -0.71；10bps 档 killed（t=-0.65、留出段 t=-3.18），20bps 档 killed（t=-3.21，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.55 对 SPY 0.66；留出段 -0.71 对 1.04；熊市段 0.55 对 -0.46；非熊市段 0.08 对 1.08；全窗口 0.12 对 0.78。\n\n累计（累计收益）+9.3% 对 SPY +786.1%，年化 +0.43% 对 +11.04%，最大回撤 -25.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -0.36%、t=-0.43，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r247-kf-developed-ex-us-cma",
+   "title": "Ken French 发达除美国 CMA 投资因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达除美国股票 CMA 投资 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.011,
+    "baseline_sharpe": 0.776,
+    "strategy": "-4.09%",
+    "baseline": "+786.11%",
+    "excess_pp": -790.2,
+    "excess_ann_pp": -11.24,
+    "max_dd": "-41.72%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.285,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.574,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.011,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.218,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.067,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.03,
+    "alpha_ols": 1.54,
+    "alpha_nw": 1.03,
+    "alpha_ann": 1.61,
+    "holdout_t": 3.22,
+    "holdout_sharpe": 0.574,
+    "holdout_alpha_ann": 6.15,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0129,
+    "ff_alpha_t": 0.99,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.03，离 2 差 0.97。标签「只当组合零件」。全窗口 alpha 年化 +1.61%、t_ols 1.54 / t_nw 1.03（门 3.69）、beta -0.17、相关 -0.47；留出段 alpha 年化 +6.15%、t=3.22、Sharpe 0.57；10bps 档 killed（t=0.26、留出段 t=2.59），20bps 档 killed（t=-1.91，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.28 对 SPY 0.66；留出段 0.57 对 1.04；熊市段 0.22 对 -0.46；非熊市段 -0.07 对 1.08；全窗口 -0.01 对 0.78。\n\n累计（累计收益）-4.1% 对 SPY +786.1%，年化 -0.20% 对 +11.04%，最大回撤 -41.7% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +1.29%、t=0.99，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r248-kf-developed-ex-us-wml",
+   "title": "Ken French 发达除美国 WML 动量因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "发达除美国股票 WML 动量 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.454,
+    "baseline_sharpe": 0.776,
+    "strategy": "+150.96%",
+    "baseline": "+786.11%",
+    "excess_pp": -635.15,
+    "excess_ann_pp": -6.52,
+    "max_dd": "-41.52%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.526,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.277,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.454,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.66,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.749,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 2.99,
+    "alpha_ols": 2.99,
+    "alpha_nw": 3.24,
+    "alpha_ann": 7.18,
+    "holdout_t": 0.98,
+    "holdout_sharpe": 0.277,
+    "holdout_alpha_ann": 4.4,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.048,
+    "ff_alpha_t": 3.39,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "留出段 alpha t 值 0.98，低于 1.0（alpha 年化 4.40%）。标签「只当组合零件」。全窗口 alpha 年化 +7.18%、t_ols 2.99 / t_nw 3.24（门 3.69）、beta -0.21、相关 -0.28；留出段 alpha 年化 +4.40%、t=0.98、Sharpe 0.28；10bps 档 killed（t=2.49、留出段 t=0.71），20bps 档 killed（t=1.49，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.53 对 SPY 0.66；留出段 0.28 对 1.04；熊市段 -0.66 对 -0.46；非熊市段 0.75 对 1.08；全窗口 0.45 对 0.78。\n\n累计（累计收益）+151.0% 对 SPY +786.1%，年化 +4.52% 对 +11.04%，最大回撤 -41.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +4.80%、t=3.39，factor_tilt=false。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r249-kf-europe-smb",
+   "title": "Ken French 欧洲 SMB 规模因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "欧洲股票 SMB 规模 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.207,
+    "baseline_sharpe": 0.776,
+    "strategy": "-26.96%",
+    "baseline": "+786.11%",
+    "excess_pp": -813.07,
+    "excess_ann_pp": -12.54,
+    "max_dd": "-35.12%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.023,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.642,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.207,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.301,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.193,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -1.07,
+    "alpha_ols": -1.07,
+    "alpha_nw": -1.01,
+    "alpha_ann": -1.52,
+    "holdout_t": -2.09,
+    "holdout_sharpe": -0.642,
+    "holdout_alpha_ann": -4.81,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.009,
+    "ff_alpha_t": -0.65,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -1.07，离 2 差 3.07。标签「只当组合零件」。全窗口 alpha 年化 -1.52%、t_ols -1.07 / t_nw -1.01（门 3.69）、beta 0.02、相关 0.05；留出段 alpha 年化 -4.81%、t=-2.09、Sharpe -0.64；10bps 档 killed（t=-1.92、留出段 t=-2.61），20bps 档 killed（t=-3.62，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.02 对 SPY 0.66；留出段 -0.64 对 1.04；熊市段 -0.30 对 -0.46；非熊市段 -0.19 对 1.08；全窗口 -0.21 对 0.78。\n\n累计（累计收益）-27.0% 对 SPY +786.1%，年化 -1.50% 对 +11.04%，最大回撤 -35.1% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -0.90%、t=-0.65，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r250-kf-europe-hml",
+   "title": "Ken French 欧洲 HML 价值因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "欧洲股票 HML 价值 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.012,
+    "baseline_sharpe": 0.776,
+    "strategy": "-10.80%",
+    "baseline": "+786.11%",
+    "excess_pp": -796.91,
+    "excess_ann_pp": -11.59,
+    "max_dd": "-60.13%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.585,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 1.042,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.012,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.553,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.062,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -0.48,
+    "alpha_ols": -0.48,
+    "alpha_nw": -0.39,
+    "alpha_ann": -0.99,
+    "holdout_t": 3.07,
+    "holdout_sharpe": 1.042,
+    "holdout_alpha_ann": 13.23,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0048,
+    "ff_alpha_t": 0.3,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -0.48，离 2 差 2.48。标签「只当组合零件」。全窗口 alpha 年化 -0.99%、t_ols -0.48 / t_nw -0.39（门 3.69）、beta 0.09、相关 0.14；留出段 alpha 年化 +13.23%、t=3.07、Sharpe 1.04；10bps 档 killed（t=-1.05、留出段 t=2.79），20bps 档 killed（t=-2.21，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.59 对 SPY 0.66；留出段 1.04 对 1.04；熊市段 -0.55 对 -0.46；非熊市段 0.06 对 1.08；全窗口 -0.01 对 0.78。\n\n累计（累计收益）-10.8% 对 SPY +786.1%，年化 -0.55% 对 +11.04%，最大回撤 -60.1% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +0.48%、t=0.30，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r251-kf-europe-rmw",
+   "title": "Ken French 欧洲 RMW 盈利因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "欧洲股票 RMW 盈利 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.246,
+    "baseline_sharpe": 0.776,
+    "strategy": "+28.68%",
+    "baseline": "+786.11%",
+    "excess_pp": -757.43,
+    "excess_ann_pp": -9.82,
+    "max_dd": "-25.42%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.609,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.48,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.246,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.82,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.164,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.42,
+    "alpha_ols": 1.51,
+    "alpha_nw": 1.42,
+    "alpha_ann": 1.86,
+    "holdout_t": -1.56,
+    "holdout_sharpe": -0.48,
+    "holdout_alpha_ann": -3.15,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.005,
+    "ff_alpha_t": 0.45,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.42，离 2 差 0.58。标签「只当组合零件」。全窗口 alpha 年化 +1.86%、t_ols 1.51 / t_nw 1.42（门 3.69）、beta -0.05、相关 -0.13；留出段 alpha 年化 -3.15%、t=-1.56、Sharpe -0.48；10bps 档 killed（t=0.50、留出段 t=-2.15），20bps 档 killed（t=-1.42，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.61 对 SPY 0.66；留出段 -0.48 对 1.04；熊市段 0.82 对 -0.46；非熊市段 0.16 对 1.08；全窗口 0.25 对 0.78。\n\n累计（累计收益）+28.7% 对 SPY +786.1%，年化 +1.22% 对 +11.04%，最大回撤 -25.4% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +0.50%、t=0.45，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r252-kf-europe-cma",
+   "title": "Ken French 欧洲 CMA 投资因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "欧洲股票 CMA 投资 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.218,
+    "baseline_sharpe": 0.776,
+    "strategy": "-23.46%",
+    "baseline": "+786.11%",
+    "excess_pp": -809.57,
+    "excess_ann_pp": -12.32,
+    "max_dd": "-47.61%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.479,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.281,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.218,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.504,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.354,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 0.03,
+    "alpha_ols": 0.04,
+    "alpha_nw": 0.03,
+    "alpha_ann": 0.04,
+    "holdout_t": 2.08,
+    "holdout_sharpe": 0.281,
+    "holdout_alpha_ann": 4.35,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0002,
+    "ff_alpha_t": 0.01,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 0.03，离 2 差 1.97。标签「只当组合零件」。全窗口 alpha 年化 +0.04%、t_ols 0.04 / t_nw 0.03（门 3.69）、beta -0.12、相关 -0.34；留出段 alpha 年化 +4.35%、t=2.08、Sharpe 0.28；10bps 档 killed（t=-1.05、留出段 t=1.51），20bps 档 killed（t=-3.22，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.48 对 SPY 0.66；留出段 0.28 对 1.04；熊市段 0.50 对 -0.46；非熊市段 -0.35 对 1.08；全窗口 -0.22 对 0.78。\n\n累计（累计收益）-23.5% 对 SPY +786.1%，年化 -1.28% 对 +11.04%，最大回撤 -47.6% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +0.02%、t=0.01，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r253-kf-europe-wml",
+   "title": "Ken French 欧洲 WML 动量因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "欧洲股票 WML 动量 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.549,
+    "baseline_sharpe": 0.776,
+    "strategy": "+258.41%",
+    "baseline": "+786.11%",
+    "excess_pp": -527.7,
+    "excess_ann_pp": -4.72,
+    "max_dd": "-46.18%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.676,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.244,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.549,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.339,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.807,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 3.78,
+    "alpha_ols": 3.78,
+    "alpha_nw": 4.48,
+    "alpha_ann": 10.07,
+    "holdout_t": 1.2,
+    "holdout_sharpe": 0.244,
+    "holdout_alpha_ann": 5.97,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0754,
+    "ff_alpha_t": 4.49,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 3.78 ≥ 3.69（N_eff=450），留出段 alpha 年化 5.97%、t=1.20、Sharpe=0.24；但 10bps 压力档 t=3.33 不过硬门，判 killed。标签「只当组合零件」。全窗口 alpha 年化 +10.07%、t_ols 3.78 / t_nw 4.48（门 3.69）、beta -0.31、相关 -0.36；留出段 alpha 年化 +5.97%、t=1.20、Sharpe 0.24；10bps 档 killed（t=3.33、留出段 t=0.96），20bps 档 killed（t=2.43，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.68 对 SPY 0.66；留出段 0.24 对 1.04；熊市段 -0.34 对 -0.46；非熊市段 0.81 对 1.08；全窗口 0.55 对 0.78。\n\n累计（累计收益）+258.4% 对 SPY +786.1%，年化 +6.32% 对 +11.04%，最大回撤 -46.2% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +7.54%、t=4.49，factor_tilt=false。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r254-kf-japan-smb",
+   "title": "Ken French 日本 SMB 规模因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "日本股票 SMB 规模 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.197,
+    "baseline_sharpe": 0.776,
+    "strategy": "-30.86%",
+    "baseline": "+786.11%",
+    "excess_pp": -816.97,
+    "excess_ann_pp": -12.8,
+    "max_dd": "-40.21%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.002,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.744,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.197,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.701,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.31,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -0.32,
+    "alpha_ols": -0.32,
+    "alpha_nw": -0.32,
+    "alpha_ann": -0.54,
+    "holdout_t": -1.52,
+    "holdout_sharpe": -0.744,
+    "holdout_alpha_ann": -3.63,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0111,
+    "ff_alpha_t": -0.66,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -0.32，离 2 差 2.32。标签「只当组合零件」。全窗口 alpha 年化 -0.54%、t_ols -0.32 / t_nw -0.32（门 3.69）、beta -0.10、相关 -0.19；留出段 alpha 年化 -3.63%、t=-1.52、Sharpe -0.74；10bps 档 killed（t=-1.05、留出段 t=-2.02），20bps 档 killed（t=-2.50，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.00 对 SPY 0.66；留出段 -0.74 对 1.04；熊市段 0.70 对 -0.46；非熊市段 -0.31 对 1.08；全窗口 -0.20 对 0.78。\n\n累计（累计收益）-30.9% 对 SPY +786.1%，年化 -1.76% 对 +11.04%，最大回撤 -40.2% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -1.11%、t=-0.66，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r255-kf-japan-hml",
+   "title": "Ken French 日本 HML 价值因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "日本股票 HML 价值 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.277,
+    "baseline_sharpe": 0.776,
+    "strategy": "+64.41%",
+    "baseline": "+786.11%",
+    "excess_pp": -721.7,
+    "excess_ann_pp": -8.62,
+    "max_dd": "-56.05%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.209,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 1.092,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.277,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.128,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.318,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.85,
+    "alpha_ols": 2.16,
+    "alpha_nw": 1.85,
+    "alpha_ann": 4.92,
+    "holdout_t": 3.6,
+    "holdout_sharpe": 1.092,
+    "holdout_alpha_ann": 18.88,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0536,
+    "ff_alpha_t": 2.58,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.85，离 2 差 0.15。标签「只当组合零件」。全窗口 alpha 年化 +4.92%、t_ols 2.16 / t_nw 1.85（门 3.69）、beta -0.20、相关 -0.28；留出段 alpha 年化 +18.88%、t=3.60、Sharpe 1.09；10bps 档 killed（t=1.40、留出段 t=3.37），20bps 档 killed（t=0.50，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.21 对 SPY 0.66；留出段 1.09 对 1.04；熊市段 -0.13 对 -0.46；非熊市段 0.32 对 1.08；全窗口 0.28 对 0.78。\n\n累计（累计收益）+64.4% 对 SPY +786.1%，年化 +2.42% 对 +11.04%，最大回撤 -56.0% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +5.36%、t=2.58，factor_tilt=false。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r256-kf-japan-rmw",
+   "title": "Ken French 日本 RMW 盈利因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "日本股票 RMW 盈利 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.406,
+    "baseline_sharpe": 0.776,
+    "strategy": "-43.18%",
+    "baseline": "+786.11%",
+    "excess_pp": -829.29,
+    "excess_ann_pp": -13.72,
+    "max_dd": "-47.05%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.009,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -1.064,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.406,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.092,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.461,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -2.52,
+    "alpha_ols": -2.52,
+    "alpha_nw": -2.24,
+    "alpha_ann": -3.41,
+    "holdout_t": -3.55,
+    "holdout_sharpe": -1.064,
+    "holdout_alpha_ann": -10.68,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0374,
+    "ff_alpha_t": -2.84,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -2.52，离 2 差 4.52。标签「只当组合零件」。全窗口 alpha 年化 -3.41%、t_ols -2.52 / t_nw -2.24（门 3.69）、beta 0.09、相关 0.22；留出段 alpha 年化 -10.68%、t=-3.55、Sharpe -1.06；10bps 档 killed（t=-3.41、留出段 t=-3.95），20bps 档 killed（t=-5.18，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.01 对 SPY 0.66；留出段 -1.06 对 1.04；熊市段 0.09 对 -0.46；非熊市段 -0.46 对 1.08；全窗口 -0.41 对 0.78。\n\n累计（累计收益）-43.2% 对 SPY +786.1%，年化 -2.68% 对 +11.04%，最大回撤 -47.0% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -3.74%、t=-2.84，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r257-kf-japan-cma",
+   "title": "Ken French 日本 CMA 投资因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "日本股票 CMA 投资 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.137,
+    "baseline_sharpe": 0.776,
+    "strategy": "+15.54%",
+    "baseline": "+786.11%",
+    "excess_pp": -770.57,
+    "excess_ann_pp": -10.34,
+    "max_dd": "-45.23%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.163,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.831,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.137,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.257,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.216,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.56,
+    "alpha_ols": 1.91,
+    "alpha_nw": 1.56,
+    "alpha_ann": 2.64,
+    "holdout_t": 3.22,
+    "holdout_sharpe": 0.831,
+    "holdout_alpha_ann": 8.05,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0253,
+    "ff_alpha_t": 1.59,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.56，离 2 差 0.44。标签「只当组合零件」。全窗口 alpha 年化 +2.64%、t_ols 1.91 / t_nw 1.56（门 3.69）、beta -0.17、相关 -0.39；留出段 alpha 年化 +8.05%、t=3.22、Sharpe 0.83；10bps 档 killed（t=0.85、留出段 t=2.74），20bps 档 killed（t=-0.70，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.16 对 SPY 0.66；留出段 0.83 对 1.04；熊市段 -0.26 对 -0.46；非熊市段 0.22 对 1.08；全窗口 0.14 对 0.78。\n\n累计（累计收益）+15.5% 对 SPY +786.1%，年化 +0.70% 对 +11.04%，最大回撤 -45.2% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +2.53%、t=1.59，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r258-kf-japan-wml",
+   "title": "Ken French 日本 WML 动量因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "日本股票 WML 动量 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.143,
+    "baseline_sharpe": 0.776,
+    "strategy": "-42.49%",
+    "baseline": "+786.11%",
+    "excess_pp": -828.59,
+    "excess_ann_pp": -13.66,
+    "max_dd": "-51.54%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.101,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.228,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.143,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.834,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.032,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -0.35,
+    "alpha_ols": -0.34,
+    "alpha_nw": -0.35,
+    "alpha_ann": -0.95,
+    "holdout_t": -0.92,
+    "holdout_sharpe": -0.228,
+    "holdout_alpha_ann": -4.26,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.025,
+    "ff_alpha_t": -1.12,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -0.35，离 2 差 2.35。标签「只当组合零件」。全窗口 alpha 年化 -0.95%、t_ols -0.34 / t_nw -0.35（门 3.69）、beta -0.09、相关 -0.10；留出段 alpha 年化 -4.26%、t=-0.92、Sharpe -0.23；10bps 档 killed（t=-0.79、留出段 t=-1.17），20bps 档 killed（t=-1.67，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.10 对 SPY 0.66；留出段 -0.23 对 1.04；熊市段 -0.83 对 -0.46；非熊市段 -0.03 对 1.08；全窗口 -0.14 对 0.78。\n\n累计（累计收益）-42.5% 对 SPY +786.1%，年化 -2.62% 对 +11.04%，最大回撤 -51.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -2.50%、t=-1.12，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r259-kf-asiapac-ex-japan-smb",
+   "title": "Ken French 亚太除日本 SMB 规模因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "亚太除日本股票 SMB 规模 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.391,
+    "baseline_sharpe": 0.776,
+    "strategy": "-54.90%",
+    "baseline": "+786.11%",
+    "excess_pp": -841.01,
+    "excess_ann_pp": -14.79,
+    "max_dd": "-65.45%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.355,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.498,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.391,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.174,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.474,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -1.96,
+    "alpha_ols": -1.96,
+    "alpha_nw": -1.84,
+    "alpha_ann": -3.83,
+    "holdout_t": -1.31,
+    "holdout_sharpe": -0.498,
+    "holdout_alpha_ann": -4.13,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0289,
+    "ff_alpha_t": -1.47,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -1.96，离 2 差 3.96。标签「只当组合零件」。全窗口 alpha 年化 -3.83%、t_ols -1.96 / t_nw -1.84（门 3.69）、beta 0.04、相关 0.07；留出段 alpha 年化 -4.13%、t=-1.31、Sharpe -0.50；10bps 档 killed（t=-2.57、留出段 t=-1.69），20bps 档 killed（t=-3.80，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.35 对 SPY 0.66；留出段 -0.50 对 1.04；熊市段 0.17 对 -0.46；非熊市段 -0.47 对 1.08；全窗口 -0.39 对 0.78。\n\n累计（累计收益）-54.9% 对 SPY +786.1%，年化 -3.75% 对 +11.04%，最大回撤 -65.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -2.89%、t=-1.47，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r260-kf-asiapac-ex-japan-hml",
+   "title": "Ken French 亚太除日本 HML 价值因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "candidate",
+   "verdict": "candidate",
+   "claim": "亚太除日本股票 HML 价值 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.382,
+    "baseline_sharpe": 0.776,
+    "strategy": "+91.09%",
+    "baseline": "+786.11%",
+    "excess_pp": -695.02,
+    "excess_ann_pp": -7.88,
+    "max_dd": "-31.55%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.07,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.97,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.382,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.703,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.338,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 2.84,
+    "alpha_ols": 2.95,
+    "alpha_nw": 2.84,
+    "alpha_ann": 5.72,
+    "holdout_t": 4.33,
+    "holdout_sharpe": 0.97,
+    "holdout_alpha_ann": 15.75,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0577,
+    "ff_alpha_t": 3.14,
+    "factor_tilt": false,
+    "cost_stress_tier": "candidate",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "candidate",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 2.84，在 2 到 3 之间，离 3 差 0.16。标签「只当组合零件」。全窗口 alpha 年化 +5.72%、t_ols 2.95 / t_nw 2.84（门 3.69）、beta -0.22、相关 -0.35；留出段 alpha 年化 +15.75%、t=4.33、Sharpe 0.97；10bps 档 candidate（t=2.24、留出段 t=4.00），20bps 档 killed（t=1.05，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.07 对 SPY 0.66；留出段 0.97 对 1.04；熊市段 0.70 对 -0.46；非熊市段 0.34 对 1.08；全窗口 0.38 对 0.78。\n\n累计（累计收益）+91.1% 对 SPY +786.1%，年化 +3.16% 对 +11.04%，最大回撤 -31.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +5.77%、t=3.14，factor_tilt=false。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": "低（候选，不给交易建议）",
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r261-kf-asiapac-ex-japan-rmw",
+   "title": "Ken French 亚太除日本 RMW 盈利因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "亚太除日本股票 RMW 盈利 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.306,
+    "baseline_sharpe": 0.776,
+    "strategy": "+51.79%",
+    "baseline": "+786.11%",
+    "excess_pp": -734.31,
+    "excess_ann_pp": -9.02,
+    "max_dd": "-19.63%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.251,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.438,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.306,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.394,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.44,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 0.93,
+    "alpha_ols": 0.94,
+    "alpha_nw": 0.93,
+    "alpha_ann": 1.54,
+    "holdout_t": 0.6,
+    "holdout_sharpe": 0.438,
+    "holdout_alpha_ann": 1.75,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0115,
+    "ff_alpha_t": 0.67,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 0.93，离 2 差 1.07。标签「只当组合零件」。全窗口 alpha 年化 +1.54%、t_ols 0.94 / t_nw 0.93（门 3.69）、beta 0.07、相关 0.15；留出段 alpha 年化 +1.75%、t=0.60、Sharpe 0.44；10bps 档 killed（t=0.21、留出段 t=0.19），20bps 档 killed（t=-1.25，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.25 对 SPY 0.66；留出段 0.44 对 1.04；熊市段 -0.39 对 -0.46；非熊市段 0.44 对 1.08；全窗口 0.31 对 0.78。\n\n累计（累计收益）+51.8% 对 SPY +786.1%，年化 +2.02% 对 +11.04%，最大回撤 -19.6% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +1.15%、t=0.67，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r262-kf-asiapac-ex-japan-cma",
+   "title": "Ken French 亚太除日本 CMA 投资因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "亚太除日本股票 CMA 投资 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.072,
+    "baseline_sharpe": 0.776,
+    "strategy": "+5.48%",
+    "baseline": "+786.11%",
+    "excess_pp": -780.63,
+    "excess_ann_pp": -10.78,
+    "max_dd": "-30.99%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.106,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.001,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.072,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.042,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.1,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.74,
+    "alpha_ols": 2.11,
+    "alpha_nw": 1.74,
+    "alpha_ann": 3.22,
+    "holdout_t": 1.59,
+    "holdout_sharpe": 0.001,
+    "holdout_alpha_ann": 4.52,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0248,
+    "ff_alpha_t": 1.48,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.74，离 2 差 0.26。标签「只当组合零件」。全窗口 alpha 年化 +3.22%、t_ols 2.11 / t_nw 1.74（门 3.69）、beta -0.27、相关 -0.51；留出段 alpha 年化 +4.52%、t=1.59、Sharpe 0.00；10bps 档 killed（t=1.09、留出段 t=1.17），20bps 档 killed（t=-0.25，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.11 对 SPY 0.66；留出段 0.00 对 1.04；熊市段 -0.04 对 -0.46；非熊市段 0.10 对 1.08；全窗口 0.07 对 0.78。\n\n累计（累计收益）+5.5% 对 SPY +786.1%，年化 +0.26% 对 +11.04%，最大回撤 -31.0% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +2.48%、t=1.48，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r263-kf-asiapac-ex-japan-wml",
+   "title": "Ken French 亚太除日本 WML 动量因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "provisional",
+   "verdict": "provisional",
+   "claim": "亚太除日本股票 WML 动量 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.667,
+    "baseline_sharpe": 0.776,
+    "strategy": "+366.81%",
+    "baseline": "+786.11%",
+    "excess_pp": -419.29,
+    "excess_ann_pp": -3.36,
+    "max_dd": "-48.41%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.663,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.673,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.667,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -1.419,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 1.139,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 3.06,
+    "alpha_ols": 3.13,
+    "alpha_nw": 3.06,
+    "alpha_ann": 8.59,
+    "holdout_t": 1.42,
+    "holdout_sharpe": 0.673,
+    "holdout_alpha_ann": 7.1,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.065,
+    "ff_alpha_t": 2.7,
+    "factor_tilt": false,
+    "cost_stress_tier": "candidate",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "provisional",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 3.06 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.64；须补齐 DSR/SPA 后才能升 win。标签「只当组合零件」。全窗口 alpha 年化 +8.59%、t_ols 3.13 / t_nw 3.06（门 3.69）、beta -0.04、相关 -0.05；留出段 alpha 年化 +7.10%、t=1.42、Sharpe 0.67；10bps 档 candidate（t=2.63、留出段 t=1.18），20bps 档 killed（t=1.78，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.66 对 SPY 0.66；留出段 0.67 对 1.04；熊市段 -1.42 对 -0.46；非熊市段 1.14 对 1.08；全窗口 0.67 对 0.78。\n\n累计（累计收益）+366.8% 对 SPY +786.1%，年化 +7.68% 对 +11.04%，最大回撤 -48.4% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +6.50%、t=2.70，factor_tilt=false。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": "低（暂定，未过 Bonferroni 门，不给交易建议）",
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r264-kf-north-america-smb",
+   "title": "Ken French 北美 SMB 规模因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "北美股票 SMB 规模 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.339,
+    "baseline_sharpe": 0.776,
+    "strategy": "-48.32%",
+    "baseline": "+786.11%",
+    "excess_pp": -834.43,
+    "excess_ann_pp": -14.16,
+    "max_dd": "-55.26%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.33,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.357,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.339,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.07,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.376,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -2.54,
+    "alpha_ols": -2.51,
+    "alpha_nw": -2.54,
+    "alpha_ann": -4.45,
+    "holdout_t": -1.03,
+    "holdout_sharpe": -0.357,
+    "holdout_alpha_ann": -3.83,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0262,
+    "ff_alpha_t": -5.54,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -2.54，离 2 差 4.54。标签「只当组合零件」。全窗口 alpha 年化 -4.45%、t_ols -2.51 / t_nw -2.54（门 3.69）、beta 0.16、相关 0.30；留出段 alpha 年化 -3.83%、t=-1.03、Sharpe -0.36；10bps 档 killed（t=-3.22、留出段 t=-1.36），20bps 档 killed（t=-4.59，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.33 对 SPY 0.66；留出段 -0.36 对 1.04；熊市段 -0.07 对 -0.46；非熊市段 -0.38 对 1.08；全窗口 -0.34 对 0.78。\n\n累计（累计收益）-48.3% 对 SPY +786.1%，年化 -3.12% 对 +11.04%，最大回撤 -55.3% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -2.62%、t=-5.54，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r265-kf-north-america-hml",
+   "title": "Ken French 北美 HML 价值因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "北美股票 HML 价值 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.262,
+    "baseline_sharpe": 0.776,
+    "strategy": "-50.73%",
+    "baseline": "+786.11%",
+    "excess_pp": -836.84,
+    "excess_ann_pp": -14.38,
+    "max_dd": "-68.79%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.739,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.404,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.262,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.525,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.232,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -1.18,
+    "alpha_ols": -1.18,
+    "alpha_nw": -0.93,
+    "alpha_ann": -2.83,
+    "holdout_t": 1.46,
+    "holdout_sharpe": 0.404,
+    "holdout_alpha_ann": 8.64,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0205,
+    "ff_alpha_t": -2.87,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -1.18，离 2 差 3.18。标签「只当组合零件」。全窗口 alpha 年化 -2.83%、t_ols -1.18 / t_nw -0.93（门 3.69）、beta 0.00、相关 0.00；留出段 alpha 年化 +8.64%、t=1.46、Sharpe 0.40；10bps 档 killed（t=-1.68、留出段 t=1.26），20bps 档 killed（t=-2.68，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.74 对 SPY 0.66；留出段 0.40 对 1.04；熊市段 -0.53 对 -0.46；非熊市段 -0.23 对 1.08；全窗口 -0.26 对 0.78。\n\n累计（累计收益）-50.7% 对 SPY +786.1%，年化 -3.34% 对 +11.04%，最大回撤 -68.8% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -2.05%、t=-2.87，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r266-kf-north-america-rmw",
+   "title": "Ken French 北美 RMW 盈利因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "北美股票 RMW 盈利 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.204,
+    "baseline_sharpe": 0.776,
+    "strategy": "+25.36%",
+    "baseline": "+786.11%",
+    "excess_pp": -760.75,
+    "excess_ann_pp": -9.95,
+    "max_dd": "-26.33%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.316,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.069,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.204,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.469,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.179,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.35,
+    "alpha_ols": 1.35,
+    "alpha_nw": 1.46,
+    "alpha_ann": 1.88,
+    "holdout_t": 0.23,
+    "holdout_sharpe": 0.069,
+    "holdout_alpha_ann": 0.81,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0096,
+    "ff_alpha_t": -1.84,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.35，离 2 差 0.65。标签「只当组合零件」。全窗口 alpha 年化 +1.88%、t_ols 1.35 / t_nw 1.46（门 3.69）、beta -0.06、相关 -0.14；留出段 alpha 年化 +0.81%、t=0.23、Sharpe 0.07；10bps 档 killed（t=0.49、留出段 t=-0.13），20bps 档 killed（t=-1.34，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.32 对 SPY 0.66；留出段 0.07 对 1.04；熊市段 0.47 对 -0.46；非熊市段 0.18 对 1.08；全窗口 0.20 对 0.78。\n\n累计（累计收益）+25.4% 对 SPY +786.1%，年化 +1.09% 对 +11.04%，最大回撤 -26.3% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -0.96%、t=-1.84，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r267-kf-north-america-cma",
+   "title": "Ken French 北美 CMA 投资因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "北美股票 CMA 投资 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.025,
+    "baseline_sharpe": 0.776,
+    "strategy": "-9.53%",
+    "baseline": "+786.11%",
+    "excess_pp": -795.64,
+    "excess_ann_pp": -11.52,
+    "max_dd": "-38.49%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.426,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.441,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.025,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.26,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.0,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 0.36,
+    "alpha_ols": 0.45,
+    "alpha_nw": 0.36,
+    "alpha_ann": 0.75,
+    "holdout_t": 1.58,
+    "holdout_sharpe": 0.441,
+    "holdout_alpha_ann": 7.65,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0063,
+    "ff_alpha_t": -1.03,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 0.36，离 2 差 1.64。标签「只当组合零件」。全窗口 alpha 年化 +0.75%、t_ols 0.45 / t_nw 0.36（门 3.69）、beta -0.09、相关 -0.19；留出段 alpha 年化 +7.65%、t=1.58、Sharpe 0.44；10bps 档 killed（t=-0.27、留出段 t=1.33），20bps 档 killed（t=-1.69，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.43 对 SPY 0.66；留出段 0.44 对 1.04；熊市段 -0.26 对 -0.46；非熊市段 -0.00 对 1.08；全窗口 -0.02 对 0.78。\n\n累计（累计收益）-9.5% 对 SPY +786.1%，年化 -0.48% 对 +11.04%，最大回撤 -38.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -0.63%、t=-1.03，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r268-kf-north-america-wml",
+   "title": "Ken French 北美 WML 动量因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "北美股票 WML 动量 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.022,
+    "baseline_sharpe": 0.776,
+    "strategy": "-12.94%",
+    "baseline": "+786.11%",
+    "excess_pp": -799.05,
+    "excess_ann_pp": -11.7,
+    "max_dd": "-51.20%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.07,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.083,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.022,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -1.043,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.242,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 0.71,
+    "alpha_ols": 0.71,
+    "alpha_nw": 0.83,
+    "alpha_ann": 2.11,
+    "holdout_t": -0.12,
+    "holdout_sharpe": -0.083,
+    "holdout_alpha_ann": -0.52,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0114,
+    "ff_alpha_t": -1.51,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 0.71，离 2 差 1.29。标签「只当组合零件」。全窗口 alpha 年化 +2.11%、t_ols 0.71 / t_nw 0.83（门 3.69）、beta -0.18、相关 -0.20；留出段 alpha 年化 -0.52%、t=-0.12、Sharpe -0.08；10bps 档 killed（t=0.31、留出段 t=-0.40），20bps 档 killed（t=-0.58，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.07 对 SPY 0.66；留出段 -0.08 对 1.04；熊市段 -1.04 对 -0.46；非熊市段 0.24 对 1.08；全窗口 0.02 对 0.78。\n\n累计（累计收益）-12.9% 对 SPY +786.1%，年化 -0.66% 对 +11.04%，最大回撤 -51.2% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -1.14%、t=-1.51，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r269-kf-emerging-smb",
+   "title": "Ken French 新兴市场 SMB 规模因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "新兴市场股票 SMB 规模 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.411,
+    "baseline_sharpe": 0.776,
+    "strategy": "-43.20%",
+    "baseline": "+786.11%",
+    "excess_pp": -829.3,
+    "excess_ann_pp": -13.72,
+    "max_dd": "-50.80%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.316,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": -0.598,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.411,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.284,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.478,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -1.58,
+    "alpha_ols": -1.58,
+    "alpha_nw": -1.46,
+    "alpha_ann": -2.16,
+    "holdout_t": -1.42,
+    "holdout_sharpe": -0.598,
+    "holdout_alpha_ann": -3.64,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0213,
+    "ff_alpha_t": -1.53,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -1.58，离 2 差 3.58。标签「只当组合零件」。全窗口 alpha 年化 -2.16%、t_ols -1.58 / t_nw -1.46（门 3.69）、beta -0.04、相关 -0.09；留出段 alpha 年化 -3.64%、t=-1.42、Sharpe -0.60；10bps 档 killed（t=-2.46、留出段 t=-1.88），20bps 档 killed（t=-4.21，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.32 对 SPY 0.66；留出段 -0.60 对 1.04；熊市段 0.28 对 -0.46；非熊市段 -0.48 对 1.08；全窗口 -0.41 对 0.78。\n\n累计（累计收益）-43.2% 对 SPY +786.1%，年化 -2.68% 对 +11.04%，最大回撤 -50.8% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -2.13%、t=-1.53，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r270-kf-emerging-rmw",
+   "title": "Ken French 新兴市场 RMW 盈利因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "新兴市场股票 RMW 盈利 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.283,
+    "baseline_sharpe": 0.776,
+    "strategy": "+27.77%",
+    "baseline": "+786.11%",
+    "excess_pp": -758.34,
+    "excess_ann_pp": -9.86,
+    "max_dd": "-11.29%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.221,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.406,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.283,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": -0.161,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.339,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.64,
+    "alpha_ols": 1.64,
+    "alpha_nw": 1.67,
+    "alpha_ann": 1.65,
+    "holdout_t": 0.87,
+    "holdout_sharpe": 0.406,
+    "holdout_alpha_ann": 1.82,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0138,
+    "ff_alpha_t": 1.36,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.64，离 2 差 0.36。标签「只当组合零件」。全窗口 alpha 年化 +1.65%、t_ols 1.64 / t_nw 1.67（门 3.69）、beta -0.04、相关 -0.12；留出段 alpha 年化 +1.82%、t=0.87、Sharpe 0.41；10bps 档 killed（t=0.44、留出段 t=0.30），20bps 档 killed（t=-1.98，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.22 对 SPY 0.66；留出段 0.41 对 1.04；熊市段 -0.16 对 -0.46；非熊市段 0.34 对 1.08；全窗口 0.28 对 0.78。\n\n累计（累计收益）+27.8% 对 SPY +786.1%，年化 +1.18% 对 +11.04%，最大回撤 -11.3% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +1.38%、t=1.36，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r271-kf-emerging-cma",
+   "title": "Ken French 新兴市场 CMA 投资因子（官方序列，月频多空）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Ken French Data Library 区域因子",
+   "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "新兴市场股票 CMA 投资 多空月频持有，KF 官方发布序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.16,
+    "baseline_sharpe": 0.776,
+    "strategy": "+17.97%",
+    "baseline": "+786.11%",
+    "excess_pp": -768.14,
+    "excess_ann_pp": -10.24,
+    "max_dd": "-24.99%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.053,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.338,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.16,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.665,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.066,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 1.69,
+    "alpha_ols": 1.93,
+    "alpha_nw": 1.69,
+    "alpha_ann": 2.47,
+    "holdout_t": 1.15,
+    "holdout_sharpe": 0.338,
+    "holdout_alpha_ann": 3.64,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0165,
+    "ff_alpha_t": 1.32,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "kf-regional-factors"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.69，离 2 差 0.31。标签「只当组合零件」。全窗口 alpha 年化 +2.47%、t_ols 1.93 / t_nw 1.69（门 3.69）、beta -0.15、相关 -0.37；留出段 alpha 年化 +3.64%、t=1.15、Sharpe 0.34；10bps 档 killed（t=0.87、留出段 t=0.77），20bps 档 killed（t=-0.89，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮，类别 A；KF 区域因子整批 33 条同测，family kf-regional-factors 加 r199/r200 共 35 条试验账本，不按结果挑选）。亲戚：r199-emerging-wml（暂定）、r200-emerging-hml（killed）——同管线不同区域/因子。输入为 KF 官方发布序列非自建；窗口 2006-01→2026-10 共 250 月，70/30，零成本多空 self_financing，成本双腿 10bp/月+借券 0.5%/年。缺陷：官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。 抢救/放弃：放弃：换区域/因子定义即同批另一格，已全测；不单独抢救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.05 对 SPY 0.66；留出段 0.34 对 1.04；熊市段 0.67 对 -0.46；非熊市段 0.07 对 1.08；全窗口 0.16 对 0.78。\n\n累计（累计收益）+18.0% 对 SPY +786.1%，年化 +0.80% 对 +11.04%，最大回撤 -25.0% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +1.65%、t=1.32，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "官方因子序列非自建信号；多空腿真实借券与冲击未计（只扣 0.5%/年下限）。",
+   "gate_version": "v2026-12-09",
+   "family": "kf-regional-factors",
+   "relatives": [
+    "r199-emerging-wml",
+    "r200-emerging-hml"
+   ],
+   "trials": 35,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r272-connors-double-7s-spy",
+   "title": "Connors Double 7s SPY（书）",
+   "kind": "strategy",
+   "source": "book",
+   "source_name": "Connors & Alvarez《Short Term Trading Strategies That Work》",
+   "source_url": "https://ripbacktest.com/posts/double-7s-strategy-spy/",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "SPY 200 日线上且收盘为 7 日最低买入，7 日最高卖出。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-03->2026-11-30",
+    "sharpe": 0.687,
+    "baseline_sharpe": 0.632,
+    "strategy": "+272.66%",
+    "baseline": "+759.37%",
+    "excess_pp": -486.72,
+    "excess_ann_pp": -4.35,
+    "max_dd": "-15.58%",
+    "trades": 425,
+    "segments": {
+     "screen": {
+      "n": 4208,
+      "sharpe": 0.603,
+      "spy_sharpe": 0.537,
+      "gate": 0.537
+     },
+     "holdout": {
+      "n": 1052,
+      "sharpe": 1.029,
+      "spy_sharpe": 1.114,
+      "gate": 1.114
+     },
+     "full": {
+      "n": 5260,
+      "sharpe": 0.687,
+      "spy_sharpe": 0.632,
+      "gate": 0.632
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": -0.063,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4687,
+      "sharpe": 0.794,
+      "spy_sharpe": 1.004,
+      "gate": 1.004
+     }
+    },
+    "alpha_t": 1.23,
+    "alpha_ols": 1.23,
+    "alpha_nw": 1.37,
+    "alpha_ann": 2.28,
+    "holdout_t": 0.15,
+    "holdout_sharpe": 1.029,
+    "holdout_alpha_ann": 0.56,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0248,
+    "ff_alpha_t": 1.35,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 20.36,
+    "cost_drag_bps_per_year": 101.8,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "connors-short-term"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.23，离 2 差 0.77。标签「只当组合零件」。全窗口 alpha 年化 +2.28%、t_ols 1.23 / t_nw 1.37（门 3.69）、beta 0.26、相关 0.51；留出段 alpha 年化 +0.56%、t=0.15、Sharpe 1.03；10bps 档 killed（t=0.68、留出段 t=-0.14），20bps 档 killed（t=-0.47，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：sweep-rsi2-connors、r86-sp500-stock-rsi2-dip（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-03→2026-11-30，5260 期，分割点 2022-09-21，425 腿。缺陷：在场率约 30%，暴露不足与 RSI2 亲戚同源。 抢救/放弃：放弃：暴露不足是结构性的，加暴露等于换策略（收敛到 RSI2 家族已杀）。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.60 对 SPY 0.54；留出段 1.03 对 1.11；熊市段 -0.06 对 -0.44；非熊市段 0.79 对 1.00；全窗口 0.69 对 0.63。\n\n累计（累计收益）+272.7% 对 SPY +759.4%，年化 +6.51% 对 +10.86%，最大回撤 -15.6% 对 SPY -55.2%。换手 20.4/年、成本拖累 102bp/年。FF6 alpha 年化 +2.48%、t=1.35，factor_tilt=true。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "在场率约 30%，暴露不足与 RSI2 亲戚同源。",
+   "gate_version": "v2026-12-09",
+   "family": "connors-short-term",
+   "relatives": [
+    "sweep-rsi2-connors",
+    "r86-sp500-stock-rsi2-dip"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r273-vix9d-vix-contango-spy",
+   "title": "VIX9D/VIX 前端 contango 择时 SPY（改编版）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "Finetiq/Clement VIX term structure regime",
+   "source_url": "https://ideas.finetiqsystems.com/en/ideas/vix-term-structure-regime/",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "VIX9D<VIX 持 SPY，否则现金（原文 VIX/VIX3M 两日确认版切换<100，改前端单日版并注明）。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2011-01-10->2026-11-30",
+    "sharpe": 0.619,
+    "baseline_sharpe": 0.834,
+    "strategy": "+170.86%",
+    "baseline": "+659.44%",
+    "excess_pp": -488.58,
+    "excess_ann_pp": -7.15,
+    "max_dd": "-22.35%",
+    "trades": 582,
+    "segments": {
+     "screen": {
+      "n": 3196,
+      "sharpe": 0.602,
+      "spy_sharpe": 0.75,
+      "gate": 0.75
+     },
+     "holdout": {
+      "n": 800,
+      "sharpe": 0.687,
+      "spy_sharpe": 1.209,
+      "gate": 1.209
+     },
+     "full": {
+      "n": 3996,
+      "sharpe": 0.619,
+      "spy_sharpe": 0.834,
+      "gate": 0.834
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 67,
+      "sharpe": 1.486,
+      "spy_sharpe": -2.342,
+      "gate": -2.342
+     },
+     "non_bear": {
+      "n": 3929,
+      "sharpe": 0.596,
+      "spy_sharpe": 1.067,
+      "gate": 1.067
+     }
+    },
+    "alpha_t": -0.03,
+    "alpha_ols": -0.03,
+    "alpha_nw": -0.03,
+    "alpha_ann": -0.07,
+    "holdout_t": -0.94,
+    "holdout_sharpe": 0.687,
+    "holdout_alpha_ann": -4.18,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0139,
+    "ff_alpha_t": 0.61,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 36.7,
+    "cost_drag_bps_per_year": 183.5,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "vix-term-timing"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -0.03，离 2 差 2.03。标签「只当组合零件」。全窗口 alpha 年化 -0.07%、t_ols -0.03 / t_nw -0.03（门 3.69）、beta 0.43、相关 0.65；留出段 alpha 年化 -4.18%、t=-0.94、Sharpe 0.69；10bps 档 killed（t=-0.89、留出段 t=-1.31），20bps 档 killed（t=-2.59，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：p1-vix-term-structure、r14-vol-edge、r8-vix-tier（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2011-01-10→2026-11-30，3996 期，分割点 2023-09-22，582 腿。缺陷：切换 582 次成本拖累大；窗口 2011 起无 2008。 抢救/放弃：放弃：信号本身 alpha 约 0，降频改法收敛到原文版且交易数<100。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.60 对 SPY 0.75；留出段 0.69 对 1.21；熊市段 1.49 对 -2.34；非熊市段 0.60 对 1.07；全窗口 0.62 对 0.83。\n\n累计（累计收益）+170.9% 对 SPY +659.4%，年化 +6.49% 对 +13.64%，最大回撤 -22.3% 对 SPY -33.7%。换手 36.7/年、成本拖累 184bp/年。FF6 alpha 年化 +1.39%、t=0.61，factor_tilt=true。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "切换 582 次成本拖累大；窗口 2011 起无 2008。",
+   "gate_version": "v2026-12-09",
+   "family": "vix-term-timing",
+   "relatives": [
+    "p1-vix-term-structure",
+    "r14-vol-edge",
+    "r8-vix-tier"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r274-skew140-timing-spy",
+   "title": "SKEW<140 水平择时 SPY",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "Summa Money SKEW 经验法则",
+   "source_url": "https://summamoney.com/investing/the-burst/secret-indicator-forecasts-market-plunge/",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "SKEW<140 持 SPY，≥140 持现金。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-03->2026-11-30",
+    "sharpe": 0.523,
+    "baseline_sharpe": 0.632,
+    "strategy": "+422.17%",
+    "baseline": "+759.37%",
+    "excess_pp": -337.2,
+    "excess_ann_pp": -2.61,
+    "max_dd": "-55.19%",
+    "trades": 284,
+    "segments": {
+     "screen": {
+      "n": 4208,
+      "sharpe": 0.478,
+      "spy_sharpe": 0.537,
+      "gate": 0.537
+     },
+     "holdout": {
+      "n": 1052,
+      "sharpe": 0.855,
+      "spy_sharpe": 1.114,
+      "gate": 1.114
+     },
+     "full": {
+      "n": 5260,
+      "sharpe": 0.523,
+      "spy_sharpe": 0.632,
+      "gate": 0.632
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": -0.438,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4687,
+      "sharpe": 0.89,
+      "spy_sharpe": 1.004,
+      "gate": 1.004
+     }
+    },
+    "alpha_t": -1.37,
+    "alpha_ols": -1.37,
+    "alpha_nw": -1.35,
+    "alpha_ann": -1.64,
+    "holdout_t": -0.5,
+    "holdout_sharpe": 0.855,
+    "holdout_alpha_ann": -1.87,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0118,
+    "ff_alpha_t": -0.93,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 13.61,
+    "cost_drag_bps_per_year": 68.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "skew-timing"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -1.37，离 2 差 3.37。标签「只当组合零件」。全窗口 alpha 年化 -1.64%、t_ols -1.37 / t_nw -1.35（门 3.69）、beta 0.91、相关 0.95；留出段 alpha 年化 -1.87%、t=-0.50、Sharpe 0.86；10bps 档 killed（t=-1.93、留出段 t=-0.86），20bps 档 killed（t=-3.04，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r80-skew-dispersion-timing、r127-fomc-skew-tail（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-03→2026-11-30，5260 期，分割点 2022-09-21，284 腿。缺陷：作者侧负面证据已注明（>131 对未来收益无信息），照测证伪。 抢救/放弃：放弃：alpha 为负，无信号可救。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.48 对 SPY 0.54；留出段 0.86 对 1.11；熊市段 -0.44 对 -0.44；非熊市段 0.89 对 1.00；全窗口 0.52 对 0.63。\n\n累计（累计收益）+422.2% 对 SPY +759.4%，年化 +8.24% 对 +10.86%，最大回撤 -55.2% 对 SPY -55.2%。换手 13.6/年、成本拖累 68bp/年。FF6 alpha 年化 -1.18%、t=-0.93，factor_tilt=true。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "作者侧负面证据已注明（>131 对未来收益无信息），照测证伪。",
+   "gate_version": "v2026-12-09",
+   "family": "skew-timing",
+   "relatives": [
+    "r80-skew-dispersion-timing",
+    "r127-fomc-skew-tail"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r275-kama-cross-spy",
+   "title": "Kaufman KAMA(10/2/30) 交叉 SPY（书）",
+   "kind": "strategy",
+   "source": "book",
+   "source_name": "Kaufman《Smarter Trading》KAMA",
+   "source_url": "https://ideas.finetiqsystems.com/en/ideas/kama-trend/",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "收盘上穿 KAMA 持 SPY，下穿持现金。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-03->2026-11-30",
+    "sharpe": 0.098,
+    "baseline_sharpe": 0.632,
+    "strategy": "+10.17%",
+    "baseline": "+759.37%",
+    "excess_pp": -749.2,
+    "excess_ann_pp": -10.39,
+    "max_dd": "-47.43%",
+    "trades": 800,
+    "segments": {
+     "screen": {
+      "n": 4208,
+      "sharpe": 0.057,
+      "spy_sharpe": 0.537,
+      "gate": 0.537
+     },
+     "holdout": {
+      "n": 1052,
+      "sharpe": 0.276,
+      "spy_sharpe": 1.114,
+      "gate": 1.114
+     },
+     "full": {
+      "n": 5260,
+      "sharpe": 0.098,
+      "spy_sharpe": 0.632,
+      "gate": 0.632
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": -0.405,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4687,
+      "sharpe": 0.203,
+      "spy_sharpe": 1.004,
+      "gate": 1.004
+     }
+    },
+    "alpha_t": -2.1,
+    "alpha_ols": -2.1,
+    "alpha_nw": -2.03,
+    "alpha_ann": -4.18,
+    "holdout_t": -1.86,
+    "holdout_sharpe": 0.276,
+    "holdout_alpha_ann": -7.29,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.034,
+    "ff_alpha_t": -1.72,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 38.33,
+    "cost_drag_bps_per_year": 191.6,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "adaptive-ma-timing"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -2.10，离 2 差 4.10。标签「只当组合零件」。全窗口 alpha 年化 -4.18%、t_ols -2.10 / t_nw -2.03（门 3.69）、beta 0.34、相关 0.58；留出段 alpha 年化 -7.29%、t=-1.86、Sharpe 0.28；10bps 档 killed（t=-3.05、留出段 t=-2.33），20bps 档 killed（t=-4.94，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：sweep-golden-cross（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-03→2026-11-30，5260 期，分割点 2022-09-21，800 腿。缺陷：切换 800 次 whipsaw 成本吃掉全部收益。 抢救/放弃：放弃：成本结构性死亡，加过滤收敛到已杀均线择时家族。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.06 对 SPY 0.54；留出段 0.28 对 1.11；熊市段 -0.41 对 -0.44；非熊市段 0.20 对 1.00；全窗口 0.10 对 0.63。\n\n累计（累计收益）+10.2% 对 SPY +759.4%，年化 +0.47% 对 +10.86%，最大回撤 -47.4% 对 SPY -55.2%。换手 38.3/年、成本拖累 192bp/年。FF6 alpha 年化 -3.40%、t=-1.72，factor_tilt=true。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "切换 800 次 whipsaw 成本吃掉全部收益。",
+   "gate_version": "v2026-12-09",
+   "family": "adaptive-ma-timing",
+   "relatives": [
+    "sweep-golden-cross"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r276-vvix-vix-ratio-spy",
+   "title": "VVIX/VIX<6 择时 SPY（翻译版）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "LayQuant VIX 期权甜点区",
+   "source_url": "https://layquant.substack.com/p/trading-options-on-the-vix-index",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "VVIX/VIX<6 持 SPY 否则现金（原文交易 VIX 期权，翻译成股票开关并注明）。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2007-01-03->2026-11-30",
+    "sharpe": 0.529,
+    "baseline_sharpe": 0.613,
+    "strategy": "+407.95%",
+    "baseline": "+641.83%",
+    "excess_pp": -233.87,
+    "excess_ann_pp": -2.09,
+    "max_dd": "-55.19%",
+    "trades": 239,
+    "segments": {
+     "screen": {
+      "n": 4007,
+      "sharpe": 0.431,
+      "spy_sharpe": 0.522,
+      "gate": 0.522
+     },
+     "holdout": {
+      "n": 1002,
+      "sharpe": 1.089,
+      "spy_sharpe": 1.117,
+      "gate": 1.117
+     },
+     "full": {
+      "n": 5009,
+      "sharpe": 0.529,
+      "spy_sharpe": 0.613,
+      "gate": 0.613
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": -0.438,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4436,
+      "sharpe": 0.907,
+      "spy_sharpe": 0.989,
+      "gate": 0.989
+     }
+    },
+    "alpha_t": -1.03,
+    "alpha_ols": -1.03,
+    "alpha_nw": -1.02,
+    "alpha_ann": -1.23,
+    "holdout_t": 0.03,
+    "holdout_sharpe": 1.089,
+    "holdout_alpha_ann": 0.07,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0011,
+    "ff_alpha_t": -0.08,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 12.02,
+    "cost_drag_bps_per_year": 60.1,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "vix-ratio-timing"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -1.03，离 2 差 3.03。标签「只当组合零件」。全窗口 alpha 年化 -1.23%、t_ols -1.03 / t_nw -1.02（门 3.69）、beta 0.92、相关 0.96；留出段 alpha 年化 +0.07%、t=0.03、Sharpe 1.09；10bps 档 killed（t=-1.54、留出段 t=-0.30），20bps 档 killed（t=-2.61，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r2-vix-premium、r112-spy-vrp-timing（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2007-01-03→2026-11-30，5009 期，分割点 2022-12-01，239 腿。缺陷：改编成分最重；beta 0.92 近乎持有。 抢救/放弃：放弃：alpha 为负，翻译版无信号。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.43 对 SPY 0.52；留出段 1.09 对 1.12；熊市段 -0.44 对 -0.44；非熊市段 0.91 对 0.99；全窗口 0.53 对 0.61。\n\n累计（累计收益）+408.0% 对 SPY +641.8%，年化 +8.52% 对 +10.61%，最大回撤 -55.2% 对 SPY -55.2%。换手 12.0/年、成本拖累 60bp/年。FF6 alpha 年化 -0.11%、t=-0.08，factor_tilt=true。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "改编成分最重；beta 0.92 近乎持有。",
+   "gate_version": "v2026-12-09",
+   "family": "vix-ratio-timing",
+   "relatives": [
+    "r2-vix-premium",
+    "r112-spy-vrp-timing"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r277-wiki-attention-btc-ls",
+   "title": "Wikipedia 注意力 BTC 日频多空（ElBahrawy 2019）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "ElBahrawy et al. 2019 Frontiers in Blockchain",
+   "source_url": "https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2019.00012/pdf",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "Bitcoin 词条浏览量上升次日做空 BTC、下降做多，每日翻仓。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2015-07-03->2026-11-30",
+    "sharpe": -0.161,
+    "baseline_sharpe": 0.543,
+    "strategy": "-98.07%",
+    "baseline": "+178.07%",
+    "excess_pp": -276.15,
+    "excess_ann_pp": -27.62,
+    "max_dd": "-98.76%",
+    "trades": 2148,
+    "segments": {
+     "screen": {
+      "n": 3335,
+      "sharpe": -0.14,
+      "spy_sharpe": 0.645,
+      "gate": 0.645
+     },
+     "holdout": {
+      "n": 834,
+      "sharpe": -0.311,
+      "spy_sharpe": 0.118,
+      "gate": 0.118
+     },
+     "full": {
+      "n": 4169,
+      "sharpe": -0.161,
+      "spy_sharpe": 0.543,
+      "gate": 0.543
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 56,
+      "sharpe": -0.202,
+      "spy_sharpe": -1.173,
+      "gate": -1.173
+     },
+     "non_bear": {
+      "n": 4113,
+      "sharpe": -0.162,
+      "spy_sharpe": 0.663,
+      "gate": 0.663
+     }
+    },
+    "alpha_t": -0.83,
+    "alpha_ols": -0.83,
+    "alpha_nw": -0.81,
+    "alpha_ann": -11.18,
+    "holdout_t": -0.77,
+    "holdout_sharpe": -0.311,
+    "holdout_alpha_ann": -15.56,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.1315,
+    "ff_alpha_t": -0.98,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 259.62,
+    "cost_drag_bps_per_year": 1298.1,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "wiki-attention"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -0.83，离 2 差 2.83。标签「只当组合零件」。全窗口 alpha 年化 -11.18%、t_ols -0.83 / t_nw -0.81（门 3.69）、beta 0.03、相关 0.01；留出段 alpha 年化 -15.56%、t=-0.77、Sharpe -0.31；10bps 档 killed（t=-1.80、留出段 t=-1.50），20bps 档 killed（t=-3.73，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r72-wiki-attention-timing、r3-attention-reversal（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2015-07-03→2026-11-30，4169 期，分割点 2024-08-19，2148 腿。缺陷：翻仓成本拖累约 260%/年换手口径；单币版（原文 17 币篮子名单未取到）。 抢救/放弃：放弃：毛信号亦弱、成本结构性死亡，降频收敛到已杀 r72。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 -0.14 对 SPY 0.65；留出段 -0.31 对 0.12；熊市段 -0.20 对 -1.17；非熊市段 -0.16 对 0.66；全窗口 -0.16 对 0.54。\n\n累计（累计收益）-98.1% 对 SPY +178.1%，年化 -21.24% 对 +6.38%，最大回撤 -98.8% 对 SPY -21.1%。换手 259.6/年、成本拖累 1298bp/年。FF6 alpha 年化 -13.15%、t=-0.98，factor_tilt=true。RF 补值 31 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "翻仓成本拖累约 260%/年换手口径；单币版（原文 17 币篮子名单未取到）。",
+   "gate_version": "v2026-12-09",
+   "family": "wiki-attention",
+   "relatives": [
+    "r72-wiki-attention-timing",
+    "r3-attention-reversal"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r278-btc-eth-leader-rotation",
+   "title": "BTC/ETH 领导者轮动（AlphaPilot，多/现金改编版）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "AlphaPilot playbook BTC/ETH rotation",
+   "source_url": "https://www.alphapilot.tech/playbooks/btc-eth-rotation-with-a-trend-filter-274-backtest-983773",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "provisional",
+   "verdict": "provisional",
+   "claim": "20 日动量 leader（2pp 迟滞带）在 50 日线上方持有，否则现金（原文空 laggard 腿因永续资金费数据不在手而去掉并注明）。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2017-12-02->2026-11-30",
+    "sharpe": 1.055,
+    "baseline_sharpe": 0.533,
+    "strategy": "+15621.19%",
+    "baseline": "+130.05%",
+    "excess_pp": 15491.15,
+    "excess_ann_pp": 40.79,
+    "max_dd": "-67.19%",
+    "trades": 296,
+    "segments": {
+     "screen": {
+      "n": 2628,
+      "sharpe": 1.028,
+      "spy_sharpe": 0.695,
+      "gate": 0.695
+     },
+     "holdout": {
+      "n": 658,
+      "sharpe": 1.3,
+      "spy_sharpe": -0.142,
+      "gate": -0.142
+     },
+     "full": {
+      "n": 3286,
+      "sharpe": 1.055,
+      "spy_sharpe": 0.533,
+      "gate": 0.533
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 56,
+      "sharpe": 0.936,
+      "spy_sharpe": -1.173,
+      "gate": -1.173
+     },
+     "non_bear": {
+      "n": 3230,
+      "sharpe": 1.059,
+      "spy_sharpe": 0.674,
+      "gate": 0.674
+     }
+    },
+    "alpha_t": 3.25,
+    "alpha_ols": 3.48,
+    "alpha_nw": 3.25,
+    "alpha_ann": 45.4,
+    "holdout_t": 1.93,
+    "holdout_sharpe": 1.3,
+    "holdout_alpha_ann": 41.46,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.4764,
+    "ff_alpha_t": 3.38,
+    "factor_tilt": false,
+    "cost_stress_tier": "provisional",
+    "turnover_per_year": 22.7,
+    "cost_drag_bps_per_year": 113.5,
+    "gate_tier": "provisional",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "crypto-leader-rotation"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 3.25 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.44；须补齐 DSR/SPA 后才能升 win。标签「只当组合零件」。全窗口 alpha 年化 +45.40%、t_ols 3.48 / t_nw 3.25（门 3.69）、beta 0.40、相关 0.12；留出段 alpha 年化 +41.46%、t=1.93、Sharpe 1.30；10bps 档 provisional（t=3.17、留出段 t=1.89），20bps 档 candidate（t=3.00，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r206-alphapilot-tech-leaders-short-nasdaq、r205-alphapilot-vol-target-qqq-brk-schd（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2017-12-02→2026-11-30，3286 期，分割点 2025-02-11，296 腿。缺陷：最大回撤 −67%；窗口 2017 起；改编版非原文。 抢救/放弃：暂定不救；补空头腿须永续资金费全历史，记 backlog 线索。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 1.03 对 SPY 0.70；留出段 1.30 对 -0.14；熊市段 0.94 对 -1.17；非熊市段 1.06 对 0.67；全窗口 1.06 对 0.53。\n\n累计（累计收益）+15621.2% 对 SPY +130.0%，年化 +47.38% 对 +6.60%，最大回撤 -67.2% 对 SPY -21.1%。换手 22.7/年、成本拖累 113bp/年。FF6 alpha 年化 +47.64%、t=3.38，factor_tilt=false。RF 补值 31 期（dartmouth-daily）。",
+   "ready_to_trade": "低（暂定，未过 Bonferroni 门，不给交易建议）",
+   "trade_role": null,
+   "key_flaw": "最大回撤 −67%；窗口 2017 起；改编版非原文。",
+   "gate_version": "v2026-12-09",
+   "family": "crypto-leader-rotation",
+   "relatives": [
+    "r206-alphapilot-tech-leaders-short-nasdaq",
+    "r205-alphapilot-vol-target-qqq-brk-schd"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r279-uso-tlt-longonly-rescue",
+   "title": "USO/TLT 只多版（r235 抢救）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "notfinancial Substack（r235 抢救变体）",
+   "source_url": "https://notfinancial.substack.com/p/crude-awakening-using-uso-to-time",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "同 r235 信号，只多/现金，不做空 TLT。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-06-01->2026-11-30",
+    "sharpe": 0.654,
+    "baseline_sharpe": 0.633,
+    "strategy": "+267.73%",
+    "baseline": "+735.83%",
+    "excess_pp": -468.1,
+    "excess_ann_pp": -4.36,
+    "max_dd": "-29.51%",
+    "trades": 229,
+    "segments": {
+     "screen": {
+      "n": 4125,
+      "sharpe": 0.551,
+      "spy_sharpe": 0.523,
+      "gate": 0.523
+     },
+     "holdout": {
+      "n": 1032,
+      "sharpe": 1.081,
+      "spy_sharpe": 1.208,
+      "gate": 1.208
+     },
+     "full": {
+      "n": 5157,
+      "sharpe": 0.654,
+      "spy_sharpe": 0.633,
+      "gate": 0.633
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": 0.272,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4584,
+      "sharpe": 0.766,
+      "spy_sharpe": 1.01,
+      "gate": 1.01
+     }
+    },
+    "alpha_t": 2.86,
+    "alpha_ols": 2.86,
+    "alpha_nw": 2.98,
+    "alpha_ann": 6.53,
+    "holdout_t": 1.02,
+    "holdout_sharpe": 1.081,
+    "holdout_alpha_ann": 5.17,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0645,
+    "ff_alpha_t": 2.86,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 11.19,
+    "cost_drag_bps_per_year": 56.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "oil-bond-timing"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 2.86，在 2 到 3 之间，离 3 差 0.14；但 10bps 压力档 t=2.62 不过硬门，判 killed。标签「只当组合零件」。全窗口 alpha 年化 +6.53%、t_ols 2.86 / t_nw 2.98（门 3.69）、beta -0.12、相关 -0.23；留出段 alpha 年化 +5.17%、t=1.02、Sharpe 1.08；10bps 档 killed（t=2.62、留出段 t=0.88），20bps 档 killed（t=2.12，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r235-uso-tlt-position-timing（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-06-01→2026-11-30，5157 期，分割点 2022-10-19，229 腿。缺陷：10bps 档留出段 t<1。 抢救/放弃：放弃：抢救版仍死在 10bps 硬门，家族关闭。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.55 对 SPY 0.52；留出段 1.08 对 1.21；熊市段 0.27 对 -0.44；非熊市段 0.77 对 1.01；全窗口 0.65 对 0.63。\n\n累计（累计收益）+267.7% 对 SPY +735.8%，年化 +6.57% 对 +10.93%，最大回撤 -29.5% 对 SPY -55.2%。换手 11.2/年、成本拖累 56bp/年。FF6 alpha 年化 +6.45%、t=2.86，factor_tilt=false。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "10bps 档留出段 t<1。",
+   "gate_version": "v2026-12-09",
+   "family": "oil-bond-timing",
+   "relatives": [
+    "r235-uso-tlt-position-timing"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r280-snapback-fullnotional-rescue",
+   "title": "Snapback 全仓版（r238 抢救）",
+   "kind": "strategy",
+   "source": "community",
+   "source_name": "TradingView AlgoNexta（r238 抢救变体）",
+   "source_url": "https://www.tradingview.com/script/zYIviiA6-Snapback-IBS-Mean-Reversion-Strategy-in-an-Uptrend-AlgoNexta/",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "同 r238 信号与出场，100% 名义仓位（偏离原文 1% 风险 sizing 并注明）。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-03->2026-11-30",
+    "sharpe": 0.814,
+    "baseline_sharpe": 0.632,
+    "strategy": "+132.57%",
+    "baseline": "+759.37%",
+    "excess_pp": -626.81,
+    "excess_ann_pp": -6.73,
+    "max_dd": "-11.52%",
+    "trades": 304,
+    "segments": {
+     "screen": {
+      "n": 4208,
+      "sharpe": 0.61,
+      "spy_sharpe": 0.537,
+      "gate": 0.537
+     },
+     "holdout": {
+      "n": 1052,
+      "sharpe": 1.607,
+      "spy_sharpe": 1.114,
+      "gate": 1.114
+     },
+     "full": {
+      "n": 5260,
+      "sharpe": 0.814,
+      "spy_sharpe": 0.632,
+      "gate": 0.632
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 573,
+      "sharpe": -0.409,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4687,
+      "sharpe": 0.931,
+      "spy_sharpe": 1.004,
+      "gate": 1.004
+     }
+    },
+    "alpha_t": 1.54,
+    "alpha_ols": 1.55,
+    "alpha_nw": 1.54,
+    "alpha_ann": 1.67,
+    "holdout_t": 0.86,
+    "holdout_sharpe": 1.607,
+    "holdout_alpha_ann": 2.41,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.017,
+    "ff_alpha_t": 1.57,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 14.56,
+    "cost_drag_bps_per_year": 72.8,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "ibs-dip"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 1.54，离 2 差 0.46。标签「只当组合零件」。全窗口 alpha 年化 +1.67%、t_ols 1.55 / t_nw 1.54（门 3.69）、beta 0.07、相关 0.27；留出段 alpha 年化 +2.41%、t=0.86、Sharpe 1.61；10bps 档 killed（t=0.87、留出段 t=0.57），20bps 档 killed（t=-0.47，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r238-snapback-gradea-ibs-spy、r236-msft-dip-buy-ibs-atr（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-03→2026-11-30，5260 期，分割点 2022-09-21，304 腿。缺陷：全仓后 t 仍 <2，信号本身不够。 抢救/放弃：放弃：抢救版仍 killed，Snapback 家族关闭。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.61 对 SPY 0.54；留出段 1.61 对 1.11；熊市段 -0.41 对 -0.44；非熊市段 0.93 对 1.00；全窗口 0.81 对 0.63。\n\n累计（累计收益）+132.6% 对 SPY +759.4%，年化 +4.13% 对 +10.86%，最大回撤 -11.5% 对 SPY -55.2%。换手 14.6/年、成本拖累 73bp/年。FF6 alpha 年化 +1.70%、t=1.57，factor_tilt=true。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "全仓后 t 仍 <2，信号本身不够。",
+   "gate_version": "v2026-12-09",
+   "family": "ibs-dip",
+   "relatives": [
+    "r238-snapback-gradea-ibs-spy",
+    "r236-msft-dip-buy-ibs-atr"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r281-aqr-qmj-us",
+   "title": "AQR QMJ 美国质量因子单腿（官方序列）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "AQR Data Library QMJ Factors Monthly",
+   "source_url": "https://www.aqr.com/Insights/Datasets",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "多高质量空低质量月频多空，AQR 官方序列 100% 名义。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.179,
+    "baseline_sharpe": 0.776,
+    "strategy": "+31.69%",
+    "baseline": "+786.11%",
+    "excess_pp": -754.42,
+    "excess_ann_pp": -9.71,
+    "max_dd": "-39.12%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.28,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.045,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.179,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.553,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.117,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 2.83,
+    "alpha_ols": 2.83,
+    "alpha_nw": 2.97,
+    "alpha_ann": 5.53,
+    "holdout_t": 1.14,
+    "holdout_sharpe": 0.045,
+    "holdout_alpha_ann": 5.82,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0197,
+    "ff_alpha_t": 1.53,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "aqr-qmj"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 2.83，在 2 到 3 之间，离 3 差 0.17；但 10bps 压力档 t=2.22 不过硬门，判 killed。标签「只当组合零件」。全窗口 alpha 年化 +5.53%、t_ols 2.83 / t_nw 2.97（门 3.69）、beta -0.37、相关 -0.54；留出段 alpha 年化 +5.82%、t=1.14、Sharpe 0.04；10bps 档 killed（t=2.22、留出段 t=0.90），20bps 档 killed（t=0.99，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r2-qmj-multifactor、r282-aqr-qmj-global（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-31→2026-10-31，250 期，分割点 2020-08-31，500 腿。缺陷：留出段 Sharpe 接近 0；10bps 档留出段 t<1。 抢救/放弃：放弃：死在成本压力硬门，换质量定义等于新因子。 代码 backtests/2026-12-12/。 同源 AQR 数据集亲戚：r281-aqr-qmj-us、r282-aqr-qmj-global、r283-aqr-hml-devil-us、r291-aqr-vme-factors（backlog）——同为 AQR 官方序列但因子不同（质量美国/质量全球/价值 Devil/跨资产复合）。\n\n分段 Sharpe（rf=0）：筛选段 0.28 对 SPY 0.66；留出段 0.04 对 1.04；熊市段 0.55 对 -0.46；非熊市段 0.12 对 1.08；全窗口 0.18 对 0.78。\n\n累计（累计收益）+31.7% 对 SPY +786.1%，年化 +1.33% 对 +11.04%，最大回撤 -39.1% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +1.97%、t=1.53，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "留出段 Sharpe 接近 0；10bps 档留出段 t<1。",
+   "gate_version": "v2026-12-09",
+   "family": "aqr-qmj",
+   "relatives": [
+    "r2-qmj-multifactor",
+    "r282-aqr-qmj-global"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r282-aqr-qmj-global",
+   "title": "AQR QMJ 全球质量因子单腿（官方序列）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "AQR Data Library QMJ Factors Monthly",
+   "source_url": "https://www.aqr.com/Insights/Datasets",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "全球多高质量空低质量月频多空，AQR 官方序列。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": 0.396,
+    "baseline_sharpe": 0.776,
+    "strategy": "+82.74%",
+    "baseline": "+786.11%",
+    "excess_pp": -703.37,
+    "excess_ann_pp": -8.1,
+    "max_dd": "-29.43%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": 0.592,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.093,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": 0.396,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.672,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": 0.352,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": 4.43,
+    "alpha_ols": 4.43,
+    "alpha_nw": 4.48,
+    "alpha_ann": 6.46,
+    "holdout_t": 1.34,
+    "holdout_sharpe": 0.093,
+    "holdout_alpha_ann": 5.02,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 0.0372,
+    "ff_alpha_t": 3.81,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "aqr-qmj"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 4.43 ≥ 3.69（N_eff=450），留出段 alpha 年化 5.02%、t=1.34、Sharpe=0.09；但 10bps 压力档 t=3.61 不过硬门，判 killed。标签「只当组合零件」。全窗口 alpha 年化 +6.46%、t_ols 4.43 / t_nw 4.48（门 3.69）、beta -0.32、相关 -0.60；留出段 alpha 年化 +5.02%、t=1.34、Sharpe 0.09；10bps 档 killed（t=3.61、留出段 t=1.02），20bps 档 killed（t=1.96，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r2-qmj-multifactor、r281-aqr-qmj-us（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-31→2026-10-31，250 期，分割点 2020-08-31，500 腿。缺陷：全窗口 t 过门但 10bps 档留出段 Sharpe≤0 死在硬门；Sharpe 远低于 SPY。 抢救/放弃：放弃：成本压力下留出段塌，机制性近 miss 不调参救。 代码 backtests/2026-12-12/。 同源 AQR 数据集亲戚：r281-aqr-qmj-us、r282-aqr-qmj-global、r283-aqr-hml-devil-us、r291-aqr-vme-factors（backlog）——同为 AQR 官方序列但因子不同（质量美国/质量全球/价值 Devil/跨资产复合）。\n\n分段 Sharpe（rf=0）：筛选段 0.59 对 SPY 0.66；留出段 0.09 对 1.04；熊市段 0.67 对 -0.46；非熊市段 0.35 对 1.08；全窗口 0.40 对 0.78。\n\n累计（累计收益）+82.7% 对 SPY +786.1%，年化 +2.94% 对 +11.04%，最大回撤 -29.4% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 +3.72%、t=3.81，factor_tilt=false。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "全窗口 t 过门但 10bps 档留出段 Sharpe≤0 死在硬门；Sharpe 远低于 SPY。",
+   "gate_version": "v2026-12-09",
+   "family": "aqr-qmj",
+   "relatives": [
+    "r2-qmj-multifactor",
+    "r281-aqr-qmj-us"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r283-aqr-hml-devil-us",
+   "title": "AQR HML Devil 美国价值因子（官方序列）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "AQR Data Library HML Devil",
+   "source_url": "https://www.aqr.com/Insights/Datasets",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "现价 B/M 多高空低月频多空，AQR 官方序列。",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-31->2026-10-31",
+    "sharpe": -0.066,
+    "baseline_sharpe": 0.776,
+    "strategy": "-31.83%",
+    "baseline": "+786.11%",
+    "excess_pp": -817.93,
+    "excess_ann_pp": -12.86,
+    "max_dd": "-59.53%",
+    "trades": 500,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.326,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 75,
+      "sharpe": 0.506,
+      "spy_sharpe": 1.043,
+      "gate": 1.043
+     },
+     "full": {
+      "n": 250,
+      "sharpe": -0.066,
+      "spy_sharpe": 0.776,
+      "gate": 0.776
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 25,
+      "sharpe": 0.427,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 225,
+      "sharpe": -0.178,
+      "spy_sharpe": 1.075,
+      "gate": 1.075
+     }
+    },
+    "alpha_t": -1.18,
+    "alpha_ols": -1.18,
+    "alpha_nw": -1.16,
+    "alpha_ann": -3.51,
+    "holdout_t": 1.36,
+    "holdout_sharpe": 0.506,
+    "holdout_alpha_ann": 8.07,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.0107,
+    "ff_alpha_t": -1.03,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 24.0,
+    "cost_drag_bps_per_year": 120.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "priority": null,
+   "tags": [
+    "aqr-hml-devil"
+   ],
+   "note_url": null,
+   "notes": "全窗口 alpha t 值 -1.18，离 2 差 3.18。标签「只当组合零件」。全窗口 alpha 年化 -3.51%、t_ols -1.18 / t_nw -1.16（门 3.69）、beta 0.26、相关 0.28；留出段 alpha 年化 +8.07%、t=1.36、Sharpe 0.51；10bps 档 killed（t=-1.59、留出段 t=1.16），20bps 档 killed（t=-2.40，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r19-value-hml（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-01-31→2026-10-31，250 期，分割点 2020-08-31，500 腿。缺陷：筛选段价值因子长期为负。 抢救/放弃：放弃：历史本身弱，换价值定义是另一因子。 代码 backtests/2026-12-12/。 同源 AQR 数据集亲戚：r281-aqr-qmj-us、r282-aqr-qmj-global、r283-aqr-hml-devil-us、r291-aqr-vme-factors（backlog）——同为 AQR 官方序列但因子不同（质量美国/质量全球/价值 Devil/跨资产复合）。\n\n分段 Sharpe（rf=0）：筛选段 -0.33 对 SPY 0.66；留出段 0.51 对 1.04；熊市段 0.43 对 -0.46；非熊市段 -0.18 对 1.08；全窗口 -0.07 对 0.78。\n\n累计（累计收益）-31.8% 对 SPY +786.1%，年化 -1.82% 对 +11.04%，最大回撤 -59.5% 对 SPY -50.8%。换手 24.0/年、成本拖累 120bp/年。FF6 alpha 年化 -1.07%、t=-1.03，factor_tilt=true。RF 补值 0 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "筛选段价值因子长期为负。",
+   "gate_version": "v2026-12-09",
+   "family": "aqr-hml-devil",
+   "relatives": [
+    "r19-value-hml"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r284-sue-earnings-surprise",
+   "title": "SUE 标准化盈余惊喜（151 Strategies #1）",
+   "kind": "strategy",
+   "source": "community",
+   "source_name": "QuantConnect 论坛 SUE 复现",
+   "source_url": "https://www.quantconnect.com/forum/discussion/20418/151-1-standardized-unexpected-earnings-sue-from-151-trading-strategies-to-18-year-backtest-reality/",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "SUE=(本季 EPS−4 季前)/8 季差值 std，按 SUE 选股。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "pead"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——EDGAR companyfacts EPS 面板+时点成分工程重，退市股缺口同 r19；帖内组合构造须先抠全。 亲戚：r131-earningsstreak、r208-pareto-earnings-growth-buy。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "pead",
+   "relatives": [
+    "r131-earningsstreak",
+    "r208-pareto-earnings-growth-buy"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r285-gld-gdx-johansen-pairs",
+   "title": "Chan GLD/GDX Johansen 协整配对（书）",
+   "kind": "strategy",
+   "source": "book",
+   "source_name": "Chan《Algorithmic Trading》第 4 章 / QuantRocket 复刻",
+   "source_url": "https://www.quantrocket.com/blog/pairs-trading-still-viable",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "Johansen 对冲比价差布林带 20 日 ±1σ 多空。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "pairs-cointegration"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——Johansen 回看窗原文未写，预注册定死 trailing 252 日后测；逐日拟合工程量大。 亲戚：r15-gatev-pairs、r128-ewa-ewc-pairs。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "pairs-cointegration",
+   "relatives": [
+    "r15-gatev-pairs",
+    "r128-ewa-ewc-pairs"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r286-rsrs-csi500-timing",
+   "title": "RSRS 择时中证500（光大证券）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "光大证券 RSRS 系列研报",
+   "source_url": "https://www.quantide.cn/en/posts/papers/rsrs%E6%8B%A9%E6%97%B6%E6%8C%87%E6%A0%87/",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "18 日高低回归斜率 600 日 z，±0.7 滞回开关。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "cn-index-timing"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——数据靠 akshare 新浪管线（r71 已证），本轮未装 akshare 主环境；先数切换次数。 亲戚：r71-cn-size-ls。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "cn-index-timing",
+   "relatives": [
+    "r71-cn-size-ls"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r287-cn-28-rotation",
+   "title": "二八轮动沪深300/中证500 周频",
+   "kind": "strategy",
+   "source": "community",
+   "source_name": "GitHub asmcos/quantrader 二八例子",
+   "source_url": "https://github.com/asmcos/quantrader",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "每周持有过去 4 周涨幅高者。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "cn-index-timing"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——同 r286 数据管线；先数切换次数。 亲戚：r71-cn-size-ls、r9-iwm-spy-relmom。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "cn-index-timing",
+   "relatives": [
+    "r71-cn-size-ls",
+    "r9-iwm-spy-relmom"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r288-garch-vol-target-spy",
+   "title": "GARCH 波动率目标 SPY（hmaquant）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "hmaquant 216 Quant Books Ep.12",
+   "source_url": "https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "月末扩展窗 GARCH(1,1)，仓位=15%/预测波动上限 150%，差>10pp 调仓。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "vol-target"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——调仓数未报有 <100 风险；GARCH 拟合器/初值须预注册写死。 亲戚：r110-vol-target-60-40、r21-trend-vol-target。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "vol-target",
+   "relatives": [
+    "r110-vol-target-60-40",
+    "r21-trend-vol-target"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r289-q5-factors",
+   "title": "Hou-Xue-Zhang q5 因子 R_ROE/R_IA/R_EG/R_ME",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "global-q.org q-factor 数据",
+   "source_url": "https://global-q.org",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "三重排序官方因子序列月频多空。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "q-factors"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——先核 CSV 末行日期（2023 版止于 2022-12，留出段陈旧须明说）。 亲戚：r18-gpa-long。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "q-factors",
+   "relatives": [
+    "r18-gpa-long"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r290-jkp-theme-factors",
+   "title": "JKP 13 主题因子（USA/Global）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "jkpfactors.com 预计算因子",
+   "source_url": "https://jkpfactors.com/release-notes",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "Jensen-Kelly-Pedersen 13 主题月频多空序列。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "jkp-factors"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——只测主题层 13 条，trials 记 153 因子背景；先核各主题首末行。 亲戚：r76-smileslope、r129-shortinterest。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "jkp-factors",
+   "relatives": [
+    "r76-smileslope",
+    "r129-shortinterest"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r291-aqr-vme-factors",
+   "title": "AQR Value/Momentum Everywhere 跨资产复合因子",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "AQR VME 数据集",
+   "source_url": "https://www.aqr.com/Insights/Datasets",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "8 类资产价值/动量多空等权复合月频。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "aqr-vme"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——下载链接与末行待核；单资产版已测、复合版未测。同源亲戚 r281-aqr-qmj-us、r282-aqr-qmj-global、r283-aqr-hml-devil-us（同 AQR 数据集、因子不同）。 亲戚：r10-fx-carry-g10、r24-country-momentum。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "aqr-vme",
+   "relatives": [
+    "r10-fx-carry-g10",
+    "r24-country-momentum"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r292-cn-commodity-tsmom-1m",
+   "title": "中国商品期货 TSMOM 1 个月多空篮子",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Yang, Göncü & Pantelous 2018",
+   "source_url": "https://ideas.repec.org/a/eee/finana/v60y2018icp177-196.html",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": null,
+   "claim": "月末过去 1 月收益符号多空约 20 品种等名义。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "cn-commodity-tsmom"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog——新浪主力连续未复权换月跳空须处理，批量拉取须摊平。 亲戚：r18-commodity-tsmom、r19-commodity-carry。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "cn-commodity-tsmom",
+   "relatives": [
+    "r18-commodity-tsmom",
+    "r19-commodity-carry"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
+  },
+  {
+   "id": "r293-eia-natgas-storage-ung",
+   "title": "EIA 天然气库存季节偏离→UNG 周频",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "thetrading.tools gas storage",
+   "source_url": "https://www.thetrading.tools/gas-storage",
+   "aliases": [],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": "blocked",
+   "claim": "库存低于 5 年同期均值多 UNG、高于空 UNG，周频。",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "eia-inventory"
+   ],
+   "note_url": null,
+   "notes": "2026-12-12 新点子（muse，全猎场第九轮）。状态：backlog/blocked——EIA WNGSR 历史直连本轮未通，打通再测。 亲戚：r4-crude-inventory-surprise。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "eia-inventory",
+   "relatives": [
+    "r4-crude-inventory-surprise"
+   ],
+   "trials": null,
+   "deployment": null,
+   "date_updated": "2026-12-12"
   }
  ]
 }
