@@ -2,7 +2,7 @@
  "gate_version": "v2026-12-09",
  "tier": "blocked",
  "reason": "交易数 55 腿 <100 下限，直接判 blocked（点估计仅作探索性参考，不算合规、不记 win、不计入本轮 8 条测试量）",
- "label": "可替代 SPY",
+ "label": "只当组合零件",
  "full": {
   "n": 236,
   "alpha_per_period": 0.0030752078210841667,
