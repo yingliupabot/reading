@@ -34481,6 +34481,36 @@
    ],
    "trials": 1,
    "deployment": null
+  },
+  {
+   "id": "emma-simulator-chase-backtest-2026",
+   "title": "Emma 模拟器：10 万美元追涨杀跌纳指科技股与 TQQQ 十年回测报告（原文 PDF）",
+   "kind": "paper",
+   "source": "other",
+   "source_name": "用户提供的回测报告（2026-12-12 PDF 原文，非本站回测）",
+   "source_url": "",
+   "aliases": [
+    "Emma模拟器",
+    "追涨杀跌回测"
+   ],
+   "date_added": "2026-12-12",
+   "updated_by": "muse",
+   "date_updated": "2026-12-12",
+   "status": "published",
+   "verdict": null,
+   "claim": "2016-01→2026-12，8 只科技股 + TQQQ：四种追涨杀跌规则对比 200 日均线趋势与买入持有；报告称追涨杀跌多数跑输 QQQ、全部大幅落后同池均线趋势与等权持有。",
+   "baseline": "",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "report",
+    "behavioral",
+    "tech-leaders-momentum",
+    "tqqq",
+    "sma200"
+   ],
+   "note_url": "../papers/emma-simulator/emma_backtest_report.pdf",
+   "notes": "资料型原文存档，无本站回测，数字均为报告自报、未经本站复核。读法提醒（muse）：标的池是 2026 年事后挑的赢家，同池等权死拿（累计 +4,081%）高于均线版（累计 +3,405%），高收益主要来自选股而非均线；窗口自 2016 起、不含 2008；Emma-1 持仓仅 41%、Sharpe 1.15 高于 QQQ 0.92，输的是绝对收益。亲戚：r237-tech-top2-weekly-momentum（同为事后挑选的科技龙头池）。"
   }
  ]
 }
