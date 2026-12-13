@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -6.73，离 2 差 8.73",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": false,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.7858095680411943,
+  "spy": -0.3371727532114974
+ },
+ "full": {
+  "n": 4505,
+  "alpha_per_period": -0.00050690928070355,
+  "alpha_annual": -0.1277411387372946,
+  "beta": 0.31303271445842884,
+  "corr": 0.5702614799091991,
+  "t_ols": -6.7308098997576895,
+  "t_nw": -6.094630156987531,
+  "nw_lag": 9,
+  "t_gate": -6.7308098997576895,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 901,
+  "alpha_per_period": -0.000644579445832791,
+  "alpha_annual": -0.16243402034986332,
+  "beta": 0.40568109881011727,
+  "corr": 0.6086106660671078,
+  "t_ols": -3.777770297044032,
+  "t_nw": -4.129973125730583,
+  "nw_lag": 6,
+  "t_gate": -4.129973125730583,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 3604,
+   "sharpe": -0.770545103795366,
+   "spy_sharpe": 0.7650799943723594,
+   "gate": 0.7650799943723594
+  },
+  "holdout": {
+   "n": 901,
+   "sharpe": -0.5829512934332395,
+   "spy_sharpe": 1.2043868279494236,
+   "gate": 1.2043868279494236
+  },
+  "full": {
+   "n": 4505,
+   "sharpe": -0.7310852780582247,
+   "spy_sharpe": 0.8392301162921327,
+   "gate": 0.8392301162921327
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 495,
+   "sharpe": -0.25404176725200983,
+   "spy_sharpe": -0.10212945337474348,
+   "gate": -0.10212945337474348
+  },
+  "non_bear": {
+   "n": 4010,
+   "sharpe": -0.8483599385259357,
+   "spy_sharpe": 1.0997326783588632,
+   "gate": 1.0997326783588632
+  }
+ },
+ "rf_periods_filled": 20,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.12163213700321567,
+  "ff_alpha_t": -6.383437696015309,
+  "ff_alpha_t_ols": -6.383437696015309,
+  "ff_alpha_t_nw": -5.794778622190708,
+  "betas": {
+   "Mkt-RF": 0.3041203081822573,
+   "SMB": 0.00033739149438887563,
+   "HML": -0.0687900618159132,
+   "RMW": -0.012748389133436969,
+   "CMA": 0.06606371903823788,
+   "Mom": -0.0052981012233259675
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.11883941962690107,
+   "ff_alpha_t": -2.7181993562812603,
+   "ff_alpha_t_ols": -2.6774037890195093,
+   "ff_alpha_t_nw": -2.7181993562812603,
+   "betas": {
+    "Mkt-RF": 0.3965474221937689,
+    "SMB": -0.008221442291942936,
+    "HML": -0.08204616601027853,
+    "RMW": 0.06844678946070765,
+    "CMA": 0.08827600529718792,
+    "Mom": -0.04530409374634704
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 3.0358416375566613,
+  "andrews_lag": 2,
+  "t_andrews": -6.662270393223204,
+  "qs_bandwidth": 2.313456432788664,
+  "t_qs": -6.6932511605747855,
+  "t_prewhitened": -6.105467871672951,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -13.110572360440063,
+   "tier": "killed",
+   "holdout_t": -7.369634085680908,
+   "holdout_alpha_annual": -0.3017818582019608
+  },
+  "20": {
+   "t_gate": -24.73077922064468,
+   "tier": "killed",
+   "holdout_t": -12.736097633417788,
+   "holdout_alpha_annual": -0.5804775339061554
+  }
+ },
+ "cost_drag_bps_per_year": 1245.1764705882354,
+ "turnover_per_year": 249.03529411764706,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2009-01-02",
+  "end": "2026-11-30",
+  "n_periods": 4505,
+  "split_index": 3604,
+  "split_date": "2023-04-28"
+ },
+ "cumulative": {
+  "strategy_total": -0.7433931567111732,
+  "spy_total": 9.835822525178413
+ },
+ "annualized": {
+  "strategy": -0.07326463376413084,
+  "spy": 0.1425834931191634
+ },
+ "meta": {
+  "id": "r343-nyc-sunshine-spy",
+  "trades_legs": 4452,
+  "entries": 2226,
+  "source": "Open-Meteo hourly cloud NYC",
+  "n_days": 4505
+ }
+}

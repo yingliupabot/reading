@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "留出段 alpha 年化 -11.50%，不为正",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.7428935284234051,
+  "spy": -0.3371727532114973
+ },
+ "full": {
+  "n": 4884,
+  "alpha_per_period": 0.0008130424311284877,
+  "alpha_annual": 0.2048866926443789,
+  "beta": 0.40092993903310287,
+  "corr": 0.14036093931863525,
+  "t_ols": 2.236011261306512,
+  "t_nw": 2.1633545220067862,
+  "nw_lag": 9,
+  "t_gate": 2.1633545220067862,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 977,
+  "alpha_per_period": -0.00045618870202793595,
+  "alpha_annual": -0.11495955291103986,
+  "beta": 0.3634411171176577,
+  "corr": 0.19872661712546671,
+  "t_ols": -0.92441532371311,
+  "t_nw": -0.9488230376043966,
+  "nw_lag": 6,
+  "t_gate": -0.9488230376043966,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 3907,
+   "sharpe": 0.766395276694669,
+   "spy_sharpe": 0.736763996726205,
+   "gate": 0.736763996726205
+  },
+  "holdout": {
+   "n": 977,
+   "sharpe": -0.19254633072507724,
+   "spy_sharpe": 0.7603551558361351,
+   "gate": 0.7603551558361351
+  },
+  "full": {
+   "n": 4884,
+   "sharpe": 0.6353960217411074,
+   "spy_sharpe": 0.7411922626380517,
+   "gate": 0.7411922626380517
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 56,
+   "sharpe": -0.46512293406534194,
+   "spy_sharpe": -1.0788233796731719,
+   "gate": -1.0788233796731719
+  },
+  "non_bear": {
+   "n": 4828,
+   "sharpe": 0.6770599703666947,
+   "spy_sharpe": 0.8748701370641907,
+   "gate": 0.8748701370641907
+  }
+ },
+ "rf_periods_filled": 31,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.2182400723838274,
+  "ff_alpha_t": 2.284257913339827,
+  "ff_alpha_t_ols": 2.379634537902768,
+  "ff_alpha_t_nw": 2.284257913339827,
+  "betas": {
+   "Mkt-RF": 0.2782633486934276,
+   "SMB": 0.1479229051188672,
+   "HML": -0.03989668019361232,
+   "RMW": -0.1362978890601595,
+   "CMA": -0.031854627087482164,
+   "Mom": 0.04096492320398533
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.06657163374729468,
+   "ff_alpha_t": -0.5596242157070586,
+   "ff_alpha_t_ols": -0.5359953789117996,
+   "ff_alpha_t_nw": -0.5596242157070586,
+   "betas": {
+    "Mkt-RF": 0.25208103829340306,
+    "SMB": 0.24795955249862717,
+    "HML": 0.051431102473353064,
+    "RMW": -0.08551305227210196,
+    "CMA": -0.1417372639321341,
+    "Mom": 0.009867610442033898
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.9875758297510875,
+  "andrews_lag": 0,
+  "t_andrews": 2.194102829359228,
+  "qs_bandwidth": 1.204566434887156,
+  "t_qs": 2.1955408997644015,
+  "t_prewhitened": 2.16224021927454,
+  "block_bootstrap_p": 0.025,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 2.1361498015412703,
+   "tier": "killed",
+   "holdout_t": -0.9738557722891844,
+   "holdout_alpha_annual": -0.11806913194031216
+  },
+  "20": {
+   "t_gate": 2.0817306153577917,
+   "tier": "killed",
+   "holdout_t": -1.0237557059982407,
+   "holdout_alpha_annual": -0.12428828999885663
+  }
+ },
+ "cost_drag_bps_per_year": 25.540540540540544,
+ "turnover_per_year": 5.108108108108109,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2013-01-08",
+  "end": "2026-11-30",
+  "n_periods": 4884,
+  "split_index": 3907,
+  "split_date": "2024-03-29"
+ },
+ "cumulative": {
+  "strategy_total": 28.634095124249466,
+  "spy_total": 5.35654706173111
+ },
+ "annualized": {
+  "strategy": 0.19107774701990232,
+  "spy": 0.10012959800325172
+ },
+ "meta": {
+  "id": "r342-btc-active-address-momentum",
+  "trades_legs": 99,
+  "source": "blockchain.info n-unique-addresses",
+  "n_days": 4884
+ }
+}
