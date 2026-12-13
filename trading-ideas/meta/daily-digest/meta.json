@@ -1,22 +1,22 @@
 {
-  "catalog_head": "6f19502b02a8e46fa7be50aabab904f4ee10c5ea",
-  "catalog_updated": "2026-12-12",
+  "catalog_head": "1e3063b181421e1865f36f057f944e25f167c130",
+  "catalog_updated": "2026-12-13",
   "catalog_version": 2,
   "date_added": "2026-12-06",
-  "date_updated": "2026-12-12",
+  "date_updated": "2026-12-13",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-12 15:34（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-13 08:50（美国太平洋时间）。",
   "snapshot": {
-    "total": 665,
-    "published": 14,
-    "killed": 495,
+    "total": 720,
+    "published": 15,
+    "killed": 549,
     "backlog": 119,
     "win": 2,
-    "fail": 493,
+    "fail": 547,
     "inconclusive": 1,
-    "null": 27,
-    "blocked": 96,
+    "null": 26,
+    "blocked": 98,
     "legacy_win": 3,
     "other": 43
   },
@@ -64,70 +64,70 @@
       "date_updated": "2026-12-05"
     }
   },
-  "last_update_time": "2026-12-12 15:34",
+  "last_update_time": "2026-12-13 08:50",
   "gate_version": "v2026-12-09",
   "sources": {
     "paper": {
-      "n": 327,
-      "share": 49.2,
+      "n": 369,
+      "share": 51.2,
       "win": 2,
-      "last_added": "2026-12-12",
-      "new_30d": 279
+      "last_added": "2026-12-13",
+      "new_30d": 316
     },
     "blog": {
-      "n": 146,
-      "share": 22.0,
+      "n": 149,
+      "share": 20.7,
       "win": 0,
-      "last_added": "2026-12-12",
-      "new_30d": 97
+      "last_added": "2026-12-13",
+      "new_30d": 98
     },
     "self": {
       "n": 72,
-      "share": 10.8,
+      "share": 10.0,
       "win": 0,
       "last_added": "2026-12-03",
       "new_30d": 33
     },
     "tradingview": {
       "n": 42,
-      "share": 6.3,
+      "share": 5.8,
       "win": 0,
       "last_added": "2026-12-06",
       "new_30d": 6
     },
-    "other": {
-      "n": 21,
+    "industry": {
+      "n": 23,
       "share": 3.2,
       "win": 0,
-      "last_added": "2026-12-10",
-      "new_30d": 20
+      "last_added": "2026-12-13",
+      "new_30d": 22
     },
-    "industry": {
-      "n": 20,
-      "share": 3.0,
+    "other": {
+      "n": 23,
+      "share": 3.2,
       "win": 0,
-      "last_added": "2026-12-04",
-      "new_30d": 19
+      "last_added": "2026-12-13",
+      "new_30d": 22
     },
     "book": {
-      "n": 15,
-      "share": 2.3,
+      "n": 19,
+      "share": 2.6,
       "win": 0,
-      "last_added": "2026-12-12",
+      "last_added": "2026-12-13",
       "new_30d": 15
     },
     "github": {
-      "n": 13,
-      "share": 2.0,
+      "n": 14,
+      "share": 1.9,
       "win": 0,
-      "last_added": "2026-12-11",
-      "new_30d": 11
+      "last_added": "2026-12-12",
+      "new_30d": 12
     },
     "community": {
       "n": 6,
-      "share": 0.9,
+      "share": 0.8,
       "win": 0,
-      "last_added": "2026-12-12",
+      "last_added": "2026-12-13",
       "new_30d": 6
     },
     "reddit": {
@@ -139,29 +139,29 @@
     },
     "news": {
       "n": 1,
-      "share": 0.2,
+      "share": 0.1,
       "win": 0,
       "last_added": "2026-09-25",
       "new_30d": 0
     },
     "stalest": {
       "source": "news",
-      "days": 78,
+      "days": 79,
       "last_added": "2026-09-25"
     },
     "standing_venues": {
       "xiaohongshu": 0,
       "x": 0,
       "reddit": 2,
-      "book": 15
+      "book": 19
     }
   },
   "gate": {
     "version": "v2026-12-09",
     "n_eff": 450,
     "threshold": 3.69,
-    "tested": 542,
-    "implied_threshold": 3.74,
+    "tested": 596,
+    "implied_threshold": 3.76,
     "win": 2,
     "win_ids": [
       "r129-shortinterest",
@@ -179,9 +179,9 @@
       "short": 0.03
     },
     "candidate": 20,
-    "fail": 499,
-    "blocked": 96,
+    "fail": 553,
+    "blocked": 98,
     "legacy_win": 3,
-    "other": 28
+    "other": 27
   }
 }
