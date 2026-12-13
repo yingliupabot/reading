@@ -1,0 +1,200 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.74，离 2 差 0.26",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": false,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.23619663074361896,
+  "spy": -0.5079798268921221
+ },
+ "full": {
+  "n": 240,
+  "alpha_per_period": 0.002976670745275705,
+  "alpha_annual": 0.03572004894330846,
+  "beta": 0.1930355744923012,
+  "corr": 0.3206121266097637,
+  "t_ols": 1.7949178631366376,
+  "t_nw": 1.7399944904382418,
+  "nw_lag": 4,
+  "t_gate": 1.7399944904382418,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 72,
+  "alpha_per_period": -0.003849571448589273,
+  "alpha_annual": -0.046194857383071275,
+  "beta": 0.2459342302384822,
+  "corr": 0.41973264691136547,
+  "t_ols": -1.3902858047374662,
+  "t_nw": -1.5296166269897926,
+  "nw_lag": 3,
+  "t_gate": -1.5296166269897926,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 168,
+   "sharpe": 1.0156439516286535,
+   "spy_sharpe": 0.6474243142784792,
+   "gate": 0.6474243142784792
+  },
+  "holdout": {
+   "n": 72,
+   "sharpe": 0.15229997697855335,
+   "spy_sharpe": 0.9586055195718864,
+   "gate": 0.9586055195718864
+  },
+  "full": {
+   "n": 240,
+   "sharpe": 0.7644928476045499,
+   "spy_sharpe": 0.7389944701802422,
+   "gate": 0.7389944701802422
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 28,
+   "sharpe": 0.9316784007835237,
+   "spy_sharpe": -0.6446776132300569,
+   "gate": -0.6446776132300569
+  },
+  "non_bear": {
+   "n": 212,
+   "sharpe": 0.7577151227470604,
+   "spy_sharpe": 1.1560638978151707,
+   "gate": 1.1560638978151707
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": null,
+ "factor_tilt": null,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.2386101316455873,
+  "andrews_lag": 0,
+  "t_andrews": 1.743236800369183,
+  "qs_bandwidth": 1.3465015606222994,
+  "t_qs": 1.7372346963985985,
+  "t_prewhitened": 1.751188041422285,
+  "block_bootstrap_p": 0.14,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "5bps": {
+   "screen": 1.0156439516286535,
+   "holdout": 0.15229997697855335,
+   "full": 0.7644928476045499,
+   "bear": 0.9316784007835237,
+   "non_bear": 0.7577151227470604,
+   "t_gate": 1.7399944904382418,
+   "holdout_alpha_ann_pct": -4.6194857383071275,
+   "tier": "killed"
+  },
+  "10bps": {
+   "screen": 0.9466935793706978,
+   "holdout": 0.07014494613086594,
+   "full": 0.6916678948920701,
+   "bear": 0.8967101398148716,
+   "non_bear": 0.6712815082367843,
+   "t_gate": 1.3994562676920588,
+   "holdout_alpha_ann_pct": -5.329495123364918,
+   "tier": "killed"
+  },
+  "20bps": {
+   "screen": 0.8072362595723696,
+   "holdout": -0.09382659588465941,
+   "full": 0.544990658106807,
+   "bear": 0.825959905718142,
+   "non_bear": 0.4974707950387855,
+   "t_gate": 0.7292760778893579,
+   "holdout_alpha_ann_pct": -6.749513893480465,
+   "tier": "killed"
+  },
+  "cost_verdict": "killed",
+  "note": "10bps 压力测试下 tier=killed，不算 win"
+ },
+ "cost_drag_bps_per_year": 67.25,
+ "turnover_per_year": 13.45,
+ "cost_bps": 5,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "Ken French daily RF to 2021-11-30 (GitHub copy fernando-duarte/ERP) + FRED DTB3/252 after (GitHub copy eitank123/InverterModel)",
+ "strategy": "r348b-vaa-g4-top2",
+ "frequency": "monthly",
+ "window": {
+  "start": "2006-12-29",
+  "end": "2026-11-30",
+  "n_periods": 240,
+  "split_index": 168,
+  "split_date": "2020-12-31"
+ },
+ "cumulative": {
+  "strategy_total": 2.73963189748525,
+  "spy_total": 6.5219946796833135,
+  "holdout_strategy": 0.05868023812218026,
+  "holdout_spy": 1.195378134940369
+ },
+ "annualized": {
+  "strategy": 0.06817262265080037,
+  "spy": 0.10615669207674872
+ },
+ "cost": "5bps one-way per unit turnover (base); stress tiers in cost_sensitivity when present",
+ "trades": {
+  "rebalances_with_change": 192,
+  "turnover_per_year": 13.45
+ },
+ "variant": "r348b",
+ "etf_entries": 192,
+ "rebalances_with_change": 149,
+ "gross_0bps": {
+  "t_gate": 2.083798406558859,
+  "alpha_annual": 0.042545219742664654,
+  "holdout_alpha_annual": -0.03909476353249472,
+  "holdout_t": -1.3150403474915384,
+  "sharpe": 0.8368872478319211,
+  "tier": "killed"
+ },
+ "yearly_net": {
+  "2006": 0.04580887684677659,
+  "2007": 0.18293947115608744,
+  "2008": 0.126645383295084,
+  "2009": 0.2599922396311882,
+  "2010": -0.01585740145170811,
+  "2011": 0.05718703554010429,
+  "2012": 0.1717759915833359,
+  "2013": 0.13187090564358028,
+  "2014": 0.03502981289054907,
+  "2015": -0.07487070470596269,
+  "2016": 0.03793022137854085,
+  "2017": 0.16188226426925612,
+  "2018": 0.056160724625659686,
+  "2019": 0.043731566126351096,
+  "2020": 0.18718530625610375,
+  "2021": -0.02449569729234613,
+  "2022": -0.130928573308409,
+  "2023": 0.03985211025410762,
+  "2024": -0.029800609420298496,
+  "2025": 0.1148067767655292,
+  "2026": 0.07094654066404815
+ },
+ "notes_impl": "只做多，未投资部分按 RF 计息；交易次数 = ETF 层面开仓/翻向次数；VAA-G4：13612W 动量，进攻 SPY/EFA/EEM/AGG 全为正时持前 2 名等权，否则全仓 LQD/IEF/SHY 中动量最高者",
+ "share_months_defensive": 0.55
+}

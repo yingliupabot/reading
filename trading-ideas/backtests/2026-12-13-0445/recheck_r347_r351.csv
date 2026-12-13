@@ -1,0 +1,10 @@
+id,t_full,t_full_json,alpha,alpha_json,t_hold,t_hold_json,alpha_hold,alpha_hold_json
+r347-lethargic-asset-allocation,2.53,2.53,3.67,3.67,-0.22,-0.22,-0.52,-0.52
+r348-vaa-g4,1.6,1.6,3.71,3.71,-1.15,-1.15,-3.94,-3.94
+r348b-vaa-g4-top2,1.74,1.74,3.57,3.57,-1.53,-1.53,-4.62,-4.62
+r349-protective-asset-allocation,1.71,1.71,2.62,2.62,-0.16,-0.16,-0.41,-0.41
+r349b-protective-asset-allocation-pf1,1.68,1.68,2.59,2.59,-0.07,-0.07,-0.17,-0.17
+r350-composite-dual-momentum,0.67,0.67,1.15,1.15,-0.31,-0.31,-0.86,-0.86
+r350b-composite-dual-momentum-avg,0.09,0.09,0.21,0.21,-0.63,-0.63,-1.78,-1.78
+r351-sp500-quarter-end-month-momentum,0.83,0.83,2.81,2.81,0.63,0.63,3.12,3.12
+r351b-sp500-quarter-end-month-winners-vs-spy,-1.05,-1.05,-1.33,-1.33,-0.26,-0.26,-0.65,-0.65
