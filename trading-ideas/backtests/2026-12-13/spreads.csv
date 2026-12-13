@@ -1,0 +1,21 @@
+# ETF 中位价差表（median bid/ask spread，bps）
+# 用途：非 SPY/QQQ 腿的成本假设——每腿价差取本表值，不再一律用 5bps。
+# 规则：本表超过 90 天未更新（见 last_updated），或某 ETF 不在本表里，一律默认用保守 20bps。
+# “保守值”行的数字是人工定的上限型假设，不是实测价差，使用前须核实。
+# last_updated: 2026-12-08
+ETF,median_spread_bps,source,date,notes
+SPY,0.3,etfiq.com/rankings/trading-cheapest-stock-etfs-to-trade,2026-12-08,实测快照：0.003%
+QQQ,0.3,etfiq.com/rankings/trading-cheapest-stock-etfs-to-trade,2026-12-08,实测快照：0.003%
+IVV,0.5,etfiq.com/rankings/trading-cheapest-stock-etfs-to-trade,2026-12-08,实测快照：0.005%
+IWM,0.5,etfiq.com/rankings/trading-cheapest-stock-etfs-to-trade,2026-12-08,实测快照：0.005%
+EFA,5,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+EEM,8,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+TLT,2,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+GLD,2,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+IEF,2,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+SHY,1,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+BIL,1,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+XLU,3,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+XLI,3,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+DBB,10,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新
+UUP,3,conservative placeholder,2026-12-08,保守值：未拉到实测中位价差，须核实后更新

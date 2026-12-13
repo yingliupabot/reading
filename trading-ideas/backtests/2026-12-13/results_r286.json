@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "留出段 alpha 年化 -0.10%，不为正",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.38242675853739216,
+  "spy": -0.5518946545745307
+ },
+ "full": {
+  "n": 5025,
+  "alpha_per_period": 0.0004146859102505077,
+  "alpha_annual": 0.10450084938312794,
+  "beta": 0.06879013862604305,
+  "corr": 0.06992731576007442,
+  "t_ols": 2.4440539445596756,
+  "t_nw": 2.3895384336684424,
+  "nw_lag": 9,
+  "t_gate": 2.3895384336684424,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1005,
+  "alpha_per_period": -3.9513022056832244e-06,
+  "alpha_annual": -0.0009957281558321727,
+  "beta": 0.06252346689982163,
+  "corr": 0.05452809690357406,
+  "t_ols": -0.011469791674797794,
+  "t_nw": -0.010377143407114328,
+  "nw_lag": 6,
+  "t_gate": -0.011469791674797794,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4020,
+   "sharpe": 0.7395901491508291,
+   "spy_sharpe": 0.5003289759116212,
+   "gate": 0.5003289759116212
+  },
+  "holdout": {
+   "n": 1005,
+   "sharpe": 0.31325302064230326,
+   "spy_sharpe": 1.164922582179176,
+   "gate": 1.164922582179176
+  },
+  "full": {
+   "n": 5025,
+   "sharpe": 0.6615531544691587,
+   "spy_sharpe": 0.600712477722145,
+   "gate": 0.600712477722145
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": 1.1886669967649488,
+   "spy_sharpe": -0.43753724216668405,
+   "gate": -0.43753724216668405
+  },
+  "non_bear": {
+   "n": 4452,
+   "sharpe": 0.5693020038445431,
+   "spy_sharpe": 0.9764482608027888,
+   "gate": 0.9764482608027888
+  }
+ },
+ "rf_periods_filled": 21,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.10514669633609967,
+  "ff_alpha_t": 2.4147562564658855,
+  "ff_alpha_t_ols": 2.458084340816798,
+  "ff_alpha_t_nw": 2.4147562564658855,
+  "betas": {
+   "Mkt-RF": 0.07483909324127579,
+   "SMB": -0.07031259050509218,
+   "HML": -0.06305768818169842,
+   "RMW": -0.02526280385226122,
+   "CMA": 0.07262206354827411,
+   "Mom": -0.018805011853533202
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.019102534738236865,
+   "ff_alpha_t": 0.19945732767516475,
+   "ff_alpha_t_ols": 0.21982651347916035,
+   "ff_alpha_t_nw": 0.19945732767516475,
+   "betas": {
+    "Mkt-RF": 0.0073487346339972115,
+    "SMB": -0.05169889656104001,
+    "HML": -0.027305164058369177,
+    "RMW": -0.16044010024777722,
+    "CMA": 0.06265700257317977,
+    "Mom": -0.028752048485346796
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 2.5219021928035206,
+  "andrews_lag": 2,
+  "t_andrews": 2.414398659289985,
+  "qs_bandwidth": 2.1632020062628823,
+  "t_qs": 2.407669218533939,
+  "t_prewhitened": 2.383871886332939,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 2.2995370584675228,
+   "tier": "killed",
+   "holdout_t": -0.05495572650419333,
+   "holdout_alpha_annual": -0.004770427968063484
+  },
+  "20": {
+   "t_gate": 2.1194255744787083,
+   "tier": "killed",
+   "holdout_t": -0.1419261785260198,
+   "holdout_alpha_annual": -0.01231982759252604
+  }
+ },
+ "cost_drag_bps_per_year": 39.116417910447765,
+ "turnover_per_year": 7.8232835820895525,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2007-07-26",
+  "end": "2026-11-30",
+  "n_periods": 5025,
+  "split_index": 4020,
+  "split_date": "2023-01-17"
+ },
+ "cumulative": {
+  "strategy_total": 7.643976554369738,
+  "spy_total": 6.039167152478817
+ },
+ "annualized": {
+  "strategy": 0.11423164096539606,
+  "spy": 0.10281473353318749
+ },
+ "meta": {
+  "id": "r286-rsrs-csi500-timing",
+  "trades_legs": 156,
+  "switches": 156,
+  "source": "akshare sina CSI500",
+  "n_days": 5025
+ }
+}

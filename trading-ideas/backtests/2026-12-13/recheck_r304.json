@@ -1,0 +1,11 @@
+{
+ "recheck_alpha_ann": 0.042590626014207926,
+ "t_ols": 2.4515045328010596,
+ "t_nw": 2.2932407088157394,
+ "beta": -0.1858216599750285,
+ "holdout_alpha_ann": 0.030554590964760285,
+ "holdout_t_min": 0.6082105173832704,
+ "main_alpha_ann": 0.04258679526439252,
+ "main_t": 2.2936218977394565,
+ "note": "RF from q5 R_F vs main Ken French monthly; small diff expected"
+}
