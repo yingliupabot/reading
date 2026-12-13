@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.47，离 2 差 0.53",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.5357906898733897,
+  "spy": -0.5078481193614119
+ },
+ "full": {
+  "n": 250,
+  "alpha_per_period": 0.004218325156748704,
+  "alpha_annual": 0.05061990188098445,
+  "beta": -0.2811402820128627,
+  "corr": -0.2647231372821965,
+  "t_ols": 1.4719867880410362,
+  "t_nw": 1.6949380589077774,
+  "nw_lag": 4,
+  "t_gate": 1.4719867880410362,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 75,
+  "alpha_per_period": 0.001391466766632309,
+  "alpha_annual": 0.016697601199587707,
+  "beta": -0.02151170794901394,
+  "corr": -0.021230403201499493,
+  "t_ols": 0.25895140835001634,
+  "t_nw": 0.26957805665775186,
+  "nw_lag": 3,
+  "t_gate": 0.25895140835001634,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 175,
+   "sharpe": 0.162885411903041,
+   "spy_sharpe": 0.6571038061218994,
+   "gate": 0.6571038061218994
+  },
+  "holdout": {
+   "n": 75,
+   "sharpe": 0.08934182395338387,
+   "spy_sharpe": 1.0432505676421628,
+   "gate": 1.0432505676421628
+  },
+  "full": {
+   "n": 250,
+   "sharpe": 0.1416679769983867,
+   "spy_sharpe": 0.7759646193988431,
+   "gate": 0.7759646193988431
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": -0.45780398155795654,
+   "spy_sharpe": -0.4627847713759642,
+   "gate": -0.4627847713759642
+  },
+  "non_bear": {
+   "n": 225,
+   "sharpe": 0.28508901787999447,
+   "spy_sharpe": 1.0752976108822967,
+   "gate": 1.0752976108822967
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.025518766931582393,
+  "ff_alpha_t": 0.9205360484418224,
+  "ff_alpha_t_ols": 0.9240320458704883,
+  "ff_alpha_t_nw": 0.9205360484418224,
+  "betas": {
+   "Mkt-RF": -0.06843522196704929,
+   "SMB": 0.04990880287606172,
+   "HML": -0.058950915340681455,
+   "RMW": -0.07539802300888007,
+   "CMA": 0.06964103729385854,
+   "Mom": 0.6355362461595458
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.003790620696566924,
+   "ff_alpha_t": 0.06413730371825606,
+   "ff_alpha_t_ols": 0.06413730371825606,
+   "ff_alpha_t_nw": 0.06988234110321906,
+   "betas": {
+    "Mkt-RF": 0.06542637296078932,
+    "SMB": 0.20283196219477453,
+    "HML": 0.07590072007554588,
+    "RMW": -0.1494893829554994,
+    "CMA": -0.021118737458713108,
+    "Mom": 0.5207842084797737
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.42266847280765046,
+  "andrews_lag": 0,
+  "t_andrews": 1.556237679561902,
+  "qs_bandwidth": 0.7313314642912299,
+  "t_qs": 1.5537921848225809,
+  "t_prewhitened": 1.691888763787353,
+  "block_bootstrap_p": 0.135,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 1.257403226132328,
+   "tier": "killed",
+   "holdout_t": 0.14484615080384236,
+   "holdout_alpha_annual": 0.009340410559570366
+  },
+  "20": {
+   "t_gate": 0.8278397796634308,
+   "tier": "killed",
+   "holdout_t": -0.08607932271360386,
+   "holdout_alpha_annual": -0.005373970720464312
+  }
+ },
+ "cost_drag_bps_per_year": 73.67999999999998,
+ "turnover_per_year": 14.735999999999995,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2026-10-31",
+  "n_periods": 250,
+  "split_index": 175,
+  "split_date": "2020-08-31"
+ },
+ "cumulative": {
+  "strategy_total": 0.20994447509668723,
+  "spy_total": 7.861074759160958
+ },
+ "annualized": {
+  "strategy": 0.009189541497732767,
+  "spy": 0.11039972928571151
+ },
+ "meta": {
+  "id": "r330-kf49-industry-momentum",
+  "factor": "49ind 6m top10/bottom10",
+  "source": "Ken French 49 Industry VW",
+  "trades_legs": 3020,
+  "n_months": 250
+ }
+}

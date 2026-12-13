@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -2.25，离 2 差 4.25",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": false,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.30332364675458734,
+  "spy": -0.5078481193614119
+ },
+ "full": {
+  "n": 242,
+  "alpha_per_period": -0.0014775045228537648,
+  "alpha_annual": -0.017730054274245177,
+  "beta": 0.06803355763578894,
+  "corr": 0.28240786556219355,
+  "t_ols": -2.2501438418766324,
+  "t_nw": -2.246943486780715,
+  "nw_lag": 4,
+  "t_gate": -2.2501438418766324,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 73,
+  "alpha_per_period": -0.0019463414131251245,
+  "alpha_annual": -0.023356096957501495,
+  "beta": 0.023176629124697336,
+  "corr": 0.09564538056648689,
+  "t_ols": -1.3617912340034963,
+  "t_nw": -1.3900115931304224,
+  "nw_lag": 3,
+  "t_gate": -1.3900115931304224,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 169,
+   "sharpe": -0.20609609841642995,
+   "spy_sharpe": 0.695526679673561,
+   "gate": 0.695526679673561
+  },
+  "holdout": {
+   "n": 73,
+   "sharpe": -0.49497283265179615,
+   "spy_sharpe": 0.9042778892053391,
+   "gate": 0.9042778892053391
+  },
+  "full": {
+   "n": 242,
+   "sharpe": -0.3048063313342752,
+   "spy_sharpe": 0.7649563885754601,
+   "gate": 0.7649563885754601
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": -0.5621615872420116,
+   "spy_sharpe": -0.4627847713759642,
+   "gate": -0.4627847713759642
+  },
+  "non_bear": {
+   "n": 217,
+   "sharpe": -0.27011090409785954,
+   "spy_sharpe": 1.0745235597559895,
+   "gate": 1.0745235597559895
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.015485657197598878,
+  "ff_alpha_t": -2.071499851612117,
+  "ff_alpha_t_ols": -1.9322990590953164,
+  "ff_alpha_t_nw": -2.071499851612117,
+  "betas": {
+   "Mkt-RF": 0.06023186852994677,
+   "SMB": -0.05451547705710316,
+   "HML": 0.05844376452428588,
+   "RMW": -0.03062010548842705,
+   "CMA": -0.03602225050633139,
+   "Mom": -0.015534691984293207
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.025927505869820386,
+   "ff_alpha_t": -1.8269503854580809,
+   "ff_alpha_t_ols": -1.5103678491503276,
+   "ff_alpha_t_nw": -1.8269503854580809,
+   "betas": {
+    "Mkt-RF": 0.014470161613986881,
+    "SMB": -0.05614734736097043,
+    "HML": 0.11672274342746317,
+    "RMW": 0.013571096068358688,
+    "CMA": -0.1033084301002193,
+    "Mom": -0.019143732798936677
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.4926514224251137,
+  "andrews_lag": 0,
+  "t_andrews": -2.2396414888420826,
+  "qs_bandwidth": 1.6107454821713454,
+  "t_qs": -2.202491948148306,
+  "t_prewhitened": -2.22208090787184,
+  "block_bootstrap_p": 0.045,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -3.7730791744403063,
+   "tier": "killed",
+   "holdout_t": -2.104177968955804,
+   "holdout_alpha_annual": -0.035356096957501484
+  },
+  "20": {
+   "t_gate": -6.818949839567658,
+   "tier": "killed",
+   "holdout_t": -3.532510720606567,
+   "holdout_alpha_annual": -0.05935609695750148
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2026-02-28",
+  "n_periods": 242,
+  "split_index": 169,
+  "split_date": "2020-02-29"
+ },
+ "cumulative": {
+  "strategy_total": -0.2099590604465067,
+  "spy_total": 6.981128812813667
+ },
+ "annualized": {
+  "strategy": -0.011618123388452029,
+  "spy": 0.10848663744471465
+ },
+ "meta": {
+  "id": "r326-century-carry",
+  "factor": "All asset classes Carry",
+  "source": "AQR Century of Factor Premia",
+  "n_months": 242,
+  "trades_legs": 484
+ }
+}

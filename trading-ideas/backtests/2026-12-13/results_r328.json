@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 0.64，离 2 差 1.36",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": false,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.10052060205940017,
+  "spy": -0.5078481193614119
+ },
+ "full": {
+  "n": 242,
+  "alpha_per_period": 0.0002467806031217451,
+  "alpha_annual": 0.002961367237460941,
+  "beta": -0.010482581232298588,
+  "corr": -0.08172891317387564,
+  "t_ols": 0.6794439123372057,
+  "t_nw": 0.642713849430056,
+  "nw_lag": 4,
+  "t_gate": 0.642713849430056,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 73,
+  "alpha_per_period": 4.481970569477061e-05,
+  "alpha_annual": 0.0005378364683372473,
+  "beta": -0.046501913873993196,
+  "corr": -0.2996441476412654,
+  "t_ols": 0.05108748618154809,
+  "t_nw": 0.04769612190384313,
+  "nw_lag": 3,
+  "t_gate": 0.04769612190384313,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 169,
+   "sharpe": 0.33484025801128026,
+   "spy_sharpe": 0.695526679673561,
+   "gate": 0.695526679673561
+  },
+  "holdout": {
+   "n": 73,
+   "sharpe": -0.20313152071056473,
+   "spy_sharpe": 0.9042778892053391,
+   "gate": 0.9042778892053391
+  },
+  "full": {
+   "n": 242,
+   "sharpe": 0.10013244320909852,
+   "spy_sharpe": 0.7649563885754601,
+   "gate": 0.7649563885754601
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": -1.5251267728295113,
+   "spy_sharpe": -0.4627847713759642,
+   "gate": -0.4627847713759642
+  },
+  "non_bear": {
+   "n": 217,
+   "sharpe": 0.2661052631885624,
+   "spy_sharpe": 1.0745235597559895,
+   "gate": 1.0745235597559895
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.0012274013293580635,
+  "ff_alpha_t": 0.30016806872740076,
+  "ff_alpha_t_ols": 0.30016806872740076,
+  "ff_alpha_t_nw": 0.3353870030214715,
+  "betas": {
+   "Mkt-RF": 0.0070530490836493796,
+   "SMB": -0.019460812129707707,
+   "HML": 0.042586379467827416,
+   "RMW": -0.009084986245144033,
+   "CMA": 0.021010299859029934,
+   "Mom": 0.05084841577789624
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.0044061315297567296,
+   "ff_alpha_t": -0.5006046503702508,
+   "ff_alpha_t_ols": -0.43833049452847933,
+   "ff_alpha_t_nw": -0.5006046503702508,
+   "betas": {
+    "Mkt-RF": -0.034072443099403854,
+    "SMB": -0.026184686581254994,
+    "HML": 0.08414554487755435,
+    "RMW": -3.540908296449392e-05,
+    "CMA": -0.033313830087203,
+    "Mom": 0.03914944041573128
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 3.267466641171453,
+  "andrews_lag": 2,
+  "t_andrews": 0.6458448997706357,
+  "qs_bandwidth": 2.8028672044368896,
+  "t_qs": 0.636797484090245,
+  "t_prewhitened": 0.6186375323458384,
+  "block_bootstrap_p": 0.58,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -2.073786705232902,
+   "tier": "killed",
+   "holdout_t": -1.088756816444222,
+   "holdout_alpha_annual": -0.011462163531662746
+  },
+  "20": {
+   "t_gate": -7.580247940373118,
+   "tier": "killed",
+   "holdout_t": -3.368445421695765,
+   "holdout_alpha_annual": -0.03546216353166276
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2026-02-28",
+  "n_periods": 242,
+  "split_index": 169,
+  "split_date": "2020-02-29"
+ },
+ "cumulative": {
+  "strategy_total": 0.03575515547006791,
+  "spy_total": 6.981128812813667
+ },
+ "annualized": {
+  "strategy": 0.0017435403252932247,
+  "spy": 0.10848663744471465
+ },
+ "meta": {
+  "id": "r328-century-multi-style",
+  "factor": "All asset classes Multi-style",
+  "source": "AQR Century of Factor Premia",
+  "n_months": 242,
+  "trades_legs": 484
+ }
+}

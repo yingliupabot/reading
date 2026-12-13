@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "留出段 alpha t 值 0.37，低于 1.0（alpha 年化 2.82%）",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": true,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.6510733350862699,
+  "spy": -0.5518946545745306
+ },
+ "full": {
+  "n": 5156,
+  "alpha_per_period": 0.0004538175121021888,
+  "alpha_annual": 0.11436201304975158,
+  "beta": 1.4778442625742694,
+  "corr": 0.8320826137696328,
+  "t_ols": 2.7093998449108576,
+  "t_nw": 2.7822638067525567,
+  "nw_lag": 9,
+  "t_gate": 2.7093998449108576,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1032,
+  "alpha_per_period": 0.00011182996216402779,
+  "alpha_annual": 0.028181150465335,
+  "beta": 2.0829692490847567,
+  "corr": 0.9048491308312631,
+  "t_ols": 0.3663749363044676,
+  "t_nw": 0.366511079970606,
+  "nw_lag": 6,
+  "t_gate": 0.3663749363044676,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4124,
+   "sharpe": 0.7799012132036738,
+   "spy_sharpe": 0.5192009923234455,
+   "gate": 0.5192009923234455
+  },
+  "holdout": {
+   "n": 1032,
+   "sharpe": 1.031519065968079,
+   "spy_sharpe": 1.2075733939933821,
+   "gate": 1.2075733939933821
+  },
+  "full": {
+   "n": 5156,
+   "sharpe": 0.8330099540646575,
+   "spy_sharpe": 0.629895666723677,
+   "gate": 0.629895666723677
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": -0.054667655076696436,
+   "spy_sharpe": -0.43753724216668405,
+   "gate": -0.43753724216668405
+  },
+  "non_bear": {
+   "n": 4583,
+   "sharpe": 0.9665547096724578,
+   "spy_sharpe": 1.0062093491976343,
+   "gate": 1.0062093491976343
+  }
+ },
+ "rf_periods_filled": 20,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.14597734040258684,
+  "ff_alpha_t": 3.6584942382756482,
+  "ff_alpha_t_ols": 4.028673178212639,
+  "ff_alpha_t_nw": 3.6584942382756482,
+  "betas": {
+   "Mkt-RF": 1.4899301225557773,
+   "SMB": 0.07018961155785486,
+   "HML": -0.4783651304610679,
+   "RMW": -0.06071859805012347,
+   "CMA": -0.37931146006285565,
+   "Mom": 0.19200178940027035
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.24865247923333184,
+   "ff_alpha_t": 2.270827327988613,
+   "ff_alpha_t_ols": 2.9367977669392253,
+   "ff_alpha_t_nw": 2.270827327988613,
+   "betas": {
+    "Mkt-RF": 1.8259078393294228,
+    "SMB": -0.024056105188107996,
+    "HML": -0.3957371448640075,
+    "RMW": 0.1615338245348563,
+    "CMA": -0.3010797970531443,
+    "Mom": 0.249504891782448
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 4.498821478206276,
+  "andrews_lag": 3,
+  "t_andrews": 2.7865679513976636,
+  "qs_bandwidth": 2.878808054422429,
+  "t_qs": 2.805577078882025,
+  "t_prewhitened": 2.786033871495101,
+  "block_bootstrap_p": 0.01,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 2.6441957428273315,
+   "tier": "killed",
+   "holdout_t": 0.3300623035437262,
+   "holdout_alpha_annual": 0.02538588000949271
+  },
+  "20": {
+   "t_gate": 2.513774166111335,
+   "tier": "killed",
+   "holdout_t": 0.25741497924806156,
+   "holdout_alpha_annual": 0.019795339097808583
+  }
+ },
+ "cost_drag_bps_per_year": 27.509348332040414,
+ "turnover_per_year": 5.501869666408083,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-06-02",
+  "end": "2026-11-30",
+  "n_periods": 5156,
+  "split_index": 4124,
+  "split_date": "2022-10-19"
+ },
+ "cumulative": {
+  "strategy_total": 102.90519860267923,
+  "spy_total": 7.2617696431337695
+ },
+ "annualized": {
+  "strategy": 0.254767734164689,
+  "spy": 0.10872039325565774
+ },
+ "meta": {
+  "id": "r337-nasdaq-risk-control-20cap",
+  "source": "Nasdaq Risk Control 40 cap200 rescue",
+  "trades_legs": 1777,
+  "n_days": 5156
+ }
+}

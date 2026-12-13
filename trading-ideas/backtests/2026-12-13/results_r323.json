@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -0.91，离 2 差 2.91",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": false,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.6983392028438237,
+  "spy": -0.5078481193614119
+ },
+ "full": {
+  "n": 240,
+  "alpha_per_period": -0.002519998850128263,
+  "alpha_annual": -0.030239986201539157,
+  "beta": 0.10376407591874791,
+  "corr": 0.1066149868210049,
+  "t_ols": -0.9091572725040745,
+  "t_nw": -0.849697985952244,
+  "nw_lag": 4,
+  "t_gate": -0.9091572725040745,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 72,
+  "alpha_per_period": -0.004951062456260195,
+  "alpha_annual": -0.059412749475122345,
+  "beta": 0.1531200121747292,
+  "corr": 0.1534031920947855,
+  "t_ols": -0.8359805734576929,
+  "t_nw": -0.8069408768857098,
+  "nw_lag": 3,
+  "t_gate": -0.8359805734576929,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 168,
+   "sharpe": -0.08439293975109471,
+   "spy_sharpe": 0.6978783461075136,
+   "gate": 0.6978783461075136
+  },
+  "holdout": {
+   "n": 72,
+   "sharpe": -0.2326100031203759,
+   "spy_sharpe": 0.904885535883513,
+   "gate": 0.904885535883513
+  },
+  "full": {
+   "n": 240,
+   "sharpe": -0.13588221225404024,
+   "spy_sharpe": 0.766405173413417,
+   "gate": 0.766405173413417
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": -0.5610620911286617,
+   "spy_sharpe": -0.4627847713759642,
+   "gate": -0.4627847713759642
+  },
+  "non_bear": {
+   "n": 215,
+   "sharpe": -0.06170914872209255,
+   "spy_sharpe": 1.0776540004332091,
+   "gate": 1.0776540004332091
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.037127451231560776,
+  "ff_alpha_t": -1.1996204617968853,
+  "ff_alpha_t_ols": -1.1996204617968853,
+  "ff_alpha_t_nw": -1.0234149137169601,
+  "betas": {
+   "Mkt-RF": 0.13638255156402374,
+   "SMB": 0.32440774782891885,
+   "HML": -0.2882674837920977,
+   "RMW": 0.039721809404478114,
+   "CMA": -0.36344109960480264,
+   "Mom": 0.20554318273527303
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.04722737379840253,
+   "ff_alpha_t": -0.6873772300426059,
+   "ff_alpha_t_ols": -0.6873772300426059,
+   "ff_alpha_t_nw": -0.6489943185154413,
+   "betas": {
+    "Mkt-RF": 0.0895889620050393,
+    "SMB": 0.3309791670956097,
+    "HML": -0.22875331097387586,
+    "RMW": 0.11997385566746285,
+    "CMA": -0.4299381504459342,
+    "Mom": 0.07427212876864508
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 2.4223002102311355,
+  "andrews_lag": 1,
+  "t_andrews": -0.8333432155633864,
+  "qs_bandwidth": 2.2440493949174862,
+  "t_qs": -0.8017500952690947,
+  "t_prewhitened": -0.8072476579066727,
+  "block_bootstrap_p": 0.34,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -1.2699341325640694,
+   "tier": "killed",
+   "holdout_t": -1.004829296503121,
+   "holdout_alpha_annual": -0.07141274947512236
+  },
+  "20": {
+   "t_gate": -1.9914878526840603,
+   "tier": "killed",
+   "holdout_t": -1.3425267425939762,
+   "holdout_alpha_annual": -0.09541274947512234
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2025-12-31",
+  "n_periods": 240,
+  "split_index": 168,
+  "split_date": "2020-01-31"
+ },
+ "cumulative": {
+  "strategy_total": -0.45975186940929447,
+  "spy_total": 6.933776582111992
+ },
+ "annualized": {
+  "strategy": -0.030317263921384785,
+  "spy": 0.1091084097589079
+ },
+ "meta": {
+  "id": "r323-pastor-stambaugh-liq-v",
+  "factor": "LIQ_V",
+  "source": "Pastor-Stambaugh Wharton",
+  "n_months": 240,
+  "trades_legs": 480
+ }
+}

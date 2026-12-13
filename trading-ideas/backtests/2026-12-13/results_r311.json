@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -1.84，离 2 差 3.84",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.18131557200858595,
+  "spy": -0.5078481193614119
+ },
+ "full": {
+  "n": 240,
+  "alpha_per_period": -0.0007705650794011786,
+  "alpha_annual": -0.009246780952814143,
+  "beta": 0.006243491303917613,
+  "corr": 0.04263141215696068,
+  "t_ols": -1.8386183352750853,
+  "t_nw": -1.759305890312242,
+  "nw_lag": 4,
+  "t_gate": -1.8386183352750853,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 72,
+  "alpha_per_period": -0.00030103369573512644,
+  "alpha_annual": -0.0036124043488215173,
+  "beta": -0.02859531171321268,
+  "corr": -0.21733800902827521,
+  "t_ols": -0.39037992238707664,
+  "t_nw": -0.4301024975976903,
+  "nw_lag": 3,
+  "t_gate": -0.4301024975976903,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 168,
+   "sharpe": -0.41956827603569735,
+   "spy_sharpe": 0.6978783461075136,
+   "gate": 0.6978783461075136
+  },
+  "holdout": {
+   "n": 72,
+   "sharpe": -0.3232933927473638,
+   "spy_sharpe": 0.904885535883513,
+   "gate": 0.904885535883513
+  },
+  "full": {
+   "n": 240,
+   "sharpe": -0.3909204008272561,
+   "spy_sharpe": 0.766405173413417,
+   "gate": 0.766405173413417
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": -0.28062224731041135,
+   "spy_sharpe": -0.4627847713759642,
+   "gate": -0.4627847713759642
+  },
+  "non_bear": {
+   "n": 215,
+   "sharpe": -0.4064212133253934,
+   "spy_sharpe": 1.0776540004332091,
+   "gate": 1.0776540004332091
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.006908585865706985,
+  "ff_alpha_t": -1.4427570463485357,
+  "ff_alpha_t_ols": -1.4427570463485357,
+  "ff_alpha_t_nw": -1.437164526937232,
+  "betas": {
+   "Mkt-RF": 0.008697113489665596,
+   "SMB": 0.019385440232494902,
+   "HML": 0.0050552344844066194,
+   "RMW": -0.07865017046389783,
+   "CMA": 0.09048033177896396,
+   "Mom": 0.017483821297810526
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.005399980520392819,
+   "ff_alpha_t": -0.7486392158830851,
+   "ff_alpha_t_ols": -0.5946508070397052,
+   "ff_alpha_t_nw": -0.7486392158830851,
+   "betas": {
+    "Mkt-RF": -0.008636931498575213,
+    "SMB": 0.0011210208322790286,
+    "HML": 0.010560354003526203,
+    "RMW": -0.04006591506428402,
+    "CMA": 0.03372523177811589,
+    "Mom": 0.048166922106494384
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.7827367874694546,
+  "andrews_lag": 0,
+  "t_andrews": -1.8158577881239983,
+  "qs_bandwidth": 1.0681019775204523,
+  "t_qs": -1.806992883343607,
+  "t_prewhitened": -1.749117803074544,
+  "block_bootstrap_p": 0.065,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -4.224683295166483,
+   "tier": "killed",
+   "holdout_t": -1.858854506728685,
+   "holdout_alpha_annual": -0.015612404348821515
+  },
+  "20": {
+   "t_gate": -8.996813214949281,
+   "tier": "killed",
+   "holdout_t": -4.7163585249906745,
+   "holdout_alpha_annual": -0.03961240434882152
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2025-12-31",
+  "n_periods": 240,
+  "split_index": 168,
+  "split_date": "2020-01-31"
+ },
+ "cumulative": {
+  "strategy_total": -0.16258913433651534,
+  "spy_total": 6.933776582111992
+ },
+ "annualized": {
+  "strategy": -0.008832782241215198,
+  "spy": 0.1091084097589079
+ },
+ "meta": {
+  "id": "r311-jkp-debt-issuance",
+  "factor": "debt_issuance",
+  "source": "JKP USA themes vw_cap",
+  "n_months": 240,
+  "trades_legs": 480
+ }
+}
