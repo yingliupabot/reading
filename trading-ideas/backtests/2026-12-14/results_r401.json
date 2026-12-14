@@ -1,0 +1,178 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.75，离 2 差 0.25",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.19273474327330853,
+  "spy": -0.5078483609303697
+ },
+ "full": {
+  "n": 240,
+  "alpha_per_period": 0.001823402117912359,
+  "alpha_annual": 0.021880825414948308,
+  "beta": -0.00788244806105014,
+  "corr": -0.021970198282222925,
+  "t_ols": 1.7747826772136794,
+  "t_nw": 1.746122836520902,
+  "nw_lag": 4,
+  "t_gate": 1.746122836520902,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 72,
+  "alpha_per_period": 0.0007116371599697192,
+  "alpha_annual": 0.008539645919636631,
+  "beta": -0.026098901586994,
+  "corr": -0.06510891170509306,
+  "t_ols": 0.2962944090737035,
+  "t_nw": 0.2847103943048072,
+  "nw_lag": 3,
+  "t_gate": 0.2847103943048072,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 168,
+   "sharpe": 0.5997630063749266,
+   "spy_sharpe": 0.6978786149762369,
+   "gate": 0.6978786149762369
+  },
+  "holdout": {
+   "n": 72,
+   "sharpe": 0.07560348531338938,
+   "spy_sharpe": 0.904885077761975,
+   "gate": 0.904885077761975
+  },
+  "full": {
+   "n": 240,
+   "sharpe": 0.39027172673979316,
+   "spy_sharpe": 0.7664051995770795,
+   "gate": 0.7664051995770795
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": 2.693874234209875,
+   "spy_sharpe": -0.46278388303190915
+  },
+  "non_bear": {
+   "n": 215,
+   "sharpe": 0.24871998962537845,
+   "spy_sharpe": 1.0776538896454328
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.0233919921908819,
+  "ff_alpha_t": 2.039846964587116,
+  "ff_alpha_t_ols": 2.039846964587116,
+  "ff_alpha_t_nw": 2.295615565178573,
+  "betas": {
+   "Mkt-RF": -0.034530207588826016,
+   "SMB": -0.07539539486877624,
+   "HML": 0.1306878069383178,
+   "RMW": 0.0824310043676348,
+   "CMA": 0.013619066724978795,
+   "Mom": -0.09466426398904342
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.005366878044780409,
+   "ff_alpha_t": 0.20600970907703467,
+   "ff_alpha_t_ols": 0.20600970907703467,
+   "ff_alpha_t_nw": 0.25720947688198187,
+   "betas": {
+    "Mkt-RF": -0.038086489578436133,
+    "SMB": -0.20088311458463276,
+    "HML": 0.20666593385071608,
+    "RMW": -0.019504611390367268,
+    "CMA": 0.00818282457447618,
+    "Mom": -0.14998118118985165
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.8819134222817482,
+  "andrews_lag": 1,
+  "t_andrews": 1.739291403343506,
+  "qs_bandwidth": 1.8809368833599889,
+  "t_qs": 1.7312897289368843,
+  "t_prewhitened": 1.7178635911286577,
+  "block_bootstrap_p": 0.115,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 0.7885047558091907,
+   "tier": "killed",
+   "holdout_t": -0.12006160174269513,
+   "holdout_alpha_annual": -0.0034603540803633736
+  },
+  "20": {
+   "t_gate": -1.1452249170173532,
+   "tier": "killed",
+   "holdout_t": -0.9527736233754923,
+   "holdout_alpha_annual": -0.027460354080363375
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2025-12-31",
+  "n_periods": 240,
+  "split_index": 168,
+  "split_date": "2020-01-31"
+ },
+ "cumulative": {
+  "strategy_total": 0.4807066753758733,
+  "spy_total": 6.933778001579998
+ },
+ "annualized": {
+  "strategy": 0.019819828388561334,
+  "spy": 0.10910841968068818
+ },
+ "meta": {
+  "factor": "JKP emerging value",
+  "source_file": "jkp_emerging.zip",
+  "id": "r401",
+  "n_months": 240,
+  "trades_legs": 480
+ }
+}
