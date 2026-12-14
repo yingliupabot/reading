@@ -1,0 +1,9 @@
+id,t_full,t_full_json,alpha,alpha_json,t_hold,t_hold_json,alpha_hold,alpha_hold_json
+r438-sp500-leverage-effect-upside-corr,-1.58,-1.58,-3.07,-3.07,-2.0,-2.0,-7.42,-7.42
+r439-sp500-52-week-low-nearness,-1.68,-1.68,-3.65,-3.65,-0.55,-0.55,-2.32,-2.32
+r440-sp500-momentum-plus-52-week-low,-0.21,-0.21,-0.47,-0.47,-0.34,-0.34,-1.14,-1.14
+r441-sp500-earnings-announcement-premium-volume,-2.04,-2.04,-2.26,-2.26,-1.03,-1.03,-2.6,-2.6
+r441b-sp500-earnings-announcement-premium-3m-lag,-1.49,-1.49,-1.35,-1.35,-0.38,-0.38,-0.61,-0.61
+r442-sp500-return-acceleration,-0.63,-0.63,-2.26,-2.26,-0.45,-0.45,-3.22,-3.22
+r443-sp500-past-return-boosted-trees,0.64,0.64,1.49,1.49,-0.33,-0.33,-1.62,-1.62
+r443b-sp500-past-return-boosted-trees-staggered,-0.63,-0.63,-0.63,-0.63,-1.29,-1.29,-2.21,-2.21
