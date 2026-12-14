@@ -1,0 +1,178 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -15.87，离 2 差 17.87",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": false,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.9990848780992122,
+  "spy": -0.5518943382845727
+ },
+ "full": {
+  "n": 5269,
+  "alpha_per_period": -0.0013673924856331628,
+  "alpha_annual": -0.344582906379557,
+  "beta": -0.012750614651651858,
+  "corr": -0.02470687574514374,
+  "t_ols": -15.867846152083109,
+  "t_nw": -15.14841162235312,
+  "nw_lag": 9,
+  "t_gate": -15.867846152083109,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1054,
+  "alpha_per_period": -0.0010126025337895545,
+  "alpha_annual": -0.2551758385149677,
+  "beta": -0.0063063754451199005,
+  "corr": -0.012643523216488794,
+  "t_ols": -6.466608786821707,
+  "t_nw": -6.9795264326222375,
+  "nw_lag": 6,
+  "t_gate": -6.9795264326222375,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4215,
+   "sharpe": -3.4619726987787707,
+   "spy_sharpe": 0.5186178045609221,
+   "gate": 0.5186178045609221
+  },
+  "holdout": {
+   "n": 1054,
+   "sharpe": -2.602437308711841,
+   "spy_sharpe": 1.141675829402103,
+   "gate": 1.141675829402103
+  },
+  "full": {
+   "n": 5269,
+   "sharpe": -3.305602867817267,
+   "spy_sharpe": 0.6216687051557348,
+   "gate": 0.6216687051557348
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": -2.4013977161384905,
+   "spy_sharpe": -0.43753362959394404
+  },
+  "non_bear": {
+   "n": 4696,
+   "sharpe": -3.8257640961805954,
+   "spy_sharpe": 0.9887683981587311
+  }
+ },
+ "rf_periods_filled": 29,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.34393844927472644,
+  "ff_alpha_t": -15.815893904309444,
+  "ff_alpha_t_ols": -15.815893904309444,
+  "ff_alpha_t_nw": -14.985554923456496,
+  "betas": {
+   "Mkt-RF": -0.014024193710711109,
+   "SMB": 0.02389488355261099,
+   "HML": 0.012453715277296086,
+   "RMW": -0.016073701884750494,
+   "CMA": -0.005988620425273866,
+   "Mom": -0.004385865944355629
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.2628025759903792,
+   "ff_alpha_t": -7.561198491778842,
+   "ff_alpha_t_ols": -6.657960887647866,
+   "ff_alpha_t_nw": -7.561198491778842,
+   "betas": {
+    "Mkt-RF": 0.017568003531630974,
+    "SMB": -0.08007395748679669,
+    "HML": 0.034379917916133686,
+    "RMW": -0.00704745186722673,
+    "CMA": 0.036471827651429374,
+    "Mom": 0.006883275980284965
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 2.1399643229098286,
+  "andrews_lag": 1,
+  "t_andrews": -15.814541117763271,
+  "qs_bandwidth": 1.897480309416505,
+  "t_qs": -15.849710953456038,
+  "t_prewhitened": -15.171091791567207,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -15.867846152083109,
+   "tier": "killed",
+   "holdout_t": -6.9795264326222375,
+   "holdout_alpha_annual": -0.2551758385149677
+  },
+  "20": {
+   "t_gate": -15.867846152083109,
+   "tier": "killed",
+   "holdout_t": -6.9795264326222375,
+   "holdout_alpha_annual": -0.2551758385149677
+  }
+ },
+ "cost_drag_bps_per_year": 378.7081339712919,
+ "turnover_per_year": 75.74162679425838,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-03",
+  "end": "2026-12-11",
+  "n_periods": 5269,
+  "split_index": 4215,
+  "split_date": "2022-09-30"
+ },
+ "cumulative": {
+  "strategy_total": -0.9990607080549965,
+  "spy_total": 7.269768830736895
+ },
+ "annualized": {
+  "strategy": -0.28349636139263446,
+  "spy": 0.10632028314545106
+ },
+ "meta": {
+  "name": "Chan gap fade",
+  "has_short": true,
+  "id": "r435",
+  "n_days": 5269,
+  "trades_legs": 1583
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -1.45，离 2 差 3.45",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.5078483609303699,
+  "spy": -0.5078483609303697
+ },
+ "full": {
+  "n": 240,
+  "alpha_per_period": -0.0015972164176313443,
+  "alpha_annual": -0.01916659701157613,
+  "beta": 0.8301474371348952,
+  "corr": 0.9065259217154128,
+  "t_ols": -1.4424701533896893,
+  "t_nw": -1.4467583015730965,
+  "nw_lag": 4,
+  "t_gate": -1.4467583015730965,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 72,
+  "alpha_per_period": 0.0005008234493380037,
+  "alpha_annual": 0.006009881392056045,
+  "beta": 0.8632042616417284,
+  "corr": 0.9271736245604385,
+  "t_ols": 0.23913961738343031,
+  "t_nw": 0.24647128540083568,
+  "nw_lag": 3,
+  "t_gate": 0.23913961738343031,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 168,
+   "sharpe": 0.40745696358600847,
+   "spy_sharpe": 0.6978786149762369,
+   "gate": 0.6978786149762369
+  },
+  "holdout": {
+   "n": 72,
+   "sharpe": 0.9020247521934321,
+   "spy_sharpe": 0.904885077761975,
+   "gate": 0.904885077761975
+  },
+  "full": {
+   "n": 240,
+   "sharpe": 0.5758186940775043,
+   "spy_sharpe": 0.7664051995770795,
+   "gate": 0.7664051995770795
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": -0.3979859834199665,
+   "spy_sharpe": -0.46278388303190915
+  },
+  "non_bear": {
+   "n": 215,
+   "sharpe": 0.8586867366815466,
+   "spy_sharpe": 1.0776538896454328
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.01937607052898213,
+  "ff_alpha_t": -1.426297702708948,
+  "ff_alpha_t_ols": -1.426297702708948,
+  "ff_alpha_t_nw": -1.350564520463719,
+  "betas": {
+   "Mkt-RF": 0.7969988267887531,
+   "SMB": -0.08205171574610727,
+   "HML": -0.021023831437374855,
+   "RMW": 0.03893529318613202,
+   "CMA": 0.07691408586246685,
+   "Mom": -0.08521959328050668
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.006044008075580882,
+   "ff_alpha_t": 0.23482488362241785,
+   "ff_alpha_t_ols": 0.23482488362241785,
+   "ff_alpha_t_nw": 0.24887425507990435,
+   "betas": {
+    "Mkt-RF": 0.8218070012705594,
+    "SMB": -0.05882759088282218,
+    "HML": -0.03377059956126701,
+    "RMW": 0.1454257725808357,
+    "CMA": 0.07153773799972336,
+    "Mom": -0.08193356448070485
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.4037810109695903,
+  "andrews_lag": 0,
+  "t_andrews": -1.3677147381977894,
+  "qs_bandwidth": 0.7048823897103625,
+  "t_qs": -1.3628109496136822,
+  "t_prewhitened": -1.4487280365973014,
+  "block_bootstrap_p": 0.21,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -1.6079731429406328,
+   "tier": "killed",
+   "holdout_t": 0.14851241332677476,
+   "holdout_alpha_annual": 0.0037368083398515066
+  },
+  "20": {
+   "t_gate": -1.9340812966785133,
+   "tier": "killed",
+   "holdout_t": -0.03354421365995228,
+   "holdout_alpha_annual": -0.0008093377645575738
+  }
+ },
+ "cost_drag_bps_per_year": 20.25,
+ "turnover_per_year": 4.05,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2025-12-31",
+  "n_periods": 240,
+  "split_index": 168,
+  "split_date": "2020-01-31"
+ },
+ "cumulative": {
+  "strategy_total": 3.0253630581780975,
+  "spy_total": 6.933778001579998
+ },
+ "annualized": {
+  "strategy": 0.07211223648270493,
+  "spy": 0.10910841968068818
+ },
+ "meta": {
+  "signal": "GW svar expanding-median gate",
+  "source_file": "Goyal-Welch-Zafirov sheet",
+  "id": "r412",
+  "n_months": 240,
+  "trades_legs": 81,
+  "switches": 81,
+  "exploratory": true,
+  "blocked_reason": "switches<100",
+  "in_market_frac": 0.5625
+ }
+}
