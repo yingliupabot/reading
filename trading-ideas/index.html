@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>点子库 · Reading</title>
 <script>(function(){var t;try{t=localStorage.getItem('ti-theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>/* 两份数据在 head 里就开始下，不等页面其余部分；cache:"no-cache" = 每次都向服务器核对有没有新版（没变只回 304，不重下），免得 Pages 的 10 分钟缓存让刚发布的内容看不到 */
+window.__tiData=(function(){function g(p){try{return fetch(p,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(p+" "+r.status);return r.json();}).then(function(v){return{v:v};},function(e){return{e:e};});}catch(e){return null;}}return{"ideas/catalog.json":g("ideas/catalog.json"),"ideas/lyra-killed.json":g("ideas/lyra-killed.json")};})();</script>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../styles.css">
 <style>
@@ -595,6 +597,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
   })();
   /* SEG-PARSER-END */
 
+  function segOf(it) { if (it._seg === undefined) it._seg = SegParser.segments(it); return it._seg; }
   function f2(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(2); }
   function gap(a, bb) { var d = a - bb, n = Math.abs(d); return (d >= 0 ? "+" : "−") + n.toFixed(n < 0.005 ? 3 : 2); }
   function ym(d) { return d ? String(d).slice(0, 7) : ""; }
@@ -640,7 +643,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
 
   // trading-ideas 自己杀的：判词 + 一句机制原因，全文在「备注 / 死因」里
   function ownKill(it) {
-    var seg = SegParser.segments(it), why = SegParser.reason(it), r = it.result || {}, head;
+    var seg = segOf(it), why = SegParser.reason(it), r = it.result || {}, head;
     // 新门条目没有按段的门，分段对 SPY 只是展示，不当判词；死因看备注里的 t 值 / 留出段 alpha 那句
     var isNewGate = segOk(seg) && (seg.newGate || (typeof it.gate_version === "string" && it.gate_version >= "v2026-12-08"));
     if (segOk(seg)) head = isNewGate ? gateSummary(r) : verdictLines(seg);
@@ -716,7 +719,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
 
   // Sharpe 列：有分段的列筛选段 / 留出段 / 熊市段 / 全窗口；没有的保持全窗口两个数，标「无分段」
   function sharpeCell(it) {
-    var r = it.result, seg = SegParser.segments(it), full = "";
+    var r = it.result, seg = segOf(it), full = "";
     if (r && r.sharpe != null) {
       var sp = r.sharpe, bp = r.baseline_sharpe, fS = function (v) { return (typeof v === "number") ? v.toFixed(2) : '<span class="num-text">' + esc(String(v)) + "</span>"; };
       var scls = (typeof sp === "number" && typeof bp === "number") ? (sp >= bp ? "num-win" : "num-fail") : "";
@@ -804,6 +807,51 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     return rows;
   }
 
+  // 搜索用的整条文本、一行的 HTML 每条只生成一次，换筛选条件时不重算
+  function hayOf(it) {
+    if (it._hay != null) return it._hay;
+    var lyraText = it.lyra ? [it.lyra.id, it.lyra.title, it.lyra.why, causeName(it.lyra.cause)].join(" ") : "";
+    it._hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.kill_reason || "") + " " + (it.aliases || []).join(" ") + " " + lyraText).toLowerCase();
+    return it._hay;
+  }
+  function rowHtml(it, idx) {
+    if (it._row != null) return it._row;
+    var st = STATUS[it.status] || [it.status, ""];
+    var v = it.verdict ? (VERDICT[it.verdict] || [it.verdict, ""]) : null;
+    var noteUrl = (it.note_url || "").replace(/^\.\.\//, "");
+    var title = noteUrl ? '<a class="idea-title" href="' + esc(noteUrl) + '">' + esc(it.title) + "</a>" : '<span class="idea-title">' + esc(it.title) + "</span>";
+    var sharpe = sharpeCell(it);
+    var noteLink = noteUrl ? '<a href="' + esc(noteUrl) + '">笔记 →</a>' : '<span class="num-na">—</span>';
+    var detail = it.notes ? '<details class="note-lazy" data-i="' + idx + '"><summary>备注 / 死因</summary></details>' : "";  // 全文点开时才放进页面，见下面的 toggle
+    var rowCls = it.verdict === "win" ? "row-win" : (it.verdict === "fail" || it.lyraOnly ? "row-fail" : (it.verdict === "candidate" ? "row-cand" : "row-neutral"));
+    var row = '<tr class="' + rowCls + '">' +
+      "<td>" + title + '<div class="idea-claim">' + esc(it.claim) + detail + "</div></td>" +
+      '<td class="idea-date">' + esc(it.date_added || "—") + "</td>" +
+      '<td class="idea-date">' + esc(lastUpdate(it) || "—") + "</td>" +
+      "<td>" + byCell(it) + "</td>" +
+      '<td><span class="src-name" title="' + esc(it.source_name) + '">' + esc(it.source_name) + "</span></td>" +
+      "<td>" + esc(KIND[it.kind] || it.kind) + "</td>" +
+      '<td><span class="pill ' + st[1] + '">' + st[0] + "</span></td>" +
+      (v ? '<td><span class="pill ' + v[1] + '">' + v[0] + "</span></td>" : '<td><span class="num-na">—</span></td>') +
+      '<td class="kill-cell">' + killerCell(it) + "</td>" +
+      '<td class="seg-cell">' + sharpe + "</td>" + '<td class="sample-cell">' + esc((it.result && it.result.sample) || "—") + "</td>" +
+      "<td>" + noteLink + "</td>" +
+      "</tr>";
+    it._row = row;
+    return row;
+  }
+
+  // 死因句超过 3 行的才露出「展开」。先把高度全量完、再统一改按钮：
+  // 原来量一个改一个，每改一次浏览器就把整张表重排一遍，八百多行要重排八百多遍，这是页面卡的主因
+  function moreButtons(whys, from) {
+    var over = [], i;
+    for (i = from; i < whys.length; i++) over.push(whys[i].classList.contains("open") ? null : whys[i].scrollHeight > whys[i].clientHeight + 2);
+    for (i = from; i < whys.length; i++) if (over[i - from] != null) whys[i].nextElementSibling.hidden = !over[i - from];
+    return whys.length;
+  }
+
+  // 先画第一屏的行，剩下的分批补进表里：筛选、统计、来源卡片照旧按全量数据算，只是 DOM 不一次塞完
+  var FIRST_ROWS = 30, BATCH_ROWS = 120, renderSeq = 0;
   function render() {
     var q = (document.getElementById("search").value || "").toLowerCase();
     var fs = document.getElementById("f-status").value;
@@ -816,51 +864,51 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     var key = [q, fs, fo, fv, fk, fw, fb].join("\u0001");
     if (key === lastKey) return;
     lastKey = key;
-    var n = 0;
-    var html = ideas.map(function (it) {
-      if (fs && it.status !== fs) return "";
-      if (fo && it.source !== fo) return "";
-      if (fk && it.kind !== fk) return "";
-      if (fv === "none" && (it.verdict !== null || it.lyraOnly)) return "";
-      if (fv && fv !== "none" && it.verdict !== fv) return "";
-      if (fw === "lyra" && !it.lyra) return "";
-      if (fw === "trading-ideas" && !killedHere(it)) return "";
-      if (fb === "none" && updatedBy(it)) return "";
-      if (fb && fb !== "none" && updatedBy(it) !== fb) return "";
-      var lyraText = it.lyra ? [it.lyra.id, it.lyra.title, it.lyra.why, causeName(it.lyra.cause)].join(" ") : "";
-      var hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.kill_reason || "") + " " + (it.aliases || []).join(" ") + " " + lyraText).toLowerCase();
-      if (q && hay.indexOf(q) < 0) return "";
-      n++;
-      var st = STATUS[it.status] || [it.status, ""];
-      var v = it.verdict ? (VERDICT[it.verdict] || [it.verdict, ""]) : null;
-      var noteUrl = (it.note_url || "").replace(/^\.\.\//, "");
-      var title = noteUrl ? '<a class="idea-title" href="' + esc(noteUrl) + '">' + esc(it.title) + "</a>" : '<span class="idea-title">' + esc(it.title) + "</span>";
-      var sharpe = sharpeCell(it);
-      var noteLink = noteUrl ? '<a href="' + esc(noteUrl) + '">笔记 →</a>' : '<span class="num-na">—</span>';
-      var detail = it.notes ? "<details><summary>备注 / 死因</summary><p>" + esc(it.notes) + "</p></details>" : "";
-      var rowCls = it.verdict === "win" ? "row-win" : (it.verdict === "fail" || it.lyraOnly ? "row-fail" : (it.verdict === "candidate" ? "row-cand" : "row-neutral"));
-      return '<tr class="' + rowCls + '">' +
-        "<td>" + title + '<div class="idea-claim">' + esc(it.claim) + detail + "</div></td>" +
-        '<td class="idea-date">' + esc(it.date_added || "—") + "</td>" +
-        '<td class="idea-date">' + esc(lastUpdate(it) || "—") + "</td>" +
-        "<td>" + byCell(it) + "</td>" +
-        '<td><span class="src-name" title="' + esc(it.source_name) + '">' + esc(it.source_name) + "</span></td>" +
-        "<td>" + esc(KIND[it.kind] || it.kind) + "</td>" +
-        '<td><span class="pill ' + st[1] + '">' + st[0] + "</span></td>" +
-        (v ? '<td><span class="pill ' + v[1] + '">' + v[0] + "</span></td>" : '<td><span class="num-na">—</span></td>') +
-        '<td class="kill-cell">' + killerCell(it) + "</td>" +
-        '<td class="seg-cell">' + sharpe + "</td>" + '<td class="sample-cell">' + esc((it.result && it.result.sample) || "—") + "</td>" +
-        "<td>" + noteLink + "</td>" +
-        "</tr>";
-    }).join("");
-    body.innerHTML = html || '<tr><td colspan="12" style="color:var(--muted)">暂无</td></tr>';
+    var shown = [];
+    ideas.forEach(function (it, idx) {
+      if (fs && it.status !== fs) return false;
+      if (fo && it.source !== fo) return false;
+      if (fk && it.kind !== fk) return false;
+      if (fv === "none" && (it.verdict !== null || it.lyraOnly)) return false;
+      if (fv && fv !== "none" && it.verdict !== fv) return false;
+      if (fw === "lyra" && !it.lyra) return false;
+      if (fw === "trading-ideas" && !killedHere(it)) return false;
+      if (fb === "none" && updatedBy(it)) return false;
+      if (fb && fb !== "none" && updatedBy(it) !== fb) return false;
+      if (q && hayOf(it).indexOf(q) < 0) return false;
+      shown.push(idx);
+    });
+    var n = shown.length, seq = ++renderSeq, done = 0, checked = 0, first = true;
     document.getElementById("no-result").hidden = n > 0;
-    // 死因句超过 3 行的才露出「展开」
-    var whys = body.querySelectorAll(".kr-why");
-    for (var i = 0; i < whys.length; i++) {
-      if (whys[i].scrollHeight > whys[i].clientHeight + 2) whys[i].nextElementSibling.hidden = false;
+    if (!n) { body.innerHTML = '<tr><td colspan="12" style="color:var(--muted)">暂无</td></tr>'; return; }
+    function batch(count) {
+      var html = "", end = Math.min(n, done + count);
+      for (; done < end; done++) html += rowHtml(ideas[shown[done]], shown[done]);
+      if (first) { body.innerHTML = html; first = false; } else body.insertAdjacentHTML("beforeend", html);
+      checked = moreButtons(body.querySelectorAll(".kr-why"), checked);
     }
+    function more() {
+      if (seq !== renderSeq) return;   // 筛选条件又变了，这一轮作废
+      batch(BATCH_ROWS);
+      if (done < n) { setTimeout(more, 0); return; }
+      // 全部补完后列宽才定下来：把「展开」按钮按最终列宽再核一遍，和一次画完时的结果一致
+      moreButtons(body.querySelectorAll(".kr-why"), 0);
+    }
+    batch(FIRST_ROWS);
+    // 等第一屏真的画到屏幕上再接着补，不然浏览器会把两步并成一步、第一屏照样晚出来
+    if (done < n) { if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(more, 0); }); else setTimeout(more, 30); }
   }
+
+  // 「备注 / 死因」全文：点开那一下才生成（全表的备注加起来两百多万字，原来一上来全塞进页面）
+  document.getElementById("idea-body").addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (!d.classList || !d.classList.contains("note-lazy") || !d.open || d.querySelector("p")) return;
+    var it = ideas[+d.getAttribute("data-i")];
+    if (!it || !it.notes) return;
+    var p = document.createElement("p");
+    p.textContent = it.notes;
+    d.appendChild(p);
+  }, true);
 
   document.getElementById("idea-body").addEventListener("click", function (e) {
     var t = e.target;
@@ -954,7 +1002,9 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
   });
 
   function load(path) {
-    return fetch(path).then(function (r) {
+    var pre = window.__tiData && window.__tiData[path];
+    if (pre) return pre.then(function (o) { if (o.e) throw o.e; return o.v; });
+    return fetch(path, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error(path + " " + r.status);
       return r.json();
     });
