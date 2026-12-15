@@ -9,6 +9,7 @@
 - 一律用 `trading-ideas/backtests/common/gate.py` 的 `evaluate()` 算和判，不自己另写，**调用时必须传 `n_eff`**（现在传 450）；不传时 gate.py 退回 3.0，会把本该是暂定的条目判成 win。
 - 第二关（留出段不塌）：切分比例按频率定：**月度策略 70/30，日度和日内 80/20**；分割点动手前定死、写进 PRE_REGISTER，取整一律 int() 向下取整，不许事后挑段。留出段上单独做同样的回归，**留出段 alpha > 0、alpha t ≥ 1.0、留出段 Sharpe > 0 三项都满足才过**，任一不满足判 killed。
 - 成本：基准单边 5bps 计入净值；**10bps 单边压力测试是硬门**，不过判 killed；20bps 不过只降级标注。空头腿扣借券费：费率取 max（实际费率、0.5%/年），费率 >5%/年或不可借判 killed。每腿价差用 `trading-ideas/backtests/common/spreads.csv`。报告换手率和年化成本拖累。
+- 现金利息口径（2026-12-15 用户批准）：自己建权重的多空策略，闲置现金只按「1 − 多头敞口」计国库券利息（下限 0）；做空拿回来的钱不计息（散户做空回款 rebate 按 0 算），借券费照扣（下限 0.5%/年不变）。此前按「1 − 净敞口」算，做空回款也吃利息，净敞口低的多空策略会白捡 alpha（r493 quant-100 096 就是这样进的候选：旧口径 t 2.62，新口径 t 1.89、留出段 t 0.61，已改判 killed）。纯多头策略不受影响。回测代码里给现金腿赋权重的地方写成 `CASH = max(0, 1 − 多头权重之和)`，PRE_REGISTER 写明现金口径。旧条目不自动重算；官方零成本多空因子序列（`self_financing=True`）的处理没改。
 - FF 二次验证：每个 win 加报 FF5+Mom alpha 及其 NW t。FF alpha t < 2.0 → `factor_tilt=true`，标签强制「只当组合零件」。
 - 标签（只影响评级，不影响过不过）：全窗口 Sharpe ≥ 同期 SPY Sharpe + 0.2 且熊市段 Sharpe ≥ 同期 SPY 熊市段 Sharpe，且没有 factor_tilt、且策略全窗口最大回撤不深于同期 SPY 最大回撤（2026-12-11 用户批准加这一条）→「可替代 SPY」；否则 →「只当组合零件」。标签以 `common/gate.py` 的输出为准；输入含 NaN/Inf 时 gate 直接报错、不出判定（2026-12-11）。标签写在 notes 开头和 ready_to_trade 里。
 - 两关都过 = 合规（research win），当场算 win，**不设纸面跑或等待期**，小资金上线在别处做。research win 交出去之前按 `trading-ideas/backtests/handoff/README.md` 的交接清单核对（数据新鲜度、冻结代码、独立复现、能不能下单、预定 kill 条件等），清单不是第二道门。
