@@ -53169,36 +53169,36 @@
    "aliases": [],
    "date_added": "2026-12-15",
    "updated_by": "muse",
-   "status": "candidate",
-   "verdict": "candidate",
+   "status": "killed",
+   "verdict": "fail",
    "claim": "Month-end: for MA9, a = sign(excess(252)); b = 2 x (rank of ret(252) ascending - 1) / (N - 1) - 1; s = 0.5 x a + 0.5 x b; w = s x (0.10 / vol(60)) / 9; apply gross cap.",
    "baseline": "SPY buy-hold",
    "result": {
     "sample": "2006-01-31->2026-12-31",
-    "sharpe": 1.024,
+    "sharpe": 0.872,
     "baseline_sharpe": 0.744,
-    "strategy": "+111.36%",
+    "strategy": "+88.08%",
     "baseline": "+717.76%",
-    "excess_pp": -606.4,
-    "excess_ann_pp": -6.9,
-    "max_dd": "-5.25%",
+    "excess_pp": -629.68,
+    "excess_ann_pp": -7.47,
+    "max_dd": "-6.54%",
     "trades": 2250,
     "segments": {
      "screen": {
       "n": 176,
-      "sharpe": 0.872,
+      "sharpe": 0.765,
       "spy_sharpe": 0.683,
       "gate": 0.683
      },
      "holdout": {
       "n": 76,
-      "sharpe": 1.427,
+      "sharpe": 1.155,
       "spy_sharpe": 0.876,
       "gate": 0.876
      },
      "full": {
       "n": 252,
-      "sharpe": 1.024,
+      "sharpe": 0.872,
       "spy_sharpe": 0.744,
       "gate": 0.744
      },
@@ -53206,45 +53206,46 @@
      "vs_spy": true,
      "bear": {
       "n": 25,
-      "sharpe": 0.269,
+      "sharpe": 0.257,
       "spy_sharpe": -0.463,
       "gate": -0.463
      },
      "non_bear": {
       "n": 227,
-      "sharpe": 1.126,
+      "sharpe": 0.953,
       "spy_sharpe": 1.031,
       "gate": 1.031
      }
     },
-    "alpha_t": 2.62,
-    "alpha_ols": 2.62,
-    "alpha_nw": 2.73,
-    "alpha_ann": 2.05,
-    "holdout_t": 1.31,
-    "holdout_sharpe": 1.427,
-    "holdout_alpha_ann": 1.72,
+    "alpha_t": 1.89,
+    "alpha_ols": 1.89,
+    "alpha_nw": 1.93,
+    "alpha_ann": 1.48,
+    "holdout_t": 0.61,
+    "holdout_sharpe": 1.155,
+    "holdout_alpha_ann": 0.79,
     "dsr": null,
     "spa_p": null,
     "pbo": null,
-    "ff_alpha_ann": 0.016,
-    "ff_alpha_t": 2.23,
-    "factor_tilt": false,
-    "cost_stress_tier": "candidate",
+    "ff_alpha_ann": 0.0102,
+    "ff_alpha_t": 1.43,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
     "turnover_per_year": 2.71,
     "cost_drag_bps_per_year": 13.6,
-    "gate_tier": "candidate",
-    "label": "可替代 SPY"
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "1-多头敞口（做空回款不计息，2026-12-15 起）"
    },
    "priority": null,
    "tags": [
     "quant100-ensemble-combos"
    ],
    "note_url": null,
-   "notes": "【候选】全窗口 alpha t 值 2.62，在 2 到 3 之间，离 3 差 0.38。标签「可替代 SPY」。全窗口 alpha 年化 +2.05%、t_ols 2.62 / t_nw 2.73（门 3.69）、beta -0.01、相关 -0.05；留出段 alpha 年化 +1.72%、t=1.31、Sharpe 1.43；10bps 档 candidate（t=2.45、留出段 t=1.22），20bps 档 candidate（t=2.10，降级标注）。\n\n2026-12-15 实测（muse，全猎场第十二轮，类别 D；quant-100 100 行逐行枚举后未测行整批补测，预注册 backtests/2026-12-15/PRE_REGISTER_batch*.md）。亲戚：r104-adaptive-asset-allocation、r196-quant100-033-ibs-spy（同源 quant-100 不同行，规则见 claim）；本轮同批 r444-quant100-050-vix-defensive-sector-tilt 起。窗口 2006-01-31→2026-12-31，252 期，分割点 2020-09-30，2250 腿。缺陷：quant-100 作者已试 100 行、本条为整批未测行补测（非看结果挑行）；Yahoo adjclose 代理，ETF 借券只扣 0.5%/年下限；窗口顶格 2006 起与作者 2008 起不同。 候选不救援不调参；升档只能靠新数据/更长窗口，不算 win、不写研读笔记页、不给交易建议。 代码 backtests/2026-12-15/。 独立复核 recheck_q096.py（手写 OLS/NW，不 import gate.py）：alpha 年化 +2.06%、t_ols 2.65/t_nw 2.71、留出段 t 1.43，与主回测（+2.05%、t 2.62、留出段 t 1.31）接近，差为 bill 近似口径。候选 t 离暂定线 3.0 差 0.38、离 win 门 3.69 差 1.07。\n\n分段 Sharpe（rf=0）：筛选段 0.87 对 SPY 0.68；留出段 1.43 对 0.88；熊市段 0.27 对 -0.46；非熊市段 1.13 对 1.03；全窗口 1.02 对 0.74。\n\n累计（累计收益）+111.4% 对 SPY +717.8%，年化 +3.63% 对 +10.52%，最大回撤 -5.2% 对 SPY -50.8%。换手 2.7/年、成本拖累 14bp/年。FF6 alpha 年化 +1.60%、t=2.23，factor_tilt=false。RF 补值 2 期（dartmouth-monthly）。",
-   "ready_to_trade": "低（候选，未过门，不给交易建议）",
+   "notes": "2026-12-15 现金利息口径更正后由候选改判 killed：全窗口 alpha t 值 1.89，离 2 差 0.11；留出段 t 0.61 也低于 1.0。标签「只当组合零件」。全窗口 alpha 年化 +1.48%、t_ols 1.89 / t_nw 1.93（门 3.69）、beta -0.01、相关 -0.05；留出段 alpha 年化 +0.79%、t=0.61、Sharpe 1.16；10bps 档 killed（t=1.72、留出段 t=0.51），20bps 档 killed（t=1.38）。\n\n死因=现金利息口径。本条是多空策略：平均多头 35%、空头 24%、净敞口只有 10%。原回测把闲置现金按「1 − 净敞口」计国库券利息，等于约 90% 的资金在吃利息、连做空拿回来的钱也吃满；散户做空 ETF，回款基本拿不到利息。2026-12-15 用户批准改口径：多空策略闲置现金按「1 − 多头敞口」计息（做空回款 rebate=0，借券费下限 0.5%/年不变），计息资金降到约 65%。旧口径 → 新口径（主流程 gate.py evaluate，n_eff=450）：全窗口 t 2.62 → 1.89，alpha 年化 +2.05% → +1.48%，留出段 t 1.31 → 0.61，候选 → killed。规则、参数、窗口、分割点一律没动，这不是抢救也不是调参。（当天先用月度近似脚本估过：旧口径 t 2.65 / alpha 年化 +2.06% / 留出段 t 1.43 → 新口径 t 1.97 / alpha 年化 +1.54% / 留出段 t 0.78；方向一致，数字以主流程为准。）独立复核 recheck_q096_cash_long.py（自己读价格、建权重、逐日算收益、手写 OLS/NW，不 import gate.py 和共用库）：新口径 alpha 年化 +1.48%、t_ols 1.89 / t_nw 1.93、留出段 t 0.61，旧口径 t 2.62、留出段 t 1.31，两种口径都与主流程一致。纯多头对照 q099 两种口径逐位相同。代码 backtests/2026-12-15-1311/。\n\n与作者自报已对上：按作者口径（2008-01→2026-11、日度、Sharpe 扣 rf、闲置现金 = 1 − 总敞口）复现年化 2.61%（作者 2.6%）、Sharpe 0.32（0.30）、样本外 Sharpe 0.14（0.11）、最大回撤 −8.4%（−8.4%）。权重实现没问题；原先 Sharpe 1.02 对作者 0.30 的差距来自三处：我们 Sharpe 按 rf=0、现金计息口径更宽、窗口从 2006 起。把作者的现金口径（1 − 总敞口）放到本库窗口，alpha t 只有约 1.15。\n\n2026-12-15 实测（muse，全猎场第十二轮，类别 D；quant-100 100 行逐行枚举后未测行整批补测，预注册 backtests/2026-12-15/PRE_REGISTER_batch*.md）。亲戚：r104-adaptive-asset-allocation、r196-quant100-033-ibs-spy（同源 quant-100 不同行，规则见 claim）；本轮同批 r444-quant100-050-vix-defensive-sector-tilt 起。窗口 2006-01-31→2026-12-31，252 期，分割点 2020-09-30，2250 腿。缺陷：quant-100 作者已试 100 行、本条为整批未测行补测（非看结果挑行）；Yahoo adjclose 代理，ETF 借券只扣 0.5%/年下限；窗口顶格 2006 起与作者 2008 起不同。放弃：死因是计息口径而非参数，改参数即调参；同族时间序列/横截面动量已多条 killed。原始回测代码 backtests/2026-12-15/（旧口径结果 results_q096.json 保留作对照）。\n\n分段 Sharpe（rf=0，新口径）：筛选段 0.77 对 SPY 0.68；留出段 1.16 对 0.88；熊市段 0.26 对 -0.46；非熊市段 0.95 对 1.03；全窗口 0.87 对 0.74。\n\n累计（累计收益，新口径）+88.1% 对 SPY +717.8%，年化 +3.05% 对 +10.52%，最大回撤 -6.5% 对 SPY -50.8%。换手 2.7/年、成本拖累 14bp/年。FF6 alpha 年化 +1.02%、t=1.43，factor_tilt=true。RF 补值 2 期（dartmouth-monthly）。",
+   "ready_to_trade": null,
    "trade_role": null,
-   "key_flaw": "quant-100 作者已试 100 行、本条为整批未测行补测（非看结果挑行）；Yahoo adjclose 代理，ETF 借券只扣 0.5%/年下限；窗口顶格 2006 起与作者 2008 起不同。",
+   "key_flaw": "候选身份是现金利息口径撑出来的：按散户拿得到的利息算 alpha t 不到 2；quant-100 作者已试 100 行、本条为整批未测行补测（非看结果挑行）；Yahoo adjclose 代理，ETF 借券只扣 0.5%/年下限；窗口顶格 2006 起与作者 2008 起不同。",
    "gate_version": "v2026-12-09",
    "family": "quant100-ensemble-combos",
    "relatives": [
@@ -53253,7 +53254,8 @@
    ],
    "trials": 100,
    "deployment": null,
-   "date_updated": "2026-12-15"
+   "date_updated": "2026-12-15",
+   "kill_reason": "现金利息口径：净敞口只有 10% 的多空策略，旧口径让做空回款也吃国库券利息；按散户口径（1 − 多头敞口）全窗口 t 2.62 → 1.89（门下限 2）、留出段 t 1.31 → 0.61（门 1.0），alpha 年化只剩 +1.48%"
   },
   {
    "id": "r494-quant100-097-halloween-plus-trend",
