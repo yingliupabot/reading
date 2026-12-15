@@ -1,0 +1,14 @@
+id,t_full,t_full_json,alpha,alpha_json,t_hold,t_hold_json,alpha_hold,alpha_hold_json
+r505-gld-forecast-to-fill-trend,1.69,1.69,3.85,3.85,1.29,1.29,7.84,7.84
+r505b-gld-forecast-to-fill-trend-fullsize,1.3,1.3,3.58,3.58,1.11,1.11,8.59,8.59
+r506-sector-momentum-selective-short,1.35,1.35,2.31,2.31,0.56,0.56,1.88,1.88
+r506b-sector-momentum-top4-selective-short,1.3,1.3,2.49,2.49,0.89,0.89,3.23,3.23
+r507-sp500-volume-trend,1.49,1.49,4.3,4.3,1.26,1.26,6.02,6.02
+r507b-sp500-volume-trend-quintile,1.43,1.43,3.05,3.05,1.06,1.06,3.71,3.71
+r508-cross-asset-momentum-corr-short-hedge,0.72,0.72,1.57,1.57,-1.29,-1.29,-3.63,-3.63
+r508b-cross-asset-momentum-corr-hedge-10-150,0.96,0.96,2.24,2.24,-0.89,-0.89,-2.48,-2.48
+r509-sp500-alpha191-046-mean-reversion-ratio,-1.32,-1.32,-4.73,-4.73,-1.37,-1.37,-9.57,-9.57
+r510-sp500-alpha191-049-downward-pressure-ratio,-0.81,-0.81,-2.51,-2.51,-1.49,-1.49,-9.12,-9.12
+r510b-sp500-alpha191-049-quintile,-0.88,-0.88,-2.16,-2.16,-1.16,-1.16,-5.8,-5.8
+r511-sp500-alpha191-184-price-gap-correlation,0.02,0.02,0.05,0.05,-0.68,-0.68,-3.64,-3.64
+r511b-sp500-alpha191-184-quintile,0.13,0.13,0.32,0.32,-0.67,-0.67,-2.84,-2.84
