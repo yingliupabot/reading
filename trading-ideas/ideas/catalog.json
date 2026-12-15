@@ -54248,6 +54248,1247 @@
    "trials": 1,
    "deployment": null,
    "date_updated": "2026-12-15"
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r505-gld-forecast-to-fill-trend",
+   "title": "GLD 趋势区制交易（Forecast-to-Fill，arXiv 2511.08571 的 ETF 补参版）：EMA 斜率 + 50 日动量合成 p_bull，ATR 止损、30 日超时、15% 波动目标",
+   "claim": "黄金趋势区制概率 p_bull ≥0.52 且斜率为正进多，2×ATR 硬止损、1.5×ATR 跟踪止损、30 日超时、p_bull<0.5 出场；原文报 2015–2025 样本外 Sharpe 2.88、对现货黄金 alpha 2.25%/年（t 9.53）、beta 0.03。",
+   "source": "paper",
+   "source_name": "Forecast-to-Fill: Benchmark-Neutral Alpha and Billion-Dollar Capacity in Gold Futures (2015–2025), arXiv 2511.08571",
+   "source_url": "https://arxiv.org/abs/2511.08571",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "gold",
+    "trend",
+    "regime",
+    "daily",
+    "stop-loss",
+    "vol-target"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.547,
+    "baseline_sharpe": 0.615,
+    "strategy": "+168.28%",
+    "baseline": "+652.20%",
+    "excess_pp": -483.92,
+    "max_dd": "-19.68%",
+    "trades": 237,
+    "segments": {
+     "screen": {
+      "n": 4023,
+      "sharpe": 0.378,
+      "spy_sharpe": 0.521,
+      "gate": 0.521
+     },
+     "holdout": {
+      "n": 1006,
+      "sharpe": 1.083,
+      "spy_sharpe": 1.13,
+      "gate": 1.13
+     },
+     "full": {
+      "n": 5029,
+      "sharpe": 0.547,
+      "spy_sharpe": 0.615,
+      "gate": 0.615
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 574,
+      "sharpe": 0.857,
+      "spy_sharpe": -0.443,
+      "gate": -0.443
+     },
+     "non_bear": {
+      "n": 4455,
+      "sharpe": 0.501,
+      "spy_sharpe": 0.994,
+      "gate": 0.994
+     }
+    },
+    "alpha_t": 1.69,
+    "holdout_t": 1.29,
+    "holdout_sharpe": 1.083,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 20.4,
+    "cost_drag_bps_per_year": 102.1
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r505.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 gold-trend-regime；亲戚 [\"r21-supertrend-gld-daily\", \"r202-risk01-drawdown-control-gld\", \"r124-gld-ief-momentum-regime\", \"r124b-gld-ief-daily-check\"]。同家族本轮共试 2 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：价格面板 Johnbrick123/sp500-data 里的 ETF（adj_close；r505 另用 high/low/close 算 ATR）。\n规则：GLD 对数价 EMA(span 20) 一步斜率，按 252 日滚动均值/标准差标准化、截断 ±3 映射到 [0,1] 得 p_trend；p_bull = 0.6·p_trend + 0.4·1{P>P[-50]}；空仓时 p_bull≥0.52 且斜率>0 → 次日收盘买入，仓位 min(1, 15%/20 日实现波动)、持有期内不变；收盘触发 2×ATR14 硬止损、1.5×ATR14 跟踪止损、满 30 个交易日或 p_bull<0.5 → 次日收盘卖出；现金按 RF 计息。原文未披露的 EMA λ、训练窗、Kelly 输入按预注册写死，不调参；原文杠杆上限 2 与分数 Kelly 不用。\n窗口 2006-12→2026-11（日度评估，5029 个交易日，80/20，留出段从 2022-11 起）。门：全窗口 alpha 年化 +3.85%、beta 0.00、相关 0.00，t_ols 1.73、t_nw 1.69，取 t=1.69；留出段 alpha 年化 +7.84%（t=1.29）、Sharpe 1.08；10bps 下 t 1.23（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.38 对 SPY 0.52；留出段 1.08 对 1.13；熊市段 0.86 对 -0.44；非熊市段 0.50 对 0.99；全窗口 0.55 对 0.62。累计 +168.28% 对 SPY +652.20%，年化 +5.07% 对 +10.64%，最大回撤 -19.7% 对 -55.2%；交易 237 次（ETF 开仓/翻向次数），换手 20.4 倍/年，年化成本拖累约 102bps。\n平均仓位 0.40、持仓天数占 47%；出场原因：跟踪止损 147、区制 66、硬止损 20、超时 9。GLD 买入持有同期年化 8.57%、Sharpe 0.54、回撤 -45.6%（只报告）。\n0bps 毛版：t 2.16、alpha 年化 +4.87%，留出段 alpha +9.04%（t 1.50）。\n死因：第一关，全窗口 t 1.69（离候选线 2 差 0.31、离 3.69 差 2.00）；留出段其实不差（alpha +7.84%/年、t 1.29、Sharpe 1.08），10bps 下 t 1.23。机制：对 SPY beta≈0，alpha 来自黄金本身的趋势段，但仓位平均只有 0.4、20 年只有 237 笔，年换手 20 倍、成本拖累约 100bps/年，把毛版 t 2.16 压到 1.69；原文 Sharpe 2.88 在 ETF 日线上复现不出来。\n抢救：r505b（预注册：满仓、去掉 30 日超时）t 1.30，更差，说明不是仓位稀释的问题；家族 gold-trend-regime 暂不追加。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r505.md、backtest_r505_r506.py、results_r505-gld-forecast-to-fill-trend.json、returns_r505-gld-forecast-to-fill-trend.csv；共用 lib.py、etf_engine.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "gold-trend-regime",
+   "relatives": [
+    "r21-supertrend-gld-daily",
+    "r202-risk01-drawdown-control-gld",
+    "r124-gld-ief-momentum-regime",
+    "r124b-gld-ief-daily-check"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r505b-gld-forecast-to-fill-trend-fullsize",
+   "title": "GLD 趋势区制交易救援版：满仓、去掉 30 日超时，其余同 r505",
+   "claim": "r505 的预注册救援：假设死因是仓位太小、持仓太短，改满仓并去掉超时出场。",
+   "source": "paper",
+   "source_name": "Forecast-to-Fill, arXiv 2511.08571（r505 的救援）",
+   "source_url": "https://arxiv.org/abs/2511.08571",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "gold",
+    "trend",
+    "regime",
+    "daily",
+    "salvage"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.422,
+    "baseline_sharpe": 0.615,
+    "strategy": "+141.79%",
+    "baseline": "+652.20%",
+    "excess_pp": -510.41,
+    "max_dd": "-23.00%",
+    "trades": 229,
+    "segments": {
+     "screen": {
+      "n": 4023,
+      "sharpe": 0.26,
+      "spy_sharpe": 0.521,
+      "gate": 0.521
+     },
+     "holdout": {
+      "n": 1006,
+      "sharpe": 0.912,
+      "spy_sharpe": 1.13,
+      "gate": 1.13
+     },
+     "full": {
+      "n": 5029,
+      "sharpe": 0.422,
+      "spy_sharpe": 0.615,
+      "gate": 0.615
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 574,
+      "sharpe": 0.61,
+      "spy_sharpe": -0.443,
+      "gate": -0.443
+     },
+     "non_bear": {
+      "n": 4455,
+      "sharpe": 0.393,
+      "spy_sharpe": 0.994,
+      "gate": 0.994
+     }
+    },
+    "alpha_t": 1.3,
+    "holdout_t": 1.11,
+    "holdout_sharpe": 0.912,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 23.0,
+    "cost_drag_bps_per_year": 115.0
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r505.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 gold-trend-regime；亲戚 [\"r505-gld-forecast-to-fill-trend\", \"r21-supertrend-gld-daily\", \"r202-risk01-drawdown-control-gld\"]。同家族本轮共试 2 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：价格面板 Johnbrick123/sp500-data 里的 ETF（adj_close；r505 另用 high/low/close 算 ATR）。\n规则：同 r505 的信号与止损，仓位固定 1.0（不做波动目标），不设 30 日超时。本条是 r505 的唯一一次预注册救援。\n窗口 2006-12→2026-11（日度评估，5029 个交易日，80/20，留出段从 2022-11 起）。门：全窗口 alpha 年化 +3.58%、beta 0.00、相关 0.00，t_ols 1.30、t_nw 1.33，取 t=1.30；留出段 alpha 年化 +8.59%（t=1.11）、Sharpe 0.91；10bps 下 t 0.88（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.26 对 SPY 0.52；留出段 0.91 对 1.13；熊市段 0.61 对 -0.44；非熊市段 0.39 对 0.99；全窗口 0.42 对 0.62。累计 +141.79% 对 SPY +652.20%，年化 +4.52% 对 +10.64%，最大回撤 -23.0% 对 -55.2%；交易 229 次（ETF 开仓/翻向次数），换手 23.0 倍/年，年化成本拖累约 115bps。\n持仓天数占 47%；出场原因：跟踪止损 148、区制 66、硬止损 20。\n0bps 毛版：t 1.72、alpha 年化 +4.73%，留出段 alpha +9.96%（t 1.29）。\n死因：第一关，全窗口 t 1.30；留出段 alpha +8.59%/年（t 1.11）、Sharpe 0.91 仍为正，但全窗口筛选段 Sharpe 只有 0.26。满仓后波动变大、alpha t 反而下降，说明 r505 的问题不是仓位稀释。\n抢救次数已用完（本条就是 r505 的救援）。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r505.md、backtest_r505_r506.py、results_r505b-gld-forecast-to-fill-trend-fullsize.json、returns_r505b-gld-forecast-to-fill-trend-fullsize.csv；共用 lib.py、etf_engine.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "gold-trend-regime",
+   "relatives": [
+    "r505-gld-forecast-to-fill-trend",
+    "r21-supertrend-gld-daily",
+    "r202-risk01-drawdown-control-gld"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r506-sector-momentum-selective-short",
+   "title": "行业 ETF 动量 + 择时空头（Quantpedia 2024）：9 只 SPDR 行业按 12 月动量多前 5，等权指数跌破 12 月均线时空最后 1 名 25%",
+   "claim": "行业动量多头常年满仓，只在行业等权指数低于 12 个月均线时加 25% 空头最弱行业；Quantpedia 自研报 1999–2024 Sharpe 约 0.60–0.72、跑赢 S&P 500。",
+   "source": "blog",
+   "source_name": "Quantpedia (Sona Beluska), How to Improve ETF Sector Momentum",
+   "source_url": "https://quantpedia.com/how-to-improve-etf-sector-momentum/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sector-rotation",
+    "momentum",
+    "etf",
+    "long-short",
+    "monthly",
+    "market-timing"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.82,
+    "baseline_sharpe": 0.739,
+    "strategy": "+582.59%",
+    "baseline": "+652.20%",
+    "excess_pp": -69.61,
+    "max_dd": "-28.97%",
+    "trades": 156,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.746,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.982,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.82,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.385,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 1.099,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 1.35,
+    "holdout_t": 0.56,
+    "holdout_sharpe": 0.982,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 3.2,
+    "cost_drag_bps_per_year": 15.8
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r506.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 sector-etf-momentum；亲戚 [\"r6-sector-xsmom-top3\", \"r19-industry-momentum\", \"r330-kf49-industry-momentum\", \"r492-quant100-094-vol-managed-sector-mom\", \"r451-quant100-093-lowvol-momentum-sectors\"]。同家族本轮共试 2 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：价格面板 Johnbrick123/sp500-data 里的 ETF（adj_close；r505 另用 high/low/close 算 ATR）。\n规则：XLB XLE XLF XLI XLK XLP XLU XLV XLY 月末 12 个月复权收益排序，前 5 名各 20%；9 只等权（月度再平衡）累计指数低于含当月在内的 12 个月末均值时，最后 1 名 -25%；月末定信号、次日收盘成交；空头所得不计息、借券 GC 0.5%/年；多头满仓占用本金，策略侧扣 RF。原文从十几个配置里挑出本条。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +2.31%、beta 0.67、相关 0.81，t_ols 1.35、t_nw 1.48，取 t=1.35；留出段 alpha 年化 +1.88%（t=0.56）、Sharpe 0.98；10bps 下 t 1.26（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.75 对 SPY 0.65；留出段 0.98 对 0.96；熊市段 -0.38 对 -0.64；非熊市段 1.10 对 1.16；全窗口 0.82 对 0.74。累计 +582.59% 对 SPY +652.20%，年化 +10.08% 对 +10.62%，最大回撤 -29.0% 对 -50.8%；交易 156 次（ETF 开仓/翻向次数），换手 3.2 倍/年，年化成本拖累约 16bps。\n空头开着的月份占 18.8%。\n0bps 毛版：t 1.45、alpha 年化 +2.49%，留出段 alpha +2.04%（t 0.61）。\n死因：第一关，全窗口 t 1.35（离 2 差 0.65）；beta 0.67、相关 0.81，alpha 年化 +2.31%；留出段 alpha +1.88%（t 0.56）、Sharpe 0.98 对 0.96；10bps 下 t 1.26。机制：多头 100% 行业股票，收益基本就是 SPY 的 0.7 倍加一点行业选择；25% 择时空头只在 19% 的月份开，熊市段 Sharpe -0.38 对 SPY -0.64，帮得不多。\n抢救：r506b（预注册：前 4 名，原文另一配置）t 1.30，killed；行业动量家族在库里全 fail，暂不追加。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r506.md、backtest_r505_r506.py、results_r506-sector-momentum-selective-short.json、returns_r506-sector-momentum-selective-short.csv；共用 lib.py、etf_engine.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sector-etf-momentum",
+   "relatives": [
+    "r6-sector-xsmom-top3",
+    "r19-industry-momentum",
+    "r330-kf49-industry-momentum",
+    "r492-quant100-094-vol-managed-sector-mom",
+    "r451-quant100-093-lowvol-momentum-sectors"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r506b-sector-momentum-top4-selective-short",
+   "title": "行业 ETF 动量 + 择时空头救援版：多前 4 名各 25%，空头规则同 r506",
+   "claim": "r506 的预注册救援：用原文另一个配置（前 4 名）。",
+   "source": "blog",
+   "source_name": "Quantpedia, How to Improve ETF Sector Momentum（r506 的救援）",
+   "source_url": "https://quantpedia.com/how-to-improve-etf-sector-momentum/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sector-rotation",
+    "momentum",
+    "etf",
+    "long-short",
+    "monthly",
+    "salvage"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.798,
+    "baseline_sharpe": 0.739,
+    "strategy": "+562.29%",
+    "baseline": "+652.20%",
+    "excess_pp": -89.91,
+    "max_dd": "-29.21%",
+    "trades": 167,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.686,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 1.051,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.798,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.429,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 1.083,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 1.3,
+    "holdout_t": 0.89,
+    "holdout_sharpe": 1.051,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 4.1,
+    "cost_drag_bps_per_year": 20.6
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r506.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 sector-etf-momentum；亲戚 [\"r506-sector-momentum-selective-short\", \"r6-sector-xsmom-top3\", \"r19-industry-momentum\"]。同家族本轮共试 2 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：价格面板 Johnbrick123/sp500-data 里的 ETF（adj_close；r505 另用 high/low/close 算 ATR）。\n规则：同 r506，多头改为 12 月动量前 4 名各 25%。本条是 r506 的唯一一次预注册救援。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +2.49%、beta 0.64、相关 0.76，t_ols 1.30、t_nw 1.45，取 t=1.30；留出段 alpha 年化 +3.23%（t=0.89）、Sharpe 1.05；10bps 下 t 1.19（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.69 对 SPY 0.65；留出段 1.05 对 0.96；熊市段 -0.43 对 -0.64；非熊市段 1.08 对 1.16；全窗口 0.80 对 0.74。累计 +562.29% 对 SPY +652.20%，年化 +9.91% 对 +10.62%，最大回撤 -29.2% 对 -50.8%；交易 167 次（ETF 开仓/翻向次数），换手 4.1 倍/年，年化成本拖累约 21bps。\n空头开着的月份占 18.8%。\n0bps 毛版：t 1.42、alpha 年化 +2.72%，留出段 alpha +3.44%（t 0.94）。\n死因：第一关，全窗口 t 1.30，alpha 年化 +2.49%、beta 0.64；留出段 alpha +3.23%（t 0.89）。集中到 4 只没有增加选择能力。\n抢救次数已用完（本条就是 r506 的救援）。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r506.md、backtest_r505_r506.py、results_r506b-sector-momentum-top4-selective-short.json、returns_r506b-sector-momentum-top4-selective-short.csv；共用 lib.py、etf_engine.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sector-etf-momentum",
+   "relatives": [
+    "r506-sector-momentum-selective-short",
+    "r6-sector-xsmom-top3",
+    "r19-industry-momentum"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r507-sp500-volume-trend",
+   "title": "成交量趋势（Haugen & Baker 1996）S&P 500 自建版：60 个月月成交量对时间趋势的斜率/均值，最低十分位多、最高十分位空",
+   "claim": "成交量逐年上升的股票随后收益偏低；库内 r139-volumetrend（OSAP 全美股官方多空序列）现行门 provisional（t 3.03），本条用时点 S&P 500 自建可交易版本。",
+   "source": "paper",
+   "source_name": "Haugen & Baker (1996), Commonality in the determinants of expected stock returns, JFE 41；信号定义按 Open Source Asset Pricing VolumeTrend",
+   "source_url": "https://doi.org/10.1016/0304-405X(95)00868-F",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "volume",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "osap-rebuild"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.153,
+    "baseline_sharpe": 0.739,
+    "strategy": "+25.28%",
+    "baseline": "+652.20%",
+    "excess_pp": -626.92,
+    "max_dd": "-45.53%",
+    "trades": 1570,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.065,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.399,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.153,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.188,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.158,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 1.49,
+    "holdout_t": 1.26,
+    "holdout_sharpe": 0.399,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 4.5,
+    "cost_drag_bps_per_year": 22.4
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r507.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 volume-trend；亲戚 [\"r139-volumetrend\", \"r161-volmkt\", \"r171-std_turn\", \"r78-sp500-high-volume-premium\", \"r299-sp500-short-term-momentum\"]。同家族本轮共试 2 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：时点 S&P 500 成分股（剔除 SPY），Johnbrick123/sp500-data，含退出成分，无幸存者偏差；等权（本库没有流通股本）。\n规则：调仓月之前 60 个完整月的月成交量（日成交量之和，已按拆股复权）对月序号 OLS，斜率除以窗口均值（≥30 个有效月）；时点 S&P 500 成分等权，最低 1/10 多、最高 1/10 空，月末建仓、持有期内漂移；零成本多空，借券 GC 0.5%/年。与 r139 同信号，差别是只用大盘股、等权、自己重建、可交易。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +4.30%、beta -0.24、相关 -0.27，t_ols 1.49、t_nw 1.54，取 t=1.49；留出段 alpha 年化 +6.02%（t=1.26）、Sharpe 0.40；10bps 下 t 1.41（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.06 对 SPY 0.65；留出段 0.40 对 0.96；熊市段 0.19 对 -0.64；非熊市段 0.16 对 1.16；全窗口 0.15 对 0.74。累计 +25.28% 对 SPY +652.20%，年化 +1.13% 对 +10.62%，最大回撤 -45.5% 对 -50.8%；交易 1570 次（个股腿新进入次数），换手 4.5 倍/年，年化成本拖累约 22bps。\n平均每腿 48 只。\n0bps 毛版：t 1.74、alpha 年化 +5.02%，留出段 alpha +6.76%（t 1.41）。\n死因：第一关，全窗口 t 1.49（离 2 差 0.51），alpha 年化 +4.30%、beta -0.24；留出段 alpha +6.02%（t 1.26）、Sharpe 0.40，10bps 下 t 1.41；毛版 t 1.74。机制：方向和原文一致、beta 为负，但大盘股里信号弱很多，逐年收益大起大落（2008 +24.7%、2009 -23.5%、2017 +27.3%），最大回撤 -45.5%，波动太大、t 上不去；OSAP 全美股版本的显著性可能主要来自小盘股（推测，未单独验证）。\n抢救：r507b（预注册：五分位）t 1.43，killed；家族 volume-trend 在大盘股上暂不追加。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r507.md、backtest_r507.py、results_r507-sp500-volume-trend.json、returns_r507-sp500-volume-trend.csv；共用 lib.py、xs_engine.py、common_run.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "volume-trend",
+   "relatives": [
+    "r139-volumetrend",
+    "r161-volmkt",
+    "r171-std_turn",
+    "r78-sp500-high-volume-premium",
+    "r299-sp500-short-term-momentum"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r507b-sp500-volume-trend-quintile",
+   "title": "成交量趋势 S&P 500 自建救援版：五分位多空，其余同 r507",
+   "claim": "r507 的预注册救援：十分位两端太窄、噪声大，改五分位。",
+   "source": "paper",
+   "source_name": "Haugen & Baker (1996)（r507 的救援）",
+   "source_url": "https://doi.org/10.1016/0304-405X(95)00868-F",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "volume",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "salvage"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.168,
+    "baseline_sharpe": 0.739,
+    "strategy": "+25.40%",
+    "baseline": "+652.20%",
+    "excess_pp": -626.8,
+    "max_dd": "-39.18%",
+    "trades": 2599,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.081,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.407,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.168,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.061,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.219,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 1.43,
+    "holdout_t": 1.06,
+    "holdout_sharpe": 0.407,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 3.8,
+    "cost_drag_bps_per_year": 19.2
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r507.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 volume-trend；亲戚 [\"r507-sp500-volume-trend\", \"r139-volumetrend\"]。同家族本轮共试 2 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：时点 S&P 500 成分股（剔除 SPY），Johnbrick123/sp500-data，含退出成分，无幸存者偏差；等权（本库没有流通股本）。\n规则：同 r507，最低 1/5 多、最高 1/5 空。本条是 r507 的唯一一次预注册救援。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +3.05%、beta -0.15、相关 -0.24，t_ols 1.46、t_nw 1.43，取 t=1.43；留出段 alpha 年化 +3.71%（t=1.06）、Sharpe 0.41；10bps 下 t 1.34（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.08 对 SPY 0.65；留出段 0.41 对 0.96；熊市段 0.06 对 -0.64；非熊市段 0.22 对 1.16；全窗口 0.17 对 0.74。累计 +25.40% 对 SPY +652.20%，年化 +1.14% 对 +10.62%，最大回撤 -39.2% 对 -50.8%；交易 2599 次（个股腿新进入次数），换手 3.8 倍/年，年化成本拖累约 19bps。\n平均每腿 96 只。\n0bps 毛版：t 1.75、alpha 年化 +3.74%，留出段 alpha +4.41%（t 1.26）。\n死因：第一关，全窗口 t 1.43，alpha 年化 +3.05%、beta -0.15；留出段 alpha +3.71%（t 1.06）、Sharpe 0.41。放宽到五分位后 alpha 等比例变小，t 没涨。\n抢救次数已用完（本条就是 r507 的救援）。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r507.md、backtest_r507.py、results_r507b-sp500-volume-trend-quintile.json、returns_r507b-sp500-volume-trend-quintile.csv；共用 lib.py、xs_engine.py、common_run.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "volume-trend",
+   "relatives": [
+    "r507-sp500-volume-trend",
+    "r139-volumetrend"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r508-cross-asset-momentum-corr-short-hedge",
+   "title": "跨资产 ETF 动量 + 相关性区制空头对冲（QuantConnect 研究帖 21050）：3/6/9/12 月均收益多前 4，20 日平均相关高于 250 日均值时空最后 1 名 30%",
+   "claim": "跨资产 ETF 截面动量多前 4 名，在资产间相关性升高时加 30% 空头最弱者；作者报 2007–2026 Sharpe 0.498，对 SPY 0.407，25 组相关窗口有 24 组跑赢。",
+   "source": "community",
+   "source_name": "QuantConnect Research 21050, Cross-Asset ETF Momentum with a Correlation-Based Short Hedge",
+   "source_url": "https://www.quantconnect.com/research/21050/cross-asset-etf-momentum-with-a-correlation-based-short-hedge/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "gtaa",
+    "momentum",
+    "etf",
+    "long-short",
+    "monthly",
+    "correlation"
+   ],
+   "result": {
+    "sample": "2007-08->2026-11",
+    "sharpe": 0.626,
+    "baseline_sharpe": 0.738,
+    "strategy": "+243.71%",
+    "baseline": "+615.47%",
+    "excess_pp": -371.76,
+    "max_dd": "-25.38%",
+    "trades": 239,
+    "segments": {
+     "screen": {
+      "n": 162,
+      "sharpe": 0.678,
+      "spy_sharpe": 0.651,
+      "gate": 0.651
+     },
+     "holdout": {
+      "n": 70,
+      "sharpe": 0.512,
+      "spy_sharpe": 0.946,
+      "gate": 0.946
+     },
+     "full": {
+      "n": 232,
+      "sharpe": 0.626,
+      "spy_sharpe": 0.738,
+      "gate": 0.738
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.097,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 204,
+      "sharpe": 0.766,
+      "spy_sharpe": 1.165,
+      "gate": 1.165
+     }
+    },
+    "alpha_t": 0.72,
+    "holdout_t": -1.29,
+    "holdout_sharpe": 0.512,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 6.5,
+    "cost_drag_bps_per_year": 32.4
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r508.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 cross-asset-etf-momentum；亲戚 [\"r15-five-asset-mom\", \"r24-teo-etf-momentum\", \"r453-quant100-030-xs-mom-all24-ls\", \"r454-quant100-028-sharpe-mom-top5-all24\", \"r12-corr-accel-overlay\", \"r506-sector-momentum-selective-short\"]。同家族本轮共试 2 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：价格面板 Johnbrick123/sp500-data 里的 ETF（adj_close；r505 另用 high/low/close 算 ATR）。\n规则：SPY IWM EFA EEM IYR QQQ LQD IEF TIP GLD（原文 13 只，面板没有 USO/DBC/FXE，去掉）月末 (r3+r6+r9+r12)/4 排序，前 4 各 25%；10 只日收益 20 日平均两两相关 > 其 250 日均值时，最后 1 名 -30%；月末定信号、次日收盘成交；空头所得不计息、借券 GC 0.5%/年；策略侧扣 RF。窗口 2007-08→2026-11（232 个月）。\n窗口 2007-08→2026-11（月度评估，232 个月，70/30，留出段从 2021-02 起）。门：全窗口 alpha 年化 +1.57%、beta 0.40、相关 0.55，t_ols 0.72、t_nw 0.72，取 t=0.72；留出段 alpha 年化 -3.63%（t=-1.29）、Sharpe 0.51；10bps 下 t 0.57（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.68 对 SPY 0.65；留出段 0.51 对 0.95；熊市段 0.10 对 -0.64；非熊市段 0.77 对 1.17；全窗口 0.63 对 0.74。累计 +243.71% 对 SPY +615.47%，年化 +6.59% 对 +10.71%，最大回撤 -25.4% 对 -50.8%；交易 239 次（ETF 开仓/翻向次数），换手 6.5 倍/年，年化成本拖累约 32bps。\n空头开着的月份占 50%。\n0bps 毛版：t 0.90、alpha 年化 +1.97%，留出段 alpha -3.19%（t -1.13）。\n死因：第一关，全窗口 t 0.72，alpha 年化 +1.57%、beta 0.40；留出段（2021-02 起）alpha -3.63%（t -1.29），第二关也不过。机制：2022 年股债同跌、之后美股一路涨，跨资产动量在留出段持续落后；去掉商品和外汇 3 只后分散度更低。\n抢救：r508b（预注册：作者扫描里最好的 10/150 相关窗口）t 0.96，留出段仍为负，killed；家族不再追加。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r508.md、backtest_r508.py、results_r508-cross-asset-momentum-corr-short-hedge.json、returns_r508-cross-asset-momentum-corr-short-hedge.csv；共用 lib.py、etf_engine.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "cross-asset-etf-momentum",
+   "relatives": [
+    "r15-five-asset-mom",
+    "r24-teo-etf-momentum",
+    "r453-quant100-030-xs-mom-all24-ls",
+    "r454-quant100-028-sharpe-mom-top5-all24",
+    "r12-corr-accel-overlay",
+    "r506-sector-momentum-selective-short"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r508b-cross-asset-momentum-corr-hedge-10-150",
+   "title": "跨资产 ETF 动量 + 相关性空头对冲救援版：相关窗口 10/150（作者扫描最优），其余同 r508",
+   "claim": "r508 的预注册救援：用作者 25 组扫描里最好的 10 日/150 日相关窗口（明知有选择偏差）。",
+   "source": "community",
+   "source_name": "QuantConnect Research 21050（r508 的救援）",
+   "source_url": "https://www.quantconnect.com/research/21050/cross-asset-etf-momentum-with-a-correlation-based-short-hedge/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "gtaa",
+    "momentum",
+    "etf",
+    "long-short",
+    "monthly",
+    "salvage"
+   ],
+   "result": {
+    "sample": "2007-08->2026-11",
+    "sharpe": 0.673,
+    "baseline_sharpe": 0.738,
+    "strategy": "+291.19%",
+    "baseline": "+615.47%",
+    "excess_pp": -324.27,
+    "max_dd": "-22.29%",
+    "trades": 235,
+    "segments": {
+     "screen": {
+      "n": 162,
+      "sharpe": 0.686,
+      "spy_sharpe": 0.651,
+      "gate": 0.651
+     },
+     "holdout": {
+      "n": 70,
+      "sharpe": 0.644,
+      "spy_sharpe": 0.946,
+      "gate": 0.946
+     },
+     "full": {
+      "n": 232,
+      "sharpe": 0.673,
+      "spy_sharpe": 0.738,
+      "gate": 0.738
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.256,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 204,
+      "sharpe": 0.795,
+      "spy_sharpe": 1.165,
+      "gate": 1.165
+     }
+    },
+    "alpha_t": 0.96,
+    "holdout_t": -0.89,
+    "holdout_sharpe": 0.644,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 6.4,
+    "cost_drag_bps_per_year": 31.8
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r508.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 cross-asset-etf-momentum；亲戚 [\"r508-cross-asset-momentum-corr-short-hedge\", \"r15-five-asset-mom\", \"r12-corr-accel-overlay\"]。同家族本轮共试 2 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：价格面板 Johnbrick123/sp500-data 里的 ETF（adj_close；r505 另用 high/low/close 算 ATR）。\n规则：同 r508，相关区制改为 10 日平均两两相关 > 其 150 日均值。本条是 r508 的唯一一次预注册救援。\n窗口 2007-08→2026-11（月度评估，232 个月，70/30，留出段从 2021-02 起）。门：全窗口 alpha 年化 +2.24%、beta 0.40、相关 0.55，t_ols 1.00、t_nw 0.96，取 t=0.96；留出段 alpha 年化 -2.48%（t=-0.89）、Sharpe 0.64；10bps 下 t 0.82（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.69 对 SPY 0.65；留出段 0.64 对 0.95；熊市段 0.26 对 -0.64；非熊市段 0.79 对 1.17；全窗口 0.67 对 0.74。累计 +291.19% 对 SPY +615.47%，年化 +7.31% 对 +10.71%，最大回撤 -22.3% 对 -50.8%；交易 235 次（ETF 开仓/翻向次数），换手 6.4 倍/年，年化成本拖累约 32bps。\n空头开着的月份占 49%。\n0bps 毛版：t 1.13、alpha 年化 +2.63%，留出段 alpha -2.09%（t -0.75）。\n死因：第一关，全窗口 t 0.96，alpha 年化 +2.24%；留出段 alpha -2.48%（t -0.89）。作者挑出的最优窗口也救不回留出段。\n抢救次数已用完（本条就是 r508 的救援）。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r508.md、backtest_r508.py、results_r508b-cross-asset-momentum-corr-hedge-10-150.json、returns_r508b-cross-asset-momentum-corr-hedge-10-150.csv；共用 lib.py、etf_engine.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "cross-asset-etf-momentum",
+   "relatives": [
+    "r508-cross-asset-momentum-corr-short-hedge",
+    "r15-five-asset-mom",
+    "r12-corr-accel-overlay"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r509-sp500-alpha191-046-mean-reversion-ratio",
+   "title": "Alpha191 #046 多周期均值回归比（arXiv 2601.06499 的 S&P 500 稳健核心因子）：(3/6/12/24 日均价平均)/收盘价，最高十分位多、最低空",
+   "claim": "原文把 Alpha191 搬到 S&P 500（2002–2022），控制 JKP 153 个特征后 #046 是三个全过稳健性检验的因子之一（SDF 载荷 t 3.68），但原文自报单独多空收益 t 只有 0.21、未算成本。",
+   "source": "paper",
+   "source_name": "Cross-Market Alpha: Testing Short-Term Trading Factors in the U.S. Market via Double-Selection LASSO, arXiv 2601.06499 v3（因子来自国泰君安 Alpha191）",
+   "source_url": "https://arxiv.org/abs/2601.06499",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "short-term",
+    "mean-reversion",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "alpha191"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.096,
+    "baseline_sharpe": 0.739,
+    "strategy": "-44.62%",
+    "baseline": "+652.20%",
+    "excess_pp": -696.82,
+    "max_dd": "-69.98%",
+    "trades": 20195,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.087,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.466,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.096,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.175,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.155,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -1.32,
+    "holdout_t": -1.37,
+    "holdout_sharpe": -0.466,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 41.7,
+    "cost_drag_bps_per_year": 208.6
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r509.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 alpha191-us-transfer；亲戚 [\"r510-sp500-alpha191-049-downward-pressure-ratio\", \"r511-sp500-alpha191-184-price-gap-correlation\", \"r84-sp500-moving-average-distance\", \"r180-sp500-asymmetric-residual-reversal\", \"r182-sp500-daily-return-information\"]。同家族本轮共试 5 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：时点 S&P 500 成分股（剔除 SPY），Johnbrick123/sp500-data，含退出成分，无幸存者偏差；等权（本库没有流通股本）。\n规则：调仓月末前一交易日收盘算 (MEAN(C,3)+MEAN(C,6)+MEAN(C,12)+MEAN(C,24))/(4·C)（C 为拆股复权收盘价）；时点 S&P 500 成分等权（原文市值加权，本库没有股本），最高 1/10 多、最低 1/10 空，月调；零成本多空，借券 GC 0.5%/年。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -4.73%、beta 0.32、相关 0.30，t_ols -1.32、t_nw -1.31，取 t=-1.32；留出段 alpha 年化 -9.57%（t=-1.37）、Sharpe -0.47；10bps 下 t -1.90（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.09 对 SPY 0.65；留出段 -0.47 对 0.96；熊市段 0.18 对 -0.64；非熊市段 -0.16 对 1.16；全窗口 -0.10 对 0.74。累计 -44.62% 对 SPY +652.20%，年化 -2.91% 对 +10.62%，最大回撤 -70.0% 对 -50.8%；交易 20195 次（个股腿新进入次数），换手 41.7 倍/年，年化成本拖累约 209bps。\n平均每腿 49 只。\n0bps 毛版：t -0.60、alpha 年化 -2.15%，留出段 alpha -7.02%（t -1.00）。\n死因：第一关，全窗口 t -1.32，alpha 年化 -4.73%（毛版 t -0.60、alpha -2.15%，方向本身就反）；留出段 alpha -9.57%。年换手约 42 倍（两腿合计），成本拖累约 210bps/年。机制：原文的显著性是在控制 153 个特征之后的 SDF 载荷，单独做多空本来就不赚钱（原文 t 0.21），短窗口反转在大盘股里被成本和动量吃掉。\n不救：毛版方向反（t ≤ 0），按预注册不救。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r509.md、backtest_r509_r510.py、results_r509-sp500-alpha191-046-mean-reversion-ratio.json、returns_r509-sp500-alpha191-046-mean-reversion-ratio.csv；共用 lib.py、xs_engine.py、common_run.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "alpha191-us-transfer",
+   "relatives": [
+    "r510-sp500-alpha191-049-downward-pressure-ratio",
+    "r511-sp500-alpha191-184-price-gap-correlation",
+    "r84-sp500-moving-average-distance",
+    "r180-sp500-asymmetric-residual-reversal",
+    "r182-sp500-daily-return-information"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r510-sp500-alpha191-049-downward-pressure-ratio",
+   "title": "Alpha191 #049 下行方向压力比（arXiv 2601.06499 的 S&P 500 稳健核心因子）：12 日中点下降日幅度占比，最高十分位多、最低空",
+   "claim": "同来源第二个稳健核心因子（SDF 载荷 t 3.12），原文自报单独多空收益 t 0.22、未算成本。",
+   "source": "paper",
+   "source_name": "Cross-Market Alpha: Testing Short-Term Trading Factors in the U.S. Market via Double-Selection LASSO, arXiv 2601.06499 v3（因子来自国泰君安 Alpha191）",
+   "source_url": "https://arxiv.org/abs/2601.06499",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "short-term",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "alpha191"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.006,
+    "baseline_sharpe": 0.739,
+    "strategy": "-17.00%",
+    "baseline": "+652.20%",
+    "excess_pp": -669.2,
+    "max_dd": "-61.52%",
+    "trades": 21035,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.28,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.552,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.006,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.252,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.04,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.81,
+    "holdout_t": -1.49,
+    "holdout_sharpe": -0.552,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 43.3,
+    "cost_drag_bps_per_year": 216.5
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r510.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 alpha191-us-transfer；亲戚 [\"r509-sp500-alpha191-046-mean-reversion-ratio\", \"r511-sp500-alpha191-184-price-gap-correlation\", \"r84-sp500-moving-average-distance\", \"r180-sp500-asymmetric-residual-reversal\", \"r182-sp500-daily-return-information\"]。同家族本轮共试 5 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：时点 S&P 500 成分股（剔除 SPY），Johnbrick123/sp500-data，含退出成分，无幸存者偏差；等权（本库没有流通股本）。\n规则：12 日内，高低中点 (H+L) 比前一日下降的日子，取 max(|H−H₋₁|,|L−L₋₁|) 求和为 a，上升日同样求和为 b，信号 a/(a+b)（Alpha191 原式，中点持平两边都记 0）；时点 S&P 500 成分等权，最高 1/10 多、最低 1/10 空，月调；零成本多空，借券 GC 0.5%/年。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -2.51%、beta 0.27、相关 0.29，t_ols -0.80、t_nw -0.81，取 t=-0.81；留出段 alpha 年化 -9.12%（t=-1.49）、Sharpe -0.55；10bps 下 t -1.52（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.28 对 SPY 0.65；留出段 -0.55 对 0.96；熊市段 0.25 对 -0.64；非熊市段 -0.04 对 1.16；全窗口 0.01 对 0.74。累计 -17.00% 对 SPY +652.20%，年化 -0.93% 对 +10.62%，最大回撤 -61.5% 对 -50.8%；交易 21035 次（个股腿新进入次数），换手 43.3 倍/年，年化成本拖累约 217bps。\n平均每腿 49 只。\n0bps 毛版：t 0.05、alpha 年化 +0.15%，留出段 alpha -6.52%（t -1.06）。\n死因：第一关，全窗口 t -0.81，alpha 年化 -2.51%；毛版 t 0.05（几乎为零）；留出段 alpha -9.12%（t -1.49）。年换手约 43 倍，成本拖累约 215bps/年。机制同 r509：单独多空没有收益，成本把它压成负数。\n抢救：r510b（预注册：五分位，毛版 t 0.05>0 所以照规则跑）t -0.88，killed；家族 alpha191-us-transfer 不再追加。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r510.md、backtest_r509_r510.py、results_r510-sp500-alpha191-049-downward-pressure-ratio.json、returns_r510-sp500-alpha191-049-downward-pressure-ratio.csv；共用 lib.py、xs_engine.py、common_run.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "alpha191-us-transfer",
+   "relatives": [
+    "r509-sp500-alpha191-046-mean-reversion-ratio",
+    "r511-sp500-alpha191-184-price-gap-correlation",
+    "r84-sp500-moving-average-distance",
+    "r180-sp500-asymmetric-residual-reversal",
+    "r182-sp500-daily-return-information"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r510b-sp500-alpha191-049-quintile",
+   "title": "Alpha191 #049 下行方向压力比救援版：五分位多空，其余同 r510",
+   "claim": "r510 的预注册救援：改五分位。",
+   "source": "paper",
+   "source_name": "Cross-Market Alpha: Testing Short-Term Trading Factors in the U.S. Market via Double-Selection LASSO, arXiv 2601.06499 v3（因子来自国泰君安 Alpha191）",
+   "source_url": "https://arxiv.org/abs/2601.06499",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "short-term",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "alpha191",
+    "salvage"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.005,
+    "baseline_sharpe": 0.739,
+    "strategy": "-14.15%",
+    "baseline": "+652.20%",
+    "excess_pp": -666.35,
+    "max_dd": "-48.71%",
+    "trades": 37629,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.207,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.431,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.005,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.128,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.03,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.88,
+    "holdout_t": -1.16,
+    "holdout_sharpe": -0.431,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 38.7,
+    "cost_drag_bps_per_year": 193.4
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r510.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 alpha191-us-transfer；亲戚 [\"r510-sp500-alpha191-049-downward-pressure-ratio\", \"r509-sp500-alpha191-046-mean-reversion-ratio\"]。同家族本轮共试 5 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：时点 S&P 500 成分股（剔除 SPY），Johnbrick123/sp500-data，含退出成分，无幸存者偏差；等权（本库没有流通股本）。\n规则：同 r510，最高 1/5 多、最低 1/5 空。本条是 r510 的唯一一次预注册救援。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -2.16%、beta 0.22、相关 0.28，t_ols -0.83、t_nw -0.88，取 t=-0.88；留出段 alpha 年化 -5.80%（t=-1.16）、Sharpe -0.43；10bps 下 t -1.67（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.21 对 SPY 0.65；留出段 -0.43 对 0.96；熊市段 0.13 对 -0.64；非熊市段 -0.03 对 1.16；全窗口 -0.01 对 0.74。累计 -14.15% 对 SPY +652.20%，年化 -0.76% 对 +10.62%，最大回撤 -48.7% 对 -50.8%；交易 37629 次（个股腿新进入次数），换手 38.7 倍/年，年化成本拖累约 193bps。\n平均每腿 98 只。\n0bps 毛版：t 0.11、alpha 年化 +0.27%，留出段 alpha -3.40%（t -0.68）。\n死因：第一关，全窗口 t -0.88，alpha 年化 -2.16%；毛版 t 0.11；留出段 alpha -5.80%（t -1.16）。\n抢救次数已用完（本条就是 r510 的救援）。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r510.md、backtest_r509_r510.py、results_r510b-sp500-alpha191-049-quintile.json、returns_r510b-sp500-alpha191-049-quintile.csv；共用 lib.py、xs_engine.py、common_run.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "alpha191-us-transfer",
+   "relatives": [
+    "r510-sp500-alpha191-049-downward-pressure-ratio",
+    "r509-sp500-alpha191-046-mean-reversion-ratio"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r511-sp500-alpha191-184-price-gap-correlation",
+   "title": "Alpha191 #184 延迟开收价差相关排名（arXiv 2601.06499 的 S&P 500 稳健核心因子）：RANK(CORR(前日开−收, 收盘, 200)) + RANK(开−收)，最高十分位多、最低空",
+   "claim": "同来源第三个稳健核心因子（SDF 载荷 t 2.86，5×5 设计 6.78），原文自报单独多空收益 t 1.55、未算成本。",
+   "source": "paper",
+   "source_name": "Cross-Market Alpha: Testing Short-Term Trading Factors in the U.S. Market via Double-Selection LASSO, arXiv 2601.06499 v3（因子来自国泰君安 Alpha191）",
+   "source_url": "https://arxiv.org/abs/2601.06499",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "short-term",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "alpha191"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.148,
+    "baseline_sharpe": 0.739,
+    "strategy": "+24.66%",
+    "baseline": "+652.20%",
+    "excess_pp": -627.54,
+    "max_dd": "-37.34%",
+    "trades": 17188,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.204,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.043,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.148,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.986,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.086,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.02,
+    "holdout_t": -0.68,
+    "holdout_sharpe": 0.043,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 35.8,
+    "cost_drag_bps_per_year": 179.2
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r511.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 alpha191-us-transfer；亲戚 [\"r509-sp500-alpha191-046-mean-reversion-ratio\", \"r510-sp500-alpha191-049-downward-pressure-ratio\", \"r87-sp500-gap-intraday-reversal\", \"r182-sp500-daily-return-information\"]。同家族本轮共试 5 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：时点 S&P 500 成分股（剔除 SPY），Johnbrick123/sp500-data，含退出成分，无幸存者偏差；等权（本库没有流通股本）。\n规则：调仓月末前一交易日，过去 200 对（前一日 OPEN−CLOSE，当日 CLOSE）的相关系数做截面百分位排名，加当日 OPEN−CLOSE 的截面百分位排名（原始价，按拆股复权）；时点 S&P 500 成分等权，最高 1/10 多、最低 1/10 空，月调；零成本多空，借券 GC 0.5%/年。本条公式在第四批冻结时被截断，读到原文附录后另立第五批补测，方向和参数照原文。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +0.05%、beta 0.19、相关 0.23，t_ols 0.02、t_nw 0.02，取 t=0.02；留出段 alpha 年化 -3.64%（t=-0.68）、Sharpe 0.04；10bps 下 t -0.60（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.20 对 SPY 0.65；留出段 0.04 对 0.96；熊市段 0.99 对 -0.64；非熊市段 -0.09 对 1.16；全窗口 0.15 对 0.74。累计 +24.66% 对 SPY +652.20%，年化 +1.11% 对 +10.62%，最大回撤 -37.3% 对 -50.8%；交易 17188 次（个股腿新进入次数），换手 35.8 倍/年，年化成本拖累约 179bps。\n平均每腿 48 只。\n0bps 毛版：t 0.73、alpha 年化 +2.35%，留出段 alpha -1.42%（t -0.27）。\n死因：第一关，全窗口 t 0.02，alpha 年化 +0.05%；毛版 t 0.73、alpha +2.35%；留出段 alpha -3.64%（t -0.68）。年换手约 36 倍，成本拖累约 180bps/年。机制：OPEN−CLOSE 是价格水平量、跨股票不可比，原式排序部分是在按股价高低排；毛收益很薄，被成本吃光。\n抢救：r511b（预注册：五分位）t 0.13，killed；家族 alpha191-us-transfer 不再追加（同来源还有 6 个二档因子，原文单独收益同样不显著，不测）。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r511.md、backtest_r511.py、results_r511-sp500-alpha191-184-price-gap-correlation.json、returns_r511-sp500-alpha191-184-price-gap-correlation.csv；共用 lib.py、xs_engine.py、common_run.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "alpha191-us-transfer",
+   "relatives": [
+    "r509-sp500-alpha191-046-mean-reversion-ratio",
+    "r510-sp500-alpha191-049-downward-pressure-ratio",
+    "r87-sp500-gap-intraday-reversal",
+    "r182-sp500-daily-return-information"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r511b-sp500-alpha191-184-quintile",
+   "title": "Alpha191 #184 延迟开收价差相关排名救援版：五分位多空，其余同 r511",
+   "claim": "r511 的预注册救援：改五分位。",
+   "source": "paper",
+   "source_name": "Cross-Market Alpha: Testing Short-Term Trading Factors in the U.S. Market via Double-Selection LASSO, arXiv 2601.06499 v3（因子来自国泰君安 Alpha191）",
+   "source_url": "https://arxiv.org/abs/2601.06499",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "short-term",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "alpha191",
+    "salvage"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.17,
+    "baseline_sharpe": 0.739,
+    "strategy": "+28.48%",
+    "baseline": "+652.20%",
+    "excess_pp": -623.72,
+    "max_dd": "-24.51%",
+    "trades": 29341,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.236,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.055,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.17,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.924,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.033,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.13,
+    "holdout_t": -0.67,
+    "holdout_sharpe": 0.055,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 30.7,
+    "cost_drag_bps_per_year": 153.3
+   },
+   "notes": "2026-12-15 新点子（claude 每日挖掘，完整流程，规则跑前写进 PRE_REGISTER_r511.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 个新点子 13 个版本，全部 killed；muse 当天已用到 r504，本轮从 r505 起编号）。\n家族 alpha191-us-transfer；亲戚 [\"r511-sp500-alpha191-184-price-gap-correlation\", \"r509-sp500-alpha191-046-mean-reversion-ratio\", \"r510-sp500-alpha191-049-downward-pressure-ratio\"]。同家族本轮共试 5 个版本（每个点子主版本 + 至多 1 次预注册救援）。\nUniverse：时点 S&P 500 成分股（剔除 SPY），Johnbrick123/sp500-data，含退出成分，无幸存者偏差；等权（本库没有流通股本）。\n规则：同 r511，最高 1/5 多、最低 1/5 空。本条是 r511 的唯一一次预注册救援。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +0.32%、beta 0.15、相关 0.22，t_ols 0.13、t_nw 0.13，取 t=0.13；留出段 alpha 年化 -2.84%（t=-0.67）、Sharpe 0.06；10bps 下 t -0.52（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.24 对 SPY 0.65；留出段 0.06 对 0.96；熊市段 0.92 对 -0.64；非熊市段 -0.03 对 1.16；全窗口 0.17 对 0.74。累计 +28.48% 对 SPY +652.20%，年化 +1.26% 对 +10.62%，最大回撤 -24.5% 对 -50.8%；交易 29341 次（个股腿新进入次数），换手 30.7 倍/年，年化成本拖累约 153bps。\n平均每腿 97 只。\n0bps 毛版：t 0.98、alpha 年化 +2.35%，留出段 alpha -0.85%（t -0.20）。\n死因：第一关，全窗口 t 0.13，alpha 年化 +0.32%；毛版 t 0.98；留出段 alpha -2.84%（t -0.67）。\n抢救次数已用完（本条就是 r511 的救援）。\n代码：trading-ideas/backtests/2026-12-15-0445/（PRE_REGISTER_r511.md、backtest_r511.py、results_r511b-sp500-alpha191-184-quintile.json、returns_r511b-sp500-alpha191-184-quintile.csv；共用 lib.py、xs_engine.py、common_run.py；独立复核 recheck_r505_r511.py，13 条全部对上）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "alpha191-us-transfer",
+   "relatives": [
+    "r511-sp500-alpha191-184-price-gap-correlation",
+    "r509-sp500-alpha191-046-mean-reversion-ratio",
+    "r510-sp500-alpha191-049-downward-pressure-ratio"
+   ],
+   "trials": 1,
+   "deployment": null
   }
  ]
 }
