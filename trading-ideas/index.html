@@ -432,7 +432,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       function v(x, judged) { if (!x || typeof x.sharpe !== "number") return null;
         var spy = typeof x.spy === "number" ? x.spy : (typeof x.spy_sharpe === "number" ? x.spy_sharpe : null);
         if (spy == null) return null;
-        return { sharpe: x.sharpe, spy: spy, pass: judged ? (typeof x.pass === "boolean" ? x.pass : x.sharpe >= x.spy) : null }; }
+        return { sharpe: x.sharpe, spy: spy, pass: judged ? (typeof x.pass === "boolean" ? x.pass : x.sharpe >= spy) : null }; }
       var sc = g(seg.screen), ho = g(seg.holdout);
       if (!sc || !ho) return null;
       // 字段里写的 pass 和数字对不上：不猜哪个对，不显示分段
