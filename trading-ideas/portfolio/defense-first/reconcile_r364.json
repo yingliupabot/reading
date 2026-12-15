@@ -1,0 +1,57 @@
+{
+ "n": {
+  "rerun": 222,
+  "results_json": 222,
+  "match": true
+ },
+ "cum_strat": {
+  "rerun": 4.280900171204058,
+  "results_json": 4.280900171204058,
+  "match": true
+ },
+ "cum_spy": {
+  "rerun": 6.3135830259909484,
+  "results_json": 6.3135830259909484,
+  "match": true
+ },
+ "mdd_strat": {
+  "rerun": -0.15026532434140039,
+  "results_json": -0.15026532434140039,
+  "match": true
+ },
+ "mdd_spy": {
+  "rerun": -0.4179550479895092,
+  "results_json": -0.4179550479895092,
+  "match": true
+ },
+ "sharpe_full": {
+  "rerun": 1.0302656679347266,
+  "results_json": 1.0302656679347266,
+  "match": true
+ },
+ "sharpe_spy": {
+  "rerun": 0.7698499465583662,
+  "results_json": 0.7698499465583662,
+  "match": true
+ },
+ "bear_n": {
+  "rerun": 25,
+  "results_json": 25,
+  "match": true
+ },
+ "turnover": {
+  "rerun": 5.264864864864863,
+  "results_json": 5.264864864864863,
+  "match": true
+ },
+ "legs": {
+  "rerun": 450,
+  "results_json": 450,
+  "match": true
+ },
+ "rf_filled": {
+  "rerun": 1,
+  "results_json": 1,
+  "match": true
+ }
+}
