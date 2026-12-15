@@ -87,3 +87,28 @@ R = {
  "r578b": ("r578", "比特币 50 日新高抢救：信号后持有 50 日（r578 的一次抢救）", "PRE_REGISTER_rescue_btc.md"),
  "r579b": ("r579", "比特币 10 日新高或新低抢救：信号后持有 10 日（r579 的一次抢救）", "PRE_REGISTER_rescue_btc.md"),
 }
+
+# ---- 第六、七批（coordinator 转达继续挖之后，PRE_REGISTER_batch6.md / batch7.md）----
+M.update({
+ "r580": ("比特币日内动量：第一个半小时涨则持有最后半小时（Wen, Bouri, Xu & Zhao 2022）", "paper", "Wen, Bouri, Xu & Zhao (2022) Intraday return predictability in the cryptocurrency markets: Momentum, reversal, or both", "https://ideas.repec.org/a/eee/ecofin/v62y2022ics1062940822000833.html", "btc-intraday", ["r73-btc-us-hours", "r70-btc-crabel-orb"], ["crypto", "btc", "intraday"], "PRE_REGISTER_batch6.md"),
+ "r581": ("比特币周一效应：只在 UTC 周一持有（Caporale & Plastun 2019）", "paper", "Caporale & Plastun (2019) The day of the week effect in the cryptocurrency market, Finance Research Letters (CESifo WP 6716)", "https://ideas.repec.org/p/ces/ceswps/_6716.html", "btc-calendar", ["r13-weekend-eth-v6", "r19-monday-short"], ["crypto", "btc", "calendar", "daily"], "PRE_REGISTER_batch6.md"),
+ "r582": ("标普 500 已实现偏度周度多空（Amaya et al. 2015，日收益版）", "paper", "Amaya, Christoffersen, Jacobs & Vasquez (2015) Does realized skewness predict the cross-section of equity returns? JFE 118", "https://ideas.repec.org/a/eee/jfinec/v118y2015i1p135-167.html", "sp500-xs-lottery", ["r12-max-lottery", "r226-cross-asset-etf-skewness"], ["sp500", "cross-section", "long-short", "weekly"], "PRE_REGISTER_batch6.md"),
+ "r583": ("标普 500 持续过度反应 CO 多空（Byun, Lim & Yun 2016）", "paper", "Byun, Lim & Yun (2016) Continuing Overreaction and Stock Return Predictability, JFQA 51", "https://ideas.repec.org/a/cup/jfinqa/v51y2016i06p2015-2046_00.html", "sp500-xs-momentum", ["r102-sp500-frog-in-the-pan", "r507-sp500-volume-trend"], ["sp500", "cross-section", "long-short", "volume"], "PRE_REGISTER_batch6.md"),
+ "r584": ("标普 500 一致性动量：持续上涨的赢家多、持续下跌的输家空（Grinblatt & Moskowitz 2004）", "paper", "Grinblatt & Moskowitz (2004) Predicting stock price movements from past returns: the role of consistency and tax-loss selling, JFE 71", "https://ideas.repec.org/a/eee/jfinec/v71y2004i3p541-579.html", "sp500-xs-momentum", ["r98-sp500-intermediate-momentum", "r102-sp500-frog-in-the-pan"], ["sp500", "cross-section", "long-short", "momentum"], "PRE_REGISTER_batch6.md"),
+ "r585": ("标普 500 新纳入成分股 12 个月做空、对冲 SPY（Bennett, Stulz & Wang）", "paper", "Bennett, Stulz & Wang (2020) Does Joining the S&P 500 Index Hurt Firms? NBER w27593 / SSRN 3656628", "https://papers.ssrn.com/abstract=3656628", "sp500-index-membership", ["r3-index-inclusion-reversal", "r4-spx-deletion-drift"], ["sp500", "event", "long-short"], "PRE_REGISTER_batch6.md"),
+ "r586": ("标普 500 股息率十分位多空（只在派息股里排）", "paper", "Litzenberger & Ramaswamy (1979)；Koijen, Moskowitz, Pedersen & Vrugt (2018) Carry, JFE", "https://doi.org/10.1016/j.jfineco.2017.11.002", "sp500-xs-value", ["r233-country-dividend-carry", "r11-dogs-dow"], ["sp500", "cross-section", "long-short", "value"], "PRE_REGISTER_batch6.md"),
+ "r587": ("国家 ETF 宏观动量：失业率下降最多的 2 国多、上升最多的 2 国空（Brooks 2017）", "paper", "Brooks (2017) A Half Century of Macro Momentum, AQR", "https://www.aqr.com/insights/research/white-papers/a-half-century-of-macro-momentum", "country-macro", ["r24-country-momentum", "r527-country-tsmom"], ["country", "macro", "long-short"], "PRE_REGISTER_batch6.md"),
+ "r588": ("比特币 FOMC 会前 24 小时持有（Lucca & Moench 2015 搬到 BTC）", "paper", "Lucca & Moench (2015) The Pre-FOMC Announcement Drift, JF 70", "https://doi.org/10.1111/jofi.12196", "btc-fomc", ["r18-fomc-drift", "r55-polymarket-uncertain-fomc-drift"], ["crypto", "btc", "fomc", "event"], "PRE_REGISTER_batch7.md"),
+ "r589": ("比特币 FOMC 周期偶数周持有（Cieslak, Morse & Vissing-Jorgensen 2019 搬到 BTC）", "paper", "Cieslak, Morse & Vissing-Jorgensen (2019) Stock Returns over the FOMC Cycle, JF 74", "https://doi.org/10.1111/jofi.12818", "btc-fomc", ["r67-spy-fomc-cycle-even-weeks", "r67b-fomc-even-weeks-tlt-fill"], ["crypto", "btc", "fomc", "daily"], "PRE_REGISTER_batch7.md"),
+ "r590": ("标普 500 剔除股 12 个月反弹做多、对冲 SPY（Chen, Noronha & Singal 2004）", "paper", "Chen, Noronha & Singal (2004) The Price Response to S&P 500 Index Additions and Deletions: Evidence of Asymmetry, JF 59", "https://doi.org/10.1111/j.1540-6261.2004.00686.x", "sp500-index-membership", ["r4-spx-deletion-drift", "r585-sp500-post-inclusion-short"], ["sp500", "event", "long-short"], "PRE_REGISTER_batch7.md"),
+ "r591": ("房屋开工择时：HOUST 同比上升持 SPY、否则 SHY（Leamer 2007）", "paper", "Leamer (2007) Housing IS the Business Cycle, NBER w13428", "https://www.nber.org/papers/w13428", "macro-timing", ["r556-philosophical-economics-growth-trend-timing", "r23-sahm-switch"], ["spy-timing", "macro"], "PRE_REGISTER_batch7.md"),
+})
+
+# 个别条目的补充说明（写进 notes）
+EXTRA = {
+ "r589": "抢救：不救——全窗口 t 3.07 但留出段（2024-04 起）alpha 为负，死因是这段比特币本身走弱、偶数周也没躲开，想不出不看结果就能对症的改法；家族不再追加。",
+ "r585": "离候选线只差 0.02（t 1.977），留出段 alpha +8.9%/年、t 1.46 是过的；按规则 t < 2 直接 killed，t 不到 2.5 不抢救，也不做变体。",
+ "r582": "方向与原文相反且显著（t −4.67，0bps 毛版 −1.91）：日收益算的偏度在标普 500 里，高偏度股反而跑赢；扣成本后反过来做也到不了门槛，没有据此另起条目。",
+ "r590": "数据警示：被剔除股票退出成分后的价格可能有代码被新公司复用的情况（全窗口 alpha 23%/年、留出段 91%/年明显不合理），结论只当参考。",
+ "r580": "扣成本前 t −0.52，毛收益就不为正；每天进出两次，5bps 成本把它压到 t −9.8。",
+}

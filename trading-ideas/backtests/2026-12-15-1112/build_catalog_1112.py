@@ -21,7 +21,7 @@ def rule_of(o):
 def death(o, f, h, sg, cs):
     t = f["t_gate"]
     if o.get("blocked_by_trades"):
-        return "交易数门：腿级交易 %d 笔 < 100，blocked（照样记录数字）；另外全窗口 t %.2f。" % (o["leg_trades"], t)
+        return "交易数门：腿级交易 %d 笔 < 100，blocked（照样记录数字）；另外全窗口 t %.2f。" % (o.get("leg_trades", o.get("stock_entries")), t)
     if t < 2:
         return "第一关：全窗口 t %.2f，离候选线 2 差 %.2f。" % (t, 2 - t)
     bits = []
@@ -48,7 +48,7 @@ def entry(key, o, meta, rescue_of=None, rescue_title=None, prereg=None):
         "sharpe": round(sg["full"]["sharpe"], 3), "baseline_sharpe": round(sg["full"]["spy_sharpe"], 3),
         "strategy": "%+.2f%%" % (cum["strategy_total"] * 100), "baseline": "%+.2f%%" % (cum["spy_total"] * 100),
         "excess_pp": round((cum["strategy_total"] - cum["spy_total"]) * 100, 2),
-        "max_dd": "%.2f%%" % (mdd["strategy"] * 100), "trades": o["leg_trades"], "segments": seg,
+        "max_dd": "%.2f%%" % (mdd["strategy"] * 100), "trades": o.get("leg_trades", o.get("stock_entries")), "segments": seg,
         "alpha_t": round(f["t_gate"], 2), "alpha_ols": round(f["t_ols"], 2), "alpha_nw": round(f["t_nw"], 2),
         "alpha_ann": round(f["alpha_annual"] * 100, 2), "beta": round(f["beta"], 3),
         "holdout_t": round(h["t_gate"], 2), "holdout_sharpe": round(sg["holdout"]["sharpe"], 3),
@@ -62,7 +62,10 @@ def entry(key, o, meta, rescue_of=None, rescue_title=None, prereg=None):
         title = rescue_title; pr = prereg
     code_files = "%s、%s、results_%s.json、returns_%s.csv" % (pr, "backtest_*.py（见 README 对照表）", o["strategy"], o["strategy"])
     notes = []
-    notes.append("2026-12-15 加挖轮（claude，Ying 当天 11:11 PT 要求继续挖、挖到至少一条候选才停；完整流程，规则跑前写进 %s；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 5 批 68 个版本 + 9 个抢救版，全部 killed）。" % pr)
+    if int(re.match(r"r(\d+)", key).group(1)) >= 580:
+        notes.append("2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 %s；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。" % pr)
+    else:
+        notes.append("2026-12-15 加挖轮（claude，Ying 当天 11:11 PT 要求继续挖、挖到至少一条候选才停；完整流程，规则跑前写进 %s；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 5 批 68 个版本 + 9 个抢救版，全部 killed）。" % pr)
     if rescue_of:
         notes.append("抢救版：%s 的唯一一次抢救，看过母版留出段之后定的，留出段对它不是真正的样本外。" % rescue_of)
     notes.append("家族 %s；亲戚 %s。" % (fam, json.dumps(rel, ensure_ascii=False)))
@@ -72,11 +75,11 @@ def entry(key, o, meta, rescue_of=None, rescue_title=None, prereg=None):
         w["split_date"], pct(f["alpha_annual"]), f["beta"], f["corr"], f["t_ols"], f["t_nw"], f["t_gate"],
         pct(h["alpha_annual"]), h["t_gate"], sg["holdout"]["sharpe"], cs["10bps"]["t_gate"], cs["10bps"]["tier"], cs["20bps"]["t_gate"]))
     b = sg.get("bear", {}); nb = sg.get("non_bear", {})
-    notes.append("分段 Sharpe（rf=0）：筛选段 %.2f 对 SPY %.2f；留出段 %.2f 对 %.2f；熊市段 %s 对 %s；全窗口 %.2f 对 %.2f。累计 %s 对 SPY %s，最大回撤 %.1f%% 对 %.1f%%；腿级交易 %d 笔，换手 %.1f 倍/年，年化成本拖累约 %.0fbps%s。" % (
+    notes.append("分段 Sharpe（rf=0）：筛选段 %.2f 对 SPY %.2f；留出段 %.2f 对 %.2f；熊市段 %s 对 %s；全窗口 %.2f 对 %.2f。累计 %s 对 SPY %s，最大回撤 %.1f%% 对 %.1f%%；交易 %d 笔，换手 %.1f 倍/年，年化成本拖累约 %.0fbps%s。" % (
         sg["screen"]["sharpe"], sg["screen"]["spy_sharpe"], sg["holdout"]["sharpe"], sg["holdout"]["spy_sharpe"],
         ("%.2f" % b["sharpe"]) if b.get("sharpe") is not None else "—", ("%.2f" % b["spy_sharpe"]) if b.get("spy_sharpe") is not None else "—",
         sg["full"]["sharpe"], sg["full"]["spy_sharpe"], res["strategy"], res["baseline"], mdd["strategy"] * 100, mdd["spy"] * 100,
-        o["leg_trades"], o["turnover_per_year"], o["cost_drag_bps_per_year"], ("；平均投入 %.2f" % o["avg_invested"]) if o.get("avg_invested") is not None else ""))
+        o.get("leg_trades", o.get("stock_entries")), o["turnover_per_year"], o["cost_drag_bps_per_year"], ("；平均投入 %.2f" % o["avg_invested"]) if o.get("avg_invested") is not None else ""))
     g = o.get("gross_0bps")
     if g:
         notes.append("0bps 毛版：t %.2f、alpha 年化 %s，留出段 alpha %s（t %.2f）。" % (g["t_gate"], pct(g["alpha_annual"]), pct(g["holdout_alpha_annual"]), g["holdout_t"]))
@@ -104,7 +107,8 @@ def main(cat_path):
         by_key[k] = o
     out = {}
     for k, meta in CM.M.items():
-        out[k] = entry(k, by_key[k], meta)
+        if k in by_key:
+            out[k] = entry(k, by_key[k], meta)
     for k, (parent, title, pr) in CM.R.items():
         pid = by_key[parent]["strategy"]
         out[k] = entry(k, by_key[k], CM.M[parent], rescue_of=pid, rescue_title=title, prereg=pr)
@@ -120,6 +124,10 @@ def main(cat_path):
             txt = "抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。"
         else:
             txt = "抢救：不救（死因不在留出段或 10bps）。"
+        if k in getattr(CM, "EXTRA", {}) and CM.EXTRA[k].startswith("抢救"):
+            txt = CM.EXTRA[k]
+        elif k in getattr(CM, "EXTRA", {}):
+            txt = txt + "\n" + CM.EXTRA[k]
         e["notes"] = e["notes"].replace("__RESCUE__", txt)
     cat = json.load(open(cat_path))
     ideas = cat["ideas"]
@@ -134,10 +142,10 @@ def main(cat_path):
             e["notes"] = e["notes"].replace("\n代码：", "\n同一来源的亲戚：%s。本条差在：%s。\n代码：" % (
                 "；".join("%s（%s）" % (x["id"], x["title"]) for x in sib), e["title"]), 1)
     have = {x["id"] for x in ideas}
-    new = [out[k] for k in list(CM.M) + list(CM.R)]
-    clash = [e["id"] for e in new if e["id"] in have]
-    if clash:
-        sys.exit("id 已存在：%s" % clash)
+    new = [out[k] for k in list(CM.M) + list(CM.R) if k in out]
+    skip = [e["id"] for e in new if e["id"] in have]
+    new = [e for e in new if e["id"] not in have]          # 已入库的（前五批）跳过，只加新的
+    print("已在目录里、跳过：%d 条" % len(skip))
     ideas.extend(new)
     cat["updated"] = "2026-12-15"
     json.dump(cat, open(cat_path, "w"), ensure_ascii=False, indent=1)

@@ -63027,6 +63027,1188 @@
    ],
    "trials": 2,
    "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r580-btc-intraday-momentum-first-last-30m",
+   "title": "比特币日内动量：第一个半小时涨则持有最后半小时（Wen, Bouri, Xu & Zhao 2022）",
+   "claim": "BTC 按 UTC 日片段持有；UTC 日 D 的收益记到 D+1 起第一个 SPY 交易日；现金按 RF 计息；第一个半小时（00:00–00:30 UTC）收益 > 0 则持有最后半小时（23:30–24:00 UTC），否则现金；每次持有进出各算一次换手",
+   "source": "paper",
+   "source_name": "Wen, Bouri, Xu & Zhao (2022) Intraday return predictability in the cryptocurrency markets: Momentum, reversal, or both",
+   "source_url": "https://ideas.repec.org/a/eee/ecofin/v62y2022ics1062940822000833.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "crypto",
+    "btc",
+    "intraday"
+   ],
+   "result": {
+    "sample": "2014-01-02->2026-11-30",
+    "sharpe": -2.46,
+    "baseline_sharpe": 0.804,
+    "strategy": "-89.98%",
+    "baseline": "+391.45%",
+    "excess_pp": -481.43,
+    "max_dd": "-90.10%",
+    "trades": 4740,
+    "segments": {
+     "screen": {
+      "n": 2597,
+      "sharpe": -2.277,
+      "spy_sharpe": 0.756,
+      "gate": 0.756
+     },
+     "holdout": {
+      "n": 650,
+      "sharpe": -4.335,
+      "spy_sharpe": 1.007,
+      "gate": 1.007
+     },
+     "full": {
+      "n": 3247,
+      "sharpe": -2.46,
+      "spy_sharpe": 0.804,
+      "gate": 0.804
+     },
+     "bear": {
+      "n": 56,
+      "sharpe": -3.558,
+      "spy_sharpe": -1.077,
+      "gate": -1.077
+     },
+     "non_bear": {
+      "n": 3191,
+      "sharpe": -2.452,
+      "spy_sharpe": 0.964,
+      "gate": 0.964
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -9.84,
+    "alpha_ols": -9.72,
+    "alpha_nw": -9.84,
+    "alpha_ann": -19.38,
+    "beta": -0.011,
+    "holdout_t": -8.51,
+    "holdout_sharpe": -4.335,
+    "holdout_alpha_ann": -21.32,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 367.87,
+    "cost_drag_bps_per_year": 1839.4,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch6.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 btc-intraday；亲戚 [\"r73-btc-us-hours\", \"r70-btc-crabel-orb\"]。\n规则：BTC 按 UTC 日片段持有；UTC 日 D 的收益记到 D+1 起第一个 SPY 交易日；现金按 RF 计息；第一个半小时（00:00–00:30 UTC）收益 > 0 则持有最后半小时（23:30–24:00 UTC），否则现金；每次持有进出各算一次换手\n窗口 2014-01-02→2026-11-30（日度，3247 期，80/20，留出段从 2024-04-29 起）。门：全窗口 alpha 年化 -19.38%、beta -0.01、相关 -0.03，t_ols -9.72、t_nw -9.84，取 t=-9.84；留出段 alpha 年化 -21.32%（t=-8.51）、Sharpe -4.33；10bps 下 t -18.45（tier killed）；20bps 下 t -32.71。\n分段 Sharpe（rf=0）：筛选段 -2.28 对 SPY 0.76；留出段 -4.33 对 1.01；熊市段 -3.56 对 -1.08；全窗口 -2.46 对 0.80。累计 -89.98% 对 SPY +391.45%，最大回撤 -90.1% 对 -33.7%；交易 4740 笔，换手 367.9 倍/年，年化成本拖累约 1839bps；平均投入 0.50。\n0bps 毛版：t -0.52、alpha 年化 -1.01%，留出段 alpha -3.43%（t -1.45）。\n死因：第一关：全窗口 t -9.84，离候选线 2 差 11.84。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n扣成本前 t −0.52，毛收益就不为正；每天进出两次，5bps 成本把它压到 t −9.8。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch6.md、backtest_*.py（见 README 对照表）、results_r580-btc-intraday-momentum-first-last-30m.json、returns_r580-btc-intraday-momentum-first-last-30m.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source；BTC 价格 GitHub ff137/bitstamp-btcusd-minute-data）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "btc-intraday",
+   "relatives": [
+    "r73-btc-us-hours",
+    "r70-btc-crabel-orb"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r581-btc-monday-effect",
+   "title": "比特币周一效应：只在 UTC 周一持有（Caporale & Plastun 2019）",
+   "claim": "BTC 按 UTC 日片段持有；UTC 日 D 的收益记到 D+1 起第一个 SPY 交易日；现金按 RF 计息；只在 UTC 周一持有 BTC（周日 24:00 买、周一 24:00 卖），其余现金",
+   "source": "paper",
+   "source_name": "Caporale & Plastun (2019) The day of the week effect in the cryptocurrency market, Finance Research Letters (CESifo WP 6716)",
+   "source_url": "https://ideas.repec.org/p/ces/ceswps/_6716.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "crypto",
+    "btc",
+    "calendar",
+    "daily"
+   ],
+   "result": {
+    "sample": "2014-01-02->2026-11-30",
+    "sharpe": 0.726,
+    "baseline_sharpe": 0.804,
+    "strategy": "+728.10%",
+    "baseline": "+391.45%",
+    "excess_pp": 336.65,
+    "max_dd": "-44.10%",
+    "trades": 1348,
+    "segments": {
+     "screen": {
+      "n": 2597,
+      "sharpe": 0.746,
+      "spy_sharpe": 0.756,
+      "gate": 0.756
+     },
+     "holdout": {
+      "n": 650,
+      "sharpe": 0.661,
+      "spy_sharpe": 1.007,
+      "gate": 1.007
+     },
+     "full": {
+      "n": 3247,
+      "sharpe": 0.726,
+      "spy_sharpe": 0.804,
+      "gate": 0.804
+     },
+     "bear": {
+      "n": 56,
+      "sharpe": 0.846,
+      "spy_sharpe": -1.077,
+      "gate": -1.077
+     },
+     "non_bear": {
+      "n": 3191,
+      "sharpe": 0.726,
+      "spy_sharpe": 0.964,
+      "gate": 0.964
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 2.29,
+    "alpha_ols": 2.29,
+    "alpha_nw": 2.33,
+    "alpha_ann": 17.85,
+    "beta": 0.041,
+    "holdout_t": 0.67,
+    "holdout_sharpe": 0.661,
+    "holdout_alpha_ann": 8.29,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 104.46,
+    "cost_drag_bps_per_year": 522.3,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch6.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 btc-calendar；亲戚 [\"r13-weekend-eth-v6\", \"r19-monday-short\"]。\n规则：BTC 按 UTC 日片段持有；UTC 日 D 的收益记到 D+1 起第一个 SPY 交易日；现金按 RF 计息；只在 UTC 周一持有 BTC（周日 24:00 买、周一 24:00 卖），其余现金\n窗口 2014-01-02→2026-11-30（日度，3247 期，80/20，留出段从 2024-04-29 起）。门：全窗口 alpha 年化 +17.85%、beta 0.04、相关 0.03，t_ols 2.29、t_nw 2.33，取 t=2.29；留出段 alpha 年化 +8.29%（t=0.67）、Sharpe 0.66；10bps 下 t 1.63（tier killed）；20bps 下 t 0.28。\n分段 Sharpe（rf=0）：筛选段 0.75 对 SPY 0.76；留出段 0.66 对 1.01；熊市段 0.85 对 -1.08；全窗口 0.73 对 0.80。累计 +728.10% 对 SPY +391.45%，最大回撤 -44.1% 对 -33.7%；交易 1348 笔，换手 104.5 倍/年，年化成本拖累约 522bps；平均投入 0.14。\n0bps 毛版：t 2.96、alpha 年化 +23.07%，留出段 alpha +13.53%（t 1.10）。\n死因：全窗口 t 2.29 过了候选线，死在留出段：留出段 t 0.67 < 1。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch6.md、backtest_*.py（见 README 对照表）、results_r581-btc-monday-effect.json、returns_r581-btc-monday-effect.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source；BTC 价格 GitHub ff137/bitstamp-btcusd-minute-data）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "btc-calendar",
+   "relatives": [
+    "r13-weekend-eth-v6",
+    "r19-monday-short"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r582-sp500-realized-skewness-weekly",
+   "title": "标普 500 已实现偏度周度多空（Amaya et al. 2015，日收益版）",
+   "claim": "零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；每周末用过去 21 个交易日日收益算偏度（≥15 个有效值），最低十分位多、最高十分位空，周调",
+   "source": "paper",
+   "source_name": "Amaya, Christoffersen, Jacobs & Vasquez (2015) Does realized skewness predict the cross-section of equity returns? JFE 118",
+   "source_url": "https://ideas.repec.org/a/eee/jfinec/v118y2015i1p135-167.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sp500",
+    "cross-section",
+    "long-short",
+    "weekly"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.988,
+    "baseline_sharpe": 0.739,
+    "strategy": "-84.63%",
+    "baseline": "+652.20%",
+    "excess_pp": -736.83,
+    "max_dd": "-84.78%",
+    "trades": 42371,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.868,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -1.254,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.988,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "bear": {
+      "n": 28,
+      "sharpe": -0.604,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -1.069,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -4.67,
+    "alpha_ols": -4.01,
+    "alpha_nw": -4.67,
+    "alpha_ann": -8.17,
+    "beta": -0.077,
+    "holdout_t": -3.87,
+    "holdout_sharpe": -1.254,
+    "holdout_alpha_ann": -11.26,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 86.21,
+    "cost_drag_bps_per_year": 431.1,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch6.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 sp500-xs-lottery；亲戚 [\"r12-max-lottery\", \"r226-cross-asset-etf-skewness\"]。\n规则：零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；每周末用过去 21 个交易日日收益算偏度（≥15 个有效值），最低十分位多、最高十分位空，周调\n窗口 2006-12-29→2026-11-30（月度，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 -8.17%、beta -0.08、相关 -0.13，t_ols -4.01、t_nw -4.67，取 t=-4.67；留出段 alpha 年化 -11.26%（t=-3.87）、Sharpe -1.25；10bps 下 t -7.18（tier killed）；20bps 下 t -12.24。\n分段 Sharpe（rf=0）：筛选段 -0.87 对 SPY 0.65；留出段 -1.25 对 0.96；熊市段 -0.60 对 -0.64；全窗口 -0.99 对 0.74。累计 -84.63% 对 SPY +652.20%，最大回撤 -84.8% 对 -50.8%；交易 42371 笔，换手 86.2 倍/年，年化成本拖累约 431bps。\n0bps 毛版：t -1.91、alpha 年化 -3.36%，留出段 alpha -6.49%（t -2.21）。\n死因：第一关：全窗口 t -4.67，离候选线 2 差 6.67。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n方向与原文相反且显著（t −4.67，0bps 毛版 −1.91）：日收益算的偏度在标普 500 里，高偏度股反而跑赢；扣成本后反过来做也到不了门槛，没有据此另起条目。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch6.md、backtest_*.py（见 README 对照表）、results_r582-sp500-realized-skewness-weekly.json、returns_r582-sp500-realized-skewness-weekly.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sp500-xs-lottery",
+   "relatives": [
+    "r12-max-lottery",
+    "r226-cross-asset-etf-skewness"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r583-sp500-continuing-overreaction",
+   "title": "标普 500 持续过度反应 CO 多空（Byun, Lim & Yun 2016）",
+   "claim": "零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；CO = Σ_{j=1..12}(13−j)·sign(月收益)·月成交量 /(78·12 个月平均月成交量)，≥10 个有效月；最高十分位多、最低十分位空，月调",
+   "source": "paper",
+   "source_name": "Byun, Lim & Yun (2016) Continuing Overreaction and Stock Return Predictability, JFQA 51",
+   "source_url": "https://ideas.repec.org/a/cup/jfinqa/v51y2016i06p2015-2046_00.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sp500",
+    "cross-section",
+    "long-short",
+    "volume"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.128,
+    "baseline_sharpe": 0.739,
+    "strategy": "-55.50%",
+    "baseline": "+652.20%",
+    "excess_pp": -707.7,
+    "max_dd": "-72.15%",
+    "trades": 8083,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.184,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.009,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.128,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "bear": {
+      "n": 28,
+      "sharpe": -0.37,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.085,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 0.59,
+    "alpha_ols": 0.59,
+    "alpha_nw": 0.66,
+    "alpha_ann": 2.24,
+    "beta": -0.471,
+    "holdout_t": 0.07,
+    "holdout_sharpe": 0.009,
+    "holdout_alpha_ann": 0.55,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 17.39,
+    "cost_drag_bps_per_year": 87.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch6.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 sp500-xs-momentum；亲戚 [\"r102-sp500-frog-in-the-pan\", \"r507-sp500-volume-trend\"]。\n规则：零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；CO = Σ_{j=1..12}(13−j)·sign(月收益)·月成交量 /(78·12 个月平均月成交量)，≥10 个有效月；最高十分位多、最低十分位空，月调\n窗口 2006-12-29→2026-11-30（月度，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +2.24%、beta -0.47、相关 -0.40，t_ols 0.59、t_nw 0.66，取 t=0.59；留出段 alpha 年化 +0.55%（t=0.07）、Sharpe 0.01；10bps 下 t 0.36（tier killed）；20bps 下 t -0.12。\n分段 Sharpe（rf=0）：筛选段 -0.18 对 SPY 0.65；留出段 0.01 对 0.96；熊市段 -0.37 对 -0.64；全窗口 -0.13 对 0.74。累计 -55.50% 对 SPY +652.20%，最大回撤 -72.1% 对 -50.8%；交易 8083 笔，换手 17.4 倍/年，年化成本拖累约 87bps。\n0bps 毛版：t 0.95、alpha 年化 +3.61%，留出段 alpha +1.92%（t 0.26）。\n死因：第一关：全窗口 t 0.59，离候选线 2 差 1.41。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch6.md、backtest_*.py（见 README 对照表）、results_r583-sp500-continuing-overreaction.json、returns_r583-sp500-continuing-overreaction.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sp500-xs-momentum",
+   "relatives": [
+    "r102-sp500-frog-in-the-pan",
+    "r507-sp500-volume-trend"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r584-sp500-consistent-momentum",
+   "title": "标普 500 一致性动量：持续上涨的赢家多、持续下跌的输家空（Grinblatt & Moskowitz 2004）",
+   "claim": "零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；12−1 累计收益前 30% 且这 11 个月里 ≥8 个月为正做多，后 30% 且 ≤3 个月为正做空，两腿各 ≥5 只，等权月调",
+   "source": "paper",
+   "source_name": "Grinblatt & Moskowitz (2004) Predicting stock price movements from past returns: the role of consistency and tax-loss selling, JFE 71",
+   "source_url": "https://ideas.repec.org/a/eee/jfinec/v71y2004i3p541-579.html",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sp500",
+    "cross-section",
+    "long-short",
+    "momentum"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.221,
+    "baseline_sharpe": 0.739,
+    "strategy": "+60.98%",
+    "baseline": "+652.20%",
+    "excess_pp": -591.22,
+    "max_dd": "-50.08%",
+    "trades": 6099,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.276,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.09,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.221,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "bear": {
+      "n": 28,
+      "sharpe": 1.222,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.131,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 1.7,
+    "alpha_ols": 1.7,
+    "alpha_nw": 1.84,
+    "alpha_ann": 7.09,
+    "beta": -0.3,
+    "holdout_t": 0.23,
+    "holdout_sharpe": 0.09,
+    "holdout_alpha_ann": 1.83,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 15.46,
+    "cost_drag_bps_per_year": 77.3,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch6.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 sp500-xs-momentum；亲戚 [\"r98-sp500-intermediate-momentum\", \"r102-sp500-frog-in-the-pan\"]。\n规则：零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；12−1 累计收益前 30% 且这 11 个月里 ≥8 个月为正做多，后 30% 且 ≤3 个月为正做空，两腿各 ≥5 只，等权月调\n窗口 2006-12-29→2026-11-30（月度，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +7.09%、beta -0.30、相关 -0.24，t_ols 1.70、t_nw 1.84，取 t=1.70；留出段 alpha 年化 +1.83%（t=0.23）、Sharpe 0.09；10bps 下 t 1.51（tier killed）；20bps 下 t 1.14。\n分段 Sharpe（rf=0）：筛选段 0.28 对 SPY 0.65；留出段 0.09 对 0.96；熊市段 1.22 对 -0.64；全窗口 0.22 对 0.74。累计 +60.98% 对 SPY +652.20%，最大回撤 -50.1% 对 -50.8%；交易 6099 笔，换手 15.5 倍/年，年化成本拖累约 77bps。\n0bps 毛版：t 1.98、alpha 年化 +8.27%，留出段 alpha +3.18%（t 0.40）。\n死因：第一关：全窗口 t 1.70，离候选线 2 差 0.30。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch6.md、backtest_*.py（见 README 对照表）、results_r584-sp500-consistent-momentum.json、returns_r584-sp500-consistent-momentum.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sp500-xs-momentum",
+   "relatives": [
+    "r98-sp500-intermediate-momentum",
+    "r102-sp500-frog-in-the-pan"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r585-sp500-post-inclusion-short",
+   "title": "标普 500 新纳入成分股 12 个月做空、对冲 SPY（Bennett, Stulz & Wang）",
+   "claim": "零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；做空过去 12 个月内新纳入 S&P 500 的成分股（等权，≥5 只），多头为等名义 SPY，月调",
+   "source": "paper",
+   "source_name": "Bennett, Stulz & Wang (2020) Does Joining the S&P 500 Index Hurt Firms? NBER w27593 / SSRN 3656628",
+   "source_url": "https://papers.ssrn.com/abstract=3656628",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sp500",
+    "event",
+    "long-short"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.272,
+    "baseline_sharpe": 0.739,
+    "strategy": "+59.18%",
+    "baseline": "+652.20%",
+    "excess_pp": -593.02,
+    "max_dd": "-28.26%",
+    "trades": 476,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.176,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.427,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.272,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "bear": {
+      "n": 28,
+      "sharpe": 0.264,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.274,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 1.98,
+    "alpha_ols": 2.13,
+    "alpha_nw": 1.98,
+    "alpha_ann": 4.92,
+    "beta": -0.209,
+    "holdout_t": 1.46,
+    "holdout_sharpe": 0.427,
+    "holdout_alpha_ann": 8.88,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 3.07,
+    "cost_drag_bps_per_year": 15.4,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch6.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 sp500-index-membership；亲戚 [\"r3-index-inclusion-reversal\", \"r4-spx-deletion-drift\"]。\n规则：零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；做空过去 12 个月内新纳入 S&P 500 的成分股（等权，≥5 只），多头为等名义 SPY，月调\n窗口 2006-12-29→2026-11-30（月度，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +4.92%、beta -0.21、相关 -0.30，t_ols 2.13、t_nw 1.98，取 t=1.98；留出段 alpha 年化 +8.88%（t=1.46）、Sharpe 0.43；10bps 下 t 1.91（tier killed）；20bps 下 t 1.79。\n分段 Sharpe（rf=0）：筛选段 0.18 对 SPY 0.65；留出段 0.43 对 0.96；熊市段 0.26 对 -0.64；全窗口 0.27 对 0.74。累计 +59.18% 对 SPY +652.20%，最大回撤 -28.3% 对 -50.8%；交易 476 笔，换手 3.1 倍/年，年化成本拖累约 15bps。\n0bps 毛版：t 2.24、alpha 年化 +5.58%，留出段 alpha +9.54%（t 1.57）。\n死因：第一关：全窗口 t 1.98，离候选线 2 差 0.02。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n离候选线只差 0.02（t 1.977），留出段 alpha +8.9%/年、t 1.46 是过的；按规则 t < 2 直接 killed，t 不到 2.5 不抢救，也不做变体。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch6.md、backtest_*.py（见 README 对照表）、results_r585-sp500-post-inclusion-short.json、returns_r585-sp500-post-inclusion-short.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sp500-index-membership",
+   "relatives": [
+    "r3-index-inclusion-reversal",
+    "r4-spx-deletion-drift"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r586-sp500-dividend-yield-ls",
+   "title": "标普 500 股息率十分位多空（只在派息股里排）",
+   "claim": "零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；过去 252 个交易日现金股息合计/当日未复权收盘价，只在派息股里排序（剔除 >25% 异常值），最高十分位多、最低十分位空，月调",
+   "source": "paper",
+   "source_name": "Litzenberger & Ramaswamy (1979)；Koijen, Moskowitz, Pedersen & Vrugt (2018) Carry, JFE",
+   "source_url": "https://doi.org/10.1016/j.jfineco.2017.11.002",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sp500",
+    "cross-section",
+    "long-short",
+    "value"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.022,
+    "baseline_sharpe": 0.739,
+    "strategy": "-30.09%",
+    "baseline": "+652.20%",
+    "excess_pp": -682.29,
+    "max_dd": "-49.05%",
+    "trades": 2114,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.066,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.078,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.022,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "bear": {
+      "n": 28,
+      "sharpe": 0.349,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.112,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.13,
+    "alpha_ols": -0.13,
+    "alpha_nw": -0.12,
+    "alpha_ann": -0.49,
+    "beta": 0.013,
+    "holdout_t": 0.72,
+    "holdout_sharpe": 0.078,
+    "holdout_alpha_ann": 5.07,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 6.3,
+    "cost_drag_bps_per_year": 31.5,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch6.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 sp500-xs-value；亲戚 [\"r233-country-dividend-carry\", \"r11-dogs-dow\"]。\n规则：零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；过去 252 个交易日现金股息合计/当日未复权收盘价，只在派息股里排序（剔除 >25% 异常值），最高十分位多、最低十分位空，月调\n窗口 2006-12-29→2026-11-30（月度，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 -0.49%、beta 0.01、相关 0.01，t_ols -0.13、t_nw -0.12，取 t=-0.13；留出段 alpha 年化 +5.07%（t=0.72）、Sharpe 0.08；10bps 下 t -0.21（tier killed）；20bps 下 t -0.37。\n分段 Sharpe（rf=0）：筛选段 -0.07 对 SPY 0.65；留出段 0.08 对 0.96；熊市段 0.35 对 -0.64；全窗口 -0.02 对 0.74。累计 -30.09% 对 SPY +652.20%，最大回撤 -49.1% 对 -50.8%；交易 2114 笔，换手 6.3 倍/年，年化成本拖累约 32bps。\n0bps 毛版：t 0.08、alpha 年化 +0.32%，留出段 alpha +5.90%（t 0.84）。\n死因：第一关：全窗口 t -0.13，离候选线 2 差 2.13。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch6.md、backtest_*.py（见 README 对照表）、results_r586-sp500-dividend-yield-ls.json、returns_r586-sp500-dividend-yield-ls.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sp500-xs-value",
+   "relatives": [
+    "r233-country-dividend-carry",
+    "r11-dogs-dow"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r587-country-unemployment-macro-momentum",
+   "title": "国家 ETF 宏观动量：失业率下降最多的 2 国多、上升最多的 2 国空（Brooks 2017）",
+   "claim": "零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；6 只国家 ETF，信号 = −(失业率最新可用值 − 12 个月前)，发布滞后按 3 个月；最好 2 只多、最差 2 只空，等权月调；用的是修订后数据",
+   "source": "paper",
+   "source_name": "Brooks (2017) A Half Century of Macro Momentum, AQR",
+   "source_url": "https://www.aqr.com/insights/research/white-papers/a-half-century-of-macro-momentum",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "country",
+    "macro",
+    "long-short"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.052,
+    "baseline_sharpe": 0.739,
+    "strategy": "-2.23%",
+    "baseline": "+652.20%",
+    "excess_pp": -654.43,
+    "max_dd": "-31.04%",
+    "trades": 219,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.052,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.056,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.052,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "bear": {
+      "n": 28,
+      "sharpe": 0.027,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.058,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.1,
+    "alpha_ols": -0.09,
+    "alpha_nw": -0.1,
+    "alpha_ann": -0.27,
+    "beta": 0.094,
+    "holdout_t": -0.15,
+    "holdout_sharpe": 0.056,
+    "holdout_alpha_ann": -0.97,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 11.05,
+    "cost_drag_bps_per_year": 55.3,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch6.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 country-macro；亲戚 [\"r24-country-momentum\", \"r527-country-tsmom\"]。\n规则：零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；6 只国家 ETF，信号 = −(失业率最新可用值 − 12 个月前)，发布滞后按 3 个月；最好 2 只多、最差 2 只空，等权月调；用的是修订后数据\n窗口 2006-12-29→2026-11-30（月度，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 -0.27%、beta 0.09、相关 0.12，t_ols -0.09、t_nw -0.10，取 t=-0.10；留出段 alpha 年化 -0.97%（t=-0.15）、Sharpe 0.06；10bps 下 t -0.30（tier killed）；20bps 下 t -0.69。\n分段 Sharpe（rf=0）：筛选段 0.05 对 SPY 0.65；留出段 0.06 对 0.96；熊市段 0.03 对 -0.64；全窗口 0.05 对 0.74。累计 -2.23% 对 SPY +652.20%，最大回撤 -31.0% 对 -50.8%；交易 219 笔，换手 11.1 倍/年，年化成本拖累约 55bps。\n0bps 毛版：t 0.28、alpha 年化 +0.78%，留出段 alpha -0.03%（t -0.01）。\n死因：第一关：全窗口 t -0.10，离候选线 2 差 2.10。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch6.md、backtest_*.py（见 README 对照表）、results_r587-country-unemployment-macro-momentum.json、returns_r587-country-unemployment-macro-momentum.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "country-macro",
+   "relatives": [
+    "r24-country-momentum",
+    "r527-country-tsmom"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r588-btc-pre-fomc-24h",
+   "title": "比特币 FOMC 会前 24 小时持有（Lucca & Moench 2015 搬到 BTC）",
+   "claim": "FOMC 决议日 14:00 美东前 24 小时到前 5 分钟持有 BTC（Bitstamp 分钟线），其余现金；收益记到决议日",
+   "source": "paper",
+   "source_name": "Lucca & Moench (2015) The Pre-FOMC Announcement Drift, JF 70",
+   "source_url": "https://doi.org/10.1111/jofi.12196",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "crypto",
+    "btc",
+    "fomc",
+    "event"
+   ],
+   "result": {
+    "sample": "2014-01-02->2026-11-30",
+    "sharpe": 0.219,
+    "baseline_sharpe": 0.804,
+    "strategy": "+22.83%",
+    "baseline": "+391.45%",
+    "excess_pp": -368.62,
+    "max_dd": "-39.40%",
+    "trades": 204,
+    "segments": {
+     "screen": {
+      "n": 2597,
+      "sharpe": 0.197,
+      "spy_sharpe": 0.756,
+      "gate": 0.756
+     },
+     "holdout": {
+      "n": 650,
+      "sharpe": 0.378,
+      "spy_sharpe": 1.007,
+      "gate": 1.007
+     },
+     "full": {
+      "n": 3247,
+      "sharpe": 0.219,
+      "spy_sharpe": 0.804,
+      "gate": 0.804
+     },
+     "bear": {
+      "n": 56,
+      "sharpe": -0.447,
+      "spy_sharpe": -1.077,
+      "gate": -1.077
+     },
+     "non_bear": {
+      "n": 3191,
+      "sharpe": 0.238,
+      "spy_sharpe": 0.964,
+      "gate": 0.964
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.05,
+    "alpha_ols": -0.05,
+    "alpha_nw": -0.05,
+    "alpha_ann": -0.12,
+    "beta": 0.019,
+    "holdout_t": -0.55,
+    "holdout_sharpe": 0.378,
+    "holdout_alpha_ann": -2.16,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 15.83,
+    "cost_drag_bps_per_year": 79.2,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch7.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 btc-fomc；亲戚 [\"r18-fomc-drift\", \"r55-polymarket-uncertain-fomc-drift\"]。\n规则：FOMC 决议日 14:00 美东前 24 小时到前 5 分钟持有 BTC（Bitstamp 分钟线），其余现金；收益记到决议日\n窗口 2014-01-02→2026-11-30（日度，3247 期，80/20，留出段从 2024-04-29 起）。门：全窗口 alpha 年化 -0.12%、beta 0.02、相关 0.04，t_ols -0.05、t_nw -0.05，取 t=-0.05；留出段 alpha 年化 -2.16%（t=-0.55）、Sharpe 0.38；10bps 下 t -0.36（tier killed）；20bps 下 t -0.97。\n分段 Sharpe（rf=0）：筛选段 0.20 对 SPY 0.76；留出段 0.38 对 1.01；熊市段 -0.45 对 -1.08；全窗口 0.22 对 0.80。累计 +22.83% 对 SPY +391.45%，最大回撤 -39.4% 对 -33.7%；交易 204 笔，换手 15.8 倍/年，年化成本拖累约 79bps；平均投入 0.03。\n0bps 毛版：t 0.26、alpha 年化 +0.67%，留出段 alpha -1.34%（t -0.34）。\n死因：第一关：全窗口 t -0.05，离候选线 2 差 2.05。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch7.md、backtest_*.py（见 README 对照表）、results_r588-btc-pre-fomc-24h.json、returns_r588-btc-pre-fomc-24h.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source；BTC 价格 GitHub ff137/bitstamp-btcusd-minute-data）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "btc-fomc",
+   "relatives": [
+    "r18-fomc-drift",
+    "r55-polymarket-uncertain-fomc-drift"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r589-btc-fomc-cycle-even-weeks",
+   "title": "比特币 FOMC 周期偶数周持有（Cieslak, Morse & Vissing-Jorgensen 2019 搬到 BTC）",
+   "claim": "FOMC 周期偶数周（同 r67 定义，SPY 交易日计）的 SPY 交易日区间持有 BTC（21:00 UTC 收盘，区间内日历日复利），其余现金",
+   "source": "paper",
+   "source_name": "Cieslak, Morse & Vissing-Jorgensen (2019) Stock Returns over the FOMC Cycle, JF 74",
+   "source_url": "https://doi.org/10.1111/jofi.12818",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "crypto",
+    "btc",
+    "fomc",
+    "daily"
+   ],
+   "result": {
+    "sample": "2014-01-02->2026-11-30",
+    "sharpe": 1.054,
+    "baseline_sharpe": 0.804,
+    "strategy": "+11417.69%",
+    "baseline": "+391.45%",
+    "excess_pp": 11026.24,
+    "max_dd": "-61.65%",
+    "trades": 633,
+    "segments": {
+     "screen": {
+      "n": 2597,
+      "sharpe": 1.23,
+      "spy_sharpe": 0.756,
+      "gate": 0.756
+     },
+     "holdout": {
+      "n": 650,
+      "sharpe": 0.132,
+      "spy_sharpe": 1.007,
+      "gate": 1.007
+     },
+     "full": {
+      "n": 3247,
+      "sharpe": 1.054,
+      "spy_sharpe": 0.804,
+      "gate": 0.804
+     },
+     "bear": {
+      "n": 56,
+      "sharpe": -2.91,
+      "spy_sharpe": -1.077,
+      "gate": -1.077
+     },
+     "non_bear": {
+      "n": 3191,
+      "sharpe": 1.174,
+      "spy_sharpe": 0.964,
+      "gate": 0.964
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 3.07,
+    "alpha_ols": 3.28,
+    "alpha_nw": 3.07,
+    "alpha_ann": 39.9,
+    "beta": 0.4,
+    "holdout_t": -0.31,
+    "holdout_sharpe": 0.132,
+    "holdout_alpha_ann": -6.2,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 49.13,
+    "cost_drag_bps_per_year": 245.6,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch7.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 btc-fomc；亲戚 [\"r67-spy-fomc-cycle-even-weeks\", \"r67b-fomc-even-weeks-tlt-fill\"]。\n规则：FOMC 周期偶数周（同 r67 定义，SPY 交易日计）的 SPY 交易日区间持有 BTC（21:00 UTC 收盘，区间内日历日复利），其余现金\n窗口 2014-01-02→2026-11-30（日度，3247 期，80/20，留出段从 2024-04-29 起）。门：全窗口 alpha 年化 +39.90%、beta 0.40、相关 0.16，t_ols 3.28、t_nw 3.07，取 t=3.07；留出段 alpha 年化 -6.20%（t=-0.31）、Sharpe 0.13；10bps 下 t 2.88（tier killed）；20bps 下 t 2.50。\n分段 Sharpe（rf=0）：筛选段 1.23 对 SPY 0.76；留出段 0.13 对 1.01；熊市段 -2.91 对 -1.08；全窗口 1.05 对 0.80。累计 +11417.69% 对 SPY +391.45%，最大回撤 -61.7% 对 -33.7%；交易 633 笔，换手 49.1 倍/年，年化成本拖累约 246bps；平均投入 0.53。\n0bps 毛版：t 3.26、alpha 年化 +42.36%，留出段 alpha -3.74%（t -0.18）。\n死因：全窗口 t 3.07 过了候选线，死在留出段：留出段 alpha -6.20%/年不为正、留出段 t -0.31 < 1。\n抢救：不救——全窗口 t 3.07 但留出段（2024-04 起）alpha 为负，死因是这段比特币本身走弱、偶数周也没躲开，想不出不看结果就能对症的改法；家族不再追加。\n同一来源的亲戚：r67-spy-fomc-cycle-even-weeks（FOMC 周期偶数周持有 SPY（Cieslak, Morse & Vissing-Jorgensen 2019））；r67b-fomc-even-weeks-tlt-fill（FOMC 周期偶数周 SPY、其余日子 TLT（r67 抢救变体））。本条差在：比特币 FOMC 周期偶数周持有（Cieslak, Morse & Vissing-Jorgensen 2019 搬到 BTC）。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch7.md、backtest_*.py（见 README 对照表）、results_r589-btc-fomc-cycle-even-weeks.json、returns_r589-btc-fomc-cycle-even-weeks.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source；BTC 价格 GitHub ff137/bitstamp-btcusd-minute-data）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "btc-fomc",
+   "relatives": [
+    "r67-spy-fomc-cycle-even-weeks",
+    "r67b-fomc-even-weeks-tlt-fill"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r590-sp500-deletion-rebound-long",
+   "title": "标普 500 剔除股 12 个月反弹做多、对冲 SPY（Chen, Noronha & Singal 2004）",
+   "claim": "零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；做多过去 12 个月内被剔除出 S&P 500、调仓日仍有价格的股票（等权，≥5 只），空头为等名义 SPY，月调",
+   "source": "paper",
+   "source_name": "Chen, Noronha & Singal (2004) The Price Response to S&P 500 Index Additions and Deletions: Evidence of Asymmetry, JF 59",
+   "source_url": "https://doi.org/10.1111/j.1540-6261.2004.00686.x",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "sp500",
+    "event",
+    "long-short"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.217,
+    "baseline_sharpe": 0.739,
+    "strategy": "+226.80%",
+    "baseline": "+652.20%",
+    "excess_pp": -425.4,
+    "max_dd": "-83.16%",
+    "trades": 243,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.066,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.385,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.217,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "bear": {
+      "n": 28,
+      "sharpe": 0.343,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.219,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 0.62,
+    "alpha_ols": 0.62,
+    "alpha_nw": 0.76,
+    "alpha_ann": 22.9,
+    "beta": 1.291,
+    "holdout_t": 0.74,
+    "holdout_sharpe": 0.385,
+    "holdout_alpha_ann": 91.06,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 3.61,
+    "cost_drag_bps_per_year": 18.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch7.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 sp500-index-membership；亲戚 [\"r4-spx-deletion-drift\", \"r585-sp500-post-inclusion-short\"]。\n规则：零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；做多过去 12 个月内被剔除出 S&P 500、调仓日仍有价格的股票（等权，≥5 只），空头为等名义 SPY，月调\n窗口 2006-12-29→2026-11-30（月度，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +22.90%、beta 1.29、相关 0.12，t_ols 0.62、t_nw 0.76，取 t=0.62；留出段 alpha 年化 +91.06%（t=0.74）、Sharpe 0.38；10bps 下 t 0.61（tier killed）；20bps 下 t 0.60。\n分段 Sharpe（rf=0）：筛选段 0.07 对 SPY 0.65；留出段 0.38 对 0.96；熊市段 0.34 对 -0.64；全窗口 0.22 对 0.74。累计 +226.80% 对 SPY +652.20%，最大回撤 -83.2% 对 -50.8%；交易 243 笔，换手 3.6 倍/年，年化成本拖累约 18bps。\n0bps 毛版：t 0.64、alpha 年化 +23.60%，留出段 alpha +91.81%（t 0.74）。\n死因：第一关：全窗口 t 0.62，离候选线 2 差 1.38。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n数据警示：被剔除股票退出成分后的价格可能有代码被新公司复用的情况（全窗口 alpha 23%/年、留出段 91%/年明显不合理），结论只当参考。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch7.md、backtest_*.py（见 README 对照表）、results_r590-sp500-deletion-rebound-long.json、returns_r590-sp500-deletion-rebound-long.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sp500-index-membership",
+   "relatives": [
+    "r4-spx-deletion-drift",
+    "r585-sp500-post-inclusion-short"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-15",
+   "updated_by": "claude",
+   "date_updated": "2026-12-15",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r591-spy-housing-starts-timing",
+   "title": "房屋开工择时：HOUST 同比上升持 SPY、否则 SHY（Leamer 2007）",
+   "claim": "月末 HOUST 最新可用值（观测月 ≤ 当月−1）高于 12 个月前则下一交易日起持 SPY，否则持 SHY；修订后数据",
+   "source": "paper",
+   "source_name": "Leamer (2007) Housing IS the Business Cycle, NBER w13428",
+   "source_url": "https://www.nber.org/papers/w13428",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "spy-timing",
+    "macro"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.817,
+    "baseline_sharpe": 0.739,
+    "strategy": "+387.23%",
+    "baseline": "+652.20%",
+    "excess_pp": -264.97,
+    "max_dd": "-21.18%",
+    "trades": 129,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.855,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.718,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.817,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "bear": {
+      "n": 28,
+      "sharpe": -0.622,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 1.115,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 1.25,
+    "alpha_ols": 1.46,
+    "alpha_nw": 1.25,
+    "alpha_ann": 2.66,
+    "beta": 0.436,
+    "holdout_t": -0.41,
+    "holdout_sharpe": 0.718,
+    "holdout_alpha_ann": -1.21,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 6.45,
+    "cost_drag_bps_per_year": 32.2,
+    "gate_tier": "killed",
+    "label": "只当组合零件"
+   },
+   "notes": "2026-12-15 加挖轮第 6/7 批（claude；Ying 要求继续挖到至少一条候选，coordinator 转达换没测过的方向；规则跑前写进 PRE_REGISTER_batch7.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 7 批共 89 个版本，全部 killed）。\n家族 macro-timing；亲戚 [\"r556-philosophical-economics-growth-trend-timing\", \"r23-sahm-switch\"]。\n规则：月末 HOUST 最新可用值（观测月 ≤ 当月−1）高于 12 个月前则下一交易日起持 SPY，否则持 SHY；修订后数据\n窗口 2006-12-29→2026-11-30（月度，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +2.66%、beta 0.44、相关 0.64，t_ols 1.46、t_nw 1.25，取 t=1.25；留出段 alpha 年化 -1.21%（t=-0.41）、Sharpe 0.72；10bps 下 t 1.09（tier killed）；20bps 下 t 0.79。\n分段 Sharpe（rf=0）：筛选段 0.86 对 SPY 0.65；留出段 0.72 对 0.96；熊市段 -0.62 对 -0.64；全窗口 0.82 对 0.74。累计 +387.23% 对 SPY +652.20%，最大回撤 -21.2% 对 -50.8%；交易 129 笔，换手 6.5 倍/年，年化成本拖累约 32bps；平均投入 1.00。\n0bps 毛版：t 1.40、alpha 年化 +2.98%，留出段 alpha -0.81%（t -0.28）。\n死因：第一关：全窗口 t 1.25，离候选线 2 差 0.75。\n抢救：不救——本轮规则只救全窗口 t ≥ 2.5 且死在留出段或 10bps 的条目。\n代码：trading-ideas/backtests/2026-12-15-1112/（PRE_REGISTER_batch7.md、backtest_*.py（见 README 对照表）、results_r591-spy-housing-starts-timing.json、returns_r591-spy-housing-starts-timing.csv；共用 lib.py、batch_engine.py / batch2_engine.py；价格 Johnbrick123/sp500-data，RF 见 rf_source）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "macro-timing",
+   "relatives": [
+    "r556-philosophical-economics-growth-trend-timing",
+    "r23-sahm-switch"
+   ],
+   "trials": 1,
+   "deployment": null
   }
  ]
 }
