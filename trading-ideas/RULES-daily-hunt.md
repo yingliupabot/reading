@@ -13,7 +13,7 @@
 - 标签（只影响评级，不影响过不过）：全窗口 Sharpe ≥ 同期 SPY Sharpe + 0.2 且熊市段 Sharpe ≥ 同期 SPY 熊市段 Sharpe，且没有 factor_tilt、且策略全窗口最大回撤不深于同期 SPY 最大回撤（2026-12-11 用户批准加这一条）→「可替代 SPY」；否则 →「只当组合零件」。标签以 `common/gate.py` 的输出为准；输入含 NaN/Inf 时 gate 直接报错、不出判定（2026-12-11）。标签写在 notes 开头和 ready_to_trade 里。
 - 两关都过 = 合规（research win），当场算 win，**不设纸面跑或等待期**，小资金上线在别处做。research win 交出去之前按 `trading-ideas/backtests/handoff/README.md` 的交接清单核对（数据新鲜度、冻结代码、独立复现、能不能下单、预定 kill 条件等），清单不是第二道门。
 - 试验次数与预注册：PRE_REGISTER 按 `trading-ideas/backtests/common/PRE_REGISTER_TEMPLATE.md` 写全项（预分析计划）；catalog 记 `family`、`relatives`、`trials`，notes 写明同家族试过几个版本、来源里是从多少个候选里挑的。DSR、SPA、PBO、walk-forward 有就报，只报告、不进判定。
-- 旧条目不自动翻案：旧门判的条目 verdict 和已发布数字原样不动，只打 `gate_version` 标签；重算须单独立项。**例外（2026-12-09 用户定）**：按 v2026-09 旧门判的 3 条 win（momentum-regime-overlay、r3-fallen-angels、r5-cef-discount-quintile）改记 `legacy_win`（旧门 win，未按现行门复核），不计入 win 数；要升回 win 须按现行门重算并过门。
+- 旧条目不自动翻案：旧门判的条目 verdict 和已发布数字原样不动，只打 `gate_version` 标签；重算须单独立项。**例外（2026-12-09 用户定，2026-12-14 结案）**：按 v2026-09 旧门判的 3 条 win（momentum-regime-overlay、r3-fallen-angels、r5-cef-discount-quintile）曾改记 `legacy_win`；2026-12-14 用户批准全部按现行门复核，都不是 win（momentum-regime-overlay killed、r5-cef-discount-quintile killed、r3-fallen-angels killed（t 0.36；买入持有类不适用交易数下限）），`legacy_win` 这个 verdict 取消，不再使用。
 - 累计收益、超额不是过关条件，但回测报告里照常并列记录（策略收益、baseline 收益、超额、样本区间、交易数、Sharpe、最大回撤），每个收益数字写明累计还是年化；killed 写清死在哪一关（全窗口 t 多少、离门槛差多少；或留出段 alpha / t / Sharpe 多少；或压力测试哪一档不过）加一句机制诊断；候选写清 t 离 3 差多少，暂定写清 t 离门槛差多少。
 - 回测规范其余不变：必须有 baseline 对照；Sharpe 口径 rf=0（平均收益/标准差 × √年化）；样本不够直接判 blocked、不硬测。
 - 回测窗口（按策略交易频率写死；2026-10-31 研究定下限，2026-11-06 用户定封顶：最早从 2006 年开始，不再拉到 1993，样本不再“尽可能拉到最长”）：
