@@ -1,0 +1,17 @@
+{
+ "threshold_5_when_9_sectors": {
+  "tier": "killed",
+  "t_gate": 0.8355030392176955,
+  "alpha_annual": 0.008465760500902107,
+  "holdout_t": 0.3663843649171095,
+  "sharpe": 0.7968266092308463,
+  "bear_months": 53
+ },
+ "main_spec_40spy_60cash": {
+  "tier": "killed",
+  "t_gate": 0.8375085361173474,
+  "alpha_annual": 0.009211372383810605,
+  "holdout_t": 0.319363337030474,
+  "sharpe": 0.8228374830423093
+ }
+}

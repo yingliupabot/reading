@@ -1,0 +1,61 @@
+{
+ "old_window_original_script_original_data": {
+  "strategy": {
+   "cumret": 5.486321350689271,
+   "cagr": 0.13678908357721098,
+   "sharpe": 0.9883952291081789,
+   "maxdd": -0.26733568825141985,
+   "n_months": 175
+  },
+  "baseline": {
+   "cumret": 1.9254973717396258,
+   "cagr": 0.07638585076473037,
+   "sharpe": 0.6427684418159448,
+   "maxdd": -0.2607177047805036,
+   "n_months": 175
+  },
+  "n_rebalance": 176,
+  "n_legs": 10316,
+  "n_universe": 250,
+  "published": {
+   "cumret": 5.4863,
+   "sharpe": 0.9884,
+   "maxdd": -0.2673,
+   "baseline_cumret": 1.9255,
+   "n_rebalance": 176
+  }
+ },
+ "old_window_fresh_prices": {
+  "orig_cost_half_turnover_5bps": {
+   "cumret": 5.441845176330121,
+   "sharpe_all_periods": 1.0044126969933302,
+   "sharpe_orig_convention_drop_first": 0.9771040388151757,
+   "maxdd": -0.2689174584180637,
+   "n": 176,
+   "n_universe": 248
+  },
+  "gate_cost_5bps": {
+   "cumret": 5.341078754348565,
+   "sharpe_all_periods": 0.9965970452040706,
+   "sharpe_orig_convention_drop_first": 0.9692933288906805,
+   "maxdd": -0.2691585443395603,
+   "n": 176,
+   "n_universe": 248
+  },
+  "spy_same_grid": {
+   "cumret": 6.690317726782844,
+   "sharpe": 1.0140956436038464
+  },
+  "baseline_ew_bh_cumret_rebalanced_monthly": 2.2179544471254027
+ },
+ "old_window_through_current_gate_report_only": {
+  "tier": "killed",
+  "t_gate": 0.5376958588237666,
+  "t_ols": 0.6128761264851837,
+  "t_nw": 0.5376958588237666,
+  "alpha_annual": 0.010677835248960233,
+  "beta": 0.8084470412351041,
+  "holdout_t": 0.7335394567430014,
+  "holdout_alpha_annual": 0.02359452340683794
+ }
+}

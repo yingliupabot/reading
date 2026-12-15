@@ -1,0 +1,214 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.43，离 2 差 0.57",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.45549932357755196,
+  "spy": -0.5289501953825293,
+  "strategy_not_deeper_than_spy": true
+ },
+ "full": {
+  "n": 249,
+  "alpha_per_period": 0.002176500363636035,
+  "alpha_annual": 0.02611800436363242,
+  "beta": 0.9086627394716377,
+  "corr": 0.8815345683198907,
+  "t_ols": 1.430163358764443,
+  "t_nw": 1.517624437752233,
+  "nw_lag": 4,
+  "t_gate": 1.430163358764443,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 75,
+  "alpha_per_period": 0.0014974762554817492,
+  "alpha_annual": 0.01796971506578099,
+  "beta": 0.8377974998038188,
+  "corr": 0.8603725182334445,
+  "t_ols": 0.5881520759517607,
+  "t_nw": 0.6249338420776275,
+  "nw_lag": 3,
+  "t_gate": 0.5881520759517607,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 174,
+   "sharpe": 0.6731363501749738,
+   "spy_sharpe": 0.5578119546038988,
+   "gate": 0.5578119546038988
+  },
+  "holdout": {
+   "n": 75,
+   "sharpe": 1.1477179909594484,
+   "spy_sharpe": 1.1477347084684435,
+   "gate": 1.1477347084684435
+  },
+  "full": {
+   "n": 249,
+   "sharpe": 0.7886268999408034,
+   "spy_sharpe": 0.7124210611544909,
+   "gate": 0.7124210611544909
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 26,
+   "sharpe": -0.06480609751452855,
+   "spy_sharpe": -0.5358404196960153
+  },
+  "non_bear": {
+   "n": 223,
+   "sharpe": 1.3311992236007575,
+   "spy_sharpe": 1.169015504192191
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.04023221508582253,
+  "ff_alpha_t": 1.7433924294374277,
+  "ff_alpha_t_ols": 1.7433924294374277,
+  "ff_alpha_t_nw": 1.976147960751785,
+  "betas": {
+   "Mkt-RF": 0.8049378016964109,
+   "SMB": 0.06470276755411501,
+   "HML": 0.12002347552965299,
+   "RMW": -0.02071067746531928,
+   "CMA": -0.03439397644610921,
+   "Mom": -0.1588241249784832
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.022518566948898328,
+   "ff_alpha_t": 0.7634416714145287,
+   "ff_alpha_t_ols": 0.7634416714145287,
+   "ff_alpha_t_nw": 0.8432929886220263,
+   "betas": {
+    "Mkt-RF": 0.7775751676263093,
+    "SMB": 0.025406123455157237,
+    "HML": 0.07127502565847572,
+    "RMW": -0.07162723921730557,
+    "CMA": 0.21312494203219004,
+    "Mom": -0.15309979646772212
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 2.0388626637236773,
+  "andrews_lag": 1,
+  "t_andrews": 1.4338458549169892,
+  "qs_bandwidth": 1.9849108709301946,
+  "t_qs": 1.4572912753429346,
+  "t_prewhitened": 1.5040341705904647,
+  "block_bootstrap_p": 0.185,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 1.3073859732698438,
+   "tier": "killed",
+   "alpha_annual": 0.023864239508774143,
+   "holdout_t": 0.5162206344275435,
+   "holdout_alpha_annual": 0.01576764898044937,
+   "holdout_sharpe": 1.132485413406319,
+   "reason": "全窗口 alpha t 值 1.31，离 2 差 0.69"
+  },
+  "20": {
+   "t_gate": 1.0614360771479567,
+   "tier": "killed",
+   "alpha_annual": 0.01935670979905757,
+   "holdout_t": 0.3722281997605213,
+   "holdout_alpha_annual": 0.01136351680978623,
+   "holdout_sharpe": 1.1019859637015508,
+   "reason": "全窗口 alpha t 值 1.06，离 2 差 0.94"
+  },
+  "30": {
+   "t_gate": 0.8149870482609914,
+   "tier": "killed",
+   "alpha_annual": 0.014849180089341007,
+   "holdout_t": 0.22807600977234538,
+   "holdout_alpha_annual": 0.006959384639123054,
+   "holdout_sharpe": 1.0714414323481907,
+   "reason": "全窗口 alpha t 值 0.81，离 2 差 1.19"
+  },
+  "50": {
+   "t_gate": 0.3207263141700741,
+   "tier": "killed",
+   "alpha_annual": 0.005834120669907884,
+   "holdout_t": -0.06398555532095052,
+   "holdout_alpha_annual": -0.0018488797022033026,
+   "holdout_sharpe": 1.0102202476319027,
+   "reason": "全窗口 alpha t 值 0.32，离 2 差 1.68"
+  }
+ },
+ "cost_drag_bps_per_year": 22.35321591075923,
+ "turnover_per_year": 4.4706431821518455,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth",
+ "cost_10bps_pass": false,
+ "window": {
+  "start_first_period_end": "2006-02-01",
+  "end": "2026-10-01",
+  "n_periods": 249,
+  "split_index": 174,
+  "split_first_holdout_period_end": "2020-08-03"
+ },
+ "cumulative": {
+  "strategy_total": 11.244050676747426,
+  "spy_total": 7.803208682515956
+ },
+ "annualized": {
+  "strategy": 0.1283143879755273,
+  "spy": 0.11051612070911565
+ },
+ "trades_legs": 11680,
+ "min_trades_pass": true,
+ "meta": {
+  "id": "r5-cef-discount-quintile",
+  "n_universe": 199,
+  "signal_months": "2005-12..2026-08",
+  "first_trade": "2006-01-03",
+  "last_period_end": "2026-10-01",
+  "n_ok_min": 197,
+  "n_ok_median": 199.0,
+  "k_median": 40.0,
+  "avg_one_way_turnover_per_month": 0.1850117863501024,
+  "ff_alignment": "FF monthly factors of the calendar month containing the trade date (holding period ≈ that month, shifted 1 trading day); RF compounded exactly over the holding period",
+  "survivorship": "universe = funds listed on CEFConnect as of 2026-09; delisted/merged funds missing",
+  "discount_data": "CEFConnect weekly, downloaded 2026-09 (cannot refresh: endpoint blocked on 2026-12-14)",
+  "prices": "Yahoo Adj Close via yfinance 2026-12-14; missing tickers IAE, IHD",
+  "ew_bh_same_universe_cum_gross": 3.6682074826349798
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "window": "2016-02..2026-09 monthly, fresh data, 5bps",
+ "n": 128,
+ "tier": "killed",
+ "t_gate": 0.7255987983413296,
+ "t_ols": 0.7698402140082051,
+ "t_nw": 0.7255987983413296,
+ "alpha_annual": 0.009355737767037502,
+ "beta": 0.9402708329998467,
+ "holdout_t": -1.3718104829899935,
+ "holdout_alpha_annual": -0.028457278164468625,
+ "cum": 3.7779414006496284,
+ "spy_cum": 3.681219615337975,
+ "sharpe": 1.0841981170668984,
+ "spy_sharpe": 1.04683175963293,
+ "original_script_original_data": {
+  "cum": 3.8781,
+  "spy_cum": 3.6694,
+  "sharpe_daily": 0.9662,
+  "spy_sharpe_daily": 0.9105,
+  "maxdd": -0.2966,
+  "rebalances": 28,
+  "bear_months": 25,
+  "published": {
+   "cum": 3.8781,
+   "spy_cum": 3.6694,
+   "sharpe": 0.966,
+   "spy_sharpe": 0.911
+  }
+ },
+ "pre_2016_segment": {
+  "n": 121,
+  "cum": 0.700290482997564,
+  "spy_cum": 0.9102072546276263,
+  "sharpe": 0.45997892236612103,
+  "spy_sharpe": 0.5028702032035107,
+  "bear_regime_months": 23
+ }
+}
