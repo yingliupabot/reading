@@ -10,6 +10,9 @@
 <style>
 :root, :root[data-theme="dark"] { --neutral-bg: rgba(139, 148, 158, 0.28); }
 :root[data-theme="light"] { --neutral-bg: rgba(89, 99, 110, 0.20); }
+/* 候选：浅蓝，和难定论的灰分开（2026-12-14） */
+:root, :root[data-theme="dark"] { --cand-bg: rgba(56, 139, 253, 0.22); --cand-border: rgba(88, 166, 255, 0.55); --cand-fg: #a5d0ff; --cand-row-bg: rgba(56, 139, 253, 0.13); }
+:root[data-theme="light"] { --cand-bg: #dbeafe; --cand-border: #93c5fd; --cand-fg: #1e40af; --cand-row-bg: #e8f1fd; }
 /* 这一页的表有 12 列：版心从全站的 1120px 放宽到 1840px，顶栏跟着对齐，窄屏照旧横滑 */
 .layout, .nav-inner { max-width: 1840px; }
 /* 表装在一个不超过一屏高的框里，框内上下左右都能滚：横向滚动条一直在屏幕里，不用先拖到整张表的最底下；表头钉在框顶 */
@@ -33,9 +36,10 @@ table.ideas td.sample-cell { white-space: normal; min-width: 5.4em; max-width: 1
 table.ideas tbody tr.row-win td { background: var(--win-bg); }
 table.ideas tbody tr.row-fail td { background: var(--fail-bg); }
 table.ideas tbody tr.row-neutral td { background: var(--neutral-bg); }
+table.ideas tbody tr.row-cand td { background: var(--cand-row-bg); }
 table.ideas tbody tr:hover td { filter: brightness(0.97); }
 /* 钉住的「笔记」格要不透明，不然横滑时底下的字会透上来 */
-table.ideas tbody tr.row-win { --row-bg: var(--win-bg); } table.ideas tbody tr.row-fail { --row-bg: var(--fail-bg); } table.ideas tbody tr.row-neutral { --row-bg: var(--neutral-bg); }
+table.ideas tbody tr.row-win { --row-bg: var(--win-bg); } table.ideas tbody tr.row-fail { --row-bg: var(--fail-bg); } table.ideas tbody tr.row-neutral { --row-bg: var(--neutral-bg); } table.ideas tbody tr.row-cand { --row-bg: var(--cand-row-bg); }
 table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, transparent), var(--row-bg, transparent)), var(--bg); }
 .idea-title { font-weight: 600; overflow-wrap: anywhere; }
 .idea-claim { color: var(--muted); font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }
@@ -50,6 +54,7 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .pill.v-win { background: var(--win-bg); border-color: var(--win-border); color: var(--green); }
 .pill.v-fail { background: var(--fail-bg); border-color: var(--fail-border); color: var(--red); }
 .pill.v-inc { background: var(--neutral-bg); border-color: var(--border); color: var(--muted); }
+.pill.v-cand { background: var(--cand-bg); border-color: var(--cand-border); color: var(--cand-fg); }
 .num-win { color: var(--green); font-weight: 600; white-space: nowrap; }
 .num-fail { color: var(--red); font-weight: 600; white-space: nowrap; }
 .num-na { color: var(--muted); } 
@@ -274,7 +279,6 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         <option value="fail">没跑赢</option>
         <option value="inconclusive">难定论</option>
         <option value="candidate">候选（t 在 2 到 3 之间）</option>
-        <option value="legacy_win">旧门 win，未按现行门复核</option>
         <option value="none">资料型（无回测）</option>
       </select>
       <select id="f-kind">
@@ -341,7 +345,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     </section>
     <!-- SOURCES-CARD:END -->
 
-    <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-12-09 起，v2026-12-09）：一道门加一个标签，另加三项复核。门 = 策略扣成本收益对同期 SPY buy-and-hold 回归，策略和 SPY 都先减国库券利率，全窗口 alpha 的 t 值 ≥ max(3.0, Bonferroni 单侧门，N_eff 为家族数）才算 win；t 在 3.0 到 Bonferroni 门之间记 provisional（暂定 win），补齐复核后才能升 win；2 到 3 记「候选」（留在表里，不算 win）、不到 2 判 killed。留出段（月度后 30%、日度/日内后 20%，分割点事先定死）须 alpha t ≥ 1.0 且 Sharpe &gt; 0。复核：FF5+Mom 回归 alpha t &lt; 2.0 的降级为 factor tilt（不是 alpha win）；10bps 单边成本压力测试不过的不算 win；DSR / SPA / PBO 在试验矩阵攒够前仅报告、不进判定。标签 = 全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 SPY 的标「可替代 SPY」，否则「只当组合零件」。累计/超额只报告、不作过关条件。此前的门：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、筛选段与留出段两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2；2026-12-08 起 alpha t 门（全窗口 alpha t≥3、2–3 候选、留出段 alpha&gt;0）。表中已发布的 win 是按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的。<br>
+    <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-12-09 起，v2026-12-09）：一道门加一个标签，另加三项复核。门 = 策略扣成本收益对同期 SPY buy-and-hold 回归，策略和 SPY 都先减国库券利率，全窗口 alpha 的 t 值 ≥ max(3.0, Bonferroni 单侧门，N_eff 为家族数）才算 win；t 在 3.0 到 Bonferroni 门之间记 provisional（暂定 win），补齐复核后才能升 win；2 到 3 记「候选」（留在表里，不算 win）、不到 2 判 killed。留出段（月度后 30%、日度/日内后 20%，分割点事先定死）须 alpha t ≥ 1.0 且 Sharpe &gt; 0。复核：FF5+Mom 回归 alpha t &lt; 2.0 的降级为 factor tilt（不是 alpha win）；10bps 单边成本压力测试不过的不算 win；DSR / SPA / PBO 在试验矩阵攒够前仅报告、不进判定。标签 = 全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 SPY 的标「可替代 SPY」，否则「只当组合零件」。累计/超额只报告、不作过关条件。此前的门：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、筛选段与留出段两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2；2026-12-08 起 alpha t 门（全窗口 alpha t≥3、2–3 候选、留出段 alpha&gt;0）。表里现在的 win 都是按现行门判的；2026-09 按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的 3 条旧 win 已在 2026-12-14 按现行门复核，都没过（2 条 alpha t 不到 2，1 条只有 1 笔交易、卡在交易数），「旧门 win，未复核」这一类随之取消。<br>
       最后更新：这一行最后一次变动的日期。取 catalog.json 的 <code>date_updated</code>，没有就是加入日期；lyra 杀的点子取 lyra-killed.json 里它的 <code>date_updated</code>，两个都有取较晚的。表按它从新到旧排。<br>
       更新者：这一行最后一次变动是谁写进来的。取 catalog.json 的 <code>updated_by</code>（<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude）；最后一次变动来自 lyra-killed.json 的写 <b>lyra</b>；没写的显示「—」。2026-11-30 之前的行按 git 提交历史回填。<br>
       谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的。先列判词：哪一段没过门、差多少（差得多的排前面），再给一句机制原因；判词和分段 Sharpe 优先读条目的 <code>result.segments</code> 和 <code>kill_reason</code>，旧条目没有这两个字段的从备注里解析，同一条里有多组数字、分不清以谁为准的不显示分段、只标「见备注」，全文在「备注 / 死因」里。门显示的是当时判它用的门（2026-12-05 之前是 SPY+0.5，2026-12-05 到 12-07 是 SPY+0.2，2026-12-08 当天是 alpha t 门：全窗口 t≥3、留出段 alpha&gt;0，2026-12-09 起是 v2026-12-09，见上），不替旧条目按新门改判。待扒的行写的是卡在哪（数据、窗口、交易数）。<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
@@ -354,7 +358,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
 (function () {
   var STATUS = { backlog: ["待扒", "st-backlog"], in_progress: ["扒取中", "st-progress"], candidate: ["候选", "st-progress"], published: ["已发布", "st-published"], killed: ["已杀", "st-killed"] };
   var KIND = { strategy: "策略", paper: "论文", data: "数据", industry: "行业", blog: "博客" };
-  var VERDICT = { win: ["跑赢", "v-win"], fail: ["没跑赢", "v-fail"], inconclusive: ["难定论", "v-inc"], candidate: ["候选", "v-inc"], legacy_win: ["旧门 win，未复核", "v-inc"] };
+  var VERDICT = { win: ["跑赢", "v-win"], fail: ["没跑赢", "v-fail"], inconclusive: ["难定论", "v-inc"], candidate: ["候选", "v-cand"] };
   var ideas = [];
   var causes = {};
   var lastKey = null;
@@ -834,7 +838,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       var sharpe = sharpeCell(it);
       var noteLink = noteUrl ? '<a href="' + esc(noteUrl) + '">笔记 →</a>' : '<span class="num-na">—</span>';
       var detail = it.notes ? "<details><summary>备注 / 死因</summary><p>" + esc(it.notes) + "</p></details>" : "";
-      var rowCls = it.verdict === "win" ? "row-win" : (it.verdict === "fail" || it.lyraOnly ? "row-fail" : "row-neutral");
+      var rowCls = it.verdict === "win" ? "row-win" : (it.verdict === "fail" || it.lyraOnly ? "row-fail" : (it.verdict === "candidate" ? "row-cand" : "row-neutral"));
       return '<tr class="' + rowCls + '">' +
         "<td>" + title + '<div class="idea-claim">' + esc(it.claim) + detail + "</div></td>" +
         '<td class="idea-date">' + esc(it.date_added || "—") + "</td>" +
@@ -866,12 +870,11 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
   });
 
   function stats() {
-    var c = { total: ideas.length, backlog: 0, in_progress: 0, published: 0, killed: 0, win: 0, legacy: 0, lyraOnly: 0 };
+    var c = { total: ideas.length, backlog: 0, in_progress: 0, published: 0, killed: 0, win: 0, lyraOnly: 0 };
     var byLyra = {};
     ideas.forEach(function (it) {
       if (c[it.status] != null) c[it.status]++;
       if (it.verdict === "win") c.win++;
-      if (it.verdict === "legacy_win") c.legacy++;
       if (it.lyraOnly) c.lyraOnly++;
       if (it.lyra) byLyra[it.lyra.id] = true;
     });
@@ -879,7 +882,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       "共 <b>" + c.total + "</b> 个点子" + (c.lyraOnly ? "（" + c.lyraOnly + " 个只在 lyra）" : "") + "<br>" +
       "待扒 <b>" + c.backlog + "</b> · 扒取中 <b>" + c.in_progress + "</b><br>" +
       "已发布 <b>" + c.published + "</b> · 已杀 <b>" + c.killed + "</b><br>" +
-      "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 跑赢 baseline <b>" + c.win + "</b>" + (c.legacy ? "<br>旧门 win、未按现行门复核 <b>" + c.legacy + "</b>（不计入跑赢）" : "");
+      "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 跑赢 baseline <b>" + c.win + "</b>";
   }
 
   // 表下面「点子都是哪挖的」卡片：按 source 实时统计
@@ -892,11 +895,10 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
   function sources() {
     var box = document.getElementById("src-rows");
     if (!box) return;
-    function blank() { return { n: 0, win: 0, legacy: 0, cand: 0, killed: 0, backlog: 0 }; }
+    function blank() { return { n: 0, win: 0, cand: 0, killed: 0, backlog: 0 }; }
     function add(o, it) {
       o.n++;
       if (it.verdict === "win") o.win++;
-      else if (it.verdict === "legacy_win") o.legacy++;
       else if (it.status === "candidate" || it.verdict === "candidate") o.cand++;
       else if (it.status === "killed" || (it.status === "published" && (it.verdict === "fail" || it.verdict === "inconclusive"))) o.killed++;
       else if (it.status === "backlog" || it.status === "in_progress") o.backlog++;
@@ -913,10 +915,10 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       add(site[name] = site[name] || blank(), it);
     });
     function cells(o) {
-      var tested = o.win + o.legacy + o.cand + o.killed;
-      return "<td>" + o.n + "</td><td>" + tested + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td><td>" + o.legacy + "</td><td>" + o.cand + "</td><td>" + o.killed + "</td><td>" + o.backlog + "</td>";
+      var tested = o.win + o.cand + o.killed;
+      return "<td>" + o.n + "</td><td>" + tested + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td><td>" + o.cand + "</td><td>" + o.killed + "</td><td>" + o.backlog + "</td>";
     }
-    var head = "<thead><tr><th>来源</th><th>一共</th><th>测过</th><th>过了</th><th>旧门 win 未复核</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
+    var head = "<thead><tr><th>来源</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
     var ck = Object.keys(cat).sort(function (a, b) { return cat[b].n - cat[a].n; });
     var t1 = '<div class="src-tablewrap"><table class="src-t">' + head + "<tbody>" + ck.map(function (k) {
       return '<tr class="src-row" data-src="' + esc(k) + '" title="点一下把上面的表筛到这个来源"><td>' + esc(SRC_LABEL[k] || k) + "</td>" + cells(cat[k]) + "</tr>";
@@ -924,14 +926,14 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     var sk = Object.keys(site).sort(function (a, b) { return site[b].win - site[a].win || site[b].n - site[a].n; });
     var top = sk.filter(function (k) { return site[k].win > 0 || site[k].n >= 5; });
     var rest = blank();
-    sk.forEach(function (k) { if (top.indexOf(k) < 0) ["n", "win", "legacy", "cand", "killed", "backlog"].forEach(function (f) { rest[f] += site[k][f]; }); });
+    sk.forEach(function (k) { if (top.indexOf(k) < 0) ["n", "win", "cand", "killed", "backlog"].forEach(function (f) { rest[f] += site[k][f]; }); });
     var t2 = '<details><summary>展开：按具体网站看（每条登记的原文链接是哪个站）</summary><div class="src-tablewrap"><table class="src-t">' + head + "<tbody>" + top.map(function (k) {
       return "<tr><td>" + esc(k) + "</td>" + cells(site[k]) + "</tr>";
     }).join("") + "<tr><td>其余 " + (sk.length - top.length) + " 个站（每个不到 5 条）</td>" + cells(rest) + "</tr>" +
       "<tr><td>没登记链接（多为自研和早期条目）</td>" + cells(noUrl) + "</tr></tbody></table></div></details>";
     box.innerHTML = t1 + t2;
     var foot = document.getElementById("src-foot");
-    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是跑赢（win，按现行门）；<b>旧门 win 未复核</b> = 按 v2026-09 旧门判的 win，没按现行门重算过，不算过了（2026-12-09 定）；<b>测过</b> = 过了 + 旧门 win 未复核 + 候选 + 没过（已杀的，加上发了笔记但没跑赢或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
+    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是跑赢（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但没跑赢或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
     box.onclick = function (e) {
       var t = e.target.closest ? e.target.closest(".src-row") : null;
       if (!t) return;
