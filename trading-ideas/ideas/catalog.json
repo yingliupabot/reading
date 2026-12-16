@@ -66479,6 +66479,671 @@
    "trials": 1,
    "deployment": null,
    "date_updated": "2026-12-16"
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-16",
+   "updated_by": "claude",
+   "date_updated": "2026-12-16",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r618-lazy-man-country-momentum",
+   "title": "懒人国家动量（Estrada 2025）：SPY + 7 个发达国家 ETF 按 6 个月收益取前 4 等权，6/12 月末半年调仓",
+   "claim": "发达国家指数过去 6 个月的赢家下半年继续跑赢，半年调一次就够（原文 1970–2024 年化 13.1% 对 MSCI World 10.3%，作者自称风险调整后差异不显著）。",
+   "source": "paper",
+   "source_name": "Javier Estrada (2025), The Lazy Man's Momentum Strategy, IESE 工作论文（SSRN 5644131；Quantpedia #1219）",
+   "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5644131",
+   "status": "backlog",
+   "verdict": "blocked",
+   "tags": [
+    "country-etf",
+    "momentum",
+    "long-only",
+    "semiannual"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.397,
+    "baseline_sharpe": 0.739,
+    "strategy": "+195.75%",
+    "baseline": "+652.20%",
+    "excess_pp": -456.45,
+    "max_dd": "-59.21%",
+    "trades": 82,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.289,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.731,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.397,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.495,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.713,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -2.26,
+    "holdout_t": -0.42,
+    "holdout_sharpe": 0.731,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 2.1,
+    "cost_drag_bps_per_year": 10.3,
+    "gate_tier": "blocked"
+   },
+   "notes": "2026-12-16 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 4 个新点子 7 个版本：0 win、0 暂定、0 候选，6 killed、1 blocked；muse 当天已用到 r617，本轮从 r618 起编号）。\n家族 country-momentum；亲戚 [\"r24-country-momentum\", \"r24-country-value-momentum\", \"r223-country-52wh-momentum\", \"r527-country-tsmom\", \"r535-country-residual-momentum-ls\", \"r536-country-frog-in-pan-ls\", \"r538-country-volmanaged-momentum-ls\"]。本点子共试 2 个版本（主版本 + 至多 1 次预注册救援）。\nUniverse：SPY、EWA、EWC、EWG、EWH、EWJ、EWS、EWU（面板里 2006 年前上市的发达市场国家 ETF + 美国；原文还有十几个小发达国家，面板没有，不补）。规则：每年 6 月、12 月最后一个交易日按过去 126 个交易日复权收益取前 4 名等权买入，半年内漂移不再平衡；只做多、满仓。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -4.39%、beta 1.01、相关 0.88，t_ols -2.26、t_nw -2.08，取 t=-2.26；留出段 alpha 年化 -1.48%（t=-0.42）、Sharpe 0.73；10bps 下 t -2.31（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.29 对 SPY 0.65；留出段 0.73 对 0.96；熊市段 -0.50 对 -0.64；非熊市段 0.71 对 1.16；全窗口 0.40 对 0.74。累计 +195.75%（累计）对 SPY +652.20%（累计），年化 +5.57% 对 +10.62%，最大回撤 -59.2% 对 -50.8%；交易 82 次，换手 2.1 倍/年，年化成本拖累约 10bps。\n0bps 毛版：t -2.20、alpha 年化 -4.28%，留出段 alpha -1.38%（t -0.40）。\n交易次数（ETF 新进入次数）82 < 100，按规则判 blocked；以下数字是探索性的。探索性结论：全窗口 t −2.26（alpha 年化 −4.39%、beta 1.01），就算交易数够也是负 alpha。机制：8 只里取 4 只，和 SPY 相关 0.88，等于一篮子发达市场，2007 年后整体跑输美国；半年动量选出的赢家下半年没有继续跑赢（见 r618b）。\n抢救：按预注册照跑 r618b（赢家减输家），t −1.25，killed；国家动量家族在本面板 8 只 ETF 上不再追加。\n代码：trading-ideas/backtests/2026-12-16-0445/（PRE_REGISTER_r618.md、backtest_r618.py、results_r618-lazy-man-country-momentum.json、returns_r618-lazy-man-country-momentum.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "country-momentum",
+   "relatives": [
+    "r24-country-momentum",
+    "r24-country-value-momentum",
+    "r223-country-52wh-momentum",
+    "r527-country-tsmom",
+    "r535-country-residual-momentum-ls",
+    "r536-country-frog-in-pan-ls",
+    "r538-country-volmanaged-momentum-ls"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-16",
+   "updated_by": "claude",
+   "date_updated": "2026-12-16",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r618b-lazy-man-country-momentum-wml",
+   "title": "懒人国家动量赢家减输家版（r618 的预注册救援）：前 4 多、后 4 空，半年调仓",
+   "claim": "同 r618，去掉国家整体 beta，只看赢家对输家的价差。",
+   "source": "paper",
+   "source_name": "Javier Estrada (2025), The Lazy Man's Momentum Strategy, IESE 工作论文（SSRN 5644131）",
+   "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5644131",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "country-etf",
+    "momentum",
+    "long-short",
+    "semiannual"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.18,
+    "baseline_sharpe": 0.739,
+    "strategy": "-28.65%",
+    "baseline": "+652.20%",
+    "excess_pp": -680.85,
+    "max_dd": "-39.47%",
+    "trades": 164,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.249,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.01,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.18,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.506,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": -0.117,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -1.25,
+    "holdout_t": -0.54,
+    "holdout_sharpe": -0.01,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 4.4,
+    "cost_drag_bps_per_year": 21.9
+   },
+   "notes": "2026-12-16 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 4 个新点子 7 个版本：0 win、0 暂定、0 候选，6 killed、1 blocked；muse 当天已用到 r617，本轮从 r618 起编号）。\n家族 country-momentum；亲戚 [\"r618-lazy-man-country-momentum\", \"r24-country-momentum\", \"r535-country-residual-momentum-ls\"]。本点子共试 2 个版本（主版本 + 至多 1 次预注册救援）。\n同 r618 的 8 只 ETF 与调仓日；前 4 名各 +1/4、后 4 名各 −1/4，零成本多空，空头借券 GC 0.5%/年。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -1.76%、beta 0.04、相关 0.08，t_ols -1.01、t_nw -1.25，取 t=-1.25；留出段 alpha 年化 -1.26%（t=-0.54）、Sharpe -0.01；10bps 下 t -1.41（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.25 对 SPY 0.65；留出段 -0.01 对 0.96；熊市段 -0.51 对 -0.64；非熊市段 -0.12 对 1.16；全窗口 -0.18 对 0.74。累计 -28.65%（累计）对 SPY +652.20%（累计），年化 -1.67% 对 +10.62%，最大回撤 -39.5% 对 -50.8%；交易 164 次，换手 4.4 倍/年，年化成本拖累约 22bps。\n0bps 毛版：t -0.74、alpha 年化 -1.03%，留出段 alpha -0.53%（t -0.22）。\n死因：第一关，全窗口 t −1.25（离 2 差 3.25），alpha 年化 −1.76%、beta 0.04；留出段 alpha −1.26%/年。机制：半年动量在 8 个发达市场之间没有延续性，赢家减输家 20 年年化 −1.7%。\n抢救：这是 r618 的救援，不再救。\n代码：trading-ideas/backtests/2026-12-16-0445/（PRE_REGISTER_r618.md、backtest_r618.py、results_r618b-lazy-man-country-momentum-wml.json、returns_r618b-lazy-man-country-momentum-wml.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "country-momentum",
+   "relatives": [
+    "r618-lazy-man-country-momentum",
+    "r24-country-momentum",
+    "r535-country-residual-momentum-ls"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-16",
+   "updated_by": "claude",
+   "date_updated": "2026-12-16",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r619-sp500-stock-time-series-momentum",
+   "title": "个股时序动量（Lim, Wang & Yao 2018）：S&P 500 每只股票按自己过去 12 个月收益符号做多或做空，仓位 40%/事前波动",
+   "claim": "单只股票自己过去一年涨了就继续涨、跌了就继续跌；原文 1927–2017 美股 TSMOM alpha 显著。",
+   "source": "paper",
+   "source_name": "Lim, Wang & Yao (2018), Time-series momentum in nearly 100 years of stock returns, JFE 129(2)",
+   "source_url": "https://doi.org/10.1016/j.jfineco.2018.05.009",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "time-series-momentum",
+    "single-stock",
+    "long-short",
+    "monthly",
+    "sp500"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.371,
+    "baseline_sharpe": 0.739,
+    "strategy": "+113.05%",
+    "baseline": "+652.20%",
+    "excess_pp": -539.15,
+    "max_dd": "-30.86%",
+    "trades": 13941,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.461,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.129,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.371,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": 0.108,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.43,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 1.07,
+    "holdout_t": -0.3,
+    "holdout_sharpe": 0.129,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.4,
+    "cost_drag_bps_per_year": 27.1
+   },
+   "notes": "2026-12-16 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 4 个新点子 7 个版本：0 win、0 暂定、0 候选，6 killed、1 blocked；muse 当天已用到 r617，本轮从 r618 起编号）。\n家族 stock-tsmom；亲戚 [\"r18-commodity-tsmom\", \"r527-country-tsmom\", \"r528-sector-tsmom\", \"r329-aqr-tsmom\", \"r98-sp500-intermediate-momentum\", \"r584-sp500-consistent-momentum\"]。本点子共试 2 个版本（主版本 + 至多 1 次预注册救援）。\nUniverse：时点 S&P 500 成分（剔除 SPY），过去 252 日价格缺失 ≤10 天。规则：每月末 w_i = sign(过去 252 日收益) × 0.40/σ_i / N，σ 为日收益平方 EWMA（质心 60 日）年化，不设单只上限，持有一个月漂移。收益口径 Σ w(r − RF)（多头扣 RF 融资、空头回款不计息），self_financing；空头借券 GC 0.5%/年。平均每期 500 只，平均总敞口 1.51、净敞口 0.69（区间 −0.63 到 1.97）。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +3.23%、beta 0.13、相关 0.17，t_ols 1.18、t_nw 1.07，取 t=1.07；留出段 alpha 年化 -0.93%（t=-0.30）、Sharpe 0.13；10bps 下 t 0.98（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.46 对 SPY 0.65；留出段 0.13 对 0.96；熊市段 0.11 对 -0.64；非熊市段 0.43 对 1.16；全窗口 0.37 对 0.74。累计 +113.05%（累计）对 SPY +652.20%（累计），年化 +3.85% 对 +10.62%，最大回撤 -30.9% 对 -50.8%；交易 13941 次，换手 5.4 倍/年，年化成本拖累约 27bps。\n0bps 毛版：t 1.23、alpha 年化 +3.71%，留出段 alpha -0.44%（t -0.15）。\n死因：第一关，全窗口 t 1.07（离 2 差 0.93），alpha 年化 +3.23%、beta 0.13；留出段 alpha −0.93%/年（t −0.30）、Sharpe 0.13，第二关也不过。机制：净敞口跟着大盘方向走，V 形反弹（2009 −14%、2020 −16%）和来回市（2022 −12%、2023 −10%）都吃亏；2013 +55% 撑起了全窗口 alpha。大盘股里个股时序动量和截面动量一样弱。\n抢救：r619b（预注册：不做波动缩放，1/N 符号仓位）t 0.77，killed；家族 stock-tsmom 在 S&P 500 上不再追加。\n代码：trading-ideas/backtests/2026-12-16-0445/（PRE_REGISTER_r619.md、backtest_r619.py、results_r619-sp500-stock-time-series-momentum.json、returns_r619-sp500-stock-time-series-momentum.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "stock-tsmom",
+   "relatives": [
+    "r18-commodity-tsmom",
+    "r527-country-tsmom",
+    "r528-sector-tsmom",
+    "r329-aqr-tsmom",
+    "r98-sp500-intermediate-momentum",
+    "r584-sp500-consistent-momentum"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-16",
+   "updated_by": "claude",
+   "date_updated": "2026-12-16",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r619b-sp500-stock-tsmom-unscaled",
+   "title": "个股时序动量不缩放版（r619 的预注册救援）：仓位 = sign(12 个月收益)/N",
+   "claim": "同 r619，去掉波动缩放，假设低波动股被加杠杆放大了噪声。",
+   "source": "paper",
+   "source_name": "Lim, Wang & Yao (2018), JFE 129(2)",
+   "source_url": "https://doi.org/10.1016/j.jfineco.2018.05.009",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "time-series-momentum",
+    "single-stock",
+    "long-short",
+    "monthly",
+    "sp500"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.08,
+    "baseline_sharpe": 0.739,
+    "strategy": "+5.58%",
+    "baseline": "+652.20%",
+    "excess_pp": -646.62,
+    "max_dd": "-43.51%",
+    "trades": 13941,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.091,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.047,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.08,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.05,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.151,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.77,
+    "holdout_t": -0.18,
+    "holdout_sharpe": 0.047,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 3.5,
+    "cost_drag_bps_per_year": 17.4
+   },
+   "notes": "2026-12-16 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 4 个新点子 7 个版本：0 win、0 暂定、0 候选，6 killed、1 blocked；muse 当天已用到 r617，本轮从 r618 起编号）。\n家族 stock-tsmom；亲戚 [\"r619-sp500-stock-time-series-momentum\"]。本点子共试 2 个版本（主版本 + 至多 1 次预注册救援）。\n同 r619，权重改为 sign(r12)/N。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +2.07%、beta -0.12、相关 -0.17，t_ols 0.84、t_nw 0.77，取 t=0.77；留出段 alpha 年化 -0.46%（t=-0.18）、Sharpe 0.05；10bps 下 t 0.70（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.09 对 SPY 0.65；留出段 0.05 对 0.96；熊市段 -0.05 对 -0.64；非熊市段 0.15 对 1.16；全窗口 0.08 对 0.74。累计 +5.58%（累计）对 SPY +652.20%（累计），年化 +0.27% 对 +10.62%，最大回撤 -43.5% 对 -50.8%；交易 13941 次，换手 3.5 倍/年，年化成本拖累约 17bps。\n0bps 毛版：t 0.90、alpha 年化 +2.42%，留出段 alpha -0.11%（t -0.04）。\n死因：第一关，全窗口 t 0.77（离 2 差 1.23），alpha 年化 +2.07%、beta −0.12；留出段 alpha −0.46%/年。机制：去掉缩放后 2009 年亏 28.6%，问题不在缩放而在动量崩溃。\n抢救：这是 r619 的救援，不再救。\n代码：trading-ideas/backtests/2026-12-16-0445/（PRE_REGISTER_r619.md、backtest_r619.py、results_r619b-sp500-stock-tsmom-unscaled.json、returns_r619b-sp500-stock-tsmom-unscaled.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "stock-tsmom",
+   "relatives": [
+    "r619-sp500-stock-time-series-momentum"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-16",
+   "updated_by": "claude",
+   "date_updated": "2026-12-16",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r620-spy-anchor-52wh-allhigh-timing",
+   "title": "锚定择时 SPY（Li & Yu 2012）：离 52 周高点近（正）、离历史最高点近（负）的扩展窗口预测回归，均值方差仓位 0–1.5 倍",
+   "claim": "指数接近 52 周高点时投资者反应不足、随后上涨；接近历史最高点时反应过度、随后偏弱。",
+   "source": "paper",
+   "source_name": "Li & Yu (2012), Psychological anchors, underreaction, overreaction, and asset prices, JFE 104(2)",
+   "source_url": "https://doi.org/10.1016/j.jfineco.2011.04.001",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "market-timing",
+    "spy",
+    "anchoring",
+    "monthly",
+    "predictive-regression"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": 0.626,
+    "baseline_sharpe": 0.739,
+    "strategy": "+352.63%",
+    "baseline": "+652.20%",
+    "excess_pp": -299.57,
+    "max_dd": "-26.60%",
+    "trades": 194,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": 0.503,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.948,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": 0.626,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.449,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.839,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": -0.15,
+    "holdout_t": -0.46,
+    "holdout_sharpe": 0.948,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 1.1,
+    "cost_drag_bps_per_year": 5.4
+   },
+   "notes": "2026-12-16 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 4 个新点子 7 个版本：0 win、0 暂定、0 候选，6 killed、1 blocked；muse 当天已用到 r617，本轮从 r618 起编号）。\n家族 spy-anchor-timing；亲戚 [\"r9-spy-52wh\", \"r9-spy-52wh-90\", \"r189-spy-industry-lead-timing\"]。本点子共试 1 个版本（主版本 + 至多 1 次预注册救援）。\nSPY：月末 X52 = 收盘/252 日最高、Xmax = 收盘/1995 年起最高（不含分红的价格）；下月超额收益对 [1, X52, Xmax] 扩展窗口 OLS（1996 起，至少 120 个月）；仓位 = clip(预测/(3×60 月方差), 0, 1.5)，其余 RF 计息、超过 1 的部分按 RF 融资。交易数 = 仓位有变动的调仓次数。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 -0.26%、beta 0.74、相关 0.83，t_ols -0.15、t_nw -0.10，取 t=-0.15；留出段 alpha 年化 -0.41%（t=-0.46）、Sharpe 0.95；10bps 下 t -0.18（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.50 对 SPY 0.65；留出段 0.95 对 0.96；熊市段 -0.45 对 -0.64；非熊市段 0.84 对 1.16；全窗口 0.63 对 0.74。累计 +352.63%（累计）对 SPY +652.20%（累计），年化 +7.84% 对 +10.62%，最大回撤 -26.6% 对 -50.8%；交易 194 次，换手 1.1 倍/年，年化成本拖累约 5bps。\n0bps 毛版：t -0.12、alpha 年化 -0.20%，留出段 alpha -0.38%（t -0.43）。\n死因：第一关，全窗口 t −0.15，alpha 年化 −0.26%、beta 0.74；留出段 alpha −0.41%/年。系数符号全程与原文一致（X52 正、Xmax 负），平均仓位 0.91、41% 的月份加杠杆、只有 5% 的月份空仓；回撤 −26.6% 对 SPY −50.8%，但只是降了 beta，没有 alpha。\n抢救：毛版 t −0.12 ≤ 0，按预注册不救。\n代码：trading-ideas/backtests/2026-12-16-0445/（PRE_REGISTER_r620.md、backtest_r620.py、results_r620-spy-anchor-52wh-allhigh-timing.json、returns_r620-spy-anchor-52wh-allhigh-timing.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "spy-anchor-timing",
+   "relatives": [
+    "r9-spy-52wh",
+    "r9-spy-52wh-90",
+    "r189-spy-industry-lead-timing"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-16",
+   "updated_by": "claude",
+   "date_updated": "2026-12-16",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r621-sp500-momentum-gap-timed",
+   "title": "动量缺口择时（Huang 2022）：S&P 500 12-1 动量十分位多空，只在形成期收益 75−25 分位差低于历史 80 分位时持有",
+   "claim": "形成期赢家输家拉得太开（动量缺口大）时随后动量收益接近 0，缺口小时动量最强；原文风险调整后 2.18%/月对 0.04%/月。",
+   "source": "paper",
+   "source_name": "Shiyang Huang (2022), The Momentum Gap and Return Predictability, RFS 35(7)；Alpha Architect 2022-10 综述",
+   "source_url": "https://alphaarchitect.com/2022/10/momentum-gap/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "momentum",
+    "momentum-timing",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "sp500"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.08,
+    "baseline_sharpe": 0.739,
+    "strategy": "-61.75%",
+    "baseline": "+652.20%",
+    "excess_pp": -713.95,
+    "max_dd": "-81.82%",
+    "trades": 6352,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.054,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.176,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.08,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.793,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.117,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.65,
+    "holdout_t": -0.21,
+    "holdout_sharpe": -0.176,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 13.7,
+    "cost_drag_bps_per_year": 68.3
+   },
+   "notes": "2026-12-16 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 4 个新点子 7 个版本：0 win、0 暂定、0 候选，6 killed、1 blocked；muse 当天已用到 r617，本轮从 r618 起编号）。\n家族 sp500-momentum-timing；亲戚 [\"r98-sp500-intermediate-momentum\", \"r123-sp500-pretom-momentum-window\", \"r351-sp500-quarter-end-month-momentum\", \"r25-dynamic-momentum\", \"r584-sp500-consistent-momentum\", \"r619-sp500-stock-time-series-momentum\"]。本点子共试 2 个版本（主版本 + 至多 1 次预注册救援）。\n时点 S&P 500 成分；形成期收益 = t−12 到 t−2 月末；MG = 当月截面 75 分位 − 25 分位，阈值 = 1970 年起扩展窗口 80 分位；MG 低于阈值时下月持等权十分位多空（最高 1/10 多、最低 1/10 空），否则空仓；离场两腿各计换手 1；零成本多空，借券 GC 0.5%/年。窗口内 88% 的月份持仓、6 次转空仓。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +3.25%、beta -0.53、相关 -0.35，t_ols 0.65、t_nw 0.69，取 t=0.65；留出段 alpha 年化 -1.19%（t=-0.21）、Sharpe -0.18；10bps 下 t 0.51（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.05 对 SPY 0.65；留出段 -0.18 对 0.96；熊市段 -0.79 对 -0.64；非熊市段 0.12 对 1.16；全窗口 -0.08 对 0.74。累计 -61.75%（累计）对 SPY +652.20%（累计），年化 -4.69% 对 +10.62%，最大回撤 -81.8% 对 -50.8%；交易 6352 次，换手 13.7 倍/年，年化成本拖累约 68bps。\n0bps 毛版：t 0.88、alpha 年化 +4.37%，留出段 alpha -0.16%（t -0.03）。\n死因：第一关，全窗口 t 0.65（离 2 差 1.35），alpha 年化 +3.25%、beta −0.53；留出段 alpha −1.19%/年。机制：开关没躲开 2009 年的动量崩溃（当年 −69.7%，缺口在崩溃前并不大），全窗口最大回撤 −81.8%。同口径不择时底座（诊断，不算试验）t 0.50，开关只加了 0.15。\n抢救：r621b（预注册：MGidr 90−10 分位）t 0.72，killed；S&P 500 动量底座本身没有 alpha，择时开关救不回来，这个家族不再追加。\n代码：trading-ideas/backtests/2026-12-16-0445/（PRE_REGISTER_r621.md、backtest_r621.py、results_r621-sp500-momentum-gap-timed.json、returns_r621-sp500-momentum-gap-timed.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sp500-momentum-timing",
+   "relatives": [
+    "r98-sp500-intermediate-momentum",
+    "r123-sp500-pretom-momentum-window",
+    "r351-sp500-quarter-end-month-momentum",
+    "r25-dynamic-momentum",
+    "r584-sp500-consistent-momentum",
+    "r619-sp500-stock-time-series-momentum"
+   ],
+   "trials": 1,
+   "deployment": null
+  },
+  {
+   "aliases": [],
+   "baseline": "SPY buy-hold",
+   "date_added": "2026-12-16",
+   "updated_by": "claude",
+   "date_updated": "2026-12-16",
+   "kind": "strategy",
+   "note_url": null,
+   "priority": null,
+   "id": "r621b-sp500-momentum-gap-idr-timed",
+   "title": "动量缺口择时 MGidr 版（r621 的预注册救援）：用形成期收益 90−10 分位差做开关",
+   "claim": "同 r621，换成原文的 90−10 分位变体。",
+   "source": "paper",
+   "source_name": "Shiyang Huang (2022), RFS 35(7)",
+   "source_url": "https://alphaarchitect.com/2022/10/momentum-gap/",
+   "status": "killed",
+   "verdict": "fail",
+   "tags": [
+    "momentum",
+    "momentum-timing",
+    "cross-sectional",
+    "long-short",
+    "monthly",
+    "sp500"
+   ],
+   "result": {
+    "sample": "2006-12->2026-11",
+    "sharpe": -0.063,
+    "baseline_sharpe": 0.739,
+    "strategy": "-58.52%",
+    "baseline": "+652.20%",
+    "excess_pp": -710.72,
+    "max_dd": "-81.39%",
+    "trades": 6229,
+    "segments": {
+     "screen": {
+      "n": 168,
+      "sharpe": -0.055,
+      "spy_sharpe": 0.647,
+      "gate": 0.647
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": -0.095,
+      "spy_sharpe": 0.959,
+      "gate": 0.959
+     },
+     "full": {
+      "n": 240,
+      "sharpe": -0.063,
+      "spy_sharpe": 0.739,
+      "gate": 0.739
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true,
+     "bear": {
+      "n": 28,
+      "sharpe": -0.795,
+      "spy_sharpe": -0.645,
+      "gate": -0.645
+     },
+     "non_bear": {
+      "n": 212,
+      "sharpe": 0.141,
+      "spy_sharpe": 1.156,
+      "gate": 1.156
+     }
+    },
+    "alpha_t": 0.72,
+    "holdout_t": -0.02,
+    "holdout_sharpe": -0.095,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 13.4,
+    "cost_drag_bps_per_year": 67.1
+   },
+   "notes": "2026-12-16 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 4 个新点子 7 个版本：0 win、0 暂定、0 候选，6 killed、1 blocked；muse 当天已用到 r617，本轮从 r618 起编号）。\n家族 sp500-momentum-timing；亲戚 [\"r621-sp500-momentum-gap-timed\"]。本点子共试 2 个版本（主版本 + 至多 1 次预注册救援）。\n同 r621，MG 换成 90 分位 − 10 分位。窗口内 89% 的月份持仓、4 次转空仓。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +3.58%、beta -0.52、相关 -0.34，t_ols 0.72、t_nw 0.75，取 t=0.72；留出段 alpha 年化 -0.12%（t=-0.02）、Sharpe -0.09；10bps 下 t 0.58（tier killed）。\n分段 Sharpe（rf=0）：筛选段 -0.05 对 SPY 0.65；留出段 -0.09 对 0.96；熊市段 -0.79 对 -0.64；非熊市段 0.14 对 1.16；全窗口 -0.06 对 0.74。累计 -58.52%（累计）对 SPY +652.20%（累计），年化 -4.30% 对 +10.62%，最大回撤 -81.4% 对 -50.8%；交易 6229 次，换手 13.4 倍/年，年化成本拖累约 67bps。\n0bps 毛版：t 0.94、alpha 年化 +4.69%，留出段 alpha +0.89%（t 0.12）。\n死因：第一关，全窗口 t 0.72（离 2 差 1.28），alpha 年化 +3.58%、beta −0.52；留出段 alpha −0.12%/年、t 低于 1。2009 年同样没躲开，最大回撤 −81.4%。\n抢救：这是 r621 的救援，不再救。\n代码：trading-ideas/backtests/2026-12-16-0445/（PRE_REGISTER_r621.md、backtest_r621.py、results_r621b-sp500-momentum-gap-idr-timed.json、returns_r621b-sp500-momentum-gap-idr-timed.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": null,
+   "gate_version": "v2026-12-09",
+   "family": "sp500-momentum-timing",
+   "relatives": [
+    "r621-sp500-momentum-gap-timed"
+   ],
+   "trials": 1,
+   "deployment": null
   }
  ]
 }
