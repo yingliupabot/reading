@@ -1,0 +1,785 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -2.26，离 2 差 4.26",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": false,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.59213036019928,
+  "spy": -0.5079798268921221
+ },
+ "full": {
+  "n": 240,
+  "alpha_per_period": -0.0036563520539275463,
+  "alpha_annual": -0.043876224647130556,
+  "beta": 1.0104683345472065,
+  "corr": 0.8755516355121081,
+  "t_ols": -2.2550993263751233,
+  "t_nw": -2.0800740772976467,
+  "nw_lag": 4,
+  "t_gate": -2.2550993263751233,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 72,
+  "alpha_per_period": -0.0012313943623992846,
+  "alpha_annual": -0.014776732348791417,
+  "beta": 0.8077328217863003,
+  "corr": 0.8233503221034691,
+  "t_ols": -0.4247935296620855,
+  "t_nw": -0.41559609960348126,
+  "nw_lag": 3,
+  "t_gate": -0.4247935296620855,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 168,
+   "sharpe": 0.2892496812329476,
+   "spy_sharpe": 0.6474243142784792,
+   "gate": 0.6474243142784792
+  },
+  "holdout": {
+   "n": 72,
+   "sharpe": 0.7306237063332558,
+   "spy_sharpe": 0.9586055195718864,
+   "gate": 0.9586055195718864
+  },
+  "full": {
+   "n": 240,
+   "sharpe": 0.3970733694164817,
+   "spy_sharpe": 0.7389944701802422,
+   "gate": 0.7389944701802422
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 28,
+   "sharpe": -0.4953643871509867,
+   "spy_sharpe": -0.6446776132300569,
+   "gate": -0.6446776132300569
+  },
+  "non_bear": {
+   "n": 212,
+   "sharpe": 0.7130992229278165,
+   "spy_sharpe": 1.1560638978151707,
+   "gate": 1.1560638978151707
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": null,
+ "factor_tilt": null,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.968828834914513,
+  "andrews_lag": 1,
+  "t_andrews": -2.150787139545766,
+  "qs_bandwidth": 1.9398997830759206,
+  "t_qs": -2.113684261359246,
+  "t_prewhitened": -2.05072281884465,
+  "block_bootstrap_p": 0.045,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "5bps": {
+   "screen": 0.2892496812329476,
+   "holdout": 0.7306237063332558,
+   "full": 0.3970733694164817,
+   "bear": -0.4953643871509867,
+   "non_bear": 0.7130992229278165,
+   "t_gate": -2.2550993263751233,
+   "holdout_alpha_ann_pct": -1.4776732348791417,
+   "tier": "killed"
+  },
+  "10bps": {
+   "screen": 0.2837306036595433,
+   "holdout": 0.7236856485667785,
+   "full": 0.3912238840986329,
+   "bear": -0.49964776686622364,
+   "non_bear": 0.7060194559215208,
+   "t_gate": -2.3097897373966463,
+   "holdout_alpha_ann_pct": -1.5790073958278699,
+   "tier": "killed"
+  },
+  "20bps": {
+   "screen": 0.27268457746042835,
+   "holdout": 0.7097639871653169,
+   "full": 0.37951038712850815,
+   "bear": -0.5082096257492097,
+   "non_bear": 0.6918258561354472,
+   "t_gate": -2.418782153054421,
+   "holdout_alpha_ann_pct": -1.781675717725329,
+   "tier": "killed"
+  },
+  "cost_verdict": "killed",
+  "note": "10bps 压力测试下 tier=killed，不算 win"
+ },
+ "cost_drag_bps_per_year": 10.262911396303329,
+ "turnover_per_year": 2.052582279260666,
+ "cost_bps": 5,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "Ken French daily RF to 2021-11-30 (GitHub copy fernando-duarte/ERP) + FRED DTB3/252 after (GitHub copy eitank123/InverterModel)",
+ "strategy": "r618-lazy-man-country-momentum",
+ "frequency": "monthly",
+ "window": {
+  "start": "2006-12-29",
+  "end": "2026-11-30",
+  "n_periods": 240,
+  "split_index": 168,
+  "split_date": "2020-12-31"
+ },
+ "cumulative": {
+  "strategy_total": 1.957510519637534,
+  "spy_total": 6.5219946796833135,
+  "holdout_strategy": 0.7773166224418395,
+  "holdout_spy": 1.195378134940369
+ },
+ "annualized": {
+  "strategy": 0.05571408279038992,
+  "spy": 0.10615669207674872
+ },
+ "cost": "5bps one-way per unit turnover (base); stress tiers in cost_sensitivity when present",
+ "trades": {
+  "rebalances_with_change": 82,
+  "turnover_per_year": 2.052582279260666
+ },
+ "variant": "r618",
+ "etf_entries": 82,
+ "rebalances_with_change": 40,
+ "gross_0bps": {
+  "t_gate": -2.200294648393901,
+  "alpha_annual": -0.04282658333685213,
+  "holdout_alpha_annual": -0.013763390739304117,
+  "holdout_t": -0.395642659687155,
+  "sharpe": 0.40291763602669395,
+  "tier": "killed"
+ },
+ "yearly_net": {
+  "2006": 0.035655007355198665,
+  "2007": 0.26402847681594066,
+  "2008": -0.44627949850903226,
+  "2009": 0.377168590647591,
+  "2010": 0.0992232267321509,
+  "2011": -0.11687258789080235,
+  "2012": 0.20205119151080897,
+  "2013": 0.13956062801554836,
+  "2014": -0.03169070341293356,
+  "2015": -0.024253422332026542,
+  "2016": 0.035346265821952993,
+  "2017": 0.21497502736503815,
+  "2018": -0.1435352866008297,
+  "2019": 0.21133747201748654,
+  "2020": 0.06389861078271353,
+  "2021": 0.14050949171472804,
+  "2022": -0.14003201167556834,
+  "2023": 0.14089515725729385,
+  "2024": 0.130593366599002,
+  "2025": 0.2527571960111956,
+  "2026": 0.07158768076986344
+ },
+ "notes_impl": "只做多，未投资部分按 RF 计息；交易次数 = ETF 层面开仓/翻向次数；8 只（SPY+7 个发达国家 ETF）6 个月收益排序，6/12 月末调仓，前 4 等权多，半年内漂移不再平衡",
+ "picks": {
+  "2006-06-30": {
+   "winners": [
+    "EWU",
+    "EWG",
+    "EWS",
+    "EWA"
+   ],
+   "losers": [
+    "EWC",
+    "EWH",
+    "SPY",
+    "EWJ"
+   ]
+  },
+  "2006-12-29": {
+   "winners": [
+    "EWS",
+    "EWH",
+    "EWG",
+    "EWA"
+   ],
+   "losers": [
+    "EWU",
+    "SPY",
+    "EWC",
+    "EWJ"
+   ]
+  },
+  "2007-06-29": {
+   "winners": [
+    "EWG",
+    "EWS",
+    "EWA",
+    "EWC"
+   ],
+   "losers": [
+    "EWU",
+    "EWH",
+    "SPY",
+    "EWJ"
+   ]
+  },
+  "2007-12-31": {
+   "winners": [
+    "EWH",
+    "EWC",
+    "EWG",
+    "EWS"
+   ],
+   "losers": [
+    "EWA",
+    "SPY",
+    "EWU",
+    "EWJ"
+   ]
+  },
+  "2008-06-30": {
+   "winners": [
+    "EWC",
+    "EWJ",
+    "EWS",
+    "EWA"
+   ],
+   "losers": [
+    "SPY",
+    "EWU",
+    "EWG",
+    "EWH"
+   ]
+  },
+  "2008-12-31": {
+   "winners": [
+    "EWJ",
+    "SPY",
+    "EWG",
+    "EWH"
+   ],
+   "losers": [
+    "EWU",
+    "EWS",
+    "EWA",
+    "EWC"
+   ]
+  },
+  "2009-06-30": {
+   "winners": [
+    "EWH",
+    "EWS",
+    "EWA",
+    "EWC"
+   ],
+   "losers": [
+    "EWU",
+    "SPY",
+    "EWJ",
+    "EWG"
+   ]
+  },
+  "2009-12-31": {
+   "winners": [
+    "EWA",
+    "EWS",
+    "EWG",
+    "EWU"
+   ],
+   "losers": [
+    "SPY",
+    "EWC",
+    "EWH",
+    "EWJ"
+   ]
+  },
+  "2010-06-30": {
+   "winners": [
+    "EWS",
+    "EWH",
+    "EWC",
+    "EWJ"
+   ],
+   "losers": [
+    "SPY",
+    "EWU",
+    "EWA",
+    "EWG"
+   ]
+  },
+  "2010-12-31": {
+   "winners": [
+    "EWA",
+    "EWU",
+    "EWH",
+    "EWC"
+   ],
+   "losers": [
+    "EWG",
+    "SPY",
+    "EWS",
+    "EWJ"
+   ]
+  },
+  "2011-06-30": {
+   "winners": [
+    "EWG",
+    "SPY",
+    "EWU",
+    "EWA"
+   ],
+   "losers": [
+    "EWC",
+    "EWS",
+    "EWH",
+    "EWJ"
+   ]
+  },
+  "2011-12-30": {
+   "winners": [
+    "SPY",
+    "EWU",
+    "EWJ",
+    "EWC"
+   ],
+   "losers": [
+    "EWA",
+    "EWH",
+    "EWS",
+    "EWG"
+   ]
+  },
+  "2012-06-29": {
+   "winners": [
+    "EWS",
+    "SPY",
+    "EWH",
+    "EWG"
+   ],
+   "losers": [
+    "EWJ",
+    "EWA",
+    "EWU",
+    "EWC"
+   ]
+  },
+  "2012-12-31": {
+   "winners": [
+    "EWG",
+    "EWA",
+    "EWH",
+    "EWS"
+   ],
+   "losers": [
+    "EWC",
+    "EWU",
+    "SPY",
+    "EWJ"
+   ]
+  },
+  "2013-06-28": {
+   "winners": [
+    "EWJ",
+    "SPY",
+    "EWG",
+    "EWU"
+   ],
+   "losers": [
+    "EWH",
+    "EWS",
+    "EWC",
+    "EWA"
+   ]
+  },
+  "2013-12-31": {
+   "winners": [
+    "EWG",
+    "EWU",
+    "SPY",
+    "EWH"
+   ],
+   "losers": [
+    "EWC",
+    "EWA",
+    "EWJ",
+    "EWS"
+   ]
+  },
+  "2014-06-30": {
+   "winners": [
+    "EWC",
+    "EWA",
+    "SPY",
+    "EWU"
+   ],
+   "losers": [
+    "EWS",
+    "EWH",
+    "EWG",
+    "EWJ"
+   ]
+  },
+  "2014-12-31": {
+   "winners": [
+    "SPY",
+    "EWS",
+    "EWH",
+    "EWJ"
+   ],
+   "losers": [
+    "EWC",
+    "EWG",
+    "EWU",
+    "EWA"
+   ]
+  },
+  "2015-06-30": {
+   "winners": [
+    "EWJ",
+    "EWH",
+    "EWU",
+    "EWG"
+   ],
+   "losers": [
+    "SPY",
+    "EWS",
+    "EWA",
+    "EWC"
+   ]
+  },
+  "2015-12-31": {
+   "winners": [
+    "SPY",
+    "EWJ",
+    "EWG",
+    "EWA"
+   ],
+   "losers": [
+    "EWU",
+    "EWH",
+    "EWS",
+    "EWC"
+   ]
+  },
+  "2016-06-30": {
+   "winners": [
+    "EWC",
+    "EWS",
+    "EWA",
+    "SPY"
+   ],
+   "losers": [
+    "EWH",
+    "EWU",
+    "EWJ",
+    "EWG"
+   ]
+  },
+  "2016-12-30": {
+   "winners": [
+    "EWG",
+    "SPY",
+    "EWJ",
+    "EWC"
+   ],
+   "losers": [
+    "EWA",
+    "EWU",
+    "EWH",
+    "EWS"
+   ]
+  },
+  "2017-06-30": {
+   "winners": [
+    "EWH",
+    "EWS",
+    "EWG",
+    "EWU"
+   ],
+   "losers": [
+    "EWJ",
+    "SPY",
+    "EWA",
+    "EWC"
+   ]
+  },
+  "2017-12-29": {
+   "winners": [
+    "EWS",
+    "EWJ",
+    "EWC",
+    "EWH"
+   ],
+   "losers": [
+    "SPY",
+    "EWA",
+    "EWU",
+    "EWG"
+   ]
+  },
+  "2018-06-29": {
+   "winners": [
+    "SPY",
+    "EWU",
+    "EWA",
+    "EWJ"
+   ],
+   "losers": [
+    "EWH",
+    "EWC",
+    "EWS",
+    "EWG"
+   ]
+  },
+  "2018-12-31": {
+   "winners": [
+    "EWH",
+    "EWS",
+    "SPY",
+    "EWA"
+   ],
+   "losers": [
+    "EWJ",
+    "EWU",
+    "EWC",
+    "EWG"
+   ]
+  },
+  "2019-06-28": {
+   "winners": [
+    "EWC",
+    "EWA",
+    "SPY",
+    "EWH"
+   ],
+   "losers": [
+    "EWG",
+    "EWU",
+    "EWS",
+    "EWJ"
+   ]
+  },
+  "2019-12-31": {
+   "winners": [
+    "SPY",
+    "EWJ",
+    "EWU",
+    "EWC"
+   ],
+   "losers": [
+    "EWG",
+    "EWA",
+    "EWS",
+    "EWH"
+   ]
+  },
+  "2020-06-30": {
+   "winners": [
+    "SPY",
+    "EWG",
+    "EWJ",
+    "EWH"
+   ],
+   "losers": [
+    "EWC",
+    "EWA",
+    "EWS",
+    "EWU"
+   ]
+  },
+  "2020-12-31": {
+   "winners": [
+    "EWJ",
+    "EWA",
+    "SPY",
+    "EWC"
+   ],
+   "losers": [
+    "EWG",
+    "EWS",
+    "EWU",
+    "EWH"
+   ]
+  },
+  "2021-06-30": {
+   "winners": [
+    "EWC",
+    "SPY",
+    "EWU",
+    "EWH"
+   ],
+   "losers": [
+    "EWA",
+    "EWG",
+    "EWS",
+    "EWJ"
+   ]
+  },
+  "2021-12-31": {
+   "winners": [
+    "SPY",
+    "EWC",
+    "EWU",
+    "EWJ"
+   ],
+   "losers": [
+    "EWA",
+    "EWS",
+    "EWG",
+    "EWH"
+   ]
+  },
+  "2022-06-30": {
+   "winners": [
+    "EWH",
+    "EWU",
+    "EWC",
+    "EWA"
+   ],
+   "losers": [
+    "EWS",
+    "SPY",
+    "EWJ",
+    "EWG"
+   ]
+  },
+  "2022-12-30": {
+   "winners": [
+    "EWS",
+    "EWG",
+    "EWA",
+    "EWU"
+   ],
+   "losers": [
+    "EWJ",
+    "SPY",
+    "EWC",
+    "EWH"
+   ]
+  },
+  "2023-06-30": {
+   "winners": [
+    "EWG",
+    "SPY",
+    "EWJ",
+    "EWC"
+   ],
+   "losers": [
+    "EWU",
+    "EWA",
+    "EWS",
+    "EWH"
+   ]
+  },
+  "2023-12-29": {
+   "winners": [
+    "EWA",
+    "SPY",
+    "EWC",
+    "EWJ"
+   ],
+   "losers": [
+    "EWU",
+    "EWS",
+    "EWG",
+    "EWH"
+   ]
+  },
+  "2024-06-28": {
+   "winners": [
+    "SPY",
+    "EWJ",
+    "EWU",
+    "EWS"
+   ],
+   "losers": [
+    "EWG",
+    "EWC",
+    "EWA",
+    "EWH"
+   ]
+  },
+  "2024-12-31": {
+   "winners": [
+    "EWS",
+    "EWH",
+    "EWC",
+    "SPY"
+   ],
+   "losers": [
+    "EWG",
+    "EWA",
+    "EWU",
+    "EWJ"
+   ]
+  },
+  "2025-06-30": {
+   "winners": [
+    "EWG",
+    "EWS",
+    "EWH",
+    "EWU"
+   ],
+   "losers": [
+    "EWC",
+    "EWJ",
+    "EWA",
+    "SPY"
+   ]
+  },
+  "2025-12-31": {
+   "winners": [
+    "EWC",
+    "EWU",
+    "EWJ",
+    "SPY"
+   ],
+   "losers": [
+    "EWH",
+    "EWS",
+    "EWG",
+    "EWA"
+   ]
+  },
+  "2026-06-30": {
+   "winners": [
+    "EWJ",
+    "EWS",
+    "SPY",
+    "EWA"
+   ],
+   "losers": [
+    "EWU",
+    "EWC",
+    "EWG",
+    "EWH"
+   ]
+  }
+ },
+ "universe": [
+  "SPY",
+  "EWA",
+  "EWC",
+  "EWG",
+  "EWH",
+  "EWJ",
+  "EWS",
+  "EWU"
+ ]
+}
