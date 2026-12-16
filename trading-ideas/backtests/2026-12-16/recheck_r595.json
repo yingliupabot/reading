@@ -1,0 +1,11 @@
+{
+ "alpha_daily": 0.00014577840571461598,
+ "alpha_ann": 0.03673615824008323,
+ "beta": 0.16213716299613154,
+ "t_nw": 1.7289259567995714,
+ "nw_lag": 9,
+ "n": 5230,
+ "sharpe": 0.4880710660082071,
+ "spy_sharpe": 0.5215857043922125,
+ "note": "excess vs KF daily RF, cash earns RF; main alpha +3.67%/yr t_gate1.61 beta0.16"
+}
