@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=待扒 in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
  "ideas": [
   {
@@ -47555,19 +47555,82 @@
    "aliases": [],
    "date_added": "2026-12-14",
    "updated_by": "muse",
-   "status": "backlog",
-   "verdict": null,
+   "status": "killed",
+   "verdict": "fail",
    "claim": "曲线倒挂总开关 + 4 tranche 12 月动量选股/债。",
    "baseline": "SPY buy-hold",
-   "result": null,
+   "result": {
+    "sample": "2009-05-31->2026-11-30",
+    "sharpe": 0.853,
+    "baseline_sharpe": 1.048,
+    "strategy": "+465.50%",
+    "baseline": "+1044.06%",
+    "excess_pp": -578.56,
+    "max_dd": "-24.15%",
+    "trades": 132,
+    "segments": {
+     "screen": {
+      "n": 147,
+      "sharpe": 0.982,
+      "spy_sharpe": 1.178,
+      "gate": 1.178
+     },
+     "holdout": {
+      "n": 64,
+      "sharpe": 0.552,
+      "spy_sharpe": 0.785,
+      "gate": 0.785
+     },
+     "full": {
+      "n": 211,
+      "sharpe": 0.853,
+      "spy_sharpe": 1.048,
+      "gate": 1.048
+     },
+     "bear": {
+      "n": 17,
+      "sharpe": -0.196,
+      "spy_sharpe": 0.281,
+      "gate": 0.281
+     },
+     "non_bear": {
+      "n": 194,
+      "sharpe": 1.003,
+      "spy_sharpe": 1.155,
+      "gate": 1.155
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.22,
+    "alpha_ols": -0.22,
+    "alpha_nw": -0.21,
+    "alpha_ann": -0.39,
+    "beta": 0.713,
+    "holdout_t": -0.42,
+    "holdout_alpha_ann": -1.6,
+    "holdout_sharpe": 0.552,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.7,
+    "ff_alpha_t": -0.44,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.92,
+    "cost_drag_bps_per_year": 4.6,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
    "priority": null,
    "tags": [
     "tactical-rotation"
    ],
    "note_url": null,
-   "notes": "2026-12-14 新点子（muse，全猎场第十一轮）。状态：backlog——实际换仓估计 80–160 次临界 <100，先数再测。 亲戚：r18-daa。",
-   "ready_to_trade": null,
-   "trade_role": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。backlog解锁实测（四tranche季度错峰、曲线倒挂开关）。亲戚 r18-daa/r104。\n窗口 2009-05-31→2026-11-30（211 期，分割点 2021-08-31）。全窗口 alpha 年化 -0.39%、beta 0.71、t_ols -0.22 / t_nw -0.21，t=-0.22（门 3.69）；留出段 alpha 年化 -1.60%、t -0.42、Sharpe 0.55；10bps t -0.24。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.98 对 SPY 1.18；留出 0.55 对 0.78；熊市 -0.20 对 0.28；全窗 0.85 对 1.05。累计（累计口径）+465.5% 对 SPY +1044.1%，年化 +10.36%/年 对 +14.87%/年，最大回撤 -24.2% 对 SPY -23.9%。腿次 132，换手 0.92/年，成本拖累约 5bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t -0.22，alpha -0.39%/年，留出 alpha -1.60%/年 t -0.42；倒挂开关近年长期离场拖累。\n抢救：放弃：改开关阈值即拟合，TAA家族多条已杀。\n代码：trading-ideas/backtests/2026-12-17/（results_r425.json）。",
+   "ready_to_trade": "🔴 不建议：未过门（killed）",
+   "trade_role": "只当组合零件",
    "key_flaw": null,
    "gate_version": "v2026-12-09",
    "family": "tactical-rotation",
@@ -47576,7 +47639,7 @@
    ],
    "trials": 1,
    "deployment": null,
-   "date_updated": "2026-12-14"
+   "date_updated": "2026-12-17"
   },
   {
    "id": "r426-novell-tactical-bond",
@@ -47588,19 +47651,82 @@
    "aliases": [],
    "date_added": "2026-12-14",
    "updated_by": "muse",
-   "status": "backlog",
-   "verdict": null,
+   "status": "killed",
+   "verdict": "fail",
    "claim": "债券 ETF 篮子 6 月收益持前 3，正且胜 BIL 否则现金。",
    "baseline": "SPY buy-hold",
-   "result": null,
+   "result": {
+    "sample": "2008-07-31->2026-11-30",
+    "sharpe": 0.714,
+    "baseline_sharpe": 0.809,
+    "strategy": "+114.73%",
+    "baseline": "+698.06%",
+    "excess_pp": -583.33,
+    "max_dd": "-8.62%",
+    "trades": 302,
+    "segments": {
+     "screen": {
+      "n": 154,
+      "sharpe": 0.882,
+      "spy_sharpe": 0.797,
+      "gate": 0.797
+     },
+     "holdout": {
+      "n": 67,
+      "sharpe": 0.208,
+      "spy_sharpe": 0.829,
+      "gate": 0.829
+     },
+     "full": {
+      "n": 221,
+      "sharpe": 0.714,
+      "spy_sharpe": 0.809,
+      "gate": 0.809
+     },
+     "bear": {
+      "n": 25,
+      "sharpe": 1.39,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 196,
+      "sharpe": 0.587,
+      "spy_sharpe": 1.151,
+      "gate": 1.151
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 1.67,
+    "alpha_ols": 1.78,
+    "alpha_nw": 1.67,
+    "alpha_ann": 2.6,
+    "beta": 0.034,
+    "holdout_t": -2.27,
+    "holdout_alpha_ann": -3.61,
+    "holdout_sharpe": 0.208,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 2.21,
+    "ff_alpha_t": 1.5,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.47,
+    "cost_drag_bps_per_year": 27.3,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
    "priority": null,
    "tags": [
     "bond-rotation"
    ],
    "note_url": null,
-   "notes": "2026-12-14 新点子（muse，全猎场第十一轮）。状态：backlog——原版含 BNDX 窗口 <15 年，IGOV 替代属改编待定。 亲戚：r17-faber-tactical-yield。",
-   "ready_to_trade": null,
-   "trade_role": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。backlog解锁实测（BWX代理BNDX至2013-06声明）。亲戚 r17-faber-tactical-yield。\n窗口 2008-07-31→2026-11-30（221 期，分割点 2021-05-31）。全窗口 alpha 年化 +2.60%、beta 0.03、t_ols 1.78 / t_nw 1.67，t=1.67（门 3.69）；留出段 alpha 年化 -3.61%、t -2.27、Sharpe 0.21；10bps t 1.49。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.88 对 SPY 0.80；留出 0.21 对 0.83；熊市 1.39 对 -0.46；全窗 0.71 对 0.81。累计（累计口径）+114.7% 对 SPY +698.1%，年化 +4.24%/年 对 +11.94%/年，最大回撤 -8.6% 对 SPY -41.8%。腿次 302，换手 5.47/年，成本拖累约 27bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t 1.67 离候选线2差0.33，且留出 alpha -3.61%/年 t -2.27 双死；2022债熊中6月动量轮动失效。\n抢救：放弃：加趋势过滤收敛到已杀战术债/双动量家族，留出塌陷是结构性的。\n代码：trading-ideas/backtests/2026-12-17/（results_r426.json）。",
+   "ready_to_trade": "🔴 不建议：未过门（killed）",
+   "trade_role": "只当组合零件",
    "key_flaw": null,
    "gate_version": "v2026-12-09",
    "family": "bond-rotation",
@@ -47609,7 +47735,7 @@
    ],
    "trials": 1,
    "deployment": null,
-   "date_updated": "2026-12-14"
+   "date_updated": "2026-12-17"
   },
   {
    "id": "r427-caa-defensive",
@@ -66209,7 +66335,7 @@
   },
   {
    "id": "r610-dvy-select-dividend-hedged",
-   "title": "DVY精选股息多/空SPY对冲版（排后）",
+   "title": "DVY精选股息多/空SPY对冲版",
    "kind": "strategy",
    "source": "paper",
    "source_name": "Dow Jones U.S. Select Dividend",
@@ -66217,20 +66343,83 @@
    "aliases": [],
    "date_added": "2026-12-16",
    "updated_by": "muse",
-   "status": "backlog",
-   "verdict": "blocked",
+   "status": "killed",
+   "verdict": "fail",
    "claim": "多100% DVY空100% SPY月调",
    "baseline": "SPY buy-hold",
-   "result": null,
+   "result": {
+    "sample": "2006-01-31->2026-11-30",
+    "sharpe": -0.281,
+    "baseline_sharpe": 0.764,
+    "strategy": "-47.74%",
+    "baseline": "+759.37%",
+    "excess_pp": -807.12,
+    "max_dd": "-53.96%",
+    "trades": 502,
+    "segments": {
+     "screen": {
+      "n": 175,
+      "sharpe": -0.424,
+      "spy_sharpe": 0.657,
+      "gate": 0.657
+     },
+     "holdout": {
+      "n": 76,
+      "sharpe": -0.077,
+      "spy_sharpe": 0.999,
+      "gate": 0.999
+     },
+     "full": {
+      "n": 251,
+      "sharpe": -0.281,
+      "spy_sharpe": 0.764,
+      "gate": 0.764
+     },
+     "bear": {
+      "n": 25,
+      "sharpe": 0.152,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 226,
+      "sharpe": -0.345,
+      "spy_sharpe": 1.058,
+      "gate": 1.058
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -1.32,
+    "alpha_ols": -1.32,
+    "alpha_nw": -1.07,
+    "alpha_ann": -2.69,
+    "beta": -0.17,
+    "holdout_t": -0.05,
+    "holdout_alpha_ann": -0.24,
+    "holdout_sharpe": -0.077,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -2.75,
+    "ff_alpha_t": -1.94,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.97,
+    "cost_drag_bps_per_year": 4.9,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
    "priority": null,
    "tags": [
     "dividend",
     "hedged"
    ],
    "note_url": null,
-   "notes": "2026-12-16 全猎场第十三轮新点子（muse）。状态：backlog——C类C3，股息家族代表r601已killed alpha为负，同家族排后不测，等新机制。",
-   "ready_to_trade": null,
-   "trade_role": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。backlog补测（股息家族代表r601已杀不是硬拒，按够硬条件全测）。亲戚 r601/r611-r613。\n窗口 2006-01-31→2026-11-30（251 期，分割点 2020-08-31）。全窗口 alpha 年化 -2.69%、beta -0.17、t_ols -1.32 / t_nw -1.07，t=-1.32（门 3.69）；留出段 alpha 年化 -0.24%、t -0.05、Sharpe -0.08；10bps t -1.32。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 -0.42 对 SPY 0.66；留出 -0.08 对 1.00；熊市 0.15 对 -0.46；全窗 -0.28 对 0.76。累计（累计口径）-47.7% 对 SPY +759.4%，年化 -3.06%/年 对 +10.83%/年，最大回撤 -54.0% 对 SPY -50.8%。腿次 502，换手 0.97/年，成本拖累约 5bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：全窗口 t -1.32，alpha -2.69%/年，留出 t -0.05；精选股息对冲 alpha 为负。\n抢救：放弃：股息对冲四条+SDY全负，beta中性变体收敛已杀因子家族。\n代码：trading-ideas/backtests/2026-12-17/（results_r610.json）。",
+   "ready_to_trade": "🔴 不建议：未过门（killed）",
+   "trade_role": "只当组合零件",
    "key_flaw": "C类C3，股息家族代表r601已killed alpha为负，同家族排后不测，等新机制。",
    "gate_version": "v2026-12-09",
    "family": "factor-etf-hedged",
@@ -66239,11 +66428,11 @@
    ],
    "trials": 1,
    "deployment": null,
-   "date_updated": "2026-12-16"
+   "date_updated": "2026-12-17"
   },
   {
    "id": "r611-vig-dividend-growers-hedged",
-   "title": "VIG股息增长多/空SPY对冲版（排后）",
+   "title": "VIG股息增长多/空SPY对冲版",
    "kind": "strategy",
    "source": "paper",
    "source_name": "S&P U.S. Dividend Growers",
@@ -66251,20 +66440,83 @@
    "aliases": [],
    "date_added": "2026-12-16",
    "updated_by": "muse",
-   "status": "backlog",
-   "verdict": "blocked",
+   "status": "killed",
+   "verdict": "fail",
    "claim": "多100% VIG空100% SPY月调",
    "baseline": "SPY buy-hold",
-   "result": null,
+   "result": {
+    "sample": "2006-06-30->2026-11-30",
+    "sharpe": -0.331,
+    "baseline_sharpe": 0.763,
+    "strategy": "-28.92%",
+    "baseline": "+735.83%",
+    "excess_pp": -764.75,
+    "max_dd": "-39.66%",
+    "trades": 492,
+    "segments": {
+     "screen": {
+      "n": 172,
+      "sharpe": -0.266,
+      "spy_sharpe": 0.66,
+      "gate": 0.66
+     },
+     "holdout": {
+      "n": 74,
+      "sharpe": -0.445,
+      "spy_sharpe": 0.998,
+      "gate": 0.998
+     },
+     "full": {
+      "n": 246,
+      "sharpe": -0.331,
+      "spy_sharpe": 0.763,
+      "gate": 0.763
+     },
+     "bear": {
+      "n": 25,
+      "sharpe": 0.362,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 221,
+      "sharpe": -0.409,
+      "spy_sharpe": 1.061,
+      "gate": 1.061
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -2.06,
+    "alpha_ols": -1.79,
+    "alpha_nw": -2.06,
+    "alpha_ann": -1.66,
+    "beta": -0.155,
+    "holdout_t": -1.96,
+    "holdout_alpha_ann": -3.62,
+    "holdout_sharpe": -0.445,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -2.68,
+    "ff_alpha_t": -4.1,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.92,
+    "cost_drag_bps_per_year": 4.6,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
    "priority": null,
    "tags": [
     "dividend",
     "hedged"
    ],
    "note_url": null,
-   "notes": "2026-12-16 全猎场第十三轮新点子（muse）。状态：backlog——C类C4，同r610排后；2021指数切换须声明。",
-   "ready_to_trade": null,
-   "trade_role": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。backlog补测，2021指数切换声明。亲戚 r601/r610。\n窗口 2006-06-30→2026-11-30（246 期，分割点 2020-10-31）。全窗口 alpha 年化 -1.66%、beta -0.16、t_ols -1.79 / t_nw -2.06，t=-2.06（门 3.69）；留出段 alpha 年化 -3.62%、t -1.96、Sharpe -0.44；10bps t -2.06。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 -0.27 对 SPY 0.66；留出 -0.44 对 1.00；熊市 0.36 对 -0.46；全窗 -0.33 对 0.76。累计（累计口径）-28.9% 对 SPY +735.8%，年化 -1.65%/年 对 +10.91%/年，最大回撤 -39.7% 对 SPY -50.8%。腿次 492，换手 0.92/年，成本拖累约 5bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t -2.06，alpha -1.66%/年，留出 alpha -3.62%/年 t -1.96。\n抢救：放弃：同 r610。\n代码：trading-ideas/backtests/2026-12-17/（results_r611.json）。",
+   "ready_to_trade": "🔴 不建议：未过门（killed）",
+   "trade_role": "只当组合零件",
    "key_flaw": "C类C4，同r610排后；2021指数切换须声明。",
    "gate_version": "v2026-12-09",
    "family": "factor-etf-hedged",
@@ -66273,11 +66525,11 @@
    ],
    "trials": 1,
    "deployment": null,
-   "date_updated": "2026-12-16"
+   "date_updated": "2026-12-17"
   },
   {
    "id": "r612-schd-dividend100-hedged",
-   "title": "SCHD股息100多/空SPY对冲版（排后）",
+   "title": "SCHD股息100多/空SPY对冲版",
    "kind": "strategy",
    "source": "paper",
    "source_name": "Dow Jones U.S. Dividend 100",
@@ -66285,20 +66537,77 @@
    "aliases": [],
    "date_added": "2026-12-16",
    "updated_by": "muse",
-   "status": "backlog",
-   "verdict": "blocked",
+   "status": "killed",
+   "verdict": "fail",
    "claim": "多100% SCHD空100% SPY月调",
    "baseline": "SPY buy-hold",
-   "result": null,
+   "result": {
+    "sample": "2011-11-30->2026-11-30",
+    "sharpe": -0.194,
+    "baseline_sharpe": 1.045,
+    "strategy": "-24.75%",
+    "baseline": "+658.33%",
+    "excess_pp": -683.09,
+    "max_dd": "-40.29%",
+    "trades": 362,
+    "segments": {
+     "screen": {
+      "n": 126,
+      "sharpe": -0.133,
+      "spy_sharpe": 1.063,
+      "gate": 1.063
+     },
+     "holdout": {
+      "n": 55,
+      "sharpe": -0.289,
+      "spy_sharpe": 1.003,
+      "gate": 1.003
+     },
+     "full": {
+      "n": 181,
+      "sharpe": -0.194,
+      "spy_sharpe": 1.045,
+      "gate": 1.045
+     },
+     "non_bear": {
+      "n": 180,
+      "sharpe": -0.21,
+      "spy_sharpe": 1.114,
+      "gate": 1.114
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.46,
+    "alpha_ols": -0.46,
+    "alpha_nw": -0.44,
+    "alpha_ann": -0.95,
+    "beta": -0.174,
+    "holdout_t": -0.81,
+    "holdout_alpha_ann": -4.3,
+    "holdout_sharpe": -0.289,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -1.65,
+    "ff_alpha_t": -1.19,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.91,
+    "cost_drag_bps_per_year": 4.5,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
    "priority": null,
    "tags": [
     "dividend",
     "hedged"
    ],
    "note_url": null,
-   "notes": "2026-12-16 全猎场第十三轮新点子（muse）。状态：backlog——C类C8，同r610排后。",
-   "ready_to_trade": null,
-   "trade_role": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。backlog补测，2011-11起约15.1年月频刚过下限、无2008熊市。亲戚 r601。\n窗口 2011-11-30→2026-11-30（181 期，分割点 2022-05-31）。全窗口 alpha 年化 -0.95%、beta -0.17、t_ols -0.46 / t_nw -0.44，t=-0.46（门 3.69）；留出段 alpha 年化 -4.30%、t -0.81、Sharpe -0.29；10bps t -0.46。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 -0.13 对 SPY 1.06；留出 -0.29 对 1.00；熊市 nan 对 nan；全窗 -0.19 对 1.04。累计（累计口径）-24.8% 对 SPY +658.3%，年化 -1.87%/年 对 +14.38%/年，最大回撤 -40.3% 对 SPY -23.9%。腿次 362，换手 0.91/年，成本拖累约 5bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t -0.46，alpha -0.95%/年，留出 alpha -4.30%/年。\n抢救：放弃：同 r610。\n代码：trading-ideas/backtests/2026-12-17/（results_r612.json）。",
+   "ready_to_trade": "🔴 不建议：未过门（killed）",
+   "trade_role": "只当组合零件",
    "key_flaw": "C类C8，同r610排后。",
    "gate_version": "v2026-12-09",
    "family": "factor-etf-hedged",
@@ -66307,11 +66616,11 @@
    ],
    "trials": 1,
    "deployment": null,
-   "date_updated": "2026-12-16"
+   "date_updated": "2026-12-17"
   },
   {
    "id": "r613-hdv-dividend-yield-focus-hedged",
-   "title": "HDV股息率焦点多/空SPY对冲版（排后）",
+   "title": "HDV股息率焦点多/空SPY对冲版",
    "kind": "strategy",
    "source": "paper",
    "source_name": "Morningstar Dividend Yield Focus",
@@ -66319,20 +66628,83 @@
    "aliases": [],
    "date_added": "2026-12-16",
    "updated_by": "muse",
-   "status": "backlog",
-   "verdict": "blocked",
+   "status": "killed",
+   "verdict": "fail",
    "claim": "多100% HDV空100% SPY月调",
    "baseline": "SPY buy-hold",
-   "result": null,
+   "result": {
+    "sample": "2011-04-30->2026-11-30",
+    "sharpe": -0.305,
+    "baseline_sharpe": 0.971,
+    "strategy": "-43.09%",
+    "baseline": "+625.07%",
+    "excess_pp": -668.17,
+    "max_dd": "-57.89%",
+    "trades": 376,
+    "segments": {
+     "screen": {
+      "n": 131,
+      "sharpe": -0.467,
+      "spy_sharpe": 1.02,
+      "gate": 1.02
+     },
+     "holdout": {
+      "n": 57,
+      "sharpe": -0.122,
+      "spy_sharpe": 0.87,
+      "gate": 0.87
+     },
+     "full": {
+      "n": 188,
+      "sharpe": -0.305,
+      "spy_sharpe": 0.971,
+      "gate": 0.971
+     },
+     "bear": {
+      "n": 2,
+      "sharpe": 3.377,
+      "spy_sharpe": -17.22,
+      "gate": -17.22
+     },
+     "non_bear": {
+      "n": 186,
+      "sharpe": -0.351,
+      "spy_sharpe": 1.081,
+      "gate": 1.081
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.34,
+    "alpha_ols": -0.34,
+    "alpha_nw": -0.31,
+    "alpha_ann": -0.81,
+    "beta": -0.316,
+    "holdout_t": -0.28,
+    "holdout_alpha_ann": -1.3,
+    "holdout_sharpe": -0.122,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -2.11,
+    "ff_alpha_t": -1.35,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.99,
+    "cost_drag_bps_per_year": 5.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
    "priority": null,
    "tags": [
     "dividend",
     "hedged"
    ],
    "note_url": null,
-   "notes": "2026-12-16 全猎场第十三轮新点子（muse）。状态：backlog——C类C9，专有筛选，同r610排后。",
-   "ready_to_trade": null,
-   "trade_role": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。backlog补测，2011-04起。亲戚 r601。\n窗口 2011-04-30→2026-11-30（188 期，分割点 2022-03-31）。全窗口 alpha 年化 -0.81%、beta -0.32、t_ols -0.34 / t_nw -0.31，t=-0.34（门 3.69）；留出段 alpha 年化 -1.30%、t -0.28、Sharpe -0.12；10bps t -0.34。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 -0.47 对 SPY 1.02；留出 -0.12 对 0.87；熊市 3.38 对 -17.22；全窗 -0.31 对 0.97。累计（累计口径）-43.1% 对 SPY +625.1%，年化 -3.53%/年 对 +13.48%/年，最大回撤 -57.9% 对 SPY -23.9%。腿次 376，换手 0.99/年，成本拖累约 5bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t -0.34，alpha -0.81%/年，留出 t -0.28。\n抢救：放弃：同 r610，股息对冲家族关闭。\n代码：trading-ideas/backtests/2026-12-17/（results_r613.json）。",
+   "ready_to_trade": "🔴 不建议：未过门（killed）",
+   "trade_role": "只当组合零件",
    "key_flaw": "C类C9，专有筛选，同r610排后。",
    "gate_version": "v2026-12-09",
    "family": "factor-etf-hedged",
@@ -66341,7 +66713,7 @@
    ],
    "trials": 1,
    "deployment": null,
-   "date_updated": "2026-12-16"
+   "date_updated": "2026-12-17"
   },
   {
    "id": "r614-ms-map-trend-qis",
@@ -67144,6 +67516,1510 @@
    ],
    "trials": 1,
    "deployment": null
+  },
+  {
+   "id": "r622-finlab-etf-rotation-2x",
+   "title": "FinLab 美股ETF轮动保守版：QQQ趋势开关持QLD/SSO 2x，防守IEF/GLD/SHY动量三选一+6%止损",
+   "kind": "strategy",
+   "source": "github",
+   "source_name": "FinLab US ETF rotation strategy",
+   "source_url": "https://finlab.finance/en/strategies/us-etf-rotation-strategy",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "QQQ>200日均线且126日收益>0持QLD/SSO各50%，否则防守三选一，月调+6%止损",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2007-01-31->2026-11-30",
+    "sharpe": 0.627,
+    "baseline_sharpe": 0.736,
+    "strategy": "+990.21%",
+    "baseline": "+641.83%",
+    "excess_pp": 348.38,
+    "max_dd": "-40.09%",
+    "trades": 258,
+    "segments": {
+     "screen": {
+      "n": 167,
+      "sharpe": 0.562,
+      "spy_sharpe": 0.643,
+      "gate": 0.643
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.78,
+      "spy_sharpe": 0.958,
+      "gate": 0.958
+     },
+     "full": {
+      "n": 239,
+      "sharpe": 0.627,
+      "spy_sharpe": 0.736,
+      "gate": 0.736
+     },
+     "bear": {
+      "n": 25,
+      "sharpe": -0.299,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 214,
+      "sharpe": 0.738,
+      "spy_sharpe": 1.03,
+      "gate": 1.03
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 0.93,
+    "alpha_ols": 0.93,
+    "alpha_nw": 0.97,
+    "alpha_ann": 3.93,
+    "beta": 0.954,
+    "holdout_t": 0.54,
+    "holdout_alpha_ann": 4.1,
+    "holdout_sharpe": 0.78,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 3.44,
+    "ff_alpha_t": 0.83,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 8.28,
+    "cost_drag_bps_per_year": 41.4,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "leveraged-etf",
+    "rotation"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。B类 B1，作者只测2016起、延至2007-01含2008熊市；trials>=11。亲戚 r222/r195。\n窗口 2007-01-31→2026-11-30（239 期，分割点 2020-12-31）。全窗口 alpha 年化 +3.93%、beta 0.95、t_ols 0.93 / t_nw 0.97，t=0.93（门 3.69）；留出段 alpha 年化 +4.10%、t 0.54、Sharpe 0.78；10bps t 0.83。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.56 对 SPY 0.64；留出 0.78 对 0.96；熊市 -0.30 对 -0.46；全窗 0.63 对 0.74。累计（累计口径）+990.2% 对 SPY +641.8%，年化 +12.74%/年 对 +10.59%/年，最大回撤 -40.1% 对 SPY -50.8%。腿次 258，换手 8.28/年，成本拖累约 41bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t 0.93 离2差1.07，alpha +3.93%/年但beta 0.95、留出 t 0.54；2x杠杆beta不是alpha。\n抢救：放弃：降杠杆收敛SMA200开关家族已杀。\n代码：trading-ideas/backtests/2026-12-17/（results_B1.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "作者窗口牛市段；止损触发口径为实现选择。",
+   "gate_version": "v2026-12-09",
+   "family": "finlab-rotation",
+   "relatives": [
+    "r222-qqq-sma200-timing",
+    "r195-haa-simple-upgrade"
+   ],
+   "trials": 11,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r623-kakushadze-alpha-rotation",
+   "title": "Kakushadze alpha轮动：九行业SPDR按252日FF3回归alpha取前3等权月调",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Kakushadze 151 Trading Strategies 4.2",
+   "source_url": "https://quantstr.at/quant-strategies/alpha-rotation/",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "风险调整后alpha排名轮动（因子滞后一月可交易版）",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2007-01-31->2026-11-30",
+    "sharpe": 0.637,
+    "baseline_sharpe": 0.736,
+    "strategy": "+461.15%",
+    "baseline": "+641.83%",
+    "excess_pp": -180.68,
+    "max_dd": "-47.89%",
+    "trades": 329,
+    "segments": {
+     "screen": {
+      "n": 167,
+      "sharpe": 0.597,
+      "spy_sharpe": 0.643,
+      "gate": 0.643
+     },
+     "holdout": {
+      "n": 72,
+      "sharpe": 0.725,
+      "spy_sharpe": 0.958,
+      "gate": 0.958
+     },
+     "full": {
+      "n": 239,
+      "sharpe": 0.637,
+      "spy_sharpe": 0.736,
+      "gate": 0.736
+     },
+     "bear": {
+      "n": 25,
+      "sharpe": -0.467,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 214,
+      "sharpe": 0.89,
+      "spy_sharpe": 1.03,
+      "gate": 1.03
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.31,
+    "alpha_ols": -0.26,
+    "alpha_nw": -0.31,
+    "alpha_ann": -0.43,
+    "beta": 0.903,
+    "holdout_t": -0.59,
+    "holdout_alpha_ann": -1.76,
+    "holdout_sharpe": 0.725,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -1.94,
+    "ff_alpha_t": -1.25,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.51,
+    "cost_drag_bps_per_year": 27.5,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "sector",
+    "alpha-rotation"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。B类 B4，作者自报跑输等权照测。亲戚 r560。\n窗口 2007-01-31→2026-11-30（239 期，分割点 2020-12-31）。全窗口 alpha 年化 -0.43%、beta 0.90、t_ols -0.26 / t_nw -0.31，t=-0.31（门 3.69）；留出段 alpha 年化 -1.76%、t -0.59、Sharpe 0.72；10bps t -0.50。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.60 对 SPY 0.64；留出 0.72 对 0.96；熊市 -0.47 对 -0.46；全窗 0.64 对 0.74。累计（累计口径）+461.2% 对 SPY +641.8%，年化 +9.05%/年 对 +10.59%/年，最大回撤 -47.9% 对 SPY -50.8%。腿次 329，换手 5.51/年，成本拖累约 28bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t -0.31，alpha -0.43%/年，留出 alpha -1.76%/年；过去alpha不预测未来。\n抢救：放弃：换因子集/窗口即网格拟合。\n代码：trading-ideas/backtests/2026-12-17/（results_B4.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "因子滞后版与作者headline有差。",
+   "gate_version": "v2026-12-09",
+   "family": "alpha-rotation",
+   "relatives": [
+    "r560-faber-qtaa-sectors-top3-sma"
+   ],
+   "trials": 18,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r624-uso-wti-expiry-rebound",
+   "title": "QS USO WTI到期后反弹：到期+1日收盘买、+2日收盘卖",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "Quantified Strategies 2026-12-16",
+   "source_url": "https://quantifiedstrategies.substack.com/p/a-24-hour-trading-strategy-in-uso",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "原油期货到期后USO一日反弹",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-05-01->2026-12-16",
+    "sharpe": 0.198,
+    "baseline_sharpe": 0.609,
+    "strategy": "+27.87%",
+    "baseline": "+669.99%",
+    "excess_pp": -642.12,
+    "max_dd": "-28.65%",
+    "trades": 494,
+    "segments": {
+     "screen": {
+      "n": 4152,
+      "sharpe": 0.012,
+      "spy_sharpe": 0.522,
+      "gate": 0.522
+     },
+     "holdout": {
+      "n": 1039,
+      "sharpe": 1.06,
+      "spy_sharpe": 1.065,
+      "gate": 1.065
+     },
+     "full": {
+      "n": 5191,
+      "sharpe": 0.198,
+      "spy_sharpe": 0.609,
+      "gate": 0.609
+     },
+     "bear": {
+      "n": 573,
+      "sharpe": 0.012,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4618,
+      "sharpe": 0.24,
+      "spy_sharpe": 0.974,
+      "gate": 0.974
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.4,
+    "alpha_ols": -0.4,
+    "alpha_nw": -0.4,
+    "alpha_ann": -0.65,
+    "beta": 0.04,
+    "holdout_t": 0.73,
+    "holdout_alpha_ann": 2.35,
+    "holdout_sharpe": 1.06,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.53,
+    "ff_alpha_t": -0.32,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 23.98,
+    "cost_drag_bps_per_year": 119.9,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "uso",
+    "expiry",
+    "calendar"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。B类 B3，到期日历按NYMEX规则自建近似。亲戚 r68/r190。\n窗口 2006-05-01→2026-12-16（5191 期，分割点 2022-10-26）。全窗口 alpha 年化 -0.65%、beta 0.04、t_ols -0.40 / t_nw -0.40，t=-0.40（门 3.69）；留出段 alpha 年化 +2.35%、t 0.73、Sharpe 1.06；10bps t -1.14。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.01 对 SPY 0.52；留出 1.06 对 1.07；熊市 0.01 对 -0.44；全窗 0.20 对 0.61。累计（累计口径）+27.9% 对 SPY +670.0%，年化 +1.20%/年 对 +10.42%/年，最大回撤 -28.7% 对 SPY -55.2%。腿次 494，换手 23.98/年，成本拖累约 120bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t -0.40，alpha -0.65%/年，10bps t -1.14；均盈盖不住往返成本+USO衰减。\n抢救：放弃：同日历机制亲戚全杀，家族关闭。\n代码：trading-ideas/backtests/2026-12-17/（results_B3.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "到期日历近似；作者无成本口径未明。",
+   "gate_version": "v2026-12-09",
+   "family": "wti-expiry",
+   "relatives": [
+    "r68-spy-short-wti-expiry",
+    "r190-wti-bno-uso-spread"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r625-spy-lower-high-lower-low",
+   "title": "QS SPY lower-high/lower-low 1日版：高低点双降收盘买持1日",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "Quantified Strategies 2026-12-16",
+   "source_url": "https://github.com/8W9aG/open-familyoffice/issues/3325",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "短期卖压后次日反弹（N=1，作者优化N=1..10）",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-03->2026-12-16",
+    "sharpe": 0.344,
+    "baseline_sharpe": 0.618,
+    "strategy": "+116.83%",
+    "baseline": "+716.26%",
+    "excess_pp": -599.43,
+    "max_dd": "-30.12%",
+    "trades": 2143,
+    "segments": {
+     "screen": {
+      "n": 4217,
+      "sharpe": 0.309,
+      "spy_sharpe": 0.521,
+      "gate": 0.521
+     },
+     "holdout": {
+      "n": 1055,
+      "sharpe": 0.56,
+      "spy_sharpe": 1.108,
+      "gate": 1.108
+     },
+     "full": {
+      "n": 5272,
+      "sharpe": 0.344,
+      "spy_sharpe": 0.618,
+      "gate": 0.618
+     },
+     "bear": {
+      "n": 573,
+      "sharpe": -0.027,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4699,
+      "sharpe": 0.505,
+      "spy_sharpe": 0.984,
+      "gate": 0.984
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -1.11,
+    "alpha_ols": -0.96,
+    "alpha_nw": -1.11,
+    "alpha_ann": -2.03,
+    "beta": 0.478,
+    "holdout_t": -1.24,
+    "holdout_alpha_ann": -4.11,
+    "holdout_sharpe": 0.56,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -1.33,
+    "ff_alpha_t": -0.7,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 102.43,
+    "cost_drag_bps_per_year": 512.2,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "spy",
+    "short-term-reversal"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。B类 B5，trials=10写死N=1。独立复核 recheck_B5 alpha -2.02%/年 t -1.11 对上。\n窗口 2006-01-03→2026-12-16（5272 期，分割点 2022-10-04）。全窗口 alpha 年化 -2.03%、beta 0.48、t_ols -0.96 / t_nw -1.11，t=-1.11（门 3.69）；留出段 alpha 年化 -4.11%、t -1.24、Sharpe 0.56；10bps t -3.98。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.31 对 SPY 0.52；留出 0.56 对 1.11；熊市 -0.03 对 -0.44；全窗 0.34 对 0.62。累计（累计口径）+116.8% 对 SPY +716.3%，年化 +3.77%/年 对 +10.56%/年，最大回撤 -30.1% 对 SPY -55.2%。腿次 2143，换手 102.43/年，成本拖累约 512bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t -1.11，alpha -2.03%/年，10bps t -3.98；均盈0.09%<成本且方向为负。\n抢救：放弃：换N即事后挑选，短期反转家族多杀。\n代码：trading-ideas/backtests/2026-12-17/（results_B5.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "N事后挑；作者样本期未注明。",
+   "gate_version": "v2026-12-09",
+   "family": "lower-high-low",
+   "relatives": [
+    "sweep-rsi2-connors"
+   ],
+   "trials": 10,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r626-tfaa-threefold",
+   "title": "TFAA三重资产配置：TIP金丝雀开关+Global10动量前6最小方差（36月协方差收缩50%、单票≤25%）",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Lee, Threefold Asset Allocation, SSRN 7757240",
+   "source_url": "https://research.slackquant.com/research/rama/",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "单金丝雀+动量选股+风险加权，防守IEF/BIL二选一",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2008-08-31->2026-11-30",
+    "sharpe": 1.21,
+    "baseline_sharpe": 0.814,
+    "strategy": "+514.92%",
+    "baseline": "+705.29%",
+    "excess_pp": -190.37,
+    "max_dd": "-7.94%",
+    "trades": 897,
+    "segments": {
+     "screen": {
+      "n": 154,
+      "sharpe": 1.251,
+      "spy_sharpe": 0.806,
+      "gate": 0.806
+     },
+     "holdout": {
+      "n": 66,
+      "sharpe": 1.101,
+      "spy_sharpe": 0.828,
+      "gate": 0.828
+     },
+     "full": {
+      "n": 220,
+      "sharpe": 1.21,
+      "spy_sharpe": 0.814,
+      "gate": 0.814
+     },
+     "bear": {
+      "n": 25,
+      "sharpe": 0.724,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 195,
+      "sharpe": 1.352,
+      "spy_sharpe": 1.159,
+      "gate": 1.159
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 3.27,
+    "alpha_ols": 3.27,
+    "alpha_nw": 3.6,
+    "alpha_ann": 5.71,
+    "beta": 0.286,
+    "holdout_t": 1.01,
+    "holdout_alpha_ann": 3.13,
+    "holdout_sharpe": 1.101,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 5.31,
+    "ff_alpha_t": 3.0,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.43,
+    "cost_drag_bps_per_year": 27.2,
+    "gate_tier": "killed",
+    "label": "可替代 SPY",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "taa",
+    "canary",
+    "min-variance"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。A类 A1。本轮最近miss：5bps档t 3.27在暂定区、留出t 1.01过、标签可替代SPY、FF alpha t 3.00；独立复核 recheck_A1 alpha +5.55%/年 t_ols 3.18 对上；作者净10bp年化10.59%对本测年化10.41%@5bps（窗口/现金口径差）。亲戚 r17-haa/r104/r14-kda。\n窗口 2008-08-31→2026-11-30（220 期，分割点 2021-06-30）。全窗口 alpha 年化 +5.71%、beta 0.29、t_ols 3.27 / t_nw 3.60，t=3.27（门 3.69）；留出段 alpha 年化 +3.13%、t 1.01、Sharpe 1.10；10bps t 3.11。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 1.25 对 SPY 0.81；留出 1.10 对 0.83；熊市 0.72 对 -0.46；全窗 1.21 对 0.81。累计（累计口径）+514.9% 对 SPY +705.3%，年化 +10.41%/年 对 +12.05%/年，最大回撤 -7.9% 对 SPY -41.8%。腿次 897，换手 5.43/年，成本拖累约 27bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：死在10bps硬门：10bps档全窗t 3.11仍在暂定区，但留出t 0.93<1.0，差0.07；换手5.43/年成本拖累把留出t压过线。\n抢救：已抢救 r626b（只在模式/前6/防守变化时调仓），10bps留出t 0.94仍死，按预注册不再开第二抢救。\n代码：trading-ideas/backtests/2026-12-17/（results_A1.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "作者参数样本内开发、无样本外；10bps硬门读法（含留出）与往轮harness一致，r129同类读法问题待用户定。",
+   "gate_version": "v2026-12-09",
+   "family": "tfaa",
+   "relatives": [
+    "r17-haa",
+    "r104-adaptive-asset-allocation",
+    "r14-kda",
+    "r626b-tfaa-low-turnover-rescue"
+   ],
+   "trials": 2,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r626b-tfaa-low-turnover-rescue",
+   "title": "TFAA抢救版：仅模式/前6集合/防守选择变化时调仓",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Lee SSRN 7757240（抢救变体）",
+   "source_url": "https://research.slackquant.com/research/rama/",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "针对r626成本拖累死因的低换手执行版",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2008-08-31->2026-11-30",
+    "sharpe": 1.208,
+    "baseline_sharpe": 0.814,
+    "strategy": "+516.13%",
+    "baseline": "+705.29%",
+    "excess_pp": -189.17,
+    "max_dd": "-7.94%",
+    "trades": 760,
+    "segments": {
+     "screen": {
+      "n": 154,
+      "sharpe": 1.25,
+      "spy_sharpe": 0.806,
+      "gate": 0.806
+     },
+     "holdout": {
+      "n": 66,
+      "sharpe": 1.101,
+      "spy_sharpe": 0.828,
+      "gate": 0.828
+     },
+     "full": {
+      "n": 220,
+      "sharpe": 1.208,
+      "spy_sharpe": 0.814,
+      "gate": 0.814
+     },
+     "bear": {
+      "n": 25,
+      "sharpe": 0.724,
+      "spy_sharpe": -0.463,
+      "gate": -0.463
+     },
+     "non_bear": {
+      "n": 195,
+      "sharpe": 1.349,
+      "spy_sharpe": 1.159,
+      "gate": 1.159
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 3.26,
+    "alpha_ols": 3.26,
+    "alpha_nw": 3.59,
+    "alpha_ann": 5.72,
+    "beta": 0.286,
+    "holdout_t": 1.02,
+    "holdout_alpha_ann": 3.2,
+    "holdout_sharpe": 1.101,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 5.32,
+    "ff_alpha_t": 3.0,
+    "factor_tilt": false,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 5.4,
+    "cost_drag_bps_per_year": 27.0,
+    "gate_tier": "killed",
+    "label": "可替代 SPY",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "taa",
+    "rescue"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。r626一次抢救，信号参数不变只改执行。\n窗口 2008-08-31→2026-11-30（220 期，分割点 2021-06-30）。全窗口 alpha 年化 +5.72%、beta 0.29、t_ols 3.26 / t_nw 3.59，t=3.26（门 3.69）；留出段 alpha 年化 +3.20%、t 1.02、Sharpe 1.10；10bps t 3.11。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 1.25 对 SPY 0.81；留出 1.10 对 0.83；熊市 0.72 对 -0.46；全窗 1.21 对 0.81。累计（累计口径）+516.1% 对 SPY +705.3%，年化 +10.43%/年 对 +12.05%/年，最大回撤 -7.9% 对 SPY -41.8%。腿次 760，换手 5.40/年，成本拖累约 27bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t 3.26，10bps留出t 0.94<1.0仍死硬门；前6集合多数月份变化，换手没降下来。\n抢救：放弃：加no-trade band宽度即网格拟合。\n代码：trading-ideas/backtests/2026-12-17/（results_A1b.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "同 r626。",
+   "gate_version": "v2026-12-09",
+   "family": "tfaa",
+   "relatives": [
+    "r626-tfaa-threefold"
+   ],
+   "trials": 2,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r627-dxj-ewj-hedged-pair",
+   "title": "DXJ多/EWJ空月调：日元对冲出口商股息倾斜 vs MSCI Japan",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "WisdomTree DXJ index rules",
+   "source_url": "https://www.yxinsights.com/p/ewj-vs-dxj",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "同一国家对冲vs未对冲成对价差（2010-04对冲起始截断）",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2010-05-31->2026-11-30",
+    "sharpe": 0.518,
+    "baseline_sharpe": 0.963,
+    "strategy": "+121.95%",
+    "baseline": "+725.24%",
+    "excess_pp": -603.3,
+    "max_dd": "-22.37%",
+    "trades": 398,
+    "segments": {
+     "screen": {
+      "n": 139,
+      "sharpe": 0.108,
+      "spy_sharpe": 1.051,
+      "gate": 1.051
+     },
+     "holdout": {
+      "n": 60,
+      "sharpe": 1.3,
+      "spy_sharpe": 0.777,
+      "gate": 0.777
+     },
+     "full": {
+      "n": 199,
+      "sharpe": 0.518,
+      "spy_sharpe": 0.963,
+      "gate": 0.963
+     },
+     "bear": {
+      "n": 7,
+      "sharpe": -0.744,
+      "spy_sharpe": -1.213,
+      "gate": -1.213
+     },
+     "non_bear": {
+      "n": 192,
+      "sharpe": 0.559,
+      "spy_sharpe": 1.13,
+      "gate": 1.13
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 1.38,
+    "alpha_ols": 1.61,
+    "alpha_nw": 1.38,
+    "alpha_ann": 4.2,
+    "beta": -0.027,
+    "holdout_t": 2.88,
+    "holdout_alpha_ann": 14.27,
+    "holdout_sharpe": 1.3,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": 4.4,
+    "ff_alpha_t": 1.6,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.12,
+    "cost_drag_bps_per_year": 0.6,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
+   "priority": null,
+   "tags": [
+    "japan",
+    "currency-hedged",
+    "pair"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。C类 CEFG-2。亲戚货币carry/r24。\n窗口 2010-05-31→2026-11-30（199 期，分割点 2021-12-31）。全窗口 alpha 年化 +4.20%、beta -0.03、t_ols 1.61 / t_nw 1.38，t=1.38（门 3.69）；留出段 alpha 年化 +14.27%、t 2.88、Sharpe 1.30；10bps t 1.38。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.11 对 SPY 1.05；留出 1.30 对 0.78；熊市 -0.74 对 -1.21；全窗 0.52 对 0.96。累计（累计口径）+121.9% 对 SPY +725.2%，年化 +4.93%/年 对 +13.57%/年，最大回撤 -22.4% 对 SPY -23.9%。腿次 398，换手 0.12/年，成本拖累约 1bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t 1.38 离2差0.62，alpha +4.20%/年；留出alpha +14.27%/年 t 2.88强，但全窗不够（对冲carry集中在近年美日利差期）。\n抢救：不救：等新数据自然延长，不调窗口起点。\n代码：trading-ideas/backtests/2026-12-17/（results_CEFG2.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "成分不同非纯货币对冲；carry依赖利差regime。",
+   "gate_version": "v2026-12-09",
+   "family": "hedged-pair",
+   "relatives": [
+    "r24-country-rotation"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r628-usci-spy-5050",
+   "title": "USCI商品动态指数/SPY各50%月调",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "SummerHaven Dynamic Commodity Index",
+   "source_url": "https://summerhavenindex.com/assets/SDCI-IndexMethodology.pdf",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "backwardation选商品roll yield+低相关再平衡",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2010-09-30->2026-11-30",
+    "sharpe": 0.832,
+    "baseline_sharpe": 1.048,
+    "strategy": "+355.20%",
+    "baseline": "+826.62%",
+    "excess_pp": -471.43,
+    "max_dd": "-24.69%",
+    "trades": 390,
+    "segments": {
+     "screen": {
+      "n": 136,
+      "sharpe": 0.658,
+      "spy_sharpe": 1.21,
+      "gate": 1.21
+     },
+     "holdout": {
+      "n": 59,
+      "sharpe": 1.254,
+      "spy_sharpe": 0.728,
+      "gate": 0.728
+     },
+     "full": {
+      "n": 195,
+      "sharpe": 0.832,
+      "spy_sharpe": 1.048,
+      "gate": 1.048
+     },
+     "bear": {
+      "n": 3,
+      "sharpe": -1.034,
+      "spy_sharpe": -0.843,
+      "gate": -0.843
+     },
+     "non_bear": {
+      "n": 192,
+      "sharpe": 0.935,
+      "spy_sharpe": 1.13,
+      "gate": 1.13
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.44,
+    "alpha_ols": -0.44,
+    "alpha_nw": -0.34,
+    "alpha_ann": -0.79,
+    "beta": 0.708,
+    "holdout_t": 1.65,
+    "holdout_alpha_ann": 6.58,
+    "holdout_sharpe": 1.254,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -1.07,
+    "ff_alpha_t": -0.61,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.06,
+    "cost_drag_bps_per_year": 0.3,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
+   "priority": null,
+   "tags": [
+    "commodity",
+    "5050"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。C类 CEFG-3，方法论版本变更（7+7→14 backwardation）声明。\n窗口 2010-09-30→2026-11-30（195 期，分割点 2022-01-31）。全窗口 alpha 年化 -0.79%、beta 0.71、t_ols -0.44 / t_nw -0.34，t=-0.44（门 3.69）；留出段 alpha 年化 +6.58%、t 1.65、Sharpe 1.25；10bps t -0.44。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.66 对 SPY 1.21；留出 1.25 对 0.73；熊市 -1.03 对 -0.84；全窗 0.83 对 1.05。累计（累计口径）+355.2% 对 SPY +826.6%，年化 +9.78%/年 对 +14.68%/年，最大回撤 -24.7% 对 SPY -23.9%。腿次 390，换手 0.06/年，成本拖累约 0bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t -0.44，alpha -0.79%/年；留出alpha +6.58%/年但全窗为负。\n抢救：放弃：商品袖子再平衡无稳定alpha。\n代码：trading-ideas/backtests/2026-12-17/（results_CEFG3.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "方法论跨版本；K-1结构。",
+   "gate_version": "v2026-12-09",
+   "family": "commodity-5050",
+   "relatives": [
+    "r119-pmom",
+    "r120-basis-momentum"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r629-cwb-spy-hedged",
+   "title": "CWB可转债多/SPY空月调对冲版",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "Bloomberg US Convertible Liquid Bond Index",
+   "source_url": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-bloomberg-convertible-securities-etf-cwb",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "可转债信用+波动率多头，空SPY对冲delta",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2009-05-31->2026-11-30",
+    "sharpe": -0.704,
+    "baseline_sharpe": 1.048,
+    "strategy": "-60.71%",
+    "baseline": "+1044.06%",
+    "excess_pp": -1104.77,
+    "max_dd": "-62.10%",
+    "trades": 422,
+    "segments": {
+     "screen": {
+      "n": 147,
+      "sharpe": -0.502,
+      "spy_sharpe": 1.178,
+      "gate": 1.178
+     },
+     "holdout": {
+      "n": 64,
+      "sharpe": -1.089,
+      "spy_sharpe": 0.785,
+      "gate": 0.785
+     },
+     "full": {
+      "n": 211,
+      "sharpe": -0.704,
+      "spy_sharpe": 1.048,
+      "gate": 1.048
+     },
+     "bear": {
+      "n": 17,
+      "sharpe": 0.455,
+      "spy_sharpe": 0.281,
+      "gate": 0.281
+     },
+     "non_bear": {
+      "n": 194,
+      "sharpe": -0.817,
+      "spy_sharpe": 1.155,
+      "gate": 1.155
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -2.11,
+    "alpha_ols": -2.11,
+    "alpha_nw": -1.92,
+    "alpha_ann": -3.38,
+    "beta": -0.226,
+    "holdout_t": -3.24,
+    "holdout_alpha_ann": -10.24,
+    "holdout_sharpe": -1.089,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -1.63,
+    "ff_alpha_t": -1.28,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.11,
+    "cost_drag_bps_per_year": 0.6,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
+   "priority": null,
+   "tags": [
+    "convertible",
+    "hedged"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。C类 CEFG-5。亲戚 r600-r604对冲模板。\n窗口 2009-05-31→2026-11-30（211 期，分割点 2021-08-31）。全窗口 alpha 年化 -3.38%、beta -0.23、t_ols -2.11 / t_nw -1.92，t=-2.11（门 3.69）；留出段 alpha 年化 -10.24%、t -3.24、Sharpe -1.09；10bps t -2.11。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 -0.50 对 SPY 1.18；留出 -1.09 对 0.78；熊市 0.46 对 0.28；全窗 -0.70 对 1.05。累计（累计口径）-60.7% 对 SPY +1044.1%，年化 -5.17%/年 对 +14.87%/年，最大回撤 -62.1% 对 SPY -23.9%。腿次 422，换手 0.11/年，成本拖累约 1bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t -2.11，alpha -3.38%/年，留出alpha -10.24%/年 t -3.24。\n抢救：放弃：delta漂移月调对冲不完全，改对冲比即拟合。\n代码：trading-ideas/backtests/2026-12-17/（results_CEFG5.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "科技股权重高。",
+   "gate_version": "v2026-12-09",
+   "family": "convertible-hedged",
+   "relatives": [
+    "r600-pkw-buyback-hedged"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r630-qai-spy-5050",
+   "title": "QAI对冲基金复制/SPY各50%月调",
+   "kind": "strategy",
+   "source": "paper",
+   "source_name": "NYLI/IQ Hedge Multi-Strategy Index",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1415995/000089109209001235/e34890_497.htm",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "回归复制多策略对冲基金+股票再平衡",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2009-04-30->2026-11-30",
+    "sharpe": 1.013,
+    "baseline_sharpe": 1.074,
+    "strategy": "+394.23%",
+    "baseline": "+1157.72%",
+    "excess_pp": -763.49,
+    "max_dd": "-18.30%",
+    "trades": 424,
+    "segments": {
+     "screen": {
+      "n": 148,
+      "sharpe": 1.138,
+      "spy_sharpe": 1.214,
+      "gate": 1.214
+     },
+     "holdout": {
+      "n": 64,
+      "sharpe": 0.768,
+      "spy_sharpe": 0.785,
+      "gate": 0.785
+     },
+     "full": {
+      "n": 212,
+      "sharpe": 1.013,
+      "spy_sharpe": 1.074,
+      "gate": 1.074
+     },
+     "bear": {
+      "n": 18,
+      "sharpe": 0.537,
+      "spy_sharpe": 0.567,
+      "gate": 0.567
+     },
+     "non_bear": {
+      "n": 194,
+      "sharpe": 1.089,
+      "spy_sharpe": 1.155,
+      "gate": 1.155
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -2.8,
+    "alpha_ols": -2.78,
+    "alpha_nw": -2.8,
+    "alpha_ann": -0.95,
+    "beta": 0.646,
+    "holdout_t": -2.07,
+    "holdout_alpha_ann": -1.25,
+    "holdout_sharpe": 0.768,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.99,
+    "ff_alpha_t": -2.72,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 0.06,
+    "cost_drag_bps_per_year": 0.3,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr"
+   },
+   "priority": null,
+   "tags": [
+    "hedge-fund-replication",
+    "5050"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。C类 CEFG-8，指数回归黑箱按r604先例接受。\n窗口 2009-04-30→2026-11-30（212 期，分割点 2021-08-31）。全窗口 alpha 年化 -0.95%、beta 0.65、t_ols -2.78 / t_nw -2.80，t=-2.80（门 3.69）；留出段 alpha 年化 -1.25%、t -2.07、Sharpe 0.77；10bps t -2.81。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 1.14 对 SPY 1.21；留出 0.77 对 0.78；熊市 0.54 对 0.57；全窗 1.01 对 1.07。累计（累计口径）+394.2% 对 SPY +1157.7%，年化 +9.47%/年 对 +15.41%/年，最大回撤 -18.3% 对 SPY -23.9%。腿次 424，换手 0.06/年，成本拖累约 0bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0; borrow 0.5%/yr。\n死因：t -2.80，alpha -0.95%/年 beta 0.65；复制组合就是低beta股票。\n抢救：放弃：黑箱且无alpha。\n代码：trading-ideas/backtests/2026-12-17/（results_CEFG8.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "指数权重回归拟合不公开。",
+   "gate_version": "v2026-12-09",
+   "family": "hf-replication",
+   "relatives": [
+    "r604-pdp-dorsey-rs-hedged"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r631-bullish-engulfing-sectors",
+   "title": "看涨吞没九行业ETF篮子：下跌背景实体吞没持5日等权",
+   "kind": "strategy",
+   "source": "book",
+   "source_name": "Nison/Morris candlestick",
+   "source_url": "https://marketsedge.io/patterns/bullish-engulfing/",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "K线形态卖压衰竭",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2006-01-03->2026-12-16",
+    "sharpe": 0.309,
+    "baseline_sharpe": 0.618,
+    "strategy": "+95.45%",
+    "baseline": "+716.26%",
+    "excess_pp": -620.81,
+    "max_dd": "-38.91%",
+    "trades": 1869,
+    "segments": {
+     "screen": {
+      "n": 4217,
+      "sharpe": 0.358,
+      "spy_sharpe": 0.521,
+      "gate": 0.521
+     },
+     "holdout": {
+      "n": 1055,
+      "sharpe": 0.073,
+      "spy_sharpe": 1.108,
+      "gate": 1.108
+     },
+     "full": {
+      "n": 5272,
+      "sharpe": 0.309,
+      "spy_sharpe": 0.618,
+      "gate": 0.618
+     },
+     "bear": {
+      "n": 573,
+      "sharpe": 0.162,
+      "spy_sharpe": -0.438,
+      "gate": -0.438
+     },
+     "non_bear": {
+      "n": 4699,
+      "sharpe": 0.355,
+      "spy_sharpe": 0.984,
+      "gate": 0.984
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -0.35,
+    "alpha_ols": -0.34,
+    "alpha_nw": -0.35,
+    "alpha_ann": -0.87,
+    "beta": 0.313,
+    "holdout_t": -1.57,
+    "holdout_alpha_ann": -7.68,
+    "holdout_sharpe": 0.073,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -0.39,
+    "ff_alpha_t": -0.15,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 46.88,
+    "cost_drag_bps_per_year": 234.4,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "candlestick",
+    "engulfing"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。E类 CEFG-4，信号790次，形态家族上百种挑1 trials记100。亲戚 sweep-rsi2/r272。\n窗口 2006-01-03→2026-12-16（5272 期，分割点 2022-10-04）。全窗口 alpha 年化 -0.87%、beta 0.31、t_ols -0.34 / t_nw -0.35，t=-0.35（门 3.69）；留出段 alpha 年化 -7.68%、t -1.57、Sharpe 0.07；10bps t -1.27。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.36 对 SPY 0.52；留出 0.07 对 1.11；熊市 0.16 对 -0.44；全窗 0.31 对 0.62。累计（累计口径）+95.4% 对 SPY +716.3%，年化 +3.26%/年 对 +10.56%/年，最大回撤 -38.9% 对 SPY -55.2%。腿次 1869，换手 46.88/年，成本拖累约 234bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t -0.35，alpha -0.87%/年，留出alpha -7.68%/年 t -1.57，10bps t -1.27。\n抢救：放弃：换形态即形态家族网格挑选。\n代码：trading-ideas/backtests/2026-12-17/（results_CEFG4.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "作者自报50.1%弱；开盘执行以日收益近似。",
+   "gate_version": "v2026-12-09",
+   "family": "candlestick",
+   "relatives": [
+    "sweep-rsi2-connors",
+    "r272-double-7s"
+   ],
+   "trials": 100,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r632-510300-grid",
+   "title": "沪深300ETF 510300网格：底仓40%、3%间距、每档10%（探索性）",
+   "kind": "strategy",
+   "source": "community",
+   "source_name": "华宝证券ETF网格周报/雪球",
+   "source_url": "https://www.xueqiu.com/2598256636/419564880",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": "blocked",
+   "claim": "区间震荡波动收割阶梯仓位",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2012-05-11->2026-12-16",
+    "sharpe": 0.515,
+    "baseline_sharpe": 0.85,
+    "strategy": "+43.83%",
+    "baseline": "+467.66%",
+    "excess_pp": -423.83,
+    "max_dd": "-12.55%",
+    "trades": 85,
+    "segments": {
+     "screen": {
+      "n": 2734,
+      "sharpe": 0.388,
+      "spy_sharpe": 0.827,
+      "gate": 0.827
+     },
+     "holdout": {
+      "n": 684,
+      "sharpe": 76.782,
+      "spy_sharpe": 0.949,
+      "gate": 0.949
+     },
+     "full": {
+      "n": 3418,
+      "sharpe": 0.515,
+      "spy_sharpe": 0.85,
+      "gate": 0.85
+     },
+     "bear": {
+      "n": 51,
+      "sharpe": 24.593,
+      "spy_sharpe": -1.672,
+      "gate": -1.672
+     },
+     "non_bear": {
+      "n": 3367,
+      "sharpe": 0.514,
+      "spy_sharpe": 1.03,
+      "gate": 1.03
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": 0.64,
+    "alpha_ols": 0.64,
+    "alpha_nw": 0.64,
+    "alpha_ann": 0.96,
+    "beta": 0.01,
+    "holdout_t": null,
+    "holdout_alpha_ann": 0.0,
+    "holdout_sharpe": 76.782,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": null,
+    "ff_alpha_t": null,
+    "factor_tilt": null,
+    "cost_stress_tier": null,
+    "turnover_per_year": 0.63,
+    "cost_drag_bps_per_year": 3.2,
+    "gate_tier": "blocked",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "grid",
+    "cn-etf"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。F类 CEFG-1，触发85次<100 blocked探索性；2015牛市卖空仓后锚价2.85、价格再未跌回触发区，留出段全程现金gate退化不出判定。\n窗口 2012-05-11→2026-12-16（3418 期，分割点 2024-01-10）。全窗口 alpha 年化 +0.96%、beta 0.01、t_ols 0.64 / t_nw 0.64，t=0.64（门 3.69）；留出段 alpha 年化 +0.00%、t nan、Sharpe 76.78；10bps t nan。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.39 对 SPY 0.83；留出 76.78 对 0.95；熊市 24.59 对 -1.67；全窗 0.52 对 0.85。累计（累计口径）+43.8% 对 SPY +467.7%，年化 +2.72%/年 对 +13.66%/年，最大回撤 -12.6% 对 SPY -33.7%。腿次 85，换手 0.63/年，成本拖累约 3bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：blocked：腿次85<100且留出段恒定现金；探索性全窗alpha +0.96%/年 t 0.64。\n抢救：不救：锚重置规则是另一策略，须新预注册另立条目。\n代码：trading-ideas/backtests/2026-12-17/（results_CEFG1.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "人民币现金与美元RF口径差；锚不重置会永久离场。",
+   "gate_version": "v2026-12-09",
+   "family": "grid",
+   "relatives": [
+    "r7-permanent-portfolio"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r633-spy-pivot-fade",
+   "title": "SPY地板枢轴S1/R1首触反打日内（目标P止损S2/R2）",
+   "kind": "strategy",
+   "source": "book",
+   "source_name": "Ochoa Secrets of a Pivot Boss",
+   "source_url": "https://www.pivotboss.com/",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "枢轴支撑阻力均值回归",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2016-11-29->2026-12-16",
+    "sharpe": -5.484,
+    "baseline_sharpe": 0.81,
+    "strategy": "-98.72%",
+    "baseline": "+269.72%",
+    "excess_pp": -368.44,
+    "max_dd": "-98.73%",
+    "trades": 2159,
+    "segments": {
+     "screen": {
+      "n": 2020,
+      "sharpe": -5.377,
+      "spy_sharpe": 0.873,
+      "gate": 0.873
+     },
+     "holdout": {
+      "n": 506,
+      "sharpe": -5.93,
+      "spy_sharpe": 0.549,
+      "gate": 0.549
+     },
+     "full": {
+      "n": 2526,
+      "sharpe": -5.484,
+      "spy_sharpe": 0.81,
+      "gate": 0.81
+     },
+     "bear": {
+      "n": 56,
+      "sharpe": -4.439,
+      "spy_sharpe": -1.079,
+      "gate": -1.079
+     },
+     "non_bear": {
+      "n": 2470,
+      "sharpe": -5.842,
+      "spy_sharpe": 1.005,
+      "gate": 1.005
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -18.49,
+    "alpha_ols": -18.49,
+    "alpha_nw": -16.92,
+    "alpha_ann": -45.92,
+    "beta": 0.019,
+    "holdout_t": -10.76,
+    "holdout_alpha_ann": -49.07,
+    "holdout_sharpe": -5.93,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -45.68,
+    "ff_alpha_t": -18.46,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 430.77,
+    "cost_drag_bps_per_year": 2153.9,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "intraday",
+    "pivot"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。E类 CEFG-6，数据GitHub bumbeishvili spy-5m，SPY 5分钟2016-11起2159笔。亲戚 r91。\n窗口 2016-11-29→2026-12-16（2526 期，分割点 2024-12-10）。全窗口 alpha 年化 -45.92%、beta 0.02、t_ols -18.49 / t_nw -16.92，t=-18.49（门 3.69）；留出段 alpha 年化 -49.07%、t -10.76、Sharpe -5.93；10bps t -26.80。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 -5.38 对 SPY 0.87；留出 -5.93 对 0.55；熊市 -4.44 对 -1.08；全窗 -5.48 对 0.81。累计（累计口径）-98.7% 对 SPY +269.7%，年化 -35.26%/年 对 +13.93%/年，最大回撤 -98.7% 对 SPY -33.7%。腿次 2159，换手 430.77/年，成本拖累约 2154bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t -18.49，alpha -45.92%/年；逆趋势反打毛收益为负+往返成本。\n抢救：放弃：反打方向本身为负。\n代码：trading-ideas/backtests/2026-12-17/（results_CEFG6.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "5分钟同根判定保守口径。",
+   "gate_version": "v2026-12-09",
+   "family": "pivot",
+   "relatives": [
+    "r91-tqqq-orb",
+    "r634-spy-session-vwap"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r634-spy-session-vwap",
+   "title": "SPY会话VWAP趋势日内：10:30定向15:55平",
+   "kind": "strategy",
+   "source": "book",
+   "source_name": "Shannon Anchored VWAP框架改编",
+   "source_url": "https://alphatrends.net/",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "killed",
+   "verdict": "fail",
+   "claim": "机构成本线控制权趋势延续（会话版改编）",
+   "baseline": "SPY buy-hold",
+   "result": {
+    "sample": "2016-11-28->2026-12-16",
+    "sharpe": -2.01,
+    "baseline_sharpe": 0.807,
+    "strategy": "-91.60%",
+    "baseline": "+267.99%",
+    "excess_pp": -359.59,
+    "max_dd": "-92.52%",
+    "trades": 2527,
+    "segments": {
+     "screen": {
+      "n": 2021,
+      "sharpe": -2.104,
+      "spy_sharpe": 0.869,
+      "gate": 0.869
+     },
+     "holdout": {
+      "n": 506,
+      "sharpe": -1.632,
+      "spy_sharpe": 0.549,
+      "gate": 0.549
+     },
+     "full": {
+      "n": 2527,
+      "sharpe": -2.01,
+      "spy_sharpe": 0.807,
+      "gate": 0.807
+     },
+     "bear": {
+      "n": 56,
+      "sharpe": -2.875,
+      "spy_sharpe": -1.079,
+      "gate": -1.079
+     },
+     "non_bear": {
+      "n": 2471,
+      "sharpe": -2.016,
+      "spy_sharpe": 1.001,
+      "gate": 1.001
+     },
+     "gate_version": "v2026-12-09",
+     "vs_spy": true
+    },
+    "alpha_t": -7.16,
+    "alpha_ols": -7.16,
+    "alpha_nw": -7.07,
+    "alpha_ann": -26.97,
+    "beta": 0.037,
+    "holdout_t": -3.45,
+    "holdout_alpha_ann": -24.45,
+    "holdout_sharpe": -1.632,
+    "dsr": null,
+    "spa_p": null,
+    "pbo": null,
+    "ff_alpha_ann": -26.82,
+    "ff_alpha_t": -7.12,
+    "factor_tilt": true,
+    "cost_stress_tier": "killed",
+    "turnover_per_year": 504.0,
+    "cost_drag_bps_per_year": 2520.0,
+    "gate_tier": "killed",
+    "label": "只当组合零件",
+    "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0"
+   },
+   "priority": null,
+   "tags": [
+    "intraday",
+    "vwap"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。E类 CEFG-7，数据同r633 spy-5m，2527笔，10:30为改编时点。\n窗口 2016-11-28→2026-12-16（2527 期，分割点 2024-12-10）。全窗口 alpha 年化 -26.97%、beta 0.04、t_ols -7.16 / t_nw -7.07，t=-7.16（门 3.69）；留出段 alpha 年化 -24.45%、t -3.45、Sharpe -1.63；10bps t -13.86。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 -2.10 对 SPY 0.87；留出 -1.63 对 0.55；熊市 -2.87 对 -1.08；全窗 -2.01 对 0.81。累计（累计口径）-91.6% 对 SPY +268.0%，年化 -21.89%/年 对 +13.87%/年，最大回撤 -92.5% 对 SPY -33.7%。腿次 2527，换手 504.00/年，成本拖累约 2520bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t -7.16，alpha -26.97%/年；上午定向无延续性且成本吃掉。\n抢救：放弃：换定向时点即网格拟合。\n代码：trading-ideas/backtests/2026-12-17/（results_CEFG7.json）。",
+   "ready_to_trade": "🔴 不建议：未过门",
+   "trade_role": "只当组合零件",
+   "key_flaw": "改编非原书规则。",
+   "gate_version": "v2026-12-09",
+   "family": "vwap",
+   "relatives": [
+    "r91-tqqq-orb",
+    "r633-spy-pivot-fade"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r635-spy-gld-tlt-momentum-rotation",
+   "title": "SetupAlpha SPY/GLD/TLT三周期动量轮动+SHY盾（条件）",
+   "kind": "strategy",
+   "source": "community",
+   "source_name": "SetupAlpha RealTest",
+   "source_url": "https://setupalpha.com/blogs/learn/realtest-gold-spy-rotation-tlt-jnk-leveraged-etf-tqqq-code",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": "blocked",
+   "claim": "ROC63+126+252动量分持最高者100%，全负持SHY",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "rotation"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮新点子（muse）。状态：backlog——D类D1条件候选：完整代码在付费RealTest语境，top-1与执行时点核死后测，核不死按规则未公开拒。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "D类D1条件候选：完整代码在付费RealTest语境，top-1与执行时点核死后测，核不死按规则未公开拒。",
+   "gate_version": "v2026-12-09",
+   "family": "taa-rotation",
+   "relatives": [
+    "r16-gtaa-weekly"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r636-topological-spy-filter",
+   "title": "AlgoEdge拓扑+波动SPY过滤（探索性级）",
+   "kind": "strategy",
+   "source": "blog",
+   "source_name": "AlgoEdge Insights",
+   "source_url": "https://algoedgeinsights.beehiiv.com/p/topological-data-analysis-trading-persistent-homology-spy",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": "blocked",
+   "claim": "持续同调L1范数与波动率超expanding80分位持T-bill否则SPY",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "topology",
+    "timing"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮新点子（muse）。状态：backlog——B类：切换约3次/年，2006起约60腿<100，blocked探索性级，未跑。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "B类：切换约3次/年，2006起约60腿<100，blocked探索性级，未跑。",
+   "gate_version": "v2026-12-09",
+   "family": "topo-filter",
+   "relatives": [
+    "r2-volmanaged-momentum"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r637-ic-futures-roll-yield",
+   "title": "IC股指期货滚贴水（条件）",
+   "kind": "strategy",
+   "source": "community",
+   "source_name": "集思录IC/IM滚贴水帖",
+   "source_url": "https://app.jisilu.cn/question/527535",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": "blocked",
+   "claim": "全额抵押多IC次月合约月移仓赚贴水",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "cn-futures",
+    "roll-yield"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮新点子（muse）。状态：backlog——F类CEFG-9：IC0连续始2017-01-17日频9.92年差1个月到下限，2027-01后够；连续拼接是否吃掉贴水未核。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "F类CEFG-9：IC0连续始2017-01-17日频9.92年差1个月到下限，2027-01后够；连续拼接是否吃掉贴水未核。",
+   "gate_version": "v2026-12-09",
+   "family": "ic-roll",
+   "relatives": [
+    "r120-basis-momentum"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
+  },
+  {
+   "id": "r638-ah-premium-rotation",
+   "title": "AH溢价轮动（条件）",
+   "kind": "strategy",
+   "source": "community",
+   "source_name": "雪球AH溢价帖",
+   "source_url": "https://www.xueqiu.com/3690456058/420190677",
+   "aliases": [],
+   "date_added": "2026-12-17",
+   "updated_by": "muse",
+   "status": "backlog",
+   "verdict": "blocked",
+   "claim": "AH溢价>140持港股<120持A股月末检查",
+   "baseline": "SPY buy-hold",
+   "result": null,
+   "priority": null,
+   "tags": [
+    "ah-premium"
+   ],
+   "note_url": null,
+   "notes": "2026-12-17 全猎场第十四轮新点子（muse）。状态：backlog——F类CEFG-10：HSAHP历史免费口子未通，阈值穿越疑<100。",
+   "ready_to_trade": null,
+   "trade_role": null,
+   "key_flaw": "F类CEFG-10：HSAHP历史免费口子未通，阈值穿越疑<100。",
+   "gate_version": "v2026-12-09",
+   "family": "ah-rotation",
+   "relatives": [
+    "r71-cn-size-ls"
+   ],
+   "trials": 1,
+   "deployment": null,
+   "date_updated": "2026-12-17"
   }
  ]
 }
