@@ -1,0 +1,79 @@
+{
+ "tier": "blocked",
+ "label": "只当组合零件",
+ "reason": "alpha t 值不是有限数（全窗口 0.6421892601544816，留出段 nan）：输入退化（如残差方差为 0），不出判定。",
+ "full": {
+  "n": 3418,
+  "alpha_annual": 0.009589692620272454,
+  "beta": 0.009671369430558912,
+  "corr": 0.02940513528460354,
+  "t_ols": 0.6421892601544743,
+  "t_nw": 0.6421892601544743,
+  "t_gate": 0.6421892601544743
+ },
+ "holdout": {
+  "n": 684,
+  "alpha_annual": 0.0,
+  "beta": 0.0,
+  "corr": 0.0,
+  "t_ols": NaN,
+  "t_nw": NaN,
+  "t_gate": NaN
+ },
+ "segments": {
+  "screen": {
+   "n": 2734,
+   "sharpe": 0.38844400720652233,
+   "spy_sharpe": 0.8267538375609969
+  },
+  "holdout": {
+   "n": 684,
+   "sharpe": 76.78229062303988,
+   "spy_sharpe": 0.9493583620478938
+  },
+  "full": {
+   "n": 3418,
+   "sharpe": 0.5151066844559418,
+   "spy_sharpe": 0.8503370587934072
+  },
+  "bear": {
+   "n": 51,
+   "sharpe": 24.59268183830303,
+   "spy_sharpe": -1.6715026341458985
+  },
+  "non_bear": {
+   "n": 3367,
+   "sharpe": 0.5141276552660922,
+   "spy_sharpe": 1.0298003434530372
+  }
+ },
+ "window": {
+  "start": "2012-05-11",
+  "end": "2026-12-16",
+  "n_periods": 3418,
+  "split_index": 2734,
+  "split_date": "2024-01-10"
+ },
+ "cumulative": {
+  "strategy_total": 0.4383355275841774,
+  "spy_total": 4.676608416229085
+ },
+ "annualized": {
+  "strategy": 0.027161211840323496,
+  "spy": 0.13657202100986643
+ },
+ "max_drawdown": {
+  "strategy": -0.12553907379676155,
+  "spy": -0.3371725386608826
+ },
+ "cost_sensitivity": {},
+ "ff": null,
+ "legs": 85,
+ "turnover_per_year": 0.6340550029256865,
+ "cost_drag_bps_per_year": 3.1702750146284324,
+ "cash_convention": "CASH=max(0,1-long_exposure); short rebate=0",
+ "meta": {
+  "id": "CEFG1-510300-grid",
+  "rule": "base40% anchor last trade, close -3% buy10% next open / +3% sell10%, cap100 floor0, cash RF"
+ }
+}
