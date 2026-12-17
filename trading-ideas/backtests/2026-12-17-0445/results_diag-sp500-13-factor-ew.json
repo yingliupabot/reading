@@ -1,0 +1,3097 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 0.55，离 2 差 1.45",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": false,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.5685986537745127,
+  "spy": -0.5079798268921221
+ },
+ "full": {
+  "n": 240,
+  "alpha_per_period": 0.0006994849590488551,
+  "alpha_annual": 0.00839381950858626,
+  "beta": -0.3104826429822366,
+  "corr": -0.5803184662620398,
+  "t_ols": 0.5520684524163636,
+  "t_nw": 0.6117502262405349,
+  "nw_lag": 4,
+  "t_gate": 0.5520684524163636,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 72,
+  "alpha_per_period": -0.0009747614392594982,
+  "alpha_annual": -0.011697137271113978,
+  "beta": -0.26761097873217865,
+  "corr": -0.4861627632872532,
+  "t_ols": -0.3892112799872719,
+  "t_nw": -0.49929865022908104,
+  "nw_lag": 3,
+  "t_gate": -0.49929865022908104,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 168,
+   "sharpe": -0.16415293491419605,
+   "spy_sharpe": 0.6474243142784792,
+   "gate": 0.6474243142784792
+  },
+  "holdout": {
+   "n": 72,
+   "sharpe": -0.5042268172613645,
+   "spy_sharpe": 0.9586055195718864,
+   "gate": 0.9586055195718864
+  },
+  "full": {
+   "n": 240,
+   "sharpe": -0.2661209729239591,
+   "spy_sharpe": 0.7389944701802422,
+   "gate": 0.7389944701802422
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 28,
+   "sharpe": -0.32734030829763433,
+   "spy_sharpe": -0.6446776132300569,
+   "gate": -0.6446776132300569
+  },
+  "non_bear": {
+   "n": 212,
+   "sharpe": -0.26155813933380273,
+   "spy_sharpe": 1.1560638978151707,
+   "gate": 1.1560638978151707
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": true,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": null,
+ "factor_tilt": null,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.632671235463511,
+  "andrews_lag": 1,
+  "t_andrews": 0.6046695897020448,
+  "qs_bandwidth": 1.7096219249106066,
+  "t_qs": 0.6064545145090986,
+  "t_prewhitened": 0.6049853657361305,
+  "block_bootstrap_p": 0.635,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "5bps": {
+   "screen": -0.16415293491419605,
+   "holdout": -0.5042268172613645,
+   "full": -0.2661209729239591,
+   "bear": -0.32734030829763433,
+   "non_bear": -0.26155813933380273,
+   "t_gate": 0.5520684524163636,
+   "holdout_alpha_ann_pct": -1.1697137271113978,
+   "tier": "killed"
+  },
+  "10bps": {
+   "screen": -0.2668860869944834,
+   "holdout": -0.6086878407127836,
+   "full": -0.3694619303796645,
+   "bear": -0.38717793106344817,
+   "non_bear": -0.3807547736830034,
+   "t_gate": -0.006398926882603654,
+   "holdout_alpha_ann_pct": -2.018996559279819,
+   "tier": "killed"
+  },
+  "20bps": {
+   "screen": -0.4729815065197042,
+   "holdout": -0.8183923294061243,
+   "full": -0.5768147573026701,
+   "bear": -0.5073504436680628,
+   "non_bear": -0.6198102101789589,
+   "t_gate": -1.2455389902018874,
+   "holdout_alpha_ann_pct": -3.7175622236166808,
+   "tier": "killed"
+  },
+  "cost_verdict": "killed",
+  "note": "10bps 压力测试下 tier=killed，不算 win"
+ },
+ "cost_drag_bps_per_year": 84.43000627834954,
+ "turnover_per_year": 16.886001255669907,
+ "cost_bps": 5,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "Ken French daily RF to 2021-11-30 (GitHub copy fernando-duarte/ERP) + FRED DTB3/252 after (GitHub copy eitank123/InverterModel)",
+ "strategy": "diag-sp500-13-factor-ew",
+ "frequency": "monthly",
+ "window": {
+  "start": "2006-12-29",
+  "end": "2026-11-30",
+  "n_periods": 240,
+  "split_index": 168,
+  "split_date": "2020-12-31"
+ },
+ "cumulative": {
+  "strategy_total": -0.39662321355713237,
+  "spy_total": 6.5219946796833135,
+  "holdout_strategy": -0.23506231241989062,
+  "holdout_spy": 1.195378134940369
+ },
+ "annualized": {
+  "strategy": -0.024944290056235552,
+  "spy": 0.10615669207674872
+ },
+ "cost": "5bps one-way per unit turnover (base); stress tiers in cost_sensitivity when present",
+ "trades": {
+  "rebalances_with_change": 0,
+  "turnover_per_year": 16.886001255669907
+ },
+ "variant": "ew",
+ "rebalances": 241,
+ "avg_leg_size": 3.0,
+ "stock_entries": 0,
+ "gross_0bps": {
+  "t_gate": 1.4363854181995768,
+  "alpha_annual": 0.021865574846646696,
+  "holdout_alpha_annual": 0.0017808398104512497,
+  "holdout_t": 0.059137349812611706,
+  "sharpe": -0.10196106679790144,
+  "tier": "killed"
+ },
+ "yearly_net": {
+  "2006": 0.019420297417265475,
+  "2007": 0.011214103355157379,
+  "2008": 0.2023331951056455,
+  "2009": -0.2563229337526969,
+  "2010": -0.03844712417784535,
+  "2011": 0.05202035566539154,
+  "2012": -0.029623723195124074,
+  "2013": -0.02722904897349554,
+  "2014": -0.00305649964867305,
+  "2015": 0.08718431697888973,
+  "2016": -0.07164255901033234,
+  "2017": -0.014336893115091676,
+  "2018": 0.003249861606600346,
+  "2019": -0.03603872342863235,
+  "2020": -0.0917432706263196,
+  "2021": -0.08479448341260654,
+  "2022": 0.08707112868609501,
+  "2023": -0.11589004644143441,
+  "2024": 0.04863328349247209,
+  "2025": -0.12629704680952725,
+  "2026": -0.023505467532562108
+ },
+ "notes_impl": "零成本多空（self_financing），空头借券费 GC 0.5%/年逐日计提；S&P 500 自建 13 个价格/成交量五分位多空因子（MOM、STR、VOL60、BETA252、MAX、H52、DVOL、IMOM、LTR、SEAS、IVOL、SKEW、AMIHUD）；13 因子等权（诊断，不算试验）；因子层面开仓 0 次",
+ "factor_picks": {
+  "2006-11-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "STR",
+    "SKEW",
+    "H52"
+   ]
+  },
+  "2006-12-29": {
+   "long": [
+    "BETA252",
+    "VOL60",
+    "IVOL"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "LTR"
+   ]
+  },
+  "2007-01-31": {
+   "long": [
+    "LTR",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "MOM",
+    "AMIHUD"
+   ]
+  },
+  "2007-02-28": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "IMOM",
+    "MOM",
+    "SKEW"
+   ]
+  },
+  "2007-03-30": {
+   "long": [
+    "IMOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "DVOL"
+   ]
+  },
+  "2007-04-30": {
+   "long": [
+    "VOL60",
+    "STR",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2007-05-31": {
+   "long": [
+    "VOL60",
+    "LTR",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "MAX",
+    "STR"
+   ]
+  },
+  "2007-06-29": {
+   "long": [
+    "VOL60",
+    "LTR",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "STR"
+   ]
+  },
+  "2007-07-31": {
+   "long": [
+    "VOL60",
+    "MAX",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "DVOL"
+   ]
+  },
+  "2007-08-31": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "AMIHUD"
+   ]
+  },
+  "2007-09-28": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "STR"
+   ]
+  },
+  "2007-10-31": {
+   "long": [
+    "LTR",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "IMOM",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2007-11-30": {
+   "long": [
+    "MOM",
+    "BETA252",
+    "LTR"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2007-12-31": {
+   "long": [
+    "VOL60",
+    "MAX",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2008-01-31": {
+   "long": [
+    "BETA252",
+    "VOL60",
+    "STR"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "DVOL"
+   ]
+  },
+  "2008-02-29": {
+   "long": [
+    "VOL60",
+    "MAX",
+    "MOM"
+   ],
+   "short": [
+    "AMIHUD",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2008-03-31": {
+   "long": [
+    "VOL60",
+    "IVOL",
+    "STR"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "SEAS"
+   ]
+  },
+  "2008-04-30": {
+   "long": [
+    "MOM",
+    "H52",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "STR",
+    "LTR"
+   ]
+  },
+  "2008-05-30": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "AMIHUD",
+    "STR"
+   ]
+  },
+  "2008-06-30": {
+   "long": [
+    "H52",
+    "IMOM",
+    "MOM"
+   ],
+   "short": [
+    "LTR",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2008-07-31": {
+   "long": [
+    "H52",
+    "BETA252",
+    "STR"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2008-08-29": {
+   "long": [
+    "IMOM",
+    "BETA252",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2008-09-30": {
+   "long": [
+    "IVOL",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2008-10-31": {
+   "long": [
+    "BETA252",
+    "VOL60",
+    "STR"
+   ],
+   "short": [
+    "DVOL",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2008-11-28": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2008-12-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2009-01-30": {
+   "long": [
+    "VOL60",
+    "IVOL",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "LTR"
+   ]
+  },
+  "2009-02-27": {
+   "long": [
+    "IVOL",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2009-03-31": {
+   "long": [
+    "BETA252",
+    "H52",
+    "VOL60"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2009-04-30": {
+   "long": [
+    "H52",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "LTR"
+   ]
+  },
+  "2009-05-29": {
+   "long": [
+    "BETA252",
+    "VOL60",
+    "MOM"
+   ],
+   "short": [
+    "LTR",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2009-06-30": {
+   "long": [
+    "MOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "SEAS"
+   ]
+  },
+  "2009-07-31": {
+   "long": [
+    "H52",
+    "BETA252",
+    "IMOM"
+   ],
+   "short": [
+    "DVOL",
+    "AMIHUD",
+    "SKEW"
+   ]
+  },
+  "2009-08-31": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2009-09-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "LTR"
+   ]
+  },
+  "2009-10-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2009-11-30": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2009-12-31": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "AMIHUD"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "STR"
+   ]
+  },
+  "2010-01-29": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "MAX"
+   ],
+   "short": [
+    "H52",
+    "SKEW",
+    "DVOL"
+   ]
+  },
+  "2010-02-26": {
+   "long": [
+    "IVOL",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "DVOL",
+    "AMIHUD",
+    "SKEW"
+   ]
+  },
+  "2010-03-31": {
+   "long": [
+    "MOM",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2010-04-30": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "H52"
+   ]
+  },
+  "2010-05-28": {
+   "long": [
+    "BETA252",
+    "IMOM",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "H52"
+   ]
+  },
+  "2010-06-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "AMIHUD"
+   ]
+  },
+  "2010-07-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2010-08-31": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "MOM",
+    "SEAS"
+   ]
+  },
+  "2010-09-30": {
+   "long": [
+    "VOL60",
+    "H52",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "MOM",
+    "SEAS"
+   ]
+  },
+  "2010-10-29": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "IMOM"
+   ]
+  },
+  "2010-11-30": {
+   "long": [
+    "VOL60",
+    "LTR",
+    "BETA252"
+   ],
+   "short": [
+    "STR",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2010-12-31": {
+   "long": [
+    "BETA252",
+    "LTR",
+    "VOL60"
+   ],
+   "short": [
+    "MOM",
+    "SKEW",
+    "H52"
+   ]
+  },
+  "2011-01-31": {
+   "long": [
+    "MAX",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "DVOL",
+    "IMOM",
+    "MOM"
+   ]
+  },
+  "2011-02-28": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "LTR"
+   ]
+  },
+  "2011-03-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "IMOM",
+    "H52"
+   ]
+  },
+  "2011-04-29": {
+   "long": [
+    "LTR",
+    "STR",
+    "MOM"
+   ],
+   "short": [
+    "IMOM",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2011-05-31": {
+   "long": [
+    "BETA252",
+    "IVOL",
+    "VOL60"
+   ],
+   "short": [
+    "STR",
+    "SKEW",
+    "LTR"
+   ]
+  },
+  "2011-06-30": {
+   "long": [
+    "H52",
+    "SEAS",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "AMIHUD"
+   ]
+  },
+  "2011-07-29": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2011-08-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "STR"
+   ]
+  },
+  "2011-09-30": {
+   "long": [
+    "STR",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "MOM"
+   ]
+  },
+  "2011-10-31": {
+   "long": [
+    "STR",
+    "BETA252",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "MOM"
+   ]
+  },
+  "2011-11-30": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "LTR"
+   ]
+  },
+  "2011-12-30": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "DVOL"
+   ]
+  },
+  "2012-01-31": {
+   "long": [
+    "BETA252",
+    "H52",
+    "STR"
+   ],
+   "short": [
+    "DVOL",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2012-02-29": {
+   "long": [
+    "H52",
+    "VOL60",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "STR"
+   ]
+  },
+  "2012-03-30": {
+   "long": [
+    "MOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "STR"
+   ]
+  },
+  "2012-04-30": {
+   "long": [
+    "IMOM",
+    "BETA252",
+    "MOM"
+   ],
+   "short": [
+    "AMIHUD",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2012-05-31": {
+   "long": [
+    "MOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2012-06-29": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2012-07-31": {
+   "long": [
+    "BETA252",
+    "VOL60",
+    "MAX"
+   ],
+   "short": [
+    "DVOL",
+    "LTR",
+    "SKEW"
+   ]
+  },
+  "2012-08-31": {
+   "long": [
+    "VOL60",
+    "LTR",
+    "MOM"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2012-09-28": {
+   "long": [
+    "VOL60",
+    "AMIHUD",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "DVOL"
+   ]
+  },
+  "2012-10-31": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "H52"
+   ],
+   "short": [
+    "SEAS",
+    "STR",
+    "DVOL"
+   ]
+  },
+  "2012-11-30": {
+   "long": [
+    "H52",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2012-12-31": {
+   "long": [
+    "LTR",
+    "IMOM",
+    "MOM"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "STR"
+   ]
+  },
+  "2013-01-31": {
+   "long": [
+    "IMOM",
+    "MOM",
+    "LTR"
+   ],
+   "short": [
+    "SKEW",
+    "MAX",
+    "SEAS"
+   ]
+  },
+  "2013-02-28": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2013-03-28": {
+   "long": [
+    "IMOM",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "MAX",
+    "AMIHUD",
+    "SKEW"
+   ]
+  },
+  "2013-04-30": {
+   "long": [
+    "VOL60",
+    "LTR",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2013-05-31": {
+   "long": [
+    "VOL60",
+    "LTR",
+    "STR"
+   ],
+   "short": [
+    "DVOL",
+    "MAX",
+    "IMOM"
+   ]
+  },
+  "2013-06-28": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "IMOM",
+    "SKEW",
+    "DVOL"
+   ]
+  },
+  "2013-07-31": {
+   "long": [
+    "MOM",
+    "H52",
+    "STR"
+   ],
+   "short": [
+    "SKEW",
+    "IVOL",
+    "DVOL"
+   ]
+  },
+  "2013-08-30": {
+   "long": [
+    "VOL60",
+    "MAX",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "LTR"
+   ]
+  },
+  "2013-09-30": {
+   "long": [
+    "IMOM",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "DVOL"
+   ]
+  },
+  "2013-10-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2013-11-29": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "MOM"
+   ],
+   "short": [
+    "DVOL",
+    "AMIHUD",
+    "SEAS"
+   ]
+  },
+  "2013-12-31": {
+   "long": [
+    "VOL60",
+    "IMOM",
+    "IVOL"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "AMIHUD"
+   ]
+  },
+  "2014-01-31": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "AMIHUD",
+    "DVOL",
+    "IVOL"
+   ]
+  },
+  "2014-02-28": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2014-03-31": {
+   "long": [
+    "MOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "AMIHUD",
+    "SKEW",
+    "H52"
+   ]
+  },
+  "2014-04-30": {
+   "long": [
+    "MOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "H52"
+   ]
+  },
+  "2014-05-30": {
+   "long": [
+    "IVOL",
+    "H52",
+    "VOL60"
+   ],
+   "short": [
+    "AMIHUD",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2014-06-30": {
+   "long": [
+    "BETA252",
+    "H52",
+    "IMOM"
+   ],
+   "short": [
+    "STR",
+    "MAX",
+    "SKEW"
+   ]
+  },
+  "2014-07-31": {
+   "long": [
+    "IMOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "AMIHUD",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2014-08-29": {
+   "long": [
+    "STR",
+    "BETA252",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2014-09-30": {
+   "long": [
+    "BETA252",
+    "IVOL",
+    "VOL60"
+   ],
+   "short": [
+    "STR",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2014-10-31": {
+   "long": [
+    "STR",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "LTR",
+    "SKEW",
+    "DVOL"
+   ]
+  },
+  "2014-11-28": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "H52"
+   ],
+   "short": [
+    "AMIHUD",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2014-12-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "H52"
+   ],
+   "short": [
+    "IMOM",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2015-01-30": {
+   "long": [
+    "BETA252",
+    "H52",
+    "VOL60"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "STR"
+   ]
+  },
+  "2015-02-27": {
+   "long": [
+    "VOL60",
+    "H52",
+    "STR"
+   ],
+   "short": [
+    "DVOL",
+    "IMOM",
+    "SEAS"
+   ]
+  },
+  "2015-03-31": {
+   "long": [
+    "BETA252",
+    "H52",
+    "MOM"
+   ],
+   "short": [
+    "IMOM",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2015-04-30": {
+   "long": [
+    "STR",
+    "H52",
+    "MOM"
+   ],
+   "short": [
+    "VOL60",
+    "IVOL",
+    "DVOL"
+   ]
+  },
+  "2015-05-29": {
+   "long": [
+    "H52",
+    "STR",
+    "MOM"
+   ],
+   "short": [
+    "LTR",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2015-06-30": {
+   "long": [
+    "BETA252",
+    "MOM",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "SEAS"
+   ]
+  },
+  "2015-07-31": {
+   "long": [
+    "H52",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "LTR",
+    "SEAS",
+    "AMIHUD"
+   ]
+  },
+  "2015-08-31": {
+   "long": [
+    "BETA252",
+    "H52",
+    "STR"
+   ],
+   "short": [
+    "SKEW",
+    "MAX",
+    "DVOL"
+   ]
+  },
+  "2015-09-30": {
+   "long": [
+    "MOM",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "STR",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2015-10-30": {
+   "long": [
+    "STR",
+    "MOM",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2015-11-30": {
+   "long": [
+    "VOL60",
+    "IVOL",
+    "H52"
+   ],
+   "short": [
+    "DVOL",
+    "STR",
+    "LTR"
+   ]
+  },
+  "2015-12-31": {
+   "long": [
+    "H52",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2016-01-29": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "H52"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2016-02-29": {
+   "long": [
+    "H52",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2016-03-31": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "STR"
+   ]
+  },
+  "2016-04-29": {
+   "long": [
+    "BETA252",
+    "LTR",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2016-05-31": {
+   "long": [
+    "MOM",
+    "IMOM",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2016-06-30": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2016-07-29": {
+   "long": [
+    "VOL60",
+    "H52",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "LTR"
+   ]
+  },
+  "2016-08-31": {
+   "long": [
+    "VOL60",
+    "IMOM",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SEAS",
+    "MOM"
+   ]
+  },
+  "2016-09-30": {
+   "long": [
+    "SEAS",
+    "AMIHUD",
+    "LTR"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "MAX"
+   ]
+  },
+  "2016-10-31": {
+   "long": [
+    "VOL60",
+    "IMOM",
+    "BETA252"
+   ],
+   "short": [
+    "H52",
+    "AMIHUD",
+    "SEAS"
+   ]
+  },
+  "2016-11-30": {
+   "long": [
+    "DVOL",
+    "AMIHUD",
+    "LTR"
+   ],
+   "short": [
+    "STR",
+    "MAX",
+    "SKEW"
+   ]
+  },
+  "2016-12-30": {
+   "long": [
+    "STR",
+    "MAX",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "LTR",
+    "SKEW"
+   ]
+  },
+  "2017-01-31": {
+   "long": [
+    "MOM",
+    "H52",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "MAX",
+    "SKEW"
+   ]
+  },
+  "2017-02-28": {
+   "long": [
+    "BETA252",
+    "VOL60",
+    "IVOL"
+   ],
+   "short": [
+    "DVOL",
+    "AMIHUD",
+    "LTR"
+   ]
+  },
+  "2017-03-31": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "DVOL"
+   ]
+  },
+  "2017-04-28": {
+   "long": [
+    "SEAS",
+    "LTR",
+    "BETA252"
+   ],
+   "short": [
+    "STR",
+    "DVOL",
+    "IMOM"
+   ]
+  },
+  "2017-05-31": {
+   "long": [
+    "MOM",
+    "MAX",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "AMIHUD"
+   ]
+  },
+  "2017-06-30": {
+   "long": [
+    "BETA252",
+    "AMIHUD",
+    "STR"
+   ],
+   "short": [
+    "SEAS",
+    "IMOM",
+    "SKEW"
+   ]
+  },
+  "2017-07-31": {
+   "long": [
+    "LTR",
+    "H52",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2017-08-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2017-09-29": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "STR"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "AMIHUD"
+   ]
+  },
+  "2017-10-31": {
+   "long": [
+    "H52",
+    "VOL60",
+    "MOM"
+   ],
+   "short": [
+    "AMIHUD",
+    "LTR",
+    "SKEW"
+   ]
+  },
+  "2017-11-30": {
+   "long": [
+    "BETA252",
+    "SKEW",
+    "STR"
+   ],
+   "short": [
+    "MAX",
+    "IMOM",
+    "IVOL"
+   ]
+  },
+  "2017-12-29": {
+   "long": [
+    "IMOM",
+    "MOM",
+    "LTR"
+   ],
+   "short": [
+    "DVOL",
+    "SEAS",
+    "IVOL"
+   ]
+  },
+  "2018-01-31": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "IVOL"
+   ],
+   "short": [
+    "DVOL",
+    "LTR",
+    "AMIHUD"
+   ]
+  },
+  "2018-02-28": {
+   "long": [
+    "SEAS",
+    "STR",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "IVOL"
+   ]
+  },
+  "2018-03-29": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "IVOL",
+    "AMIHUD"
+   ]
+  },
+  "2018-04-30": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "H52"
+   ]
+  },
+  "2018-05-31": {
+   "long": [
+    "IMOM",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "MAX",
+    "AMIHUD"
+   ]
+  },
+  "2018-06-29": {
+   "long": [
+    "STR",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "SEAS"
+   ]
+  },
+  "2018-07-31": {
+   "long": [
+    "BETA252",
+    "STR",
+    "LTR"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2018-08-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "AMIHUD"
+   ]
+  },
+  "2018-09-28": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "AMIHUD"
+   ]
+  },
+  "2018-10-31": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2018-11-30": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "STR"
+   ],
+   "short": [
+    "AMIHUD",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2018-12-31": {
+   "long": [
+    "VOL60",
+    "H52",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "STR"
+   ]
+  },
+  "2019-01-31": {
+   "long": [
+    "VOL60",
+    "STR",
+    "BETA252"
+   ],
+   "short": [
+    "AMIHUD",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2019-02-28": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "LTR",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2019-03-29": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "STR",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2019-04-30": {
+   "long": [
+    "VOL60",
+    "STR",
+    "SEAS"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "IMOM"
+   ]
+  },
+  "2019-05-31": {
+   "long": [
+    "MOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "LTR"
+   ]
+  },
+  "2019-06-28": {
+   "long": [
+    "MOM",
+    "H52",
+    "STR"
+   ],
+   "short": [
+    "SKEW",
+    "MAX",
+    "SEAS"
+   ]
+  },
+  "2019-07-31": {
+   "long": [
+    "BETA252",
+    "MOM",
+    "VOL60"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "LTR"
+   ]
+  },
+  "2019-08-30": {
+   "long": [
+    "MOM",
+    "BETA252",
+    "IMOM"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "STR"
+   ]
+  },
+  "2019-09-30": {
+   "long": [
+    "H52",
+    "LTR",
+    "STR"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "MAX"
+   ]
+  },
+  "2019-10-31": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "LTR"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "STR"
+   ]
+  },
+  "2019-11-29": {
+   "long": [
+    "MOM",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "STR",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2019-12-31": {
+   "long": [
+    "SEAS",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "STR"
+   ]
+  },
+  "2020-01-31": {
+   "long": [
+    "VOL60",
+    "MAX",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "AMIHUD",
+    "SKEW"
+   ]
+  },
+  "2020-02-28": {
+   "long": [
+    "VOL60",
+    "STR",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "IMOM"
+   ]
+  },
+  "2020-03-31": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2020-04-30": {
+   "long": [
+    "VOL60",
+    "H52",
+    "STR"
+   ],
+   "short": [
+    "IMOM",
+    "SEAS",
+    "LTR"
+   ]
+  },
+  "2020-05-29": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "IMOM"
+   ]
+  },
+  "2020-06-30": {
+   "long": [
+    "MOM",
+    "BETA252",
+    "H52"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "DVOL"
+   ]
+  },
+  "2020-07-31": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "SEAS"
+   ]
+  },
+  "2020-08-31": {
+   "long": [
+    "BETA252",
+    "H52",
+    "MOM"
+   ],
+   "short": [
+    "IMOM",
+    "SKEW",
+    "MAX"
+   ]
+  },
+  "2020-09-30": {
+   "long": [
+    "BETA252",
+    "H52",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "SEAS"
+   ]
+  },
+  "2020-10-30": {
+   "long": [
+    "AMIHUD",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "STR"
+   ]
+  },
+  "2020-11-30": {
+   "long": [
+    "DVOL",
+    "LTR",
+    "AMIHUD"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "MAX"
+   ]
+  },
+  "2020-12-31": {
+   "long": [
+    "LTR",
+    "MOM",
+    "IMOM"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "H52"
+   ]
+  },
+  "2021-01-29": {
+   "long": [
+    "LTR",
+    "BETA252",
+    "AMIHUD"
+   ],
+   "short": [
+    "H52",
+    "SEAS",
+    "STR"
+   ]
+  },
+  "2021-02-26": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "LTR"
+   ],
+   "short": [
+    "H52",
+    "IMOM",
+    "DVOL"
+   ]
+  },
+  "2021-03-31": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "IMOM"
+   ],
+   "short": [
+    "SKEW",
+    "H52",
+    "AMIHUD"
+   ]
+  },
+  "2021-04-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2021-05-28": {
+   "long": [
+    "BETA252",
+    "MAX",
+    "VOL60"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "AMIHUD"
+   ]
+  },
+  "2021-06-30": {
+   "long": [
+    "BETA252",
+    "LTR",
+    "STR"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "DVOL"
+   ]
+  },
+  "2021-07-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2021-08-31": {
+   "long": [
+    "H52",
+    "BETA252",
+    "LTR"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2021-09-30": {
+   "long": [
+    "BETA252",
+    "MOM",
+    "LTR"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2021-10-29": {
+   "long": [
+    "MAX",
+    "LTR",
+    "IMOM"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "DVOL"
+   ]
+  },
+  "2021-11-30": {
+   "long": [
+    "VOL60",
+    "LTR",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "MOM"
+   ]
+  },
+  "2021-12-31": {
+   "long": [
+    "IMOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "SEAS"
+   ]
+  },
+  "2022-01-31": {
+   "long": [
+    "BETA252",
+    "IMOM",
+    "LTR"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "AMIHUD"
+   ]
+  },
+  "2022-02-28": {
+   "long": [
+    "BETA252",
+    "H52",
+    "STR"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2022-03-31": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "AMIHUD",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2022-04-29": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "IMOM",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2022-05-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "IMOM"
+   ]
+  },
+  "2022-06-30": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "AMIHUD",
+    "SEAS"
+   ]
+  },
+  "2022-07-29": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "AMIHUD",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2022-08-31": {
+   "long": [
+    "H52",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "AMIHUD",
+    "SKEW"
+   ]
+  },
+  "2022-09-30": {
+   "long": [
+    "VOL60",
+    "H52",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2022-10-31": {
+   "long": [
+    "H52",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "DVOL",
+    "AMIHUD"
+   ]
+  },
+  "2022-11-30": {
+   "long": [
+    "BETA252",
+    "H52",
+    "VOL60"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2022-12-30": {
+   "long": [
+    "IMOM",
+    "BETA252",
+    "MOM"
+   ],
+   "short": [
+    "SEAS",
+    "STR",
+    "SKEW"
+   ]
+  },
+  "2023-01-31": {
+   "long": [
+    "LTR",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2023-02-28": {
+   "long": [
+    "MOM",
+    "IMOM",
+    "STR"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "LTR"
+   ]
+  },
+  "2023-03-31": {
+   "long": [
+    "BETA252",
+    "IMOM",
+    "SEAS"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "AMIHUD"
+   ]
+  },
+  "2023-04-28": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2023-05-31": {
+   "long": [
+    "BETA252",
+    "VOL60",
+    "H52"
+   ],
+   "short": [
+    "SEAS",
+    "IMOM",
+    "AMIHUD"
+   ]
+  },
+  "2023-06-30": {
+   "long": [
+    "LTR",
+    "AMIHUD",
+    "STR"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "IVOL"
+   ]
+  },
+  "2023-07-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2023-08-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "AMIHUD",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2023-09-29": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "SEAS"
+   ]
+  },
+  "2023-10-31": {
+   "long": [
+    "MOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "STR",
+    "SEAS",
+    "MAX"
+   ]
+  },
+  "2023-11-30": {
+   "long": [
+    "AMIHUD",
+    "MOM",
+    "STR"
+   ],
+   "short": [
+    "MAX",
+    "LTR",
+    "SKEW"
+   ]
+  },
+  "2023-12-29": {
+   "long": [
+    "DVOL",
+    "VOL60",
+    "AMIHUD"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "STR"
+   ]
+  },
+  "2024-01-31": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "STR"
+   ],
+   "short": [
+    "DVOL",
+    "SKEW",
+    "AMIHUD"
+   ]
+  },
+  "2024-02-29": {
+   "long": [
+    "VOL60",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "DVOL",
+    "MAX"
+   ]
+  },
+  "2024-03-28": {
+   "long": [
+    "STR",
+    "H52",
+    "MOM"
+   ],
+   "short": [
+    "MAX",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2024-04-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "STR",
+    "SEAS",
+    "SKEW"
+   ]
+  },
+  "2024-05-31": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "MOM"
+   ],
+   "short": [
+    "STR",
+    "SEAS",
+    "IVOL"
+   ]
+  },
+  "2024-06-28": {
+   "long": [
+    "SEAS",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "MAX"
+   ]
+  },
+  "2024-07-31": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "H52",
+    "IMOM",
+    "SKEW"
+   ]
+  },
+  "2024-08-30": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "AMIHUD"
+   ]
+  },
+  "2024-09-30": {
+   "long": [
+    "MAX",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "AMIHUD"
+   ]
+  },
+  "2024-10-31": {
+   "long": [
+    "VOL60",
+    "BETA252",
+    "LTR"
+   ],
+   "short": [
+    "SKEW",
+    "STR",
+    "AMIHUD"
+   ]
+  },
+  "2024-11-29": {
+   "long": [
+    "STR",
+    "H52",
+    "IMOM"
+   ],
+   "short": [
+    "SKEW",
+    "MAX",
+    "DVOL"
+   ]
+  },
+  "2024-12-31": {
+   "long": [
+    "AMIHUD",
+    "STR",
+    "BETA252"
+   ],
+   "short": [
+    "IMOM",
+    "LTR",
+    "SEAS"
+   ]
+  },
+  "2025-01-31": {
+   "long": [
+    "LTR",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "IMOM"
+   ]
+  },
+  "2025-02-28": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "AMIHUD",
+    "SKEW",
+    "SEAS"
+   ]
+  },
+  "2025-03-31": {
+   "long": [
+    "VOL60",
+    "H52",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "MAX",
+    "IMOM"
+   ]
+  },
+  "2025-04-30": {
+   "long": [
+    "STR",
+    "H52",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "AMIHUD"
+   ]
+  },
+  "2025-05-30": {
+   "long": [
+    "BETA252",
+    "MAX",
+    "VOL60"
+   ],
+   "short": [
+    "IMOM",
+    "DVOL",
+    "SKEW"
+   ]
+  },
+  "2025-06-30": {
+   "long": [
+    "MAX",
+    "IMOM",
+    "H52"
+   ],
+   "short": [
+    "DVOL",
+    "SEAS",
+    "AMIHUD"
+   ]
+  },
+  "2025-07-31": {
+   "long": [
+    "VOL60",
+    "AMIHUD",
+    "MOM"
+   ],
+   "short": [
+    "IVOL",
+    "STR",
+    "SKEW"
+   ]
+  },
+  "2025-08-29": {
+   "long": [
+    "DVOL",
+    "AMIHUD",
+    "BETA252"
+   ],
+   "short": [
+    "IVOL",
+    "SKEW",
+    "H52"
+   ]
+  },
+  "2025-09-30": {
+   "long": [
+    "BETA252",
+    "H52",
+    "MOM"
+   ],
+   "short": [
+    "MAX",
+    "LTR",
+    "STR"
+   ]
+  },
+  "2025-10-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "LTR"
+   ]
+  },
+  "2025-11-28": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "STR"
+   ]
+  },
+  "2025-12-31": {
+   "long": [
+    "IVOL",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "H52"
+   ]
+  },
+  "2026-01-30": {
+   "long": [
+    "MOM",
+    "VOL60",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "STR"
+   ]
+  },
+  "2026-02-27": {
+   "long": [
+    "DVOL",
+    "BETA252",
+    "H52"
+   ],
+   "short": [
+    "SKEW",
+    "IMOM",
+    "LTR"
+   ]
+  },
+  "2026-03-31": {
+   "long": [
+    "MOM",
+    "STR",
+    "BETA252"
+   ],
+   "short": [
+    "LTR",
+    "AMIHUD",
+    "DVOL"
+   ]
+  },
+  "2026-04-30": {
+   "long": [
+    "BETA252",
+    "MOM",
+    "H52"
+   ],
+   "short": [
+    "LTR",
+    "AMIHUD",
+    "SKEW"
+   ]
+  },
+  "2026-05-29": {
+   "long": [
+    "MOM",
+    "BETA252",
+    "H52"
+   ],
+   "short": [
+    "AMIHUD",
+    "SKEW",
+    "LTR"
+   ]
+  },
+  "2026-06-30": {
+   "long": [
+    "IVOL",
+    "BETA252",
+    "VOL60"
+   ],
+   "short": [
+    "SKEW",
+    "LTR",
+    "SEAS"
+   ]
+  },
+  "2026-07-31": {
+   "long": [
+    "MAX",
+    "BETA252",
+    "MOM"
+   ],
+   "short": [
+    "SKEW",
+    "SEAS",
+    "LTR"
+   ]
+  },
+  "2026-08-31": {
+   "long": [
+    "AMIHUD",
+    "LTR",
+    "BETA252"
+   ],
+   "short": [
+    "SEAS",
+    "SKEW",
+    "H52"
+   ]
+  },
+  "2026-09-30": {
+   "long": [
+    "IMOM",
+    "MOM",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "AMIHUD",
+    "LTR"
+   ]
+  },
+  "2026-10-30": {
+   "long": [
+    "DVOL",
+    "STR",
+    "BETA252"
+   ],
+   "short": [
+    "SKEW",
+    "H52",
+    "SEAS"
+   ]
+  }
+ },
+ "factor_ann_gross": {
+  "MOM": -0.00258944576788514,
+  "STR": 0.0009498855629241543,
+  "VOL60": -0.02275843019382147,
+  "BETA252": -0.036597935906941034,
+  "MAX": -0.019288704215917295,
+  "H52": -0.02027184025895292,
+  "DVOL": 0.005416052765258709,
+  "IMOM": 0.007826536485356205,
+  "LTR": -0.014243788891302563,
+  "SEAS": -0.020803180406096054,
+  "IVOL": 0.00827729819968079,
+  "SKEW": 0.0026269954966686255,
+  "AMIHUD": 0.015214631506624297
+ }
+}
