@@ -1,0 +1,176 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -2.85，离 2 差 4.85",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.9002741446126357,
+  "spy": -0.23927186396772604
+ },
+ "full": {
+  "n": 205,
+  "alpha_per_period": -0.002815165822781285,
+  "alpha_annual": -0.03378198987337542,
+  "beta": -0.8211346704230982,
+  "corr": -0.9272376170216671,
+  "t_ols": -2.845477604717114,
+  "t_nw": -2.3141439030429956,
+  "nw_lag": 4,
+  "t_gate": -2.845477604717114,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 62,
+  "alpha_per_period": -0.005412455538123328,
+  "alpha_annual": -0.06494946645747994,
+  "beta": -0.9229437447851241,
+  "corr": -0.9776555811901896,
+  "t_ols": -4.740241996903115,
+  "t_nw": -5.328187928737228,
+  "nw_lag": 3,
+  "t_gate": -5.328187928737228,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 143,
+   "sharpe": -1.1113737394147958,
+   "spy_sharpe": 1.0854016683153098,
+   "gate": 1.0854016683153098
+  },
+  "holdout": {
+   "n": 62,
+   "sharpe": -0.6257262018732623,
+   "spy_sharpe": 0.6800642298574006,
+   "gate": 0.6800642298574006
+  },
+  "full": {
+   "n": 205,
+   "sharpe": -0.9408061875358971,
+   "spy_sharpe": 0.9527673519556329,
+   "gate": 0.9527673519556329
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 10,
+   "sharpe": 0.963977850780223,
+   "spy_sharpe": -0.8986061198909615
+  },
+  "non_bear": {
+   "n": 195,
+   "sharpe": -1.079994418778792,
+   "spy_sharpe": 1.121579980026582
+  }
+ },
+ "rf_periods_filled": 2,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.026336495551114156,
+  "ff_alpha_t": -2.1638725068832474,
+  "ff_alpha_t_ols": -2.1638725068832474,
+  "ff_alpha_t_nw": -1.9644411081029032,
+  "betas": {
+   "Mkt-RF": -0.8332645315185622,
+   "SMB": 0.20468469517861265,
+   "HML": 0.07035710071655384,
+   "RMW": -0.017552924757473356,
+   "CMA": -0.07712608755947063,
+   "Mom": 0.012220536559968312
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.05458787448274334,
+   "ff_alpha_t": -3.737989387216335,
+   "ff_alpha_t_ols": -3.3241491890015546,
+   "ff_alpha_t_nw": -3.737989387216335,
+   "betas": {
+    "Mkt-RF": -0.9247136717000715,
+    "SMB": 0.18709437881660707,
+    "HML": -0.028439167998850524,
+    "RMW": -0.03404968218107371,
+    "CMA": 0.05646066853090845,
+    "Mom": 0.011303904419657377
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 2.3261016824042824,
+  "andrews_lag": 1,
+  "t_andrews": -2.2944707840046537,
+  "qs_bandwidth": 1.8670218965643846,
+  "t_qs": -2.3053114205269276,
+  "t_prewhitened": -2.3210050022796422,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -2.8510209929739085,
+   "tier": "killed",
+   "holdout_t": -5.328187928737228,
+   "holdout_alpha_annual": -0.06494946645747994
+  },
+  "20": {
+   "t_gate": -2.8618903155018,
+   "tier": "killed",
+   "holdout_t": -5.328187928737228,
+   "holdout_alpha_annual": -0.06494946645747994
+  }
+ },
+ "cost_drag_bps_per_year": 0.5853658536585367,
+ "turnover_per_year": 0.11707317073170732,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2009-12-31",
+  "end": "2026-12-31",
+  "n_periods": 205,
+  "split_index": 143,
+  "split_date": "2021-11-30"
+ },
+ "cumulative": {
+  "strategy_total": -0.8878137387371186,
+  "spy_total": 7.551474857968657
+ },
+ "annualized": {
+  "strategy": -0.12019441879074455,
+  "spy": 0.13385755700277313
+ },
+ "legs": 2,
+ "cash_convention": "CASH=max(0,1-long)",
+ "meta": {
+  "id": "r665"
+ }
+}
