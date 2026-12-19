@@ -103,6 +103,8 @@
 
 - `trading-ideas/ideas/catalog.json` 每条有 `updated_by`：这一条最后一次是谁改的。谁改谁写——改任何一条（含只追加 notes）时，把它的 `updated_by` 写成自己（Muse 写 `muse`，Claude 写 `claude`），同时更新 `date_updated`。没动的条目不要碰。
 - 点子库页的「更新者」列和筛选读这个字段；最后一次变动来自 lyra-killed.json 的行显示 `lyra`。
+- catalog 每条另有三个展示字段（2026-12-18 起，点子库页「策略类型 / 频率 / 资产」三列读它们）：`strategy_type`（动量/趋势、均值回归、配置轮动、日历效应、截面因子、事件驱动、波动率、套利/配对、宏观择时、情绪/资金流、静态配置、其他）、`frequency`（日内、日频、周频、月频、季频、年频）、`asset`（标的，如 SPY、QQQ、美股截面、S&P 500截面、多资产ETF、BTC）。新条目写入时顺手填；存量已由 `~/workspace/reading-ideas/backfill_columns.py` 按规则回填，拿不准的留空显示「—」，不要编。
+- `result.ff_alpha_ann` 的单位是小数（0.0168 = 1.68%/年），`result.alpha_ann` 是百分数（1.65 = 1.65%/年），两个字段单位不同，写结果时别混（2026-12-18 曾有 70 条把 ff 写成百分数、页面显示成 +168%/年，已修正）。
 
 ## 查重（读 Blog + 点子库）
 
