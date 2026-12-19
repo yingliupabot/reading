@@ -34,6 +34,7 @@ table.ideas td:nth-child(1) { min-width: 220px; }
 table.ideas td:nth-child(5) { min-width: 6.5em; max-width: 9em; font-size: 13px; }
 .src-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; } /* 来源名太长的只露 4 行，全文悬停或搜索可见 */
 table.ideas td.sample-cell { white-space: normal; min-width: 5.4em; max-width: 10.5em; overflow-wrap: anywhere; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+table.ideas td.col-dim { white-space: nowrap; font-size: 12.5px; }
 .idea-date { white-space: nowrap; color: var(--muted); font-size: 13px; }
 table.ideas tbody tr.row-win td { background: var(--win-bg); }
 table.ideas tbody tr.row-fail td { background: var(--fail-bg); }
@@ -235,7 +236,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         <a class="digest-card-more" href="meta/daily-digest/">阅读全文 →</a>
       </div>
       <p class="digest-card-meta">Last update: 2026-12-18 08:50（美国太平洋时间） · 维护者 muse · 数据 catalog.json v2</p>
-      <p class="digest-card-snap">共 <b>1090</b> 条 · 已发布 <b>12</b> · 已杀 <b>873</b> · 待扒 <b>166</b> · 跑赢 baseline <b>2</b> 条</p>
+      <p class="digest-card-snap">共 <b>1090</b> 条 · 已发布 <b>12</b> · 已杀 <b>873</b> · 待扒 <b>166</b> · 过门 win <b>2</b> 条</p>
       <p class="digest-card-src">来源：来源最多 paper 559 条；最久没翻：news（84 天前）；小红书、X 还是 0 条。</p>
       <ol class="digest-card-top5">
         <li><b>r82-in-and-out-roc</b> <span class="st">（已杀，旧门下留出段差 0.412）</span></li>
@@ -277,8 +278,8 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       </select>
       <select id="f-verdict">
         <option value="">全部结论</option>
-        <option value="win">跑赢 baseline</option>
-        <option value="fail">没跑赢</option>
+        <option value="win">过门（win）</option>
+        <option value="fail">未过门</option>
         <option value="inconclusive">难定论</option>
         <option value="candidate">候选（t 在 2 到 3 之间）</option>
         <option value="none">资料型（无回测）</option>
@@ -290,6 +291,30 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         <option value="data">数据</option>
         <option value="industry">行业</option>
         <option value="blog">博客</option>
+      </select>
+      <select id="f-type">
+        <option value="">全部策略类型</option>
+        <option value="动量/趋势">动量/趋势</option>
+        <option value="均值回归">均值回归</option>
+        <option value="配置轮动">配置轮动</option>
+        <option value="日历效应">日历效应</option>
+        <option value="截面因子">截面因子</option>
+        <option value="事件驱动">事件驱动</option>
+        <option value="波动率">波动率</option>
+        <option value="套利/配对">套利/配对</option>
+        <option value="宏观择时">宏观择时</option>
+        <option value="情绪/资金流">情绪/资金流</option>
+        <option value="静态配置">静态配置</option>
+        <option value="其他">其他</option>
+      </select>
+      <select id="f-freq">
+        <option value="">全部频率</option>
+        <option value="日内">日内</option>
+        <option value="日频">日频</option>
+        <option value="周频">周频</option>
+        <option value="月频">月频</option>
+        <option value="季频">季频</option>
+        <option value="年频">年频</option>
       </select>
       <select id="f-killer">
         <option value="">谁杀的：全部</option>
@@ -304,15 +329,15 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         <option value="none">没写</option>
       </select>
     </div>
-    <p class="legend"><span class="dot dot-win"></span>跑赢 baseline&ensp;·&ensp;<span class="dot dot-fail"></span>没跑赢&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型<br><b>筛选段</b> = in-sample：回测窗口前 80%&ensp;·&ensp;<b>留出段</b> = out-of-sample：后 20%（2026-12-09 起：全窗口 alpha t≥max(3.0, Bonferroni 门）且留出段 alpha t≥1.0、Sharpe&gt;0；此前条目按当时判它的门，不重算）&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按窗口切分比例推到月的，备注没写确切分割日</p>
+    <p class="legend"><span class="dot dot-win"></span>过门（win）&ensp;·&ensp;<span class="dot dot-fail"></span>未过门&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型<br><b>筛选段</b> = in-sample：回测窗口前 80%&ensp;·&ensp;<b>留出段</b> = out-of-sample：后 20%（2026-12-09 起：全窗口 alpha t≥max(3.0, Bonferroni 门）且留出段 alpha t≥1.0、Sharpe&gt;0；此前条目按当时判它的门，不重算）&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按窗口切分比例推到月的，备注没写确切分割日</p>
 
     <div class="table-scroll">
       <table class="ideas">
         <thead>
-          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>Sharpe<small>分段对门 / SPY · 全窗口对基准</small></th><th>回测窗口</th><th>笔记</th></tr>
+          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>策略类型</th><th>频率</th><th>资产</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>Sharpe<small>分段对门 / SPY · 全窗口对基准</small></th><th>回测窗口</th><th>笔记</th></tr>
         </thead>
         <tbody id="idea-body">
-          <tr><td colspan="12" style="color:var(--muted)">加载中…</td></tr>
+          <tr><td colspan="15" style="color:var(--muted)">加载中…</td></tr>
         </tbody>
       </table>
     </div>
@@ -360,7 +385,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
 (function () {
   var STATUS = { backlog: ["待扒", "st-backlog"], in_progress: ["扒取中", "st-progress"], candidate: ["候选", "st-progress"], published: ["已发布", "st-published"], killed: ["已杀", "st-killed"] };
   var KIND = { strategy: "策略", paper: "论文", data: "数据", industry: "行业", blog: "博客" };
-  var VERDICT = { win: ["跑赢", "v-win"], fail: ["没跑赢", "v-fail"], inconclusive: ["难定论", "v-inc"], candidate: ["候选", "v-cand"] };
+  var VERDICT = { win: ["过门", "v-win"], fail: ["未过门", "v-fail"], inconclusive: ["难定论", "v-inc"], candidate: ["候选", "v-cand"], provisional: ["暂定", "v-cand"] };
   var ideas = [];
   var causes = {};
   var lastKey = null;
@@ -811,7 +836,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
   function hayOf(it) {
     if (it._hay != null) return it._hay;
     var lyraText = it.lyra ? [it.lyra.id, it.lyra.title, it.lyra.why, causeName(it.lyra.cause)].join(" ") : "";
-    it._hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.kill_reason || "") + " " + (it.aliases || []).join(" ") + " " + lyraText).toLowerCase();
+    it._hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.kill_reason || "") + " " + (it.aliases || []).join(" ") + " " + (it.strategy_type || "") + " " + (it.frequency || "") + " " + (it.asset || "") + " " + it.id + " " + (it.family || "") + " " + lyraText).toLowerCase();
     return it._hay;
   }
   function rowHtml(it, idx) {
@@ -831,6 +856,9 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       "<td>" + byCell(it) + "</td>" +
       '<td><span class="src-name" title="' + esc(it.source_name) + '">' + esc(it.source_name) + "</span></td>" +
       "<td>" + esc(KIND[it.kind] || it.kind) + "</td>" +
+      '<td class="col-dim">' + esc(it.strategy_type || "—") + "</td>" +
+      '<td class="col-dim">' + esc(it.frequency || "—") + "</td>" +
+      '<td class="col-dim">' + esc(it.asset || "—") + "</td>" +
       '<td><span class="pill ' + st[1] + '">' + st[0] + "</span></td>" +
       (v ? '<td><span class="pill ' + v[1] + '">' + v[0] + "</span></td>" : '<td><span class="num-na">—</span></td>') +
       '<td class="kill-cell">' + killerCell(it) + "</td>" +
@@ -858,10 +886,12 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     var fo = document.getElementById("f-source").value;
     var fv = document.getElementById("f-verdict").value;
     var fk = document.getElementById("f-kind").value;
+    var ft = document.getElementById("f-type").value;
+    var ff = document.getElementById("f-freq").value;
     var fw = document.getElementById("f-killer").value;
     var fb = document.getElementById("f-by").value;
     var body = document.getElementById("idea-body");
-    var key = [q, fs, fo, fv, fk, fw, fb].join("\u0001");
+    var key = [q, fs, fo, fv, fk, ft, ff, fw, fb].join("\u0001");
     if (key === lastKey) return;
     lastKey = key;
     var shown = [];
@@ -869,6 +899,8 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       if (fs && it.status !== fs) return false;
       if (fo && it.source !== fo) return false;
       if (fk && it.kind !== fk) return false;
+      if (ft && it.strategy_type !== ft) return false;
+      if (ff && it.frequency !== ff) return false;
       if (fv === "none" && (it.verdict !== null || it.lyraOnly)) return false;
       if (fv && fv !== "none" && it.verdict !== fv) return false;
       if (fw === "lyra" && !it.lyra) return false;
@@ -880,7 +912,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     });
     var n = shown.length, seq = ++renderSeq, done = 0, checked = 0, first = true;
     document.getElementById("no-result").hidden = n > 0;
-    if (!n) { body.innerHTML = '<tr><td colspan="12" style="color:var(--muted)">暂无</td></tr>'; return; }
+    if (!n) { body.innerHTML = '<tr><td colspan="15" style="color:var(--muted)">暂无</td></tr>'; return; }
     function batch(count) {
       var html = "", end = Math.min(n, done + count);
       for (; done < end; done++) html += rowHtml(ideas[shown[done]], shown[done]);
@@ -930,7 +962,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       "共 <b>" + c.total + "</b> 个点子" + (c.lyraOnly ? "（" + c.lyraOnly + " 个只在 lyra）" : "") + "<br>" +
       "待扒 <b>" + c.backlog + "</b> · 扒取中 <b>" + c.in_progress + "</b><br>" +
       "已发布 <b>" + c.published + "</b> · 已杀 <b>" + c.killed + "</b><br>" +
-      "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 跑赢 baseline <b>" + c.win + "</b>";
+      "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 过门 win <b>" + c.win + "</b>";
   }
 
   // 表下面「点子都是哪挖的」卡片：按 source 实时统计
@@ -981,7 +1013,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       "<tr><td>没登记链接（多为自研和早期条目）</td>" + cells(noUrl) + "</tr></tbody></table></div></details>";
     box.innerHTML = t1 + t2;
     var foot = document.getElementById("src-foot");
-    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是跑赢（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但没跑赢或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
+    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是过门（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但未过门或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
     box.onclick = function (e) {
       var t = e.target.closest ? e.target.closest(".src-row") : null;
       if (!t) return;
@@ -996,7 +1028,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     };
   }
 
-  ["search", "f-status", "f-source", "f-verdict", "f-kind", "f-killer", "f-by"].forEach(function (id) {
+  ["search", "f-status", "f-source", "f-verdict", "f-kind", "f-type", "f-freq", "f-killer", "f-by"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", render);
     document.getElementById(id).addEventListener("change", render);
   });
@@ -1027,7 +1059,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     render();
     sources();
   }).catch(function () {
-    document.getElementById("idea-body").innerHTML = '<tr><td colspan="12" style="color:var(--muted)">catalog.json 加载失败</td></tr>';
+    document.getElementById("idea-body").innerHTML = '<tr><td colspan="15" style="color:var(--muted)">catalog.json 加载失败</td></tr>';
   });
 })();
 </script>
