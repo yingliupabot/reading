@@ -1,0 +1,177 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -2.70，离 2 差 4.70",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": false,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.22175399702214704,
+  "spy": -0.3371726317337833
+ },
+ "full": {
+  "n": 4266,
+  "alpha_per_period": -0.00015373150278143278,
+  "alpha_annual": -0.038740338700921056,
+  "beta": 0.1378768762222931,
+  "corr": 0.37150789753784347,
+  "t_ols": -2.695007791956163,
+  "t_nw": -2.683745938574534,
+  "nw_lag": 9,
+  "t_gate": -2.695007791956163,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 854,
+  "alpha_per_period": -0.00030923632433546046,
+  "alpha_annual": -0.07792755373253604,
+  "beta": 0.17503171137174625,
+  "corr": 0.4177069065610812,
+  "t_ols": -2.3843739873810783,
+  "t_nw": -2.088270016386132,
+  "nw_lag": 6,
+  "t_gate": -2.3843739873810783,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 3412,
+   "sharpe": -0.07819304528408332,
+   "spy_sharpe": 0.7838743577829117,
+   "gate": 0.7838743577829117
+  },
+  "holdout": {
+   "n": 854,
+   "sharpe": -0.1636273970806386,
+   "spy_sharpe": 1.0346022748218895,
+   "gate": 1.0346022748218895
+  },
+  "full": {
+   "n": 4266,
+   "sharpe": -0.09596612576749586,
+   "spy_sharpe": 0.8295283158353756,
+   "gate": 0.8295283158353756
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 56,
+   "sharpe": -2.3091774588233784,
+   "spy_sharpe": -1.0788189057572164
+  },
+  "non_bear": {
+   "n": 4210,
+   "sharpe": -0.03518313414337979,
+   "spy_sharpe": 0.9500903377697498
+  }
+ },
+ "rf_periods_filled": 34,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.033756418246990494,
+  "ff_alpha_t": -2.35447621481934,
+  "ff_alpha_t_ols": -2.3433876316520093,
+  "ff_alpha_t_nw": -2.35447621481934,
+  "betas": {
+   "Mkt-RF": 0.13328587477954598,
+   "SMB": -0.010674018974697773,
+   "HML": 0.004339949612578207,
+   "RMW": 0.01719279562451115,
+   "CMA": -0.022479137710824715,
+   "Mom": -0.01595574564105269
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.06967541784400308,
+   "ff_alpha_t": -2.1380689381147704,
+   "ff_alpha_t_ols": -2.1380689381147704,
+   "ff_alpha_t_nw": -1.8248347302477539,
+   "betas": {
+    "Mkt-RF": 0.21130796969655227,
+    "SMB": -0.050477732148737776,
+    "HML": 0.11064453855864945,
+    "RMW": 0.0237759338157499,
+    "CMA": 0.006471121624664985,
+    "Mom": 0.001467495949415279
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.9191420553168693,
+  "andrews_lag": 0,
+  "t_andrews": -2.6008806382192686,
+  "qs_bandwidth": 1.1538686349359657,
+  "t_qs": -2.612921207956189,
+  "t_prewhitened": -2.685934144405562,
+  "block_bootstrap_p": 0.015,
+  "block_bootstrap_B": 199,
+  "block_length": 16
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -4.749077916811208,
+   "tier": "killed",
+   "holdout_t": -3.2850105510265535,
+   "holdout_alpha_annual": -0.10820572702205317
+  },
+  "20": {
+   "t_gate": -8.72909504750137,
+   "tier": "killed",
+   "holdout_t": -5.000253150995727,
+   "holdout_alpha_annual": -0.16876207360108733
+  }
+ },
+ "cost_drag_bps_per_year": 297.1308016877638,
+ "turnover_per_year": 59.42616033755275,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2010-01-05",
+  "end": "2026-12-18",
+  "n_periods": 4266,
+  "split_index": 3412,
+  "split_date": "2023-07-27"
+ },
+ "cumulative": {
+  "strategy_total": -0.12872462820816033,
+  "spy_total": 7.649643687038342
+ },
+ "annualized": {
+  "strategy": -0.008106879330599726,
+  "spy": 0.13592617140559615
+ },
+ "legs": 1006,
+ "cash_convention": "CASH=max(0,1-long)",
+ "meta": {
+  "id": "r691",
+  "source": "Savor-Wilson; BLS dates via ZipLime HF calendar, FOMC via federalreserve.gov"
+ }
+}
