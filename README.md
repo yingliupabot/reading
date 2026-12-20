@@ -7,25 +7,27 @@
 <!-- README-INDEX:START -->
 ## 📊 统计
 
-- **已发布笔记**: 15 篇（交易研读 12 篇 + 读书笔记 3 篇）
-- **点子库**: 1112 条（已发布 12 · 已杀 891 · 待扒 168）
-- **回测结论**: 跑赢 baseline 2 条（SmileSlope：个股期权波动率微笑斜率截面多空（Yan 2011）、ShortInterest：做空比率截面多空（Dechow et al. 2001））
+- **已发布笔记**: 17 篇（交易研读 14 篇 + 读书笔记 3 篇）
+- **点子库**: 1186 条（已发布 14 · 已杀 948 · 待扒 183）
+- **回测结论**: 跑赢 baseline 4 条（SmileSlope：个股期权波动率微笑斜率截面多空（Yan 2011）、ShortInterest：做空比率截面多空（Dechow et al. 2001）、AQR Century 分资产因子 Intl Stock Selection Momentum 月频多空、AQR Century 分资产因子 Intl Stock Selection Multi-style 月频多空）
 - **读书笔记**: 《逃不开的经济周期》已发布 3 / 33 章
 - **世界地图词条**: 37 条
-- **最后更新**: 2026-12-19（以 catalog.json 为准；见下方自动同步）
+- **最后更新**: 2026-12-20（以 catalog.json 为准；见下方自动同步）
 
 ## 🗂️ 按类别浏览
 
 | 类别 | 篇数 |
 | --- | ---: |
-| 交易研读 | 12 篇 |
+| 交易研读 | 14 篇 |
 | 读书笔记 | 3 篇 |
-| 点子库（全部状态，见 trading-ideas/ideas/） | 1112 条 |
+| 点子库（全部状态，见 trading-ideas/ideas/） | 1186 条 |
 
 ## 📑 文章列表
 
 | 标题 | 日期 | 分类 |
 | --- | --- | --- |
+| [AQR Century 分资产因子 Intl Stock Selection Momentum 月频多空](trading-ideas/factors/aqr-century-intl-stock-selection-momentum/) | 2026-12-20 | 交易研读 |
+| [AQR Century 分资产因子 Intl Stock Selection Multi-style 月频多空](trading-ideas/factors/aqr-century-intl-stock-selection-multi-style/) | 2026-12-20 | 交易研读 |
 | [追涨杀跌到底亏在哪：Emma 模拟器十年回测细读（两份报告合并）](trading-ideas/papers/emma-simulator/) | 2026-12-12 | 交易研读 |
 | [ShortInterest：做空比率截面多空（Dechow et al. 2001）](trading-ideas/factors/shortinterest/) | 2026-12-10 | 交易研读 |
 | [SmileSlope：个股期权波动率微笑斜率截面多空（Yan 2011）](trading-ideas/options/smileslope/) | 2026-12-05 | 交易研读 |
