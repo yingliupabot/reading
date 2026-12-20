@@ -383,7 +383,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       <h2>🧭 这些点子都是哪挖的</h2>
       <p class="src-lead">一句话：<b>几乎全是别人公开发表过的东西</b>，这里做的是搬运加验证，不是原创。来源这么公开，大部分死掉不奇怪：发表过的要么已经被套利掉，要么当初就是挑出来的好看数字。</p>
       <h3>来源评分：哪些地方挖出来的更经得住测</h3>
-      <p class="src-note"><b>档位怎么来的</b>：一条点子全窗口 t ≥ 2、留出段 t ≥ 1 记一次「命中」（贴线以上、后半段没塌，不等于过门）。评分 = (命中 + 全库命中率 × 10) ÷ (有 t 值的条数 + 10)，测得少的会被往全库平均拉。<b>A</b> = 评分不低于全库命中率的 1.5 倍；<b>C</b> = 有 t 值的 8 条以上、一条没中；其余 <b>B</b>；一条 t 值都没有的记「未评」。<span id="src-score-stat"></span>这里的 A/B/C 是评分档，和下面「8 类地方」的 A–H 编号不是一回事。</p>
+      <p class="src-note"><b>档位怎么来的</b>：一条点子全窗口 t ≥ 2、留出段 t ≥ 1 记一次「命中」（贴线以上、后半段没塌，不等于过门）。评分 = (命中 + 3 × win 条数 + 全库命中率 × 10) ÷ (有 t 值的条数 + 10)，测得少的会被往全库平均拉；每条 win 额外算 3 个命中（2026-12-20 起），免得整批老实测、出过 win 的来源被大分母摊薄降档。<b>A</b> = 评分不低于全库命中率的 1.5 倍；<b>C</b> = 有 t 值的 8 条以上、一条没中；其余 <b>B</b>；一条 t 值都没有的记「未评」。<span id="src-score-stat"></span>这里的 A/B/C 是评分档，和下面「8 类地方」的 A–H 编号不是一回事。</p>
       <p class="src-note"><b>怎么用</b>：评分只决定每天<b>先去哪找料</b>（A 档多翻、C 档放最后），不是过门——找到的点子不管来源哪一档都照测，门不变。两处别当真：<b>huggingface.co</b>（Open Source Asset Pricing 官方因子）库里只录了强的那批，多数还是做不了的纸面因子，分数虚高；有 t 值不到 5 条的站点分数不稳，中一条就可能上 A，表里标了「测得少」。</p>
       <div class="src-tables" id="src-a"></div>
       <div class="src-tables" id="src-rows"><span class="src-sub">加载中…</span></div>
@@ -1139,7 +1139,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       add(site[sk0] = site[sk0] || blank(), it); tally(site[sk0], it);
     });
     var p0 = all.tn ? all.hit / all.tn : 0;
-    function score(o) { return o.tn ? (o.hit + p0 * 10) / (o.tn + 10) : null; }
+    function score(o) { return o.tn ? (o.hit + 3 * (o.win || 0) + p0 * 10) / (o.tn + 10) : null; }
     function tier(o) {
       var sc = score(o);
       if (sc === null) return "未评";
