@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "留出段 alpha t 值 0.83，低于 1.0（alpha 年化 2.97%）",
+ "label": "可替代 SPY",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": true,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.276260774539438,
+  "spy": -0.5078481113004876
+ },
+ "full": {
+  "n": 242,
+  "alpha_per_period": 0.005563756688695964,
+  "alpha_annual": 0.06676508026435157,
+  "beta": -0.042416861696463866,
+  "corr": -0.08469202775971338,
+  "t_ols": 3.923874976205553,
+  "t_nw": 2.9970531446497857,
+  "nw_lag": 4,
+  "t_gate": 2.9970531446497857,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 73,
+  "alpha_per_period": 0.0024791100136592266,
+  "alpha_annual": 0.02974932016391072,
+  "beta": -0.050011361091147566,
+  "corr": -0.12133623135492771,
+  "t_ols": 1.0226345471679086,
+  "t_nw": 0.831571100846301,
+  "nw_lag": 3,
+  "t_gate": 0.831571100846301,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 169,
+   "sharpe": 1.1819200919664892,
+   "spy_sharpe": 0.6955271215444649,
+   "gate": 0.6955271215444649
+  },
+  "holdout": {
+   "n": 73,
+   "sharpe": 0.7301080991824919,
+   "spy_sharpe": 0.9042779163013177,
+   "gate": 0.9042779163013177
+  },
+  "full": {
+   "n": 242,
+   "sharpe": 1.0537634605220798,
+   "spy_sharpe": 0.7649566950193925,
+   "gate": 0.7649566950193925
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": 0.23310029416736036,
+   "spy_sharpe": -0.46278227755413376
+  },
+  "non_bear": {
+   "n": 217,
+   "sharpe": 1.2688488663350512,
+   "spy_sharpe": 1.0745233888014922
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.06393582557455951,
+  "ff_alpha_t": 2.9329816724252544,
+  "ff_alpha_t_ols": 3.715758560588299,
+  "ff_alpha_t_nw": 2.9329816724252544,
+  "betas": {
+   "Mkt-RF": -0.007445683261651773,
+   "SMB": -0.07523961364738087,
+   "HML": 0.0729008503547367,
+   "RMW": -0.026748385957369065,
+   "CMA": -0.06880468468769223,
+   "Mom": 0.10083918103846543
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.022494940860583682,
+   "ff_alpha_t": 0.7034455485189205,
+   "ff_alpha_t_ols": 0.7735394205521527,
+   "ff_alpha_t_nw": 0.7034455485189205,
+   "betas": {
+    "Mkt-RF": -0.04059991983989622,
+    "SMB": 0.11365359184204252,
+    "HML": 0.1282755277270093,
+    "RMW": 0.05461405412268782,
+    "CMA": -0.14318366798491747,
+    "Mom": 0.15784152865730497
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 4.254606101817395,
+  "andrews_lag": 3,
+  "t_andrews": 3.10447732966148,
+  "qs_bandwidth": 3.473714473013957,
+  "t_qs": 3.0090536988081467,
+  "t_prewhitened": 2.8893745477280843,
+  "block_bootstrap_p": 0.03,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 2.4583787718579315,
+   "tier": "killed",
+   "holdout_t": 0.49613979837703975,
+   "holdout_alpha_annual": 0.0177493201639107
+  },
+  "20": {
+   "t_gate": 1.3810300262742217,
+   "tier": "killed",
+   "holdout_t": -0.21486746952372962,
+   "holdout_alpha_annual": -0.006250679836089302
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2026-02-28",
+  "n_periods": 242,
+  "split_index": 169,
+  "split_date": "2020-02-29"
+ },
+ "cumulative": {
+  "strategy_total": 3.606927484370299,
+  "spy_total": 6.981132615658819
+ },
+ "annualized": {
+  "strategy": 0.07868945172761199,
+  "spy": 0.10848666363502013
+ },
+ "cash_convention": "official LS, rebate=0, self_financing=False",
+ "legs": 484,
+ "meta": {
+  "id": "r734",
+  "name": "Century Intl Stock Selection Defensive",
+  "kind": "ls",
+  "legs": 484
+ }
+}
