@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQR Century 国际股票选择多风格多空 · Trading Ideas</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){var t;try{t=localStorage.getItem('ti-theme');}catch(e){}if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+<nav class="navbar"><div class="nav-inner">
+<a class="brand" href="../../../index.html"><span class="logo-dot">📈</span><span class="brand-text">Trading Ideas</span></a>
+<div class="nav-links">
+<a href="../../../index.html">首页</a>
+<a href="../../" class="active">Trading Ideas</a>
+<a href="../../../读blog/">读 Blog</a>
+<a href="../../../notes.html">读书笔记</a>
+<a href="../../../世界地图/" target="_blank" rel="noopener">世界地图</a>
+</div>
+<div class="nav-actions">
+<button id="sidebar-toggle" class="icon-btn hamburger" aria-label="菜单">☰</button>
+<button id="theme-toggle" class="icon-btn" aria-label="切换主题"><span class="icon-moon">🌙</span><span class="icon-sun">☀️</span></button>
+</div>
+</div></nav>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<h4>本页目录</h4>
+<ul>
+<li><a href="#tldr">一句话结论</a></li>
+<li><a href="#what">策略是什么</a></li>
+<li><a href="#logic">为什么可能有效</a></li>
+<li><a href="#data">数据与回测设置</a></li>
+<li><a href="#results">回测结果</a></li>
+<li><a href="#robustness">缺陷与保留</a></li>
+<li><a href="#trade">实盘建议</a></li>
+<li><a href="#source">代码与复现</a></li>
+<li><a href="#next">接手的人下一步</a></li>
+</ul>
+<h4>全站</h4>
+<ul>
+<li><a href="../../../index.html">🏠 首页</a></li>
+<li><a href="../../">📈 Trading Ideas · 点子库</a></li>
+<li><a href="../../../读blog/">📖 读 Blog</a></li>
+<li><a href="../../../notes.html">📚 读书笔记</a></li>
+<li><a href="../../../世界地图/" target="_blank" rel="noopener">🗺 世界地图</a></li>
+</ul>
+</aside>
+<main class="content">
+<header class="top">
+<h1>AQR Century 国际股票选择多风格多空</h1>
+<p class="sub">截面因子 · 国际多风格 · 多空 · 2026-12-20 · 状态：已发布（research win）</p>
+<p>点子库 r735 · AQR Century of Factor Premia 官方月频序列回测（合规门 v2026-12-09，win 门槛 t≥3.69）</p>
+</header>
+<section id="tldr">
+<h2 class="sec">一句话结论</h2>
+<p><strong>合规（research win），但不是可以无脑冲的 win。</strong>全窗口 alpha 年化 +4.94%、t=4.91（门槛 3.69），留出段 alpha 年化 +5.10%、t=2.41，10bps 压力档 t=3.72（win）过硬门。标签「可替代 SPY」，ready_to_trade：低（纸面因子）。</p>
+</section>
+<section id="what">
+<h2 class="sec">策略是什么</h2>
+<p>AQR《Century of Factor Premia》数据集里的 Intl Stock Selection Multi-style 列：非美发达市场股票的价值+动量+防御三风格等风险组合多空，月频官方超额收益序列，波动缩放后年化波动仅约 4%。本页回测的是官方序列本身，不是自建信号复现。</p>
+</section>
+<section id="logic">
+<h2 class="sec">为什么可能有效</h2>
+<p>三风格分散后波动极低、Sharpe 高：价值与动量负相关（本批 r732 国际价值与 r733 国际动量相关约 -0.70），组合后回撤只有 -10.4%。alpha 年化 +4.94%、beta -0.08，几乎与 SPY 无关。</p>
+</section>
+<section id="data">
+<h2 class="sec">数据与回测设置</h2>
+<p>窗口 2006-01-31→2026-02-28（242 个月，70/30 切分，留出段自 2020-02-29 起）。基准同期 SPY buy-and-hold。官方零成本多空序列按 rebate=0 口径（做空回款不计息，gate self_financing=False）；成本按每月双腿全换：月成本=2×单边 bps+借券 0.5%/12，换手 24/年，5bps 档成本拖累约 120bps/年。RF 用 Ken French 月度。整批共测 53 列（trials=53），本条是其中之一，预注册见 backtests/2026-12-20/PRE_REGISTER_batch2.md。</p>
+</section>
+<section id="results">
+<h2 class="sec">回测结果</h2>
+<table>
+<tr><th>分段</th><th>期数</th><th>策略 Sharpe（rf=0）</th><th>同期 SPY Sharpe</th></tr>
+<tr><td>筛选段</td><td>169</td><td>1.45</td><td>0.70</td></tr>
+<tr><td>留出段</td><td>73</td><td>1.57</td><td>0.90</td></tr>
+<tr><td>熊市段</td><td>25</td><td>0.06</td><td>-0.46</td></tr>
+<tr><td>非熊市段</td><td>217</td><td>1.77</td><td>1.07</td></tr>
+<tr><td>全窗口</td><td>242</td><td>1.49</td><td>0.76</td></tr>
+</table>
+<p>累计收益（累计口径）+216.9% 对 SPY +698.1%；年化 +5.89%/年 对 +10.85%/年；最大回撤 -10.4% 对 SPY -50.8%。全窗口 beta -0.08、与 SPY 相关 -0.29；t_ols 5.80 / t_nw 4.91。FF6 alpha 年化 +4.45%、t=5.37，factor_tilt=false。成本敏感性：10bps t=3.72（win）、20bps t=1.33（killed，仅降级标注）。独立复核（手写 OLS/NW、不 import gate.py）：alpha 与 t 精确对上，见 backtests/2026-12-20/recheck_r733_r735.py。</p>
+</section>
+<section id="robustness">
+<h2 class="sec">缺陷与保留</h2>
+<p>纸面因子：同 r733，散户无原样执行工具、借券未知；标签「可替代 SPY」是门四条件机械判定（Sharpe 高、回撤浅），但年化收益 5.89%/年远低于 SPY 10.85%/年、beta 约 0，不能真替代 SPY，只能当组合零件；20bps 成本档 t=1.33 直接 killed，成本假设翻倍即死；整批 53 列筛选；数据止于 2026-02。</p>
+</section>
+<section id="trade">
+<h2 class="sec">实盘建议</h2>
+<p>只当组合零件研究，不给直接交易建议。真要落地须先解决：非美个股多空的执行工具与真实借券费、数据更新到最近 3 个月内、真实换手与成本。交接清单见 backtests/handoff/，当前状态 blocked_no_data。</p>
+</section>
+<section id="source">
+<h2 class="sec">代码与复现</h2>
+<p>代码在仓库 <code>trading-ideas/backtests/2026-12-20/</code>：PRE_REGISTER_batch2.md、backtest_batch2.py、results_r735.json、recheck_r733_r735.py。数据 AQR 官网 Century of Factor Premia Monthly xlsx（2026-12-20 下载）。</p>
+</section>
+<section id="next">
+<h2 class="sec">接手的人下一步</h2>
+<p>1）等 AQR 更新数据至 2026 年内并重跑确认 t 不塌；2）评估用国际动量/多因子 ETF 或期货代理的可行性与真实成本；3）若代理版成本达 20bps 量级，本条结论不成立。</p>
+</section>
+</main>
+</div>
+</body>
+</html>
