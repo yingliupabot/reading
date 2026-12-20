@@ -1,0 +1,426 @@
+[
+ {
+  "rid": "r701",
+  "name": "TSMOM TSMOM^CM",
+  "kind": "ls",
+  "title": "AQR TSMOM 分资产因子 商品（TSMOM^CM）月频多空",
+  "claim": "商品时序动量多空因子（12月回望、波动缩放）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/time-series-momentum-factors-monthly"
+ },
+ {
+  "rid": "r702",
+  "name": "TSMOM TSMOM^EQ",
+  "kind": "ls",
+  "title": "AQR TSMOM 分资产因子 股票指数（TSMOM^EQ）月频多空",
+  "claim": "股票指数时序动量多空因子（12月回望、波动缩放）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/time-series-momentum-factors-monthly"
+ },
+ {
+  "rid": "r703",
+  "name": "TSMOM TSMOM^FI",
+  "kind": "ls",
+  "title": "AQR TSMOM 分资产因子 发达国债（TSMOM^FI）月频多空",
+  "claim": "发达国债时序动量多空因子（12月回望、波动缩放）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/time-series-momentum-factors-monthly"
+ },
+ {
+  "rid": "r704",
+  "name": "TSMOM TSMOM^FX",
+  "kind": "ls",
+  "title": "AQR TSMOM 分资产因子 货币（TSMOM^FX）月频多空",
+  "claim": "货币时序动量多空因子（12月回望、波动缩放）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/time-series-momentum-factors-monthly"
+ },
+ {
+  "rid": "r705",
+  "name": "HML Devil Global",
+  "kind": "ls",
+  "title": "AQR HML Devil Global 月频多空",
+  "claim": "账面市值比价值多空因子（Devil 构造）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/the-devil-in-hmls-details-factors-monthly"
+ },
+ {
+  "rid": "r706",
+  "name": "HML Devil Global Ex USA",
+  "kind": "ls",
+  "title": "AQR HML Devil Global Ex USA 月频多空",
+  "claim": "账面市值比价值多空因子（Devil 构造）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/the-devil-in-hmls-details-factors-monthly"
+ },
+ {
+  "rid": "r707",
+  "name": "HML Devil Europe",
+  "kind": "ls",
+  "title": "AQR HML Devil Europe 月频多空",
+  "claim": "账面市值比价值多空因子（Devil 构造）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/the-devil-in-hmls-details-factors-monthly"
+ },
+ {
+  "rid": "r708",
+  "name": "HML Devil North America",
+  "kind": "ls",
+  "title": "AQR HML Devil North America 月频多空",
+  "claim": "账面市值比价值多空因子（Devil 构造）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/the-devil-in-hmls-details-factors-monthly"
+ },
+ {
+  "rid": "r709",
+  "name": "HML Devil Pacific",
+  "kind": "ls",
+  "title": "AQR HML Devil Pacific 月频多空",
+  "claim": "账面市值比价值多空因子（Devil 构造）官方序列",
+  "url": "https://www.aqr.com/insights/datasets/the-devil-in-hmls-details-factors-monthly"
+ },
+ {
+  "rid": "r710",
+  "name": "QMJ P10 US",
+  "kind": "long",
+  "title": "AQR QMJ 最高质量十分位纯多头 US 月频",
+  "claim": "最高质量十分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-10-QualitySorted-Portfolios-Monthly"
+ },
+ {
+  "rid": "r711",
+  "name": "QMJ P10 Global",
+  "kind": "long",
+  "title": "AQR QMJ 最高质量十分位纯多头 Global 月频",
+  "claim": "最高质量十分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-10-QualitySorted-Portfolios-Monthly"
+ },
+ {
+  "rid": "r712",
+  "name": "VME VAL3US",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 VAL3US 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r713",
+  "name": "VME MOM3US",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 MOM3US 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r714",
+  "name": "VME VAL3UK",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 VAL3UK 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r715",
+  "name": "VME MOM3UK",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 MOM3UK 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r716",
+  "name": "VME VAL3EU",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 VAL3EU 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r717",
+  "name": "VME MOM3EU",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 MOM3EU 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r718",
+  "name": "VME VAL3JP",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 VAL3JP 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r719",
+  "name": "VME MOM3JP",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 MOM3JP 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r720",
+  "name": "VME VAL3_VME_EQ",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 VAL3_VME_EQ 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r721",
+  "name": "VME MOM3_VME_EQ",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 MOM3_VME_EQ 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r722",
+  "name": "VME VAL3_VME_FX",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 VAL3_VME_FX 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r723",
+  "name": "VME MOM3_VME_FX",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 MOM3_VME_FX 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r724",
+  "name": "VME VAL3_VME_FI",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 VAL3_VME_FI 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r725",
+  "name": "VME MOM3_VME_FI",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 MOM3_VME_FI 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r726",
+  "name": "VME VAL3_VME_COM",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 VAL3_VME_COM 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r727",
+  "name": "VME MOM3_VME_COM",
+  "kind": "long",
+  "title": "AQR VME 高三分位纯多头 MOM3_VME_COM 月频",
+  "claim": "价值/动量高三分位组合官方超额序列+RF 还原总收益",
+  "url": "https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"
+ },
+ {
+  "rid": "r728",
+  "name": "Century US Stock Selection Value",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 US Stock Selection Value 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r729",
+  "name": "Century US Stock Selection Momentum",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 US Stock Selection Momentum 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r730",
+  "name": "Century US Stock Selection Defensive",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 US Stock Selection Defensive 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r731",
+  "name": "Century US Stock Selection Multi-style",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 US Stock Selection Multi-style 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r732",
+  "name": "Century Intl Stock Selection Value",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Intl Stock Selection Value 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r733",
+  "name": "Century Intl Stock Selection Momentum",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Intl Stock Selection Momentum 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r734",
+  "name": "Century Intl Stock Selection Defensive",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Intl Stock Selection Defensive 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r735",
+  "name": "Century Intl Stock Selection Multi-style",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Intl Stock Selection Multi-style 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r736",
+  "name": "Century Equity indices Value",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Equity indices Value 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r737",
+  "name": "Century Equity indices Momentum",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Equity indices Momentum 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r738",
+  "name": "Century Equity indices Carry",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Equity indices Carry 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r739",
+  "name": "Century Equity indices Defensive",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Equity indices Defensive 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r740",
+  "name": "Century Equity indices Multi-style",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Equity indices Multi-style 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r741",
+  "name": "Century Fixed income Value",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Fixed income Value 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r742",
+  "name": "Century Fixed income Momentum",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Fixed income Momentum 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r743",
+  "name": "Century Fixed income Carry",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Fixed income Carry 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r744",
+  "name": "Century Fixed income Defensive",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Fixed income Defensive 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r745",
+  "name": "Century Fixed income Multi-style",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Fixed income Multi-style 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r746",
+  "name": "Century Currencies Value",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Currencies Value 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r747",
+  "name": "Century Currencies Momentum",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Currencies Momentum 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r748",
+  "name": "Century Currencies Carry",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Currencies Carry 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r749",
+  "name": "Century Currencies Multi-style",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Currencies Multi-style 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r750",
+  "name": "Century Commodities Value",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Commodities Value 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r751",
+  "name": "Century Commodities Momentum",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Commodities Momentum 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r752",
+  "name": "Century Commodities Carry",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Commodities Carry 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ },
+ {
+  "rid": "r753",
+  "name": "Century Commodities Multi-style",
+  "kind": "ls",
+  "title": "AQR Century 分资产因子 Commodities Multi-style 月频多空",
+  "claim": "世纪因子溢价分资产类别官方多空序列",
+  "url": "https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly"
+ }
+]

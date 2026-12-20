@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -2.01，离 2 差 4.01",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": false
+ },
+ "max_drawdown": {
+  "strategy": -0.6094602652708401,
+  "spy": -0.5078481113004876
+ },
+ "full": {
+  "n": 250,
+  "alpha_per_period": -0.0032850944179103054,
+  "alpha_annual": -0.039421133014923664,
+  "beta": 0.129981448306038,
+  "corr": 0.21686299386406843,
+  "t_ols": -2.0064602026211684,
+  "t_nw": -1.7492162899618444,
+  "nw_lag": 4,
+  "t_gate": -2.0064602026211684,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 75,
+  "alpha_per_period": 0.004356077010234963,
+  "alpha_annual": 0.05227292412281956,
+  "beta": -0.0995661757161699,
+  "corr": -0.15092695068055734,
+  "t_ols": 1.2592682395190467,
+  "t_nw": 1.5130360412800188,
+  "nw_lag": 3,
+  "t_gate": 1.2592682395190467,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 175,
+   "sharpe": -0.517732261092969,
+   "spy_sharpe": 0.6571042380496981,
+   "gate": 0.6571042380496981
+  },
+  "holdout": {
+   "n": 75,
+   "sharpe": 0.690985622608376,
+   "spy_sharpe": 1.0432504678770107,
+   "gate": 1.0432504678770107
+  },
+  "full": {
+   "n": 250,
+   "sharpe": -0.10686768494675725,
+   "spy_sharpe": 0.7759649345979351,
+   "gate": 0.7759649345979351
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": 0.4221980997030522,
+   "spy_sharpe": -0.46278227755413376
+  },
+  "non_bear": {
+   "n": 225,
+   "sharpe": -0.2100190966738496,
+   "spy_sharpe": 1.0752974867026739
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.025930439827696494,
+  "ff_alpha_t": -1.9049796991079126,
+  "ff_alpha_t_ols": -1.9049796991079126,
+  "ff_alpha_t_nw": -1.776583227868982,
+  "betas": {
+   "Mkt-RF": 0.02243419070689798,
+   "SMB": 0.0020415470622036423,
+   "HML": 0.24902151102010592,
+   "RMW": -0.010515080938509233,
+   "CMA": 0.20026819120607303,
+   "Mom": -0.29307532709625006
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.01862236932902088,
+   "ff_alpha_t": 0.6795266709747065,
+   "ff_alpha_t_ols": 0.6795266709747065,
+   "ff_alpha_t_nw": 1.0143062684741984,
+   "betas": {
+    "Mkt-RF": -0.0705836549709964,
+    "SMB": -0.08254102063790897,
+    "HML": 0.29490365809614594,
+    "RMW": -0.09003004331248703,
+    "CMA": 0.27712693523386067,
+    "Mom": -0.3539215680593699
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 3.0308201176911727,
+  "andrews_lag": 2,
+  "t_andrews": -1.902216842407338,
+  "qs_bandwidth": 2.6409060369062263,
+  "t_qs": -1.8672443221800281,
+  "t_prewhitened": -1.7048923964780436,
+  "block_bootstrap_p": 0.09,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -2.6172372298146556,
+   "tier": "killed",
+   "holdout_t": 0.9701851409970745,
+   "holdout_alpha_annual": 0.040272924122819506
+  },
+  "20": {
+   "t_gate": -3.8387912842016236,
+   "tier": "killed",
+   "holdout_t": 0.39201894395313247,
+   "holdout_alpha_annual": 0.016272924122819502
+  }
+ },
+ "cost_drag_bps_per_year": 120.0,
+ "turnover_per_year": 24.0,
+ "cost_bps": 5,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-31",
+  "end": "2026-10-31",
+  "n_periods": 250,
+  "split_index": 175,
+  "split_date": "2020-08-31"
+ },
+ "cumulative": {
+  "strategy_total": -0.24608778285684996,
+  "spy_total": 7.8610787591058315
+ },
+ "annualized": {
+  "strategy": -0.01346749905560829,
+  "spy": 0.1103997533452945
+ },
+ "cash_convention": "official LS, rebate=0, self_financing=False",
+ "legs": 500,
+ "meta": {
+  "id": "r707",
+  "name": "HML Devil Europe",
+  "kind": "ls",
+  "legs": 500
+ }
+}
