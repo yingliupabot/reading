@@ -167,6 +167,12 @@ table.src-t td.src-win { color: var(--green); font-weight: 700; }
 table.src-t td.src-zero { color: var(--muted); }
 table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
 .src-card ul, .src-card .src-lead, .src-card .src-sub { max-width: 900px; }
+.src-card .src-note { font-size: 13px; line-height: 1.8; margin: 8px 0 0; max-width: 900px; }
+table.src-t td.src-tier { text-align: center; }
+table.src-t .pill { padding: 1px 8px; font-weight: 700; }
+table.src-t .src-thin { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 4px; white-space: nowrap; }
+#src-a-table td:first-child { overflow-wrap: anywhere; }
+table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .src-card { padding: 14px; } table.src-t th, table.src-t td { padding: 6px 5px; } }
 @media (max-width: 640px) { .digest-card { padding: 16px; } .digest-card-head h2 { font-size: 17px; } .digest-card-snap { line-height: 2.2; } }
 </style>
@@ -374,6 +380,10 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     <section class="src-card" id="sources" aria-label="点子都是哪挖的">
       <h2>🧭 这些点子都是哪挖的</h2>
       <p class="src-lead">一句话：<b>几乎全是别人公开发表过的东西</b>，这里做的是搬运加验证，不是原创。来源这么公开，大部分死掉不奇怪：发表过的要么已经被套利掉，要么当初就是挑出来的好看数字。</p>
+      <h3>来源评分：哪些地方挖出来的更经得住测</h3>
+      <p class="src-note"><b>档位怎么来的</b>：一条点子全窗口 t ≥ 2、留出段 t ≥ 1 记一次「命中」（贴线以上、后半段没塌，不等于过门）。评分 = (命中 + 全库命中率 × 10) ÷ (有 t 值的条数 + 10)，测得少的会被往全库平均拉。<b>A</b> = 评分不低于全库命中率的 1.5 倍；<b>C</b> = 有 t 值的 8 条以上、一条没中；其余 <b>B</b>；一条 t 值都没有的记「未评」。<span id="src-score-stat"></span>这里的 A/B/C 是评分档，和下面「8 类地方」的 A–H 编号不是一回事。</p>
+      <p class="src-note"><b>怎么用</b>：评分只决定每天<b>先去哪找料</b>（A 档多翻、C 档放最后），不是过门——找到的点子不管来源哪一档都照测，门不变。两处别当真：<b>huggingface.co</b>（Open Source Asset Pricing 官方因子）库里只录了强的那批，多数还是做不了的纸面因子，分数虚高；有 t 值不到 5 条的站点分数不稳，中一条就可能上 A，表里标了「测得少」。</p>
+      <div class="src-tables" id="src-a"></div>
       <div class="src-tables" id="src-rows"><span class="src-sub">加载中…</span></div>
       <p class="src-sub" id="src-foot">数字按 catalog.json 每条登记的 <code>source</code> 实时统计；点一行可以把上面的表筛到这个来源，再点一次取消。</p>
       <h3>每天实际去翻的 8 类地方</h3>
@@ -1093,7 +1103,22 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
   function sources() {
     var box = document.getElementById("src-rows");
     if (!box) return;
-    function blank() { return { n: 0, win: 0, cand: 0, killed: 0, backlog: 0 }; }
+    function blank() { return { n: 0, win: 0, cand: 0, killed: 0, backlog: 0, tn: 0, hit: 0 }; }
+    // 来源评分：口径照搬 tools/source-scores/score_sources.py（只算 catalog.json 里的条目，lyra 独有的不算）
+    function tally(o, it) {
+      var r = it.result || {}, t = r.alpha_t, h = r.holdout_t;
+      if (typeof t === "number") { o.tn++; if (t >= 2 && typeof h === "number" && h >= 1) o.hit++; }
+    }
+    // 站点归并：域名小写、去掉 www.；GitHub 按 owner/repo 分；没链接的归一组
+    function siteKey(it) {
+      var u = it.source_url || "";
+      if (Array.isArray(u)) u = u.length ? u[0] : "";
+      var m = /^[a-zA-Z][a-zA-Z0-9+.\-]*:\/\/([^\/?#]*)([^?#]*)/.exec(typeof u === "string" ? u : "");
+      if (!m) return "(无链接)";
+      var h = m[1].toLowerCase().split("www.").join("");
+      if (h === "github.com") h = "github.com/" + m[2].replace(/^\/+|\/+$/g, "").split("/").slice(0, 2).join("/");
+      return h || "(无链接)";
+    }
     function add(o, it) {
       o.n++;
       if (it.verdict === "win") o.win++;
@@ -1101,37 +1126,70 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       else if (it.status === "killed" || (it.status === "published" && (it.verdict === "fail" || it.verdict === "inconclusive"))) o.killed++;
       else if (it.status === "backlog" || it.status === "in_progress") o.backlog++;
     }
-    var cat = {}, site = {}, by = {}, all = blank(), noUrl = blank();
+    var cat = {}, site = {}, by = {}, all = blank();
     ideas.forEach(function (it) {
       var k = it.source || "other";
       add(cat[k] = cat[k] || blank(), it); add(all, it);
       if (it.lyraOnly) return;
+      tally(cat[k], it); tally(all, it);
       var b = it.updated_by || "none"; by[b] = (by[b] || 0) + 1;
-      var m = /^https?:\/\/([^\/]+)/.exec(it.source_url || "");
-      if (!m) { add(noUrl, it); return; }
-      var h = m[1].replace(/^www\./, ""), name = HOST_LABEL[h] || h;
-      add(site[name] = site[name] || blank(), it);
+      var sk0 = siteKey(it);
+      add(site[sk0] = site[sk0] || blank(), it); tally(site[sk0], it);
     });
-    function cells(o) {
-      var tested = o.win + o.cand + o.killed;
-      return "<td>" + o.n + "</td><td>" + tested + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td><td>" + o.cand + "</td><td>" + o.killed + "</td><td>" + o.backlog + "</td>";
+    var p0 = all.tn ? all.hit / all.tn : 0;
+    function score(o) { return o.tn ? (o.hit + p0 * 10) / (o.tn + 10) : null; }
+    function tier(o) {
+      var sc = score(o);
+      if (sc === null) return "未评";
+      if (sc >= p0 * 1.5) return "A";
+      if (o.tn >= 8 && o.hit === 0) return "C";
+      return "B";
     }
-    var head = "<thead><tr><th>来源</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
+    var TIER_CLS = { A: "pill v-win", B: "pill v-inc", C: "pill v-fail", "未评": "pill" };
+    function scoreCells(o, noTier) {
+      if (noTier === "total") return '<td class="src-tier src-zero">—</td><td title="全库命中率">' + p0.toFixed(3) + "</td><td>" + o.hit + " / " + o.tn + "</td>";
+      if (noTier) return '<td class="src-tier src-zero">—</td><td class="src-zero">—</td><td class="src-zero">—</td>';
+      var sc = score(o), tr = tier(o);
+      return '<td class="src-tier"><span class="' + TIER_CLS[tr] + '">' + tr + "</span></td><td" + (sc === null ? ' class="src-zero">—' : ">" + sc.toFixed(3)) + "</td><td" + (o.tn ? ">" + o.hit + " / " + o.tn : ' class="src-zero">—') + "</td>";
+    }
+    function cells(o, noTier) {
+      var tested = o.win + o.cand + o.killed;
+      return scoreCells(o, noTier) + "<td>" + o.n + "</td><td>" + tested + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td><td>" + o.cand + "</td><td>" + o.killed + "</td><td>" + o.backlog + "</td>";
+    }
+    function siteName(k) {
+      if (k === "(无链接)") return "没登记链接（多为自研和早期条目）";
+      var lab = HOST_LABEL[k];
+      return esc(k) + (lab && lab !== k ? ' <span class="src-host">' + esc(lab) + "</span>" : "");
+    }
+    function thin(o) { return o.tn > 0 && o.tn < 5 ? '<span class="src-thin">测得少</span>' : ""; }
+    var head = "<thead><tr><th>来源</th><th>档</th><th>评分</th><th>命中 / 有 t 值</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
     var ck = Object.keys(cat).sort(function (a, b) { return cat[b].n - cat[a].n; });
     var t1 = '<div class="src-tablewrap"><table class="src-t">' + head + "<tbody>" + ck.map(function (k) {
-      return '<tr class="src-row" data-src="' + esc(k) + '" title="点一下把上面的表筛到这个来源"><td>' + esc(SRC_LABEL[k] || k) + "</td>" + cells(cat[k]) + "</tr>";
-    }).join("") + "</tbody><tfoot><tr><td>合计</td>" + cells(all) + "</tr></tfoot></table></div>";
-    var sk = Object.keys(site).sort(function (a, b) { return site[b].win - site[a].win || site[b].n - site[a].n; });
-    var top = sk.filter(function (k) { return site[k].win > 0 || site[k].n >= 5; });
+      return '<tr class="src-row" data-src="' + esc(k) + '" title="点一下把上面的表筛到这个来源" data-tier="' + tier(cat[k]) + '"><td>' + esc(SRC_LABEL[k] || k) + "</td>" + cells(cat[k]) + "</tr>";
+    }).join("") + "</tbody><tfoot><tr><td>合计</td>" + cells(all, "total") + "</tr></tfoot></table></div>";
+    // 按网站：评分从高到低（同分的测得多的在前，再同就按名字），没评分的排最后
+    var sk = Object.keys(site).sort(function (a, b) {
+      var sa = score(site[a]), sb = score(site[b]);
+      return (sb === null ? -1 : sb) - (sa === null ? -1 : sa) || site[b].tn - site[a].tn || (a < b ? -1 : a > b ? 1 : 0);
+    });
+    var top = sk.filter(function (k) { return site[k].tn > 0 || site[k].n >= 5; });
     var rest = blank();
     sk.forEach(function (k) { if (top.indexOf(k) < 0) ["n", "win", "cand", "killed", "backlog"].forEach(function (f) { rest[f] += site[k][f]; }); });
-    var t2 = '<details><summary>展开：按具体网站看（每条登记的原文链接是哪个站）</summary><div class="src-tablewrap"><table class="src-t">' + head + "<tbody>" + top.map(function (k) {
-      return "<tr><td>" + esc(k) + "</td>" + cells(site[k]) + "</tr>";
-    }).join("") + "<tr><td>其余 " + (sk.length - top.length) + " 个站（每个不到 5 条）</td>" + cells(rest) + "</tr>" +
-      "<tr><td>没登记链接（多为自研和早期条目）</td>" + cells(noUrl) + "</tr></tbody></table></div></details>";
+    var aTier = sk.filter(function (k) { return tier(site[k]) === "A"; });
+    var nB = top.filter(function (k) { return tier(site[k]) === "B"; }).length, nC = top.filter(function (k) { return tier(site[k]) === "C"; }).length;
+    var aBox = document.getElementById("src-a");
+    if (aBox) aBox.innerHTML = '<div class="src-tablewrap"><table class="src-t" id="src-a-table"><caption>A 档来源（' + aTier.length + " 个，评分从高到低）</caption><thead><tr><th>网站</th><th>评分</th><th>命中 / 有 t 值</th><th>过了</th></tr></thead><tbody>" + aTier.map(function (k) {
+      var o = site[k];
+      return '<tr data-site="' + esc(k) + '"><td>' + siteName(k) + thin(o) + "</td><td>" + score(o).toFixed(3) + "</td><td>" + o.hit + " / " + o.tn + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
+    var stat = document.getElementById("src-score-stat");
+    if (stat) stat.textContent = "现在全库有 t 值的 " + all.tn + " 条、命中 " + all.hit + " 条，命中率 " + (p0 * 100).toFixed(1) + "%，所以评分到 " + (p0 * 1.5).toFixed(3) + " 就是 A 档。";
+    var t2 = '<details><summary>展开：全部网站的档位和评分（B 档 ' + nB + " 个、C 档 " + nC + ' 个，按评分从高到低）</summary><div class="src-tablewrap"><table class="src-t" id="src-site-table">' + head + "<tbody>" + top.map(function (k) {
+      return '<tr data-site="' + esc(k) + '" data-tier="' + tier(site[k]) + '"><td>' + siteName(k) + thin(site[k]) + "</td>" + cells(site[k]) + "</tr>";
+    }).join("") + "<tr><td>其余 " + (sk.length - top.length) + " 个站（没有 t 值、每个不到 5 条）</td>" + cells(rest, true) + "</tr></tbody></table></div></details>";
     box.innerHTML = t1 + t2;
     var foot = document.getElementById("src-foot");
-    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是过门（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但未过门或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
+    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是过门（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但未过门或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。<b>命中 / 有 t 值</b>是评分用的：只数回测结果里记了全窗口 t 值的条目，早期按 Sharpe 判的和还没测的不算，所以会比「测过」少。按网站的表一个域名算一个站，GitHub 按仓库分开算。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
     box.onclick = function (e) {
       var t = e.target.closest ? e.target.closest(".src-row") : null;
       if (!t) return;
