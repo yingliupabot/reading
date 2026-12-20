@@ -65,6 +65,15 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .num-text { white-space: normal; } /* 不是数字的 Sharpe（分窗口写的）照常换行，不把整列撑宽 */
   
 .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.kill-seg { display: inline-flex; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; max-width: 100%; }
+.kill-seg button { background: var(--panel); color: var(--text); border: 0; border-right: 1px solid var(--accent); padding: 8px 12px; font-size: 14px; cursor: pointer; white-space: nowrap; font-family: inherit; }
+.kill-seg button:last-child { border-right: 0; }
+.kill-seg button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+.kill-seg button small { font-size: 12px; opacity: .8; margin-left: 3px; font-weight: 400; }
+.row-count { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
+.row-count b { color: var(--text); }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); font-size: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; }
+@media (max-width: 640px) { .kill-seg { display: flex; width: 100%; } .kill-seg button { flex: 1 1 0; padding: 9px 4px; font-size: 13px; } }
 .filter-row select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
 .stats-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 2; }
 .stats-box b { font-size: 18px; }
@@ -254,6 +263,11 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       <input id="search" type="search" placeholder="搜索标题、claim、tag 或备注…" autocomplete="off">
     </div>
     <div class="filter-row">
+      <div class="kill-seg" id="kill-seg" role="group" aria-label="已杀的点子要不要显示">
+        <button type="button" data-kill="hide" aria-pressed="true">不显示已杀</button>
+        <button type="button" data-kill="only" aria-pressed="false">只显示已杀</button>
+        <button type="button" data-kill="all" aria-pressed="false">全部</button>
+      </div>
       <select id="f-status">
         <option value="">全部状态</option>
         <option value="backlog">待扒</option>
@@ -316,6 +330,17 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         <option value="季频">季频</option>
         <option value="年频">年频</option>
       </select>
+      <select id="f-asset">
+        <option value="">全部资产</option>
+        <option value="stock">美股个股截面</option>
+        <option value="eq">美股指数 / ETF</option>
+        <option value="multi">多资产 / 债 / 商品 ETF</option>
+        <option value="crypto">Crypto</option>
+        <option value="fut">期货 / 外汇</option>
+        <option value="vol">期权 / 波动率</option>
+        <option value="intl">非美市场</option>
+        <option value="other">其他 / 未填</option>
+      </select>
       <select id="f-killer">
         <option value="">谁杀的：全部</option>
         <option value="lyra">lyra 杀的</option>
@@ -329,6 +354,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
         <option value="none">没写</option>
       </select>
     </div>
+    <p id="row-count" class="row-count" aria-live="polite"></p>
     <p class="legend"><span class="dot dot-win"></span>过门（win）&ensp;·&ensp;<span class="dot dot-fail"></span>未过门&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型<br><b>筛选段</b> = in-sample：回测窗口前 80%&ensp;·&ensp;<b>留出段</b> = out-of-sample：后 20%（2026-12-09 起：全窗口 alpha t≥max(3.0, Bonferroni 门）且留出段 alpha t≥1.0、Sharpe&gt;0；此前条目按当时判它的门，不重算）&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按窗口切分比例推到月的，备注没写确切分割日</p>
 
     <div class="table-scroll">
@@ -769,6 +795,73 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     return "测了 " + (t.status === "at_least" ? "≥" : "") + t.count + " 个变体";
   }
 
+  // 三态切换：hide = 不显示已杀（默认，已杀的行不生成）；only = 只显示已杀；all = 全部
+  var killMode = "hide";
+  function isKilled(it) { return it.status === "killed"; }
+
+  // 资产归桶：catalog 的 asset 是自由文本（一百多种写法），页面上归成 8 个桶来筛；不改 catalog.json。
+  // 认不出的一律进「其他 / 未填」。映射表备查见 2026-12-19 工作目录 asset_bucket_map.md。
+  var ASSET_LABEL = { stock: "美股个股截面", eq: "美股指数 / ETF", multi: "多资产 / 债 / 商品 ETF", crypto: "Crypto", fut: "期货 / 外汇", vol: "期权 / 波动率", intl: "非美市场", other: "其他 / 未填" };
+  var AB_INTL = { EFA: 1, EEM: 1, EWA: 1, EWC: 1, EWG: 1, EWJ: 1, EWU: 1, EWZ: 1, FXI: 1, VEA: 1, VWO: 1, VGK: 1, DXJ: 1 };
+  var AB_EQ = { SPY: 1, QQQ: 1, DIA: 1, IWM: 1, TQQQ: 1, UPRO: 1, SSO: 1, SOXL: 1, SMH: 1, SPLV: 1, MTUM: 1, SCHD: 1, SDY: 1, VIG: 1, XHB: 1, MNA: 1, VTI: 1, VOO: 1, MDY: 1, RSP: 1 };
+  var AB_CASH = { SHY: 1, BIL: 1, SHV: 1, SGOV: 1 };
+  var AB_BC = { TLT: 1, IEF: 1, AGG: 1, BND: 1, HYG: 1, LQD: 1, TIP: 1, GLD: 1, SLV: 1, DBC: 1, USO: 1, UNG: 1, TMF: 1, ZROZ: 1, PFF: 1, CWB: 1, IEI: 1, EMB: 1 };
+  function assetBucket(a) {
+    if (!a) return "other";
+    var s = String(a).trim(), up = s.toUpperCase();
+    if (/BTC|ETH|CRYPTO|永续/.test(up)) return "crypto";
+    if (/截面|IPO/.test(up)) return "stock";
+    if (/期货|外汇|原油/.test(s) || /^[A-Z]{3}\/USD$/.test(up)) return "fut";
+    if (/VIX|SPX|SKEW|期权/.test(up)) return "vol";
+    if (/A股|沪深|中证|国家ETF|\.TW|港股/.test(up)) return "intl";
+    if (s === "ETF" || s === "多资产ETF") return "multi";
+    if (s === "行业ETF" || s === "美股指数") return "eq";
+    var tk = up.split("/"), intl = 0, eq = 0, bc = 0, cash = 0, i, t;
+    for (i = 0; i < tk.length; i++) {
+      t = tk[i].trim();
+      if (AB_BC[t]) bc++; else if (AB_INTL[t]) intl++; else if (AB_CASH[t]) cash++;
+      else if (AB_EQ[t] || /^XL[A-Z]{1,2}$/.test(t)) eq++; else return "other";
+    }
+    if (bc) return "multi";
+    if (intl) return "intl";
+    if (eq) return "eq";
+    return cash ? "multi" : "other";
+  }
+  function bucketOf(it) { if (it._ab === undefined) it._ab = assetBucket(it.asset); return it._ab; }
+
+  function setKillMode(m, keepStatus) {
+    if (m !== "hide" && m !== "only" && m !== "all") return;
+    killMode = m;
+    var st = document.getElementById("f-status");
+    if (!keepStatus) {
+      // 档位和「状态」下拉不能互相打架：不显示已杀 + 状态=已杀、只显示已杀 + 状态=别的，都会是空表
+      if (m === "hide" && st.value === "killed") st.value = "";
+      if (m === "only" && st.value && st.value !== "killed") st.value = "";
+    }
+    var bs = document.getElementById("kill-seg").querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-kill") === m ? "true" : "false");
+    assetCounts();
+  }
+  // 资产下拉每项后面带条数：按当前档位算（不显示已杀时只数没死的）
+  function assetCounts() {
+    var c = {}, tot = 0;
+    ideas.forEach(function (it) {
+      var k = isKilled(it);
+      if (killMode === "hide" && k) return;
+      if (killMode === "only" && !k) return;
+      var b = bucketOf(it); c[b] = (c[b] || 0) + 1; tot++;
+    });
+    var sel = document.getElementById("f-asset");
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      o.textContent = o.value ? ASSET_LABEL[o.value] + "（" + (c[o.value] || 0) + "）" : "全部资产（" + tot + "）";
+    }
+    var nk = 0; ideas.forEach(function (it) { if (isKilled(it)) nk++; });
+    var bs = document.getElementById("kill-seg").querySelectorAll("button");
+    var num = { hide: ideas.length - nk, only: nk, all: ideas.length }, name = { hide: "不显示已杀", only: "只显示已杀", all: "全部" };
+    for (i = 0; i < bs.length; i++) { var m = bs[i].getAttribute("data-kill"); bs[i].innerHTML = name[m] + (ideas.length ? "<small>" + num[m] + "</small>" : ""); }
+  }
+
   function killedHere(it) { return it.status === "killed" && !it.lyraOnly; }
 
   // 最后更新：catalog.json 的 date_updated（没有就是 date_added）和 lyra 的 date_updated 取较晚的
@@ -890,11 +983,13 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     var ff = document.getElementById("f-freq").value;
     var fw = document.getElementById("f-killer").value;
     var fb = document.getElementById("f-by").value;
+    var fa = document.getElementById("f-asset").value;
     var body = document.getElementById("idea-body");
-    var key = [q, fs, fo, fv, fk, ft, ff, fw, fb].join("\u0001");
+    var key = [q, fs, fo, fv, fk, ft, ff, fw, fb, fa, killMode].join("\u0001");
     if (key === lastKey) return;
     lastKey = key;
-    var shown = [];
+    var shown = [], hidKilled = 0, hidAlive = 0, killedAll = 0, killedTotal = 0;
+    ideas.forEach(function (it) { if (isKilled(it)) killedTotal++; });
     ideas.forEach(function (it, idx) {
       if (fs && it.status !== fs) return false;
       if (fo && it.source !== fo) return false;
@@ -907,9 +1002,32 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       if (fw === "trading-ideas" && !killedHere(it)) return false;
       if (fb === "none" && updatedBy(it)) return false;
       if (fb && fb !== "none" && updatedBy(it) !== fb) return false;
+      if (fa && bucketOf(it) !== fa) return false;
       if (q && hayOf(it).indexOf(q) < 0) return false;
+      // 其余条件都符合之后才按档位分：符合但被档位挡掉的单独数出来，好在计数行里提示
+      var k = isKilled(it);
+      if (k) killedAll++;
+      if (killMode === "hide" && k) { hidKilled++; return false; }
+      if (killMode === "only" && !k) { hidAlive++; return false; }
       shown.push(idx);
     });
+    var filtered = !!(q || fs || fo || fv || fk || ft || ff || fw || fb || fa);
+    var cnt = "";
+    if (killMode === "hide") {
+      cnt = "显示 <b>" + shown.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + " · 已收起 <b>" + killedTotal + "</b> 条已杀";
+      if (filtered && hidKilled) cnt += "，其中 <b>" + hidKilled + "</b> 条也符合当前条件，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此一起显示</button>";
+      else if (!filtered) cnt += "，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">显示全部</button>";
+    } else if (killMode === "only") {
+      cnt = "只显示已杀：<b>" + shown.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + " · 没死的 " + (ideas.length - killedTotal) + " 条没显示";
+      if (filtered && hidAlive) cnt += "，其中 <b>" + hidAlive + "</b> 条也符合当前条件，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此一起显示</button>";
+    } else {
+      cnt = "显示全部：<b>" + shown.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + "，其中已杀 " + killedAll + " 条 · <button type=\"button\" class=\"linkish\" data-kill-to=\"hide\">收起已杀</button>";
+    }
+    document.getElementById("row-count").innerHTML = ideas.length ? cnt : "";
+    var nr = document.getElementById("no-result");
+    nr.innerHTML = (killMode === "hide" && hidKilled) ? "没死的点子里没有匹配的；已杀的里有 " + hidKilled + " 条匹配，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此显示</button>。"
+      : (killMode === "only" && hidAlive) ? "已杀的点子里没有匹配的；没死的里有 " + hidAlive + " 条匹配，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此显示</button>。"
+      : "没有匹配的点子，换个关键词试试。";
     var n = shown.length, seq = ++renderSeq, done = 0, checked = 0, first = true;
     document.getElementById("no-result").hidden = n > 0;
     if (!n) { body.innerHTML = '<tr><td colspan="15" style="color:var(--muted)">暂无</td></tr>'; return; }
@@ -1028,7 +1146,31 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
     };
   }
 
-  ["search", "f-status", "f-source", "f-verdict", "f-kind", "f-type", "f-freq", "f-killer", "f-by"].forEach(function (id) {
+  // 「状态」「谁杀的」和三态切换联动：明着要看已杀的，就自动把档位切过去，不让人对着空表发愣
+  document.getElementById("f-status").addEventListener("change", function () {
+    var v = this.value;
+    if (v === "killed" && killMode === "hide") setKillMode("only", true);
+    else if (v && v !== "killed" && killMode === "only") setKillMode("hide", true);
+  });
+  document.getElementById("f-killer").addEventListener("change", function () {
+    if (this.value && killMode === "hide") setKillMode("all", true);
+  });
+  document.getElementById("kill-seg").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-kill]") : null;
+    if (!b) return;
+    setKillMode(b.getAttribute("data-kill"));
+    render();
+  });
+  function killLink(e) {
+    var b = e.target.closest ? e.target.closest("[data-kill-to]") : null;
+    if (!b) return;
+    setKillMode(b.getAttribute("data-kill-to"));
+    render();
+  }
+  document.getElementById("row-count").addEventListener("click", killLink);
+  document.getElementById("no-result").addEventListener("click", killLink);
+
+  ["search", "f-status", "f-source", "f-verdict", "f-kind", "f-type", "f-freq", "f-asset", "f-killer", "f-by"].forEach(function (id) {
     document.getElementById(id).addEventListener("input", render);
     document.getElementById(id).addEventListener("change", render);
   });
@@ -1056,6 +1198,7 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
       return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
     });
     stats();
+    assetCounts();
     render();
     sources();
   }).catch(function () {
