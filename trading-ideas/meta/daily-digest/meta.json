@@ -1,22 +1,22 @@
 {
-  "catalog_head": "19d2d0932f910ec4cee9cfc48706f3ca33ed20be",
-  "catalog_updated": "2026-12-19",
+  "catalog_head": "026d079a11c5dd973669b2560ca4989e571478ad",
+  "catalog_updated": "2026-12-20",
   "catalog_version": 2,
   "date_added": "2026-12-06",
-  "date_updated": "2026-12-19",
+  "date_updated": "2026-12-20",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-19 08:54（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-20 08:50（美国太平洋时间）。",
   "snapshot": {
-    "total": 1112,
-    "published": 12,
-    "killed": 891,
-    "backlog": 168,
-    "win": 2,
-    "fail": 889,
+    "total": 1186,
+    "published": 14,
+    "killed": 948,
+    "backlog": 183,
+    "win": 4,
+    "fail": 946,
     "inconclusive": 1,
     "null": 27,
-    "blocked": 146,
+    "blocked": 161,
     "legacy_win": 0,
     "other": 47
   },
@@ -35,7 +35,9 @@
   "verdict": null,
   "wins": [
     "r76-smileslope",
-    "r129-shortinterest"
+    "r129-shortinterest",
+    "r733-aqr-century-intl-stock-selection-momentum",
+    "r735-aqr-century-intl-stock-selection-multi-style"
   ],
   "top5_state": {
     "r82-in-and-out-roc": {
@@ -64,85 +66,85 @@
       "date_updated": "2026-12-05"
     }
   },
-  "last_update_time": "2026-12-19 08:54",
+  "last_update_time": "2026-12-20 08:50",
   "gate_version": "v2026-12-09",
   "sources": {
     "paper": {
-      "n": 568,
-      "share": 51.1,
-      "win": 2,
-      "last_added": "2026-12-19",
-      "new_30d": 465
+      "n": 624,
+      "share": 52.6,
+      "win": 4,
+      "last_added": "2026-12-20",
+      "new_30d": 512
     },
     "blog": {
-      "n": 222,
-      "share": 20.0,
+      "n": 233,
+      "share": 19.6,
       "win": 0,
-      "last_added": "2026-12-19",
-      "new_30d": 153
+      "last_added": "2026-12-20",
+      "new_30d": 151
     },
     "self": {
       "n": 72,
-      "share": 6.5,
+      "share": 6.1,
       "win": 0,
       "last_added": "2026-12-03",
       "new_30d": 32
     },
     "github": {
       "n": 71,
-      "share": 6.4,
+      "share": 6.0,
       "win": 0,
       "last_added": "2026-12-19",
       "new_30d": 66
     },
     "book": {
-      "n": 47,
-      "share": 4.2,
+      "n": 49,
+      "share": 4.1,
       "win": 0,
-      "last_added": "2026-12-19",
-      "new_30d": 36
+      "last_added": "2026-12-20",
+      "new_30d": 38
     },
     "tradingview": {
       "n": 42,
-      "share": 3.8,
+      "share": 3.5,
       "win": 0,
       "last_added": "2026-12-06",
       "new_30d": 4
     },
     "other": {
       "n": 27,
-      "share": 2.4,
+      "share": 2.3,
       "win": 0,
       "last_added": "2026-12-19",
       "new_30d": 26
     },
     "industry": {
       "n": 24,
-      "share": 2.2,
+      "share": 2.0,
       "win": 0,
       "last_added": "2026-12-14",
       "new_30d": 23
     },
     "community": {
-      "n": 18,
-      "share": 1.6,
+      "n": 20,
+      "share": 1.7,
       "win": 0,
-      "last_added": "2026-12-19",
-      "new_30d": 18
+      "last_added": "2026-12-20",
+      "new_30d": 20
     },
     "academic": {
       "n": 11,
-      "share": 1.0,
+      "share": 0.9,
       "win": 0,
       "last_added": "2026-12-18",
       "new_30d": 11
     },
     "index": {
-      "n": 3,
-      "share": 0.3,
+      "n": 6,
+      "share": 0.5,
       "win": 0,
-      "last_added": "2026-12-18",
-      "new_30d": 3
+      "last_added": "2026-12-20",
+      "new_30d": 6
     },
     "altdata": {
       "n": 2,
@@ -174,25 +176,27 @@
     },
     "stalest": {
       "source": "news",
-      "days": 85,
+      "days": 86,
       "last_added": "2026-09-25"
     },
     "standing_venues": {
       "xiaohongshu": 0,
       "x": 0,
       "reddit": 2,
-      "book": 47
+      "book": 49
     }
   },
   "gate": {
     "version": "v2026-12-09",
     "n_eff": 450,
     "threshold": 3.69,
-    "tested": 939,
-    "implied_threshold": 3.88,
-    "win": 2,
+    "tested": 998,
+    "implied_threshold": 3.89,
+    "win": 4,
     "win_ids": [
       "r129-shortinterest",
+      "r733-aqr-century-intl-stock-selection-momentum",
+      "r735-aqr-century-intl-stock-selection-multi-style",
       "r76-smileslope"
     ],
     "provisional": 17,
@@ -207,8 +211,8 @@
       "short": 0.03
     },
     "candidate": 24,
-    "fail": 895,
-    "blocked": 146,
+    "fail": 952,
+    "blocked": 161,
     "legacy_win": 0,
     "other": 28
   }
