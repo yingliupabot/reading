@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 0.73，离 2 差 1.27",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": false,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.2795349861421088,
+  "spy": -0.34302508114257835
+ },
+ "full": {
+  "n": 3465,
+  "alpha_per_period": 0.00013947562090992806,
+  "alpha_annual": 0.03514785646930187,
+  "beta": 0.5279374193130201,
+  "corr": 0.46985913927369055,
+  "t_ols": 0.7253393613890006,
+  "t_nw": 0.7891955794448592,
+  "nw_lag": 8,
+  "t_gate": 0.7253393613890006,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 693,
+  "alpha_per_period": 0.00026376602288015873,
+  "alpha_annual": 0.0664690377658,
+  "beta": 0.6236836787298385,
+  "corr": 0.4456628175486352,
+  "t_ols": 0.5651372803755188,
+  "t_nw": 0.6658471736860258,
+  "nw_lag": 6,
+  "t_gate": 0.5651372803755188,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 2772,
+   "sharpe": 0.5468108736653013,
+   "spy_sharpe": 0.8366630003926124,
+   "gate": 0.8366630003926124
+  },
+  "holdout": {
+   "n": 693,
+   "sharpe": 0.9480922934338923,
+   "spy_sharpe": 1.258774542252084,
+   "gate": 1.258774542252084
+  },
+  "full": {
+   "n": 3465,
+   "sharpe": 0.6323364188684925,
+   "spy_sharpe": 0.9072033628565969,
+   "gate": 0.9072033628565969
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 376,
+   "sharpe": 0.002359698880142199,
+   "spy_sharpe": 0.39937110999948117
+  },
+  "non_bear": {
+   "n": 3089,
+   "sharpe": 0.727915543913601,
+   "spy_sharpe": 1.0722055072351273
+  }
+ },
+ "rf_periods_filled": 26,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.06263794378186527,
+  "ff_alpha_t": 1.287126613921914,
+  "ff_alpha_t_ols": 1.287126613921914,
+  "ff_alpha_t_nw": 1.4004201223880879,
+  "betas": {
+   "Mkt-RF": 0.4882325851773663,
+   "SMB": 0.03381125190722519,
+   "HML": -0.0005924448473748009,
+   "RMW": -0.1066072288131282,
+   "CMA": 0.16285662570689913,
+   "Mom": -0.008356275446699526
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.187209364870802,
+   "ff_alpha_t": 1.5355145038761109,
+   "ff_alpha_t_ols": 1.5355145038761109,
+   "ff_alpha_t_nw": 1.8783723392777605,
+   "betas": {
+    "Mkt-RF": 0.48361140124315216,
+    "SMB": 0.12732527365009857,
+    "HML": -0.11255972862142082,
+    "RMW": -0.02691198044181514,
+    "CMA": 0.17654452671866475,
+    "Mom": 0.05427937310976778
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 6.126608967878212,
+  "andrews_lag": 5,
+  "t_andrews": 0.7855798989611131,
+  "qs_bandwidth": 3.3273939922322433,
+  "t_qs": 0.7925544498066858,
+  "t_prewhitened": 0.7985844940966054,
+  "block_bootstrap_p": 0.43,
+  "block_bootstrap_B": 199,
+  "block_length": 15
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 0.4744918325872872,
+   "tier": "killed",
+   "holdout_t": 0.4285269417275661,
+   "holdout_alpha_annual": 0.050464386958398284
+  },
+  "20": {
+   "t_gate": -0.028161818505220683,
+   "tier": "killed",
+   "holdout_t": 0.1561414655713147,
+   "holdout_alpha_annual": 0.01845508534359477
+  }
+ },
+ "cost_drag_bps_per_year": 124.6562287270252,
+ "turnover_per_year": 24.93124574540504,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2009-01-05",
+  "end": "2026-12-17",
+  "n_periods": 3465,
+  "split_index": 2772,
+  "split_date": "2023-05-17"
+ },
+ "cumulative": {
+  "strategy_total": 3.4037421266003856,
+  "spy_total": 6.615905235574966
+ },
+ "annualized": {
+  "strategy": 0.1138415370416681,
+  "spy": 0.15911146699559375
+ },
+ "legs": 436,
+ "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)",
+ "meta": {
+  "id": "r795-nt-ratio-rotation",
+  "freq": "D",
+  "switches": 218,
+  "note": "NT ratio>MA200 Nikkei ETF else TOPIX ETF, JPY"
+ }
+}

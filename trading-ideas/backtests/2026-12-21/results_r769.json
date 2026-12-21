@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -4.94，离 2 差 6.94",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.3175754976450652,
+  "spy": -0.3371724002786235
+ },
+ "full": {
+  "n": 4163,
+  "alpha_per_period": -0.00013088354609832914,
+  "alpha_annual": -0.03298265361677894,
+  "beta": -0.0032731635694601097,
+  "corr": -0.020222283683215873,
+  "t_ols": -4.843275528670696,
+  "t_nw": -4.936891552247591,
+  "nw_lag": 9,
+  "t_gate": -4.936891552247591,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 833,
+  "alpha_per_period": -0.00013095841442691396,
+  "alpha_annual": -0.03300152043558232,
+  "beta": -0.000726713964878437,
+  "corr": -0.007182303633566925,
+  "t_ols": -3.73212908989423,
+  "t_nw": -3.538463975927541,
+  "nw_lag": 6,
+  "t_gate": -3.73212908989423,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 3330,
+   "sharpe": -0.8635483418594605,
+   "spy_sharpe": 0.7961758270298709,
+   "gate": 0.7961758270298709
+  },
+  "holdout": {
+   "n": 833,
+   "sharpe": 0.8428253192454869,
+   "spy_sharpe": 1.13374932756515,
+   "gate": 1.13374932756515
+  },
+  "full": {
+   "n": 4163,
+   "sharpe": -0.6477193118206102,
+   "spy_sharpe": 0.8584548120763928,
+   "gate": 0.8584548120763928
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 160,
+   "sharpe": -0.39185466357265014,
+   "spy_sharpe": -1.1415184046723854
+  },
+  "non_bear": {
+   "n": 4003,
+   "sharpe": -0.6582011693842937,
+   "spy_sharpe": 1.0889878266798079
+  }
+ },
+ "rf_periods_filled": 34,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.033125528215225866,
+  "ff_alpha_t": -4.8572233760691015,
+  "ff_alpha_t_ols": -4.8572233760691015,
+  "ff_alpha_t_nw": -4.854719668050923,
+  "betas": {
+   "Mkt-RF": -0.0029903269603724723,
+   "SMB": -0.0022542517034022263,
+   "HML": -0.007872241414156303,
+   "RMW": 0.0003837334498418038,
+   "CMA": 0.00621161891857784,
+   "Mom": -0.001872230261675985
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.03274287780298613,
+   "ff_alpha_t": -3.837397629262644,
+   "ff_alpha_t_ols": -3.6801533450553423,
+   "ff_alpha_t_nw": -3.837397629262644,
+   "betas": {
+    "Mkt-RF": -0.0012836168061491381,
+    "SMB": -0.0005939229970670298,
+    "HML": -0.0063349547186092835,
+    "RMW": -0.0023481351089574883,
+    "CMA": 0.012468124560978266,
+    "Mom": -0.006804501188382498
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 2.3690045276451714,
+  "andrews_lag": 1,
+  "t_andrews": -4.880874617451758,
+  "qs_bandwidth": 2.0835402299562693,
+  "t_qs": -4.859096157730313,
+  "t_prewhitened": -4.924661636993245,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 16
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -8.064391941850651,
+   "tier": "killed",
+   "holdout_t": -5.596395266825824,
+   "holdout_alpha_annual": -0.05679054882006163
+  },
+  "20": {
+   "t_gate": -12.664743632257212,
+   "tier": "killed",
+   "holdout_t": -7.532435887395274,
+   "holdout_alpha_annual": -0.1043686055890203
+  }
+ },
+ "cost_drag_bps_per_year": 239.71174633677637,
+ "turnover_per_year": 47.942349267355276,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2010-06-03",
+  "end": "2026-12-18",
+  "n_periods": 4163,
+  "split_index": 3330,
+  "split_date": "2023-08-25"
+ },
+ "cumulative": {
+  "strategy_total": -0.26108769805804477,
+  "spy_total": 7.848399003497223
+ },
+ "annualized": {
+  "strategy": -0.01814919969190043,
+  "spy": 0.14108189779027258
+ },
+ "legs": 792,
+ "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)",
+ "meta": {
+  "id": "r769-wti-expiry-bno-uso",
+  "freq": "D",
+  "events": 198,
+  "trials": 8,
+  "note": "WTI expiry D close long BNO short USO, D+1 close flat"
+ }
+}

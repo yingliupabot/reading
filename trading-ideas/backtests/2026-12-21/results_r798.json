@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -2.78，离 2 差 4.78",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.18277495017044776,
+  "spy": -0.3371724002786233
+ },
+ "full": {
+  "n": 2518,
+  "alpha_per_period": -0.0001533227705957984,
+  "alpha_annual": -0.038637338190141195,
+  "beta": 0.04077479759942394,
+  "corr": 0.14722929476935803,
+  "t_ols": -2.444714930919624,
+  "t_nw": -2.7818005597945326,
+  "nw_lag": 8,
+  "t_gate": -2.7818005597945326,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 504,
+  "alpha_per_period": -7.042773635863788e-05,
+  "alpha_annual": -0.017747789562376746,
+  "beta": 0.1258570121746405,
+  "corr": 0.35636453188083317,
+  "t_ols": -0.42503985126697147,
+  "t_nw": -0.4241576042024684,
+  "nw_lag": 5,
+  "t_gate": -0.42503985126697147,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 2014,
+   "sharpe": -0.40693003499494357,
+   "spy_sharpe": 0.8558540223660144,
+   "gate": 0.8558540223660144
+  },
+  "holdout": {
+   "n": 504,
+   "sharpe": 0.5726403973722961,
+   "spy_sharpe": 0.6808078583787339,
+   "gate": 0.6808078583787339
+  },
+  "full": {
+   "n": 2518,
+   "sharpe": -0.15810368192305105,
+   "spy_sharpe": 0.8215972182759816,
+   "gate": 0.8215972182759816
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 56,
+   "sharpe": 1.3533727738518482,
+   "spy_sharpe": -1.0788185391657317
+  },
+  "non_bear": {
+   "n": 2462,
+   "sharpe": -0.21743410513777647,
+   "spy_sharpe": 1.017869326564757
+  }
+ },
+ "rf_periods_filled": 34,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.03662221521200413,
+  "ff_alpha_t": -2.587591359099017,
+  "ff_alpha_t_ols": -2.3149467188722577,
+  "ff_alpha_t_nw": -2.587591359099017,
+  "betas": {
+   "Mkt-RF": 0.041958408139571954,
+   "SMB": -0.020172555730215962,
+   "HML": -0.01563278059663315,
+   "RMW": -0.005295930763089303,
+   "CMA": 0.04080381859129985,
+   "Mom": -0.012356805939170313
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.005533562101077065,
+   "ff_alpha_t": 0.09534347768692916,
+   "ff_alpha_t_ols": 0.1348709752081261,
+   "ff_alpha_t_nw": 0.09534347768692916,
+   "betas": {
+    "Mkt-RF": 0.17038777682584483,
+    "SMB": -0.10701141858675463,
+    "HML": -0.03164058759337553,
+    "RMW": 0.07432486941710732,
+    "CMA": 0.07761814883169764,
+    "Mom": -0.03741013734190866
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 3.314277634587524,
+  "andrews_lag": 2,
+  "t_andrews": -2.5826045915064637,
+  "qs_bandwidth": 2.6020211081599705,
+  "t_qs": -2.571597431954998,
+  "t_prewhitened": -2.762742513266539,
+  "block_bootstrap_p": 0.01,
+  "block_bootstrap_B": 199,
+  "block_length": 14
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -5.438733383503511,
+   "tier": "killed",
+   "holdout_t": -1.2828556932197606,
+   "holdout_alpha_annual": -0.054277277093169485
+  },
+  "20": {
+   "t_gate": -9.735081407366964,
+   "tier": "killed",
+   "holdout_t": -2.8653677498732275,
+   "holdout_alpha_annual": -0.12733625215475497
+  }
+ },
+ "cost_drag_bps_per_year": 407.32327243844327,
+ "turnover_per_year": 81.46465448768865,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2016-12-13",
+  "end": "2026-12-18",
+  "n_periods": 2518,
+  "split_index": 2014,
+  "split_date": "2024-12-16"
+ },
+ "cumulative": {
+  "strategy_total": -0.08814475244164355,
+  "spy_total": 2.776912110882668
+ },
+ "annualized": {
+  "strategy": -0.009192222103906134,
+  "spy": 0.14224569200363057
+ },
+ "legs": 814,
+ "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)",
+ "meta": {
+  "id": "r798-momentum-pinball-spy",
+  "freq": "intraday->daily",
+  "trades": 407,
+  "note": "RSI3 extreme direction + first-hour range breakout, close exit"
+ }
+}

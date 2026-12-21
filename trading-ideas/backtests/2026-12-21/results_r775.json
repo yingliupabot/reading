@@ -1,0 +1,178 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 0.74，离 2 差 1.26",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.259627349142068,
+  "spy": -0.5518943406861382
+ },
+ "full": {
+  "n": 5240,
+  "alpha_per_period": 6.792742210469617e-05,
+  "alpha_annual": 0.017117710370383434,
+  "beta": 0.49280552479258927,
+  "corr": 0.667738921712862,
+  "t_ols": 0.7405252284506405,
+  "t_nw": 0.7790926289121247,
+  "nw_lag": 9,
+  "t_gate": 0.7405252284506405,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1048,
+  "alpha_per_period": -0.00013806724015916886,
+  "alpha_annual": -0.03479294452011055,
+  "beta": 0.5316725520030825,
+  "corr": 0.7045928581054202,
+  "t_ols": -0.832347652367042,
+  "t_nw": -0.8284880896199486,
+  "nw_lag": 6,
+  "t_gate": -0.832347652367042,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4192,
+   "sharpe": 0.6039988219986733,
+   "spy_sharpe": 0.5534921390480315,
+   "gate": 0.5534921390480315
+  },
+  "holdout": {
+   "n": 1048,
+   "sharpe": 0.6685447245642483,
+   "spy_sharpe": 1.10671232307303,
+   "gate": 1.10671232307303
+  },
+  "full": {
+   "n": 5240,
+   "sharpe": 0.6132889326208127,
+   "spy_sharpe": 0.643276410842658,
+   "gate": 0.643276410842658
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": 0.25607928350060005,
+   "spy_sharpe": -0.43753544242280806
+  },
+  "non_bear": {
+   "n": 4667,
+   "sharpe": 0.6584945748367944,
+   "spy_sharpe": 1.0244900756600124
+  }
+ },
+ "rf_periods_filled": 0,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.013584461764177245,
+  "ff_alpha_t": 0.6395065340560268,
+  "ff_alpha_t_ols": 0.6411106030101859,
+  "ff_alpha_t_nw": 0.6395065340560268,
+  "betas": {
+   "Mkt-RF": 0.49235467594095644,
+   "SMB": 0.33368282573830715,
+   "HML": -0.018007125799290435,
+   "RMW": 0.06705485905291392,
+   "CMA": 0.20728129401251408,
+   "Mom": 0.0482368859310636
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.021883254642981746,
+   "ff_alpha_t": -0.7122411021839432,
+   "ff_alpha_t_ols": -0.6567521759052045,
+   "ff_alpha_t_nw": -0.7122411021839432,
+   "betas": {
+    "Mkt-RF": 0.5558483429623072,
+    "SMB": 0.32155594490923306,
+    "HML": 0.1426234344898561,
+    "RMW": 0.06135802823513809,
+    "CMA": 0.07613675615330649,
+    "Mom": -0.013532799243259985
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 4.670547105709698,
+  "andrews_lag": 4,
+  "t_andrews": 0.7685316675211348,
+  "qs_bandwidth": 2.9376929421204236,
+  "t_qs": 0.7672420159801935,
+  "t_prewhitened": 0.7816031338847231,
+  "block_bootstrap_p": 0.445,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 0.24238247020268153,
+   "tier": "killed",
+   "holdout_t": -1.0838934415347612,
+   "holdout_alpha_annual": -0.04530361810783139
+  },
+  "20": {
+   "t_gate": -0.7878975963108895,
+   "tier": "killed",
+   "holdout_t": -1.5869386257244926,
+   "holdout_alpha_annual": -0.06632496528327313
+  }
+ },
+ "cost_drag_bps_per_year": 115.14355663160623,
+ "turnover_per_year": 23.028711326321247,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-03",
+  "end": "2026-10-30",
+  "n_periods": 5240,
+  "split_index": 4192,
+  "split_date": "2022-08-29"
+ },
+ "cumulative": {
+  "strategy_total": 3.9296040561073946,
+  "spy_total": 7.861078759105784
+ },
+ "annualized": {
+  "strategy": 0.07973813787406869,
+  "spy": 0.11062168613273426
+ },
+ "legs": 184386,
+ "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)",
+ "meta": {
+  "id": "r775-concretum-industry-trends-kf48",
+  "freq": "D",
+  "note": "Donchian/Keltner dual channel, vol sizing cap200pct, paper portfolio; avg gross 1.07"
+ }
+}

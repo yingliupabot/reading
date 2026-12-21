@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.90，离 2 差 0.10",
+ "label": "可替代 SPY",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": true,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.2613331225508847,
+  "spy": -0.5518943406861394
+ },
+ "full": {
+  "n": 5273,
+  "alpha_per_period": 0.00019149297426890023,
+  "alpha_annual": 0.04825622951576286,
+  "beta": 0.5749638309104187,
+  "corr": 0.7584201502368779,
+  "t_ols": 2.3199227003125196,
+  "t_nw": 1.8987606918722248,
+  "nw_lag": 9,
+  "t_gate": 1.8987606918722248,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1055,
+  "alpha_per_period": -8.602733982703317e-06,
+  "alpha_annual": -0.002167888963641236,
+  "beta": 0.6298841042234627,
+  "corr": 0.7929577130428267,
+  "t_ols": -0.05671787654711178,
+  "t_nw": -0.06217078638960746,
+  "nw_lag": 6,
+  "t_gate": -0.06217078638960746,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4218,
+   "sharpe": 0.8239396293009488,
+   "spy_sharpe": 0.5244113671601329,
+   "gate": 0.5244113671601329
+  },
+  "holdout": {
+   "n": 1055,
+   "sharpe": 1.0174997463584665,
+   "spy_sharpe": 1.1351985215001532,
+   "gate": 1.1351985215001532
+  },
+  "full": {
+   "n": 5273,
+   "sharpe": 0.8565262244675051,
+   "spy_sharpe": 0.6251876818069828,
+   "gate": 0.6251876818069828
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": 0.8084203195385434,
+   "spy_sharpe": -0.43753544242280806
+  },
+  "non_bear": {
+   "n": 4700,
+   "sharpe": 0.9441343167661571,
+   "spy_sharpe": 0.9928035733913566
+  }
+ },
+ "rf_periods_filled": 34,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.05763414436855351,
+  "ff_alpha_t": 2.23778572878844,
+  "ff_alpha_t_ols": 2.67689619389167,
+  "ff_alpha_t_nw": 2.23778572878844,
+  "betas": {
+   "Mkt-RF": 0.5779278358812002,
+   "SMB": -0.14797809963753605,
+   "HML": -0.014388931473553019,
+   "RMW": 0.06505095935111044,
+   "CMA": 0.11810146161978011,
+   "Mom": -0.0017964480903792381
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.06196332736134583,
+   "ff_alpha_t": 1.3758623768651388,
+   "ff_alpha_t_ols": 1.3758623768651388,
+   "ff_alpha_t_nw": 1.5409884313771331,
+   "betas": {
+    "Mkt-RF": 0.6010467504338384,
+    "SMB": -0.057993614917824454,
+    "HML": -0.04165770262798888,
+    "RMW": 0.1501057152791581,
+    "CMA": 0.131504818708794,
+    "Mom": -0.012409564668976419
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 3.721725810335934,
+  "andrews_lag": 3,
+  "t_andrews": 2.09311723867694,
+  "qs_bandwidth": 2.770157515707421,
+  "t_qs": 2.1121103137365806,
+  "t_prewhitened": 1.894313148525247,
+  "block_bootstrap_p": 0.125,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 0.5416585164658051,
+   "tier": "killed",
+   "holdout_t": -1.0375615391196835,
+   "holdout_alpha_annual": -0.03548173089080556
+  },
+  "20": {
+   "t_gate": -2.6515665230083227,
+   "tier": "killed",
+   "holdout_t": -3.0835560387341485,
+   "holdout_alpha_annual": -0.10210941474513419
+  }
+ },
+ "cost_drag_bps_per_year": 346.7210316707757,
+ "turnover_per_year": 69.34420633415513,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-04",
+  "end": "2026-12-18",
+  "n_periods": 5273,
+  "split_index": 4218,
+  "split_date": "2022-10-06"
+ },
+ "cumulative": {
+  "strategy_total": 9.951780903243943,
+  "spy_total": 7.408804559394953
+ },
+ "annualized": {
+  "strategy": 0.12118591306409088,
+  "spy": 0.10711729241702961
+ },
+ "legs": 1451,
+ "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)",
+ "meta": {
+  "id": "r786-empiricalab-four-dip-union",
+  "freq": "D",
+  "trades": 725,
+  "note": "4 dip rules union, in-market 0.442"
+ }
+}
