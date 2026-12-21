@@ -1,24 +1,24 @@
 {
-  "catalog_head": "026d079a11c5dd973669b2560ca4989e571478ad",
-  "catalog_updated": "2026-12-20",
+  "catalog_head": "d386c5c33c4ab7ea5992616e149fe15313b1964f",
+  "catalog_updated": "2026-12-21",
   "catalog_version": 2,
   "date_added": "2026-12-06",
-  "date_updated": "2026-12-20",
+  "date_updated": "2026-12-21",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-20 08:50（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-21 08:52（美国太平洋时间）。",
   "snapshot": {
-    "total": 1186,
+    "total": 1241,
     "published": 14,
-    "killed": 948,
-    "backlog": 183,
+    "killed": 984,
+    "backlog": 200,
     "win": 4,
-    "fail": 946,
+    "fail": 982,
     "inconclusive": 1,
     "null": 27,
-    "blocked": 161,
+    "blocked": 178,
     "legacy_win": 0,
-    "other": 47
+    "other": 49
   },
   "source": "self",
   "source_name": "自研 · Muse 每日复盘",
@@ -66,71 +66,78 @@
       "date_updated": "2026-12-05"
     }
   },
-  "last_update_time": "2026-12-20 08:50",
+  "last_update_time": "2026-12-21 08:52",
   "gate_version": "v2026-12-09",
   "sources": {
     "paper": {
-      "n": 624,
-      "share": 52.6,
+      "n": 631,
+      "share": 50.8,
       "win": 4,
-      "last_added": "2026-12-20",
-      "new_30d": 512
+      "last_added": "2026-12-21",
+      "new_30d": 514
     },
     "blog": {
-      "n": 233,
-      "share": 19.6,
+      "n": 259,
+      "share": 20.9,
       "win": 0,
-      "last_added": "2026-12-20",
-      "new_30d": 151
+      "last_added": "2026-12-21",
+      "new_30d": 169
     },
     "self": {
       "n": 72,
-      "share": 6.1,
+      "share": 5.8,
       "win": 0,
       "last_added": "2026-12-03",
       "new_30d": 32
     },
     "github": {
       "n": 71,
-      "share": 6.0,
+      "share": 5.7,
       "win": 0,
       "last_added": "2026-12-19",
       "new_30d": 66
     },
     "book": {
-      "n": 49,
-      "share": 4.1,
+      "n": 57,
+      "share": 4.6,
       "win": 0,
-      "last_added": "2026-12-20",
-      "new_30d": 38
+      "last_added": "2026-12-21",
+      "new_30d": 46
     },
     "tradingview": {
       "n": 42,
-      "share": 3.5,
+      "share": 3.4,
       "win": 0,
       "last_added": "2026-12-06",
       "new_30d": 4
     },
     "other": {
       "n": 27,
-      "share": 2.3,
+      "share": 2.2,
       "win": 0,
       "last_added": "2026-12-19",
       "new_30d": 26
     },
+    "community": {
+      "n": 24,
+      "share": 1.9,
+      "win": 0,
+      "last_added": "2026-12-21",
+      "new_30d": 24
+    },
     "industry": {
       "n": 24,
-      "share": 2.0,
+      "share": 1.9,
       "win": 0,
       "last_added": "2026-12-14",
       "new_30d": 23
     },
-    "community": {
-      "n": 20,
-      "share": 1.7,
+    "index": {
+      "n": 16,
+      "share": 1.3,
       "win": 0,
-      "last_added": "2026-12-20",
-      "new_30d": 20
+      "last_added": "2026-12-21",
+      "new_30d": 16
     },
     "academic": {
       "n": 11,
@@ -138,13 +145,6 @@
       "win": 0,
       "last_added": "2026-12-18",
       "new_30d": 11
-    },
-    "index": {
-      "n": 6,
-      "share": 0.5,
-      "win": 0,
-      "last_added": "2026-12-20",
-      "new_30d": 6
     },
     "altdata": {
       "n": 2,
@@ -176,22 +176,22 @@
     },
     "stalest": {
       "source": "news",
-      "days": 86,
+      "days": 87,
       "last_added": "2026-09-25"
     },
     "standing_venues": {
       "xiaohongshu": 0,
       "x": 0,
       "reddit": 2,
-      "book": 49
+      "book": 57
     }
   },
   "gate": {
     "version": "v2026-12-09",
     "n_eff": 450,
     "threshold": 3.69,
-    "tested": 998,
-    "implied_threshold": 3.89,
+    "tested": 1036,
+    "implied_threshold": 3.9,
     "win": 4,
     "win_ids": [
       "r129-shortinterest",
@@ -199,8 +199,8 @@
       "r735-aqr-century-intl-stock-selection-multi-style",
       "r76-smileslope"
     ],
-    "provisional": 17,
-    "prov_holdout_pass": 17,
+    "provisional": 19,
+    "prov_holdout_pass": 19,
     "prov_t_range": [
       3.01,
       3.66
@@ -211,8 +211,8 @@
       "short": 0.03
     },
     "candidate": 24,
-    "fail": 952,
-    "blocked": 161,
+    "fail": 988,
+    "blocked": 178,
     "legacy_win": 0,
     "other": 28
   }
