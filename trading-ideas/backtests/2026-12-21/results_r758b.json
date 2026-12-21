@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "留出段 alpha t 值 0.92，低于 1.0（alpha 年化 11.52%）",
+ "label": "可替代 SPY",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": true,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.13449459195671754,
+  "spy": -0.2449639432244498
+ },
+ "full": {
+  "n": 2251,
+  "alpha_per_period": 0.00046996138865309264,
+  "alpha_annual": 0.11843026994057934,
+  "beta": -0.024061157808973926,
+  "corr": -0.025105833103886095,
+  "t_ols": 2.64274091774051,
+  "t_nw": 2.553402067796015,
+  "nw_lag": 7,
+  "t_gate": 2.553402067796015,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 451,
+  "alpha_per_period": 0.00045697023250171976,
+  "alpha_annual": 0.11515649859043338,
+  "beta": -0.1547302571271181,
+  "corr": -0.11942654921216009,
+  "t_ols": 0.9917392383132599,
+  "t_nw": 0.9182769100707784,
+  "nw_lag": 5,
+  "t_gate": 0.9182769100707784,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 1800,
+   "sharpe": 1.164563717535348,
+   "spy_sharpe": 0.7713714126813889,
+   "gate": 0.7713714126813889
+  },
+  "holdout": {
+   "n": 451,
+   "sharpe": 0.9530436572984634,
+   "spy_sharpe": 0.6988975872833986,
+   "gate": 0.6988975872833986
+  },
+  "full": {
+   "n": 2251,
+   "sharpe": 1.1111919347226806,
+   "spy_sharpe": 0.7572130379472978,
+   "gate": 0.7572130379472978
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 37,
+   "sharpe": -1.756236699626486,
+   "spy_sharpe": -3.362763066988884
+  },
+  "non_bear": {
+   "n": 2214,
+   "sharpe": 1.141301052803683,
+   "spy_sharpe": 0.9025643917338546
+  }
+ },
+ "rf_periods_filled": 31,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.11433477793687226,
+  "ff_alpha_t": 2.4910636695513566,
+  "ff_alpha_t_ols": 2.5389980012077085,
+  "ff_alpha_t_nw": 2.4910636695513566,
+  "betas": {
+   "Mkt-RF": -0.012021033105214879,
+   "SMB": 0.018501883064161173,
+   "HML": -0.008829094619232902,
+   "RMW": 0.026931871594617945,
+   "CMA": 0.023077255571619618,
+   "Mom": -0.012722182201248317
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.06546523511317598,
+   "ff_alpha_t": 0.5403356591018512,
+   "ff_alpha_t_ols": 0.5520790825889694,
+   "ff_alpha_t_nw": 0.5403356591018512,
+   "betas": {
+    "Mkt-RF": -0.06143734205565203,
+    "SMB": -0.20700154814982386,
+    "HML": 0.06811582755024759,
+    "RMW": -0.03662261757651311,
+    "CMA": 0.02724686460232737,
+    "Mom": -0.059504886198288004
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 1.3144082073220402,
+  "andrews_lag": 0,
+  "t_andrews": 2.6093989162246274,
+  "qs_bandwidth": 1.4514170838993767,
+  "t_qs": 2.5983297295274643,
+  "t_prewhitened": 2.548643247863784,
+  "block_bootstrap_p": 0.02,
+  "block_bootstrap_B": 199,
+  "block_length": 13
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 2.3544385020310874,
+   "tier": "killed",
+   "holdout_t": 0.8067450361822863,
+   "holdout_alpha_annual": 0.1011928809681585
+  },
+  "20": {
+   "t_gate": 1.9513767505056179,
+   "tier": "killed",
+   "holdout_t": 0.5832399730229055,
+   "holdout_alpha_annual": 0.07326811353569593
+  }
+ },
+ "cost_drag_bps_per_year": 137.8276321634829,
+ "turnover_per_year": 27.56552643269658,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": 0.005,
+ "has_short_leg": true,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2020-10-02",
+  "end": "2026-11-30",
+  "n_periods": 2251,
+  "split_index": 1800,
+  "split_date": "2025-09-06"
+ },
+ "cumulative": {
+  "strategy_total": 2.4918144498278147,
+  "spy_total": 1.3577521065678155
+ },
+ "annualized": {
+  "strategy": 0.1502565362927979,
+  "spy": 0.10078184437373472
+ },
+ "legs": 170,
+ "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)",
+ "meta": {
+  "id": "r758b-alphapilot-btc-volume-oi-cap1",
+  "freq": "D",
+  "trades": 170,
+  "note": "rescue of r758: size cap 1.0"
+ }
+}

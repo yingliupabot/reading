@@ -1,0 +1,179 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "provisional",
+ "reason": "全窗口 alpha t 值 3.62 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.07；须补齐 DSR/SPA 后才能升 win",
+ "label": "可替代 SPY",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": true,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.20308222020773148,
+  "spy": -0.3371724002786234
+ },
+ "full": {
+  "n": 3231,
+  "alpha_per_period": 0.0009339693416346596,
+  "alpha_annual": 0.23536027409193422,
+  "beta": 0.22488983338241839,
+  "corr": 0.1645859683390402,
+  "t_ols": 3.618442926373164,
+  "t_nw": 3.6945379131600196,
+  "nw_lag": 8,
+  "t_gate": 3.618442926373164,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 647,
+  "alpha_per_period": 0.0014393099135948469,
+  "alpha_annual": 0.3627060982259014,
+  "beta": 0.2638180602831946,
+  "corr": 0.1562026776378483,
+  "t_ols": 2.0036334814398375,
+  "t_nw": 1.9600771356419153,
+  "nw_lag": 6,
+  "t_gate": 1.9600771356419153,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 2584,
+   "sharpe": 1.1140224334903268,
+   "spy_sharpe": 0.8243693225435882,
+   "gate": 0.8243693225435882
+  },
+  "holdout": {
+   "n": 647,
+   "sharpe": 1.489213222742852,
+   "spy_sharpe": 0.8791519784947208,
+   "gate": 0.8791519784947208
+  },
+  "full": {
+   "n": 3231,
+   "sharpe": 1.1986023190014186,
+   "spy_sharpe": 0.8355286524329077,
+   "gate": 0.8355286524329077
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 42,
+   "sharpe": -0.854810632354868,
+   "spy_sharpe": -1.2575495682558981
+  },
+  "non_bear": {
+   "n": 3189,
+   "sharpe": 1.2238091507832516,
+   "spy_sharpe": 0.9657254890816476
+  }
+ },
+ "rf_periods_filled": 34,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.25453915698244145,
+  "ff_alpha_t": 3.9322158133601457,
+  "ff_alpha_t_ols": 3.9322158133601457,
+  "ff_alpha_t_nw": 4.0006906157056035,
+  "betas": {
+   "Mkt-RF": 0.19222675879727472,
+   "SMB": 0.10974273866264986,
+   "HML": -0.20460718526873856,
+   "RMW": -0.024326453834596796,
+   "CMA": 0.04424539692354132,
+   "Mom": 0.04309971490624436
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.47528868745064273,
+   "ff_alpha_t": 2.5588117770555607,
+   "ff_alpha_t_ols": 2.598907052919459,
+   "ff_alpha_t_nw": 2.5588117770555607,
+   "betas": {
+    "Mkt-RF": 0.12208369584496169,
+    "SMB": 0.12486977768127352,
+    "HML": -0.17320927493104457,
+    "RMW": -0.24011339808016874,
+    "CMA": 0.13619118104122122,
+    "Mom": -0.010194516195169026
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.3700802632492362,
+  "andrews_lag": 0,
+  "t_andrews": 3.6051716820716426,
+  "qs_bandwidth": 0.6705997204477148,
+  "t_qs": 3.6043980977703827,
+  "t_prewhitened": 3.6958390898858675,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 15
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 3.3406762004076245,
+   "tier": "provisional",
+   "holdout_t": 1.8523556725132067,
+   "holdout_alpha_annual": 0.34258714732614726
+  },
+  "20": {
+   "t_gate": 2.7828606998286824,
+   "tier": "candidate",
+   "holdout_t": 1.63551196469493,
+   "holdout_alpha_annual": 0.30234924552663833
+  }
+ },
+ "cost_drag_bps_per_year": 181.33704735376045,
+ "turnover_per_year": 36.26740947075209,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": true,
+ "window": {
+  "start": "2013-08-27",
+  "end": "2026-12-16",
+  "n_periods": 3231,
+  "split_index": 2584,
+  "split_date": "2024-04-17"
+ },
+ "cumulative": {
+  "strategy_total": 25.322968034393444,
+  "spy_total": 4.242669022841498
+ },
+ "annualized": {
+  "strategy": 0.29056001706073786,
+  "spy": 0.1379445016914289
+ },
+ "legs": 465,
+ "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)",
+ "meta": {
+  "id": "r766-cn-four-etf-momentum-score",
+  "freq": "D",
+  "switches": 259,
+  "note": "25d weighted slope*R2, score in (0,5], CNY cash earns USD rf (mismatch disclosed)"
+ }
+}
