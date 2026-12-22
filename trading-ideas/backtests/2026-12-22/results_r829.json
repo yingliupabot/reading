@@ -1,0 +1,181 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 2.43，在 2 到 3 之间，离 3 差 0.57；但 10bps 压力档 t=2.08 不过硬门，判 killed",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.3355853529775489,
+  "spy": -0.3371725495624939
+ },
+ "full": {
+  "n": 4072,
+  "alpha_per_period": 0.00042851511643313193,
+  "alpha_annual": 0.10798580934114925,
+  "beta": 0.18407532848663996,
+  "corr": 0.15748803943910875,
+  "t_ols": 2.4311781784117534,
+  "t_nw": 2.488950750819755,
+  "nw_lag": 9,
+  "t_gate": 2.4311781784117534,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 815,
+  "alpha_per_period": 0.0004973764255705485,
+  "alpha_annual": 0.12533885924377822,
+  "beta": 0.15961721180353927,
+  "corr": 0.11174659069721263,
+  "t_ols": 1.0615040350912943,
+  "t_nw": 1.193934330299264,
+  "nw_lag": 6,
+  "t_gate": 1.0615040350912943,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 3257,
+   "sharpe": 0.7893477905498328,
+   "spy_sharpe": 0.7340038563849692,
+   "gate": 0.7340038563849692
+  },
+  "holdout": {
+   "n": 815,
+   "sharpe": 0.8611429182774584,
+   "spy_sharpe": 0.83623400903053,
+   "gate": 0.83623400903053
+  },
+  "full": {
+   "n": 4072,
+   "sharpe": 0.8030175028293598,
+   "spy_sharpe": 0.753771743962685,
+   "gate": 0.753771743962685
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 56,
+   "sharpe": 0.12645719386247228,
+   "spy_sharpe": -1.0788237002479741
+  },
+  "non_bear": {
+   "n": 4016,
+   "sharpe": 0.8094893405996629,
+   "spy_sharpe": 0.8974743145583675
+  }
+ },
+ "rf_periods_filled": 26,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.1130331847540114,
+  "ff_alpha_t": 2.5694838817955366,
+  "ff_alpha_t_ols": 2.5694838817955366,
+  "ff_alpha_t_nw": 2.6257381457013595,
+  "betas": {
+   "Mkt-RF": 0.17462282054300177,
+   "SMB": 0.04117346916441241,
+   "HML": -0.12347205813790625,
+   "RMW": -0.007090603091757966,
+   "CMA": -0.046391558398082566,
+   "Mom": 0.02744981718930961
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.1950207063779708,
+   "ff_alpha_t": 1.667358294224722,
+   "ff_alpha_t_ols": 1.667358294224722,
+   "ff_alpha_t_nw": 1.8496383183478835,
+   "betas": {
+    "Mkt-RF": 0.1111286010531363,
+    "SMB": 0.07987426624302098,
+    "HML": -0.11438917757022586,
+    "RMW": -0.14900135138571957,
+    "CMA": -0.13834084341487232,
+    "Mom": -0.01932622496032481
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 5.816455203433285,
+  "andrews_lag": 5,
+  "t_andrews": 2.5110286533024846,
+  "qs_bandwidth": 3.2645877516593096,
+  "t_qs": 2.566944929295377,
+  "t_prewhitened": 2.508715144035603,
+  "block_bootstrap_p": 0.015,
+  "block_bootstrap_B": 199,
+  "block_length": 16
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 2.081220360608321,
+   "tier": "killed",
+   "holdout_t": 0.928591876231218,
+   "holdout_alpha_annual": 0.10952439828176307
+  },
+  "20": {
+   "t_gate": 1.3797839787554573,
+   "tier": "killed",
+   "holdout_t": 0.6612333080386991,
+   "holdout_alpha_annual": 0.0778954763577325
+  }
+ },
+ "cost_drag_bps_per_year": 155.6434184675835,
+ "turnover_per_year": 31.1286836935167,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "tier_before_10bps": "candidate",
+ "window": {
+  "start": "2013-08-11",
+  "end": "2026-11-30",
+  "n_periods": 4072,
+  "split_index": 3257,
+  "split_date": "2024-04-02"
+ },
+ "cumulative": {
+  "strategy_total": 6.995896888282532,
+  "spy_total": 4.411673667044861
+ },
+ "annualized": {
+  "strategy": 0.13729959562621352,
+  "spy": 0.11015340895684211
+ },
+ "legs": 503,
+ "cash_convention": "CASH=max(0,1-long)",
+ "meta": {
+  "id": "r829-earl-weekly-4asset-rotation",
+  "trials": 2,
+  "relatives": [
+   "r766-cn-four-etf-momentum-score"
+  ]
+ }
+}

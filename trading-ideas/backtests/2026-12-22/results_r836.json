@@ -1,0 +1,181 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "留出段 alpha t 值 0.14，低于 1.0（alpha 年化 0.69%）",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.13569808840114983,
+  "spy": -0.55189460316309
+ },
+ "full": {
+  "n": 5260,
+  "alpha_per_period": 0.00018223595976969356,
+  "alpha_annual": 0.04592346186196278,
+  "beta": 0.21196468877433092,
+  "corr": 0.39190655746138864,
+  "t_ols": 2.1907224647789385,
+  "t_nw": 2.560441641822517,
+  "nw_lag": 9,
+  "t_gate": 2.1907224647789385,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1052,
+  "alpha_per_period": 2.7474239748744517e-05,
+  "alpha_annual": 0.006923508416683618,
+  "beta": 0.3354253730129466,
+  "corr": 0.46666962351111413,
+  "t_ols": 0.13720051077737414,
+  "t_nw": 0.15965024227882219,
+  "nw_lag": 6,
+  "t_gate": 0.13720051077737414,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4208,
+   "sharpe": 0.8187503999795018,
+   "spy_sharpe": 0.5365978346667388,
+   "gate": 0.5365978346667388
+  },
+  "holdout": {
+   "n": 1052,
+   "sharpe": 0.8431156939635562,
+   "spy_sharpe": 1.1136633019055806,
+   "gate": 1.1136633019055806
+  },
+  "full": {
+   "n": 5260,
+   "sharpe": 0.8228043722377264,
+   "spy_sharpe": 0.6321392881516049,
+   "gate": 0.6321392881516049
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": -0.03075903089489796,
+   "spy_sharpe": -0.4375349210807969
+  },
+  "non_bear": {
+   "n": 4687,
+   "sharpe": 0.9314714923136829,
+   "spy_sharpe": 1.004198057286686
+  }
+ },
+ "rf_periods_filled": 20,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.04801919394334017,
+  "ff_alpha_t": 2.3511967227141946,
+  "ff_alpha_t_ols": 2.3511967227141946,
+  "ff_alpha_t_nw": 2.6291537870695025,
+  "betas": {
+   "Mkt-RF": 0.22770542732247495,
+   "SMB": 0.014099022141139533,
+   "HML": -0.056452156474786706,
+   "RMW": -0.004551092791877232,
+   "CMA": -0.02934260486237709,
+   "Mom": 0.1121390279809332
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.04632087979968936,
+   "ff_alpha_t": 0.9229379546447273,
+   "ff_alpha_t_ols": 0.9229379546447273,
+   "ff_alpha_t_nw": 1.0537935855870326,
+   "betas": {
+    "Mkt-RF": 0.2675699271556285,
+    "SMB": 0.06277565498701763,
+    "HML": -0.11810266219943252,
+    "RMW": 0.041712242586125506,
+    "CMA": -0.034051574972498805,
+    "Mom": 0.14802502074223273
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 4.471191411399285,
+  "andrews_lag": 3,
+  "t_andrews": 2.354408441623226,
+  "qs_bandwidth": 2.86982325789555,
+  "t_qs": 2.338860887695442,
+  "t_prewhitened": 2.5713823269111282,
+  "block_bootstrap_p": 0.01,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 1.1750387667075226,
+   "tier": "killed",
+   "holdout_t": -0.36358326829628246,
+   "holdout_alpha_annual": -0.015638034526357966
+  },
+  "20": {
+   "t_gate": -1.0182504643265613,
+   "tier": "killed",
+   "holdout_t": -1.429982775582838,
+   "holdout_alpha_annual": -0.06076112041244098
+  }
+ },
+ "cost_drag_bps_per_year": 212.7148288973384,
+ "turnover_per_year": 42.54296577946768,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-03",
+  "end": "2026-11-30",
+  "n_periods": 5260,
+  "split_index": 4208,
+  "split_date": "2022-09-21"
+ },
+ "cumulative": {
+  "strategy_total": 4.32903477921472,
+  "spy_total": 7.593741033518452
+ },
+ "annualized": {
+  "strategy": 0.08345984569730991,
+  "spy": 0.10855054554614019
+ },
+ "legs": 888,
+ "cash_convention": "CASH=max(0,1-long)",
+ "meta": {
+  "id": "r836-ibs-qqq-200dma-rescue",
+  "trials": 2,
+  "entries": 450,
+  "relatives": [
+   "r826-empiricalab-ibs-qqq"
+  ]
+ }
+}

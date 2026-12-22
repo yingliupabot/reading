@@ -1,0 +1,180 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "留出段 alpha 年化 -3.34%，不为正",
+ "label": "可替代 SPY",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": true,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": true,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.13027991077247525,
+  "spy": -0.5518946031630902
+ },
+ "full": {
+  "n": 4906,
+  "alpha_per_period": 0.00015279971136386645,
+  "alpha_annual": 0.03850552726369435,
+  "beta": -0.04608518864142946,
+  "corr": -0.15125299029511255,
+  "t_ols": 2.8583823157722166,
+  "t_nw": 2.9015648468048463,
+  "nw_lag": 9,
+  "t_gate": 2.8583823157722166,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 982,
+  "alpha_per_period": -0.00013272900622010337,
+  "alpha_annual": -0.033447709567466045,
+  "beta": 0.11837557215662203,
+  "corr": 0.43188180544361565,
+  "t_ols": -1.7343856549697334,
+  "t_nw": -1.8923840204842517,
+  "nw_lag": 6,
+  "t_gate": -1.8923840204842517,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 3924,
+   "sharpe": 0.8407165489925017,
+   "spy_sharpe": 0.48429824059086357,
+   "gate": 0.48429824059086357
+  },
+  "holdout": {
+   "n": 982,
+   "sharpe": 0.7280813604155254,
+   "spy_sharpe": 1.237775083448882,
+   "gate": 1.237775083448882
+  },
+  "full": {
+   "n": 4906,
+   "sharpe": 0.8161296189435544,
+   "spy_sharpe": 0.5990002086966156,
+   "gate": 0.5990002086966156
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": 1.4355573571989815,
+   "spy_sharpe": -0.4375349210807969
+  },
+  "non_bear": {
+   "n": 4333,
+   "sharpe": 0.6947555279398155,
+   "spy_sharpe": 0.9753133246365717
+  }
+ },
+ "rf_periods_filled": 20,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.03739904282794407,
+  "ff_alpha_t": 2.821453311658538,
+  "ff_alpha_t_ols": 2.821453311658538,
+  "ff_alpha_t_nw": 2.8254761568301228,
+  "betas": {
+   "Mkt-RF": -0.03691793464402942,
+   "SMB": 0.03683006895799182,
+   "HML": -0.05302391685449301,
+   "RMW": -0.02378648666198316,
+   "CMA": 0.056155146628217203,
+   "Mom": 0.03780691919701308
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.02021016256853895,
+   "ff_alpha_t": -1.141720503368414,
+   "ff_alpha_t_ols": -1.0682559707046793,
+   "ff_alpha_t_nw": -1.141720503368414,
+   "betas": {
+    "Mkt-RF": 0.11365107271781369,
+    "SMB": 0.05683125353853233,
+    "HML": -0.02205579024773595,
+    "RMW": 0.005441127806326621,
+    "CMA": 0.028339512828675143,
+    "Mom": -0.017795639556367007
+   }
+  },
+  "factor_tilt": false,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": false,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 2.1957090019678085,
+  "andrews_lag": 1,
+  "t_andrews": 2.7886329768760634,
+  "qs_bandwidth": 1.9842103740135801,
+  "t_qs": 2.7961263596785773,
+  "t_prewhitened": 2.893894380839369,
+  "block_bootstrap_p": 0.005,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 2.7220834418507684,
+   "tier": "killed",
+   "holdout_t": -2.0133031672958284,
+   "holdout_alpha_annual": -0.03561091362239109
+  },
+  "20": {
+   "t_gate": 2.448038761450284,
+   "tier": "killed",
+   "holdout_t": -2.2504828248598883,
+   "holdout_alpha_annual": -0.03993732173224117
+  }
+ },
+ "cost_drag_bps_per_year": 18.23481451284142,
+ "turnover_per_year": 3.646962902568284,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2007-06-01",
+  "end": "2026-11-30",
+  "n_periods": 4906,
+  "split_index": 3924,
+  "split_date": "2022-12-30"
+ },
+ "cumulative": {
+  "strategy_total": 1.5076848968830796,
+  "spy_total": 5.8251268862221774
+ },
+ "annualized": {
+  "strategy": 0.048356338153521694,
+  "spy": 0.10368378074632445
+ },
+ "legs": 142,
+ "cash_convention": "CASH=max(0,1-long)",
+ "meta": {
+  "id": "r838-bond-dual-momentum-monthly-rescue",
+  "trials": 2,
+  "relatives": [
+   "r823-bond-etf-riskadj-dual-momentum"
+  ]
+ }
+}

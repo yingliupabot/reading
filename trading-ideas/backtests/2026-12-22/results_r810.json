@@ -1,0 +1,178 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 -1.00，离 2 差 3.00",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": false,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.3476954404563013,
+  "spy": -0.5518946031630909
+ },
+ "full": {
+  "n": 5256,
+  "alpha_per_period": -8.580180063516953e-05,
+  "alpha_annual": -0.021622053760062723,
+  "beta": 0.20220362757395383,
+  "corr": 0.36279508596002485,
+  "t_ols": -0.9876825360334447,
+  "t_nw": -1.000321871933219,
+  "nw_lag": 9,
+  "t_gate": -1.000321871933219,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 1052,
+  "alpha_per_period": -0.0001714533604999906,
+  "alpha_annual": -0.04320624684599763,
+  "beta": 0.24559827194269215,
+  "corr": 0.3508436601996941,
+  "t_ols": -0.8303054034678977,
+  "t_nw": -0.7977562728022244,
+  "nw_lag": 6,
+  "t_gate": -0.8303054034678977,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 4204,
+   "sharpe": 0.11281154802591008,
+   "spy_sharpe": 0.5275971668879046,
+   "gate": 0.5275971668879046
+  },
+  "holdout": {
+   "n": 1052,
+   "sharpe": 0.31709083113128667,
+   "spy_sharpe": 1.1136633019055806,
+   "gate": 1.1136633019055806
+  },
+  "full": {
+   "n": 5256,
+   "sharpe": 0.15599450826733408,
+   "spy_sharpe": 0.6247371815853782,
+   "gate": 0.6247371815853782
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 573,
+   "sharpe": -0.5776353169574818,
+   "spy_sharpe": -0.4375349210807969
+  },
+  "non_bear": {
+   "n": 4683,
+   "sharpe": 0.25798542593634005,
+   "spy_sharpe": 0.9942344364315634
+  }
+ },
+ "rf_periods_filled": 20,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.020631449628910826,
+  "ff_alpha_t": -0.965888853862531,
+  "ff_alpha_t_ols": -0.9538186130964099,
+  "ff_alpha_t_nw": -0.965888853862531,
+  "betas": {
+   "Mkt-RF": 0.20990870938435788,
+   "SMB": 0.0836147303077153,
+   "HML": 0.010637342182577529,
+   "RMW": -0.016975547888681743,
+   "CMA": 0.10211910324296668,
+   "Mom": 0.07703506309248775
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": -0.02919687454800913,
+   "ff_alpha_t": -0.562784324575931,
+   "ff_alpha_t_ols": -0.562784324575931,
+   "ff_alpha_t_nw": -0.5539432571452468,
+   "betas": {
+    "Mkt-RF": 0.24679366528672497,
+    "SMB": 0.09509310404590623,
+    "HML": 0.08996865502727161,
+    "RMW": 0.0429263958600743,
+    "CMA": -0.07301633158126992,
+    "Mom": 0.020166897153162246
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 3.577241681321228,
+  "andrews_lag": 3,
+  "t_andrews": -0.9934404488679318,
+  "qs_bandwidth": 2.5407704210718887,
+  "t_qs": -1.0019746017510478,
+  "t_prewhitened": -1.0033057530332574,
+  "block_bootstrap_p": 0.255,
+  "block_bootstrap_B": 199,
+  "block_length": 17
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -1.79732200222916,
+   "tier": "killed",
+   "holdout_t": -1.1255672264897378,
+   "holdout_alpha_annual": -0.0586496952950495
+  },
+  "20": {
+   "t_gate": -3.3743726005122965,
+   "tier": "killed",
+   "holdout_t": -1.7102317498060242,
+   "holdout_alpha_annual": -0.08953659219315353
+  }
+ },
+ "cost_drag_bps_per_year": 172.95433789954336,
+ "turnover_per_year": 34.590867579908675,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-daily",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2006-01-09",
+  "end": "2026-11-30",
+  "n_periods": 5256,
+  "split_index": 4204,
+  "split_date": "2022-09-21"
+ },
+ "cumulative": {
+  "strategy_total": 0.2566088718961821,
+  "spy_total": 7.330788124431066
+ },
+ "annualized": {
+  "strategy": 0.01101167367451028,
+  "spy": 0.10698690568752545
+ },
+ "legs": 1514,
+ "cash_convention": "CASH=max(0,1-long)",
+ "meta": {
+  "id": "r810-weinstein-stage2-breakout",
+  "trials": 1,
+  "relatives": []
+ }
+}

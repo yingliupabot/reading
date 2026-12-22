@@ -1,0 +1,181 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 1.60，离 2 差 0.40",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.08844216375138647,
+  "spy": -0.4179553621076828
+ },
+ "full": {
+  "n": 221,
+  "alpha_per_period": 0.0019981444379481286,
+  "alpha_annual": 0.023977733255377543,
+  "beta": 0.15358094505080613,
+  "corr": 0.3887023672675699,
+  "t_ols": 1.7798013893896005,
+  "t_nw": 1.6033944348416451,
+  "nw_lag": 4,
+  "t_gate": 1.6033944348416451,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 67,
+  "alpha_per_period": -0.0007339174682233683,
+  "alpha_annual": -0.00880700961868042,
+  "beta": 0.1099787010365897,
+  "corr": 0.46190215498962406,
+  "t_ols": -0.6376141912851776,
+  "t_nw": -0.7378454180252011,
+  "nw_lag": 3,
+  "t_gate": -0.7378454180252011,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 154,
+   "sharpe": 0.9191334986859407,
+   "spy_sharpe": 0.7973968336954008,
+   "gate": 0.7973968336954008
+  },
+  "holdout": {
+   "n": 67,
+   "sharpe": 0.9527936581743099,
+   "spy_sharpe": 0.8291599923349631,
+   "gate": 0.8291599923349631
+  },
+  "full": {
+   "n": 221,
+   "sharpe": 0.8980395086545978,
+   "spy_sharpe": 0.8085011621702969,
+   "gate": 0.8085011621702969
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": 0.8110537162225281,
+   "spy_sharpe": -0.4627832394590929
+  },
+  "non_bear": {
+   "n": 196,
+   "sharpe": 0.9704856890162407,
+   "spy_sharpe": 1.1507348098170171
+  }
+ },
+ "rf_periods_filled": 1,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": 0.018259084159295693,
+  "ff_alpha_t": 1.3699139896823878,
+  "ff_alpha_t_ols": 1.3699139896823878,
+  "ff_alpha_t_nw": 1.3758757152566223,
+  "betas": {
+   "Mkt-RF": 0.1809744964467876,
+   "SMB": 0.07801462992248617,
+   "HML": -0.0622550464037094,
+   "RMW": 0.08634109035000102,
+   "CMA": 0.10066145085814217,
+   "Mom": 0.0799259186076653
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.0016571940052676204,
+   "ff_alpha_t": 0.12285485526396736,
+   "ff_alpha_t_ols": 0.12285485526396736,
+   "ff_alpha_t_nw": 0.16165830188031588,
+   "betas": {
+    "Mkt-RF": 0.09777678675977866,
+    "SMB": 0.15892920818217884,
+    "HML": -0.05207186996111322,
+    "RMW": 0.026742973817056884,
+    "CMA": 0.026027298383339035,
+    "Mom": 0.01704516330474154
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.302412580965885,
+  "andrews_lag": 0,
+  "t_andrews": 1.6682241623606113,
+  "qs_bandwidth": 0.6004877117720502,
+  "t_qs": 1.6731606537823334,
+  "t_prewhitened": 1.5964934981513068,
+  "block_bootstrap_p": 0.13,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": 1.4819569941786825,
+   "tier": "killed",
+   "holdout_t": -0.8302735764617594,
+   "holdout_alpha_annual": -0.01011583179128076
+  },
+  "20": {
+   "t_gate": 1.2356008260133595,
+   "tier": "killed",
+   "holdout_t": -0.9983477029835648,
+   "holdout_alpha_annual": -0.012733476136481233
+  }
+ },
+ "cost_drag_bps_per_year": 18.190045248868778,
+ "turnover_per_year": 3.6380090497737556,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2008-07-31",
+  "end": "2026-11-30",
+  "n_periods": 221,
+  "split_index": 154,
+  "split_date": "2021-05-31"
+ },
+ "cumulative": {
+  "strategy_total": 1.6459482746563943,
+  "spy_total": 6.980565889208397
+ },
+ "annualized": {
+  "strategy": 0.05425481611370997,
+  "spy": 0.11938428290660896
+ },
+ "legs": 67,
+ "cash_convention": "CASH=max(0,1-long)",
+ "meta": {
+  "id": "r831-antonacci-dmfi-bond-dual-momentum",
+  "trials": 1,
+  "switches": 33,
+  "relatives": [
+   "p2-dual-momentum-gem"
+  ]
+ }
+}
