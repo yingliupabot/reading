@@ -1,6 +1,14 @@
-"""点子库合规门（v2026-12-09 起）的共用实现。Muse 和 Claude 两边都用这一份，别各写各的。
+"""点子库过关门的共用实现。Muse 和 Claude 两边都用这一份，别各写各的。规则在仓库根目录 AGENT.md，这里只实现。
 
-门（细则见仓库根目录 AGENT.md「合规门」；本文件只实现，不定义规则）：
+这个文件里有两套门：
+  - 新点子（2026-12-23 起，v2026-12-23「分层门」）：用文件末尾的 judge()；写不成权重的用 site_tier()。
+        tier = gate.judge(close, weights, qqq, spy, rf, dates, "2019-05-01",
+                          market="美国ETF", frequency="月频", fixed_names=False, open_=open_)
+        # close / open_ / weights：天数 × 标的数的数组，复权价，weights[i] 是第 i 天收盘后定的目标权重
+        # qqq / spy / rf：每天一个日收益（小数）；dates：每天一个日期；返回的 dict 原样写进 catalog 的 tier
+  - 旧点子复算（v2026-12-09）：用 evaluate()。不判新点子。下面到「用法」为止讲的都是这套旧门。
+
+旧门 v2026-12-09（原文存在 trading-ideas/ideas/GATE-v2026-12-09.md）：
   1. 全窗口：策略扣成本收益减国库券利率，对同期 SPY buy-and-hold 收益减国库券利率做回归，
      alpha 的 t 值取 OLS 与 Newey-West 两者较小的那个。
        t >= max(3.0, Bonferroni 单侧 N_eff) -> 过第一关，可记 win
@@ -647,3 +655,335 @@ def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, 
             "turnover_per_year": turnover_per_year, "cost_bps": cost_bps,
             "borrow_fee_ann": borrow_fee_ann, "has_short_leg": bool(has_short_leg),
             "short_available": bool(short_available), "rf_source": rf_source}
+
+
+# ---------- 分层门 v2026-12-23 ----------
+# 一把尺子、五层，一层比一层严。第零层（范围）和第一层（初筛）在这里判；第二层以后由 lyra 的 OMS 复验：
+# 算法一样，数据更干净，线更高。网站只多做一件事：数字先到了第二层的线，就标 A，让 OMS 先跑。
+# 规则原文在仓库根目录 AGENT.md「分层门」，本节只实现。
+TIER_VERSION = "v2026-12-23"
+T_SITE = 2.0              # 第一层：全段 t
+T_OMS = 3.0               # 第二层的线；自己改过的、自研的规则，也要到这条线才记「等数据」
+POST_T_MIN = 1.0          # 公开发表之后那一段的 t
+POST_MIN_DAYS = 250       # 发表后至少这么多个交易日（约 1 年）才算有新数据
+SHORT_HOLD_DAYS = 5.0     # 平均拿不到 5 个交易日的算短线：可以收，但成本要逐个标的按真实收费填
+SHORT_BUYS = 1 / 3        # 买入金额里超过三分之一进了「平均拿不到 5 天」的标的，也算短线
+COST_BPS = 5.0            # 单边成本默认值，只给波段用；A 档按两倍再算一遍
+MIN_COST_BPS = 0.1        # 单边成本最低也有这么多：IB 卖出时的监管费摊到买卖两边。填得比它低，等于没扣成本
+MAX_CORR = 0.99           # 和某个对照的日收益相关到这个数，就是同一样东西（加了杠杆也算），t 没有意义
+MIN_YEARS = {"日内": 3, "日频": 10, "周频": 10, "月频": 15, "季频": 15, "年频": 15}    # 窗口下限（用户 2026-10-31、11-06 定）
+BEAR_DD = -0.20           # 窗口里要有一次熊市：SPY 从高点跌过 20%
+STRESS_DD = -0.10         # 日内的窗口短，改成要有一次压力事件：SPY 从高点跌过 10%
+MIN_TRADES = 100          # 交易笔数下限，进、出各算一笔
+MARKETS = ("美股", "美国ETF", "期货", "期权收租", "长期限看涨")
+MARKETS_NO = ("外汇", "加密币", "海外股市", "短期期权赌方向", "学术多空因子序列")
+FREQS = ("日内", "日频", "周频", "月频", "季频", "年频")    # 日内：最快 5 分钟决策一次
+FREQS_NO = ("高频",)      # 比 5 分钟一次还快，或者靠盘口、排队、做市、拼速度
+
+
+def avg_hold_days(weights):
+    """平均持有几个交易日。weights：每个交易日收盘后的目标权重（天 × 标的，空头写负数，不含现金）。
+    算法 = 每天持仓量的总和 / 买进（或开空）的总量。满仓、每月全换约 21；每天全换是 1。"""
+    w = np.asarray(weights, float)
+    _require_finite("weights", w)
+    if w.ndim == 1:
+        w = w[:, None]
+    held = opened = 0.0
+    for leg in (np.clip(w, 0, None), np.clip(-w, 0, None)):
+        held += leg.sum()
+        opened += np.clip(np.diff(leg, axis=0, prepend=np.zeros((1, leg.shape[1]))), 0, None).sum()
+    if opened <= 0:
+        raise ValueError("avg_hold_days：从头到尾没有开过仓，算不出持有天数")
+    return float(held / opened)
+
+
+def short_buys(weights):
+    """买入（或开空）金额里，有多大比例进了「平均拿不到 5 天」的标的，逐个标的看。
+    没信号时停在黄金、短债里的日子会把 avg_hold_days 拉高，这个数不会：平时停着、每次只出手两天的，这里是 0.5。"""
+    w = np.asarray(weights, float)
+    _require_finite("weights", w)
+    if w.ndim == 1:
+        w = w[:, None]
+    legs = np.column_stack([np.clip(w, 0, None), np.clip(-w, 0, None)])
+    opened = np.clip(np.diff(legs, axis=0, prepend=np.zeros((1, legs.shape[1]))), 0, None).sum(axis=0)
+    used = opened > 0
+    if not used.any():
+        raise ValueError("short_buys：从头到尾没有开过仓")
+    held = legs.sum(axis=0)[used] / opened[used]
+    return float(opened[used][held < SHORT_HOLD_DAYS].sum() / opened.sum())
+
+
+def count_trades(weights):
+    """交易笔数：一个标的从空仓到有仓算一笔，从有仓到空仓算一笔，多翻空算两笔；只调大小不算。"""
+    w = np.asarray(weights, float)
+    _require_finite("weights", w)
+    side = np.sign(np.where(np.abs(w) < 1e-9, 0.0, w)).reshape(len(w), -1)
+    return int(np.abs(np.diff(side, axis=0, prepend=np.zeros((1, side.shape[1])))).sum())
+
+
+def too_thin(dates, spy, frequency, trades):
+    """数据够不够拿来判：窗口长度、有没有熊市、交易笔数。返回不够的地方（列表），空列表 = 够。"""
+    out, years = [], float((dates[-1] - dates[0]).astype(int)) / 365.25
+    if years < MIN_YEARS[frequency] - 0.05:
+        out.append("窗口只有 %.1f 年，%s要 %d 年" % (years, frequency, MIN_YEARS[frequency]))
+    drop = max_drawdown(spy)
+    if frequency == "日内" and drop > STRESS_DD:
+        out.append("窗口里没有压力事件（SPY 没跌过 10%）")
+    elif frequency != "日内" and drop > BEAR_DD:
+        out.append("窗口里没有熊市（SPY 没跌过 20%）")
+    if trades < MIN_TRADES:
+        out.append("只有 %d 笔交易，不到 %d 笔" % (trades, MIN_TRADES))
+    return out
+
+
+def scope(market, frequency, fixed_names):
+    """第零层：是不是 lyra 会做的交易。返回不收的理由（列表），空列表 = 在范围里。先过这一层，再花时间回测。
+    fixed_names=True：规则里写死了几只个股（不是按规则从一个名单里选出来的）。"""
+    if market not in MARKETS + MARKETS_NO:
+        raise ValueError("market 只能是 %s，得到 %r" % ("、".join(MARKETS + MARKETS_NO), market))
+    if frequency not in FREQS + FREQS_NO:
+        raise ValueError("frequency 只能是 %s，得到 %r" % ("、".join(FREQS + FREQS_NO), frequency))
+    out = []
+    if market in MARKETS_NO:
+        out.append("不做%s" % market)
+    if frequency in FREQS_NO:
+        out.append("高频绝对不做")
+    if fixed_names:
+        out.append("写死了几只个股，没有历史名单可以重跑")
+    return out
+
+
+def is_short_line(frequency, hold_days, short=0.0):
+    """是不是短线：日内，或平均拿不到 5 个交易日，或超过三分之一的买入进了平均拿不到 5 天的标的。
+    短线的成本说了算：每年来回 200 次的，单边差 1 个基点，一年就差 4 个百分点。所以不许用默认成本。"""
+    if not (math.isfinite(hold_days) and hold_days > 0):
+        raise ValueError("hold_days 须是正数，得到 %r" % (hold_days,))
+    return frequency == "日内" or hold_days < SHORT_HOLD_DAYS or short > SHORT_BUYS
+
+
+def ib_cost_bps(price, spread_bps=0.0):
+    """IB 固定费率下买或卖一次的成本，单位基点（买卖两边取平均）。和 lyra 的 oms/computation/broker_cost.py 同一个公式：
+    佣金每股 0.005 美元 + 半个买卖价差 + 监管费（只在卖出时收，两边各摊一半）。费率 2026-09-12 查的。
+    price：窗口里没复权的中位价，不是今天的价。spread_bps：买卖价差，查 spreads.csv，表里没有的填 20；最少按 1 美分算。
+    没算每单最低 1 美元：一单不到 1 万美元的，实际比这里贵。"""
+    if not (math.isfinite(price) and price > 0 and math.isfinite(spread_bps) and spread_bps >= 0):
+        raise ValueError("ib_cost_bps：price 须是正数、spread_bps 不能是负数，得到 %r、%r" % (price, spread_bps))
+    spread = max(0.01, price * spread_bps / 1e4)
+    return 1e4 * (0.005 + spread / 2 + 0.000003 + 0.000195 / 2) / price + 0.206 / 2
+
+
+def _daily_dates(dates, n):
+    d = np.asarray(dates, dtype="datetime64[D]")
+    if len(d) != n:
+        raise ValueError("dates 有 %d 个，收益有 %d 个，对不上" % (len(d), n))
+    gap = np.diff(d).astype(int)
+    if n < 3 or (gap <= 0).any():
+        raise ValueError("dates 须是递增、不重复的交易日")
+    if np.median(gap) > 1:
+        raise ValueError("要传日收益（现在两期之间的中位数是 %d 天）。月频策略也用日收益算：OMS 用的是日收益，"
+                         "同一条策略两种算法的 t 能差 0.6" % int(np.median(gap)))
+    return d
+
+
+def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, hold_days, trades, fixed_names,
+              ours=False, todays_list=False, short=0.0, top=None, strat_late=None, strat_2x=None, cost_bps=None):
+    """第零层 + 第一层。全部是日收益（小数），等长、同日期；strat 已按次日成交扣过成本。
+    能写成权重的一律用 judge()，它会把下面这些都算好；日内、期权这类写不成的才直接用本函数。
+    日内：按 bar 模拟，把一天的盈亏合成一个日收益传进来。信号在一根 bar 收完才算出来，下一根开盘成交；
+    strat_late 是所有信号再晚一根 bar 成交的那份，必须传。cost_bps：用的单边成本，短线必须传，见 ib_cost_bps()。
+    own：等权拿着同样的标的（或同一个股票池）不动。top：拿得最多的那个标的一直拿着。
+    published：作者第一次公开的日期；查不到就用本站收录那天。ours=True：规则是我们自己改过的或自研的。
+    trades：交易笔数，见 count_trades()。short：见 short_buys()。todays_list=True：选股用的是今天的名单，最高给 B。
+    strat_late：同一策略晚半天（次日收盘）成交，给了就两种成交各算一次、取差的那次：晚一点就没了的，实盘抓不住。
+    strat_2x：同一策略按两倍成本算；不传就评不了 A。
+
+    grade：A = 数字已经到第二层的线，OMS 先跑；B = 过了第一层；等数据 = 历史够好，但发表不满 1 年，
+    规则冻结、继续记账，满 1 年再判；C = 没过，why 写差在哪；不评 = 窗口或交易笔数不够；不收 = 不在范围里。"""
+    arr = {k: np.asarray(v, float) for k, v in dict(strat=strat, qqq=qqq, spy=spy, own=own, rf=rf, strat_2x=strat_2x,
+                                                    strat_late=strat_late, top=top).items() if v is not None}
+    out_of_scope = scope(market, frequency, fixed_names)
+    fast = is_short_line(frequency, hold_days, short)
+    if fast and not out_of_scope:
+        if cost_bps is None:
+            raise ValueError("这是短线（%s，平均拿 %.1f 天），不许用默认成本。用 ib_cost_bps() 逐个标的算好，把 cost_bps 传进来"
+                             % (frequency, hold_days))
+        if frequency == "日内" and (strat_late is None or np.array_equal(arr["strat"], arr["strat_late"])):
+            raise ValueError("日内必须传 strat_late：所有信号再晚一根 bar 成交，真的重算一份日收益，不能把 strat 再传一遍")
+    if cost_bps is not None and not np.all(np.asarray(cost_bps, float) >= MIN_COST_BPS):
+        raise ValueError("单边成本 %s 个基点，最低也要 %.1f：不扣成本的回测不算" % (cost_bps, MIN_COST_BPS))
+    n = len(arr["strat"])
+    for k, v in arr.items():
+        _require_finite(k, v)
+        if len(v) != n:
+            raise ValueError("%s 有 %d 个数，strat 有 %d 个，对不上" % (k, len(v), n))
+    d = _daily_dates(dates, n)
+    pub = np.datetime64(published, "D")
+    if np.isnat(pub):
+        raise ValueError("published 没填，得到 %r。去查作者第一次公开的日期，查不到就填本站收录那天" % (published,))
+    i = int(np.searchsorted(d, pub, side="right"))        # 发表当天还算作者看得到的数据
+    post_days = n - i
+    post_years = post_days / 252.0
+    y, bench = arr["strat"], {"QQQ": arr["qqq"], "SPY": arr["spy"], "拿着不动": arr["own"]}
+    if "top" in arr:
+        bench["拿得最多的那个标的"] = arr["top"]
+
+    def fit(s, a=0, names=tuple(bench)):
+        return {k: alpha_test(s[a:], bench[k][a:], arr["rf"][a:], 252) for k in names}
+    full = fit(y)
+    late = fit(arr["strat_late"]) if "strat_late" in arr else {}
+    slow = "，晚一根 bar 成交" if frequency == "日内" else "，晚半天成交"
+    every = [(v["t_gate"], k + tag) for tag, f in (("", full), (slow, late)) for k, v in f.items()]
+    t, weakest = min(every)
+    twin = max(full, key=lambda k: abs(full[k]["corr"]))
+    post_t = post_a = None
+    if post_days >= POST_MIN_DAYS:
+        p = [v for s in ("strat", "strat_late") if s in arr for v in fit(arr[s], i, ("QQQ", "SPY")).values()]
+        post_t, post_a = min(v["t_gate"] for v in p), min(v["alpha_annual"] for v in p)
+    thin = [] if out_of_scope else too_thin(d, arr["spy"], frequency, trades)
+    if out_of_scope:
+        grade, why = "不收", "；".join(out_of_scope)
+    elif thin:
+        grade, why = "不评", "；".join(thin)
+    elif abs(full[twin]["corr"]) >= MAX_CORR:
+        grade, why = "C", "和%s几乎是一样东西（日收益相关 %.3f，加了杠杆也算），t 没有意义" % (twin, full[twin]["corr"])
+    elif t < T_SITE:
+        grade, why = "C", "全段 t %.2f，离 2 差 %.2f（卡在对%s）" % (t, T_SITE - t, weakest)
+    elif post_t is None and ours and t < T_OMS:
+        grade, why = "C", "全段 t %.2f。自己改的规则要到 3 才记「等数据」，差 %.2f" % (t, T_OMS - t)
+    elif post_t is None:
+        grade, why = "等数据", "全段 t %.2f，发表只有 %.1f 年，满 1 年再判" % (t, post_years)
+    elif post_a <= 0 or post_t < POST_T_MIN:
+        grade, why = "C", "全段 t %.2f 够了，发表后 %.1f 年的 t 只有 %.2f" % (t, post_years, post_t)
+    else:
+        grade, why = "B", "全段 t %.2f，发表后 %.1f 年 t %.2f" % (t, post_years, post_t)
+        if t >= T_OMS and "strat_2x" in arr:
+            t2x = min(v["t_gate"] for v in fit(arr["strat_2x"]).values())
+            p2x = min(v["t_gate"] for v in fit(arr["strat_2x"], i, ("QQQ", "SPY")).values())
+            if t2x >= T_SITE and p2x >= POST_T_MIN:
+                if todays_list:
+                    why += "；数字够 A，但用的是今天的名单，等 OMS 用历史名单重算"
+                else:
+                    grade, why = "A", why + "，成本加倍也过"
+    ly, lq = np.log1p(y), np.log1p(arr["qqq"])
+    wins = [ly[a:a + 756].sum() > lq[a:a + 756].sum() for a in range(0, n - 755, 63)]
+    beats = bool(ly.sum() > lq.sum())
+    xs = [float(x.mean() / x.std(ddof=1) * 252 ** 0.5) for x in (y - arr["rf"], arr["qqq"] - arr["rf"])]    # 超额夏普：策略、同期 QQQ
+    r4 = lambda v: None if v is None else round(float(v), 4)
+    return {"tier_version": TIER_VERSION, "grade": grade, "why": why, "t": r4(t),
+            "t_by": {k: r4(v["t_gate"]) for k, v in full.items()},
+            "t_late": r4(min(v["t_gate"] for v in late.values())) if late else None, "beta_qqq": r4(full["QQQ"]["beta"]),
+            "window": [str(d[0]), str(d[-1])],
+            "published": str(pub), "post_years": round(post_years, 2), "post_t": r4(post_t), "post_alpha_ann": r4(post_a),
+            "recheck_on": str(pub + np.timedelta64(370, "D")) if grade == "等数据" else None,
+            "hold_days": round(float(hold_days), 1), "short_buys": r4(short), "short_line": bool(fast), "trades": int(trades),
+            "cost_bps": None if cost_bps is None else np.round(np.asarray(cost_bps, float), 3).tolist(),
+            "ours": bool(ours), "todays_list": bool(todays_list),
+            "use": "替代 QQQ" if beats and wins and float(np.mean(wins)) >= 0.7 and xs[0] > xs[1] else "组合零件",
+            "report_only": {"cagr": r4(np.exp(ly.sum() * 252 / n) - 1), "cagr_qqq": r4(np.exp(lq.sum() * 252 / n) - 1),
+                            "win3y_vs_qqq": r4(np.mean(wins)) if wins else None, "max_drawdown": r4(max_drawdown(y)),
+                            "sharpe_excess": r4(xs[0]), "sharpe_excess_qqq": r4(xs[1])}}
+
+
+def next_day_returns(close, weights, rf, open_=None, cost_bps=COST_BPS, borrow_ann=GC_BORROW_FLOOR):
+    """收盘后决定、次日成交的每日收益（已扣成本）。
+    close / open_：复权价（天 × 标的）；weights：每天收盘后的目标权重（空头写负数，不含现金）。
+    给了 open_ 按次日开盘价成交；没给就按次日收盘价成交。买卖按 |权重变化| × 单边成本扣，
+    cost_bps 可以是一个数，也可以每个标的一个数。没投出去的钱（1 − 多头敞口）拿国库券利息；
+    多头超过 100% 的部分是借来的，按同一利率付息。空头按年费率扣借券费，卖空拿回的钱不计息。"""
+    c, w, f = np.asarray(close, float), np.asarray(weights, float), np.asarray(rf, float)
+    if c.ndim != 2 or c.shape != w.shape or len(f) != len(c):
+        raise ValueError("close %s、weights %s、rf %s 的形状对不上" % (c.shape, w.shape, f.shape))
+    _require_finite("weights", w)
+    _require_finite("rf", f)
+    lag = lambda a, k: np.vstack([np.zeros((k, a.shape[1])), a[:-k]])
+    new = lag(w, 1)                       # 昨天收盘定的，今天成交
+    old = lag(w, 2)                       # 今天成交之前还拿着的
+    prev = np.vstack([c[:1], c[:-1]])
+    if open_ is None:
+        held, r = old, (old * _ret(c, prev, old)).sum(axis=1)
+    else:
+        o = np.asarray(open_, float)
+        if o.shape != c.shape:
+            raise ValueError("open_ %s 和 close %s 的形状对不上" % (o.shape, c.shape))
+        held = new
+        keep = np.where(old * new > 0, np.sign(new) * np.minimum(np.abs(old), np.abs(new)), 0.0)
+        sold, bought = old - keep, new - keep     # 只有真买卖的那部分用开盘价；一直拿着的按收盘到收盘算，开盘价的误差碰不到它
+        r = (keep * _ret(c, prev, keep)).sum(axis=1)
+        r = r + (1 + (sold * _ret(o, prev, sold)).sum(axis=1)) * (1 + (bought * _ret(c, o, bought)).sum(axis=1)) - 1
+    cost = np.asarray(cost_bps, float)
+    if cost.shape not in ((), (c.shape[1],)):
+        raise ValueError("cost_bps 要么是一个数，要么每个标的一个数（%d 个），得到 %s" % (c.shape[1], cost.shape))
+    r = r - (np.abs(new - old) * cost).sum(axis=1) / 1e4
+    r = r + (1 - np.clip(held, 0, None).sum(axis=1)) * f
+    return r + np.clip(held, None, 0).sum(axis=1) * borrow_ann / 252
+
+
+def _ret(a, b, held):
+    """a/b − 1；没拿着的标的缺价不管，拿着的标的缺价直接报错（不补 0）。"""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        x = a / b - 1
+    bad = ~np.isfinite(x) & (held != 0)
+    if bad.any():
+        i, j = np.argwhere(bad)[0]
+        raise ValueError("第 %d 天第 %d 个标的拿着仓位却没有价格，共 %d 处" % (i, j, int(bad.sum())))
+    return np.where(np.isfinite(x), x, 0.0)
+
+
+def _check_open(c, o, block=252):
+    """开盘价和收盘价的复权口径要一致。逐年看「收盘 ÷ 开盘」的中位数，偏离 1 超过 3% 就报错；
+    真实行情里没有哪个标的能天天从开盘到收盘差 3%，差得比这少的，对买卖的影响可以不计。"""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        x = np.log(np.asarray(c, float) / np.asarray(o, float))
+    x = np.where(np.isfinite(x), x, np.nan)
+    for a in range(0, len(x), block):
+        for j in range(x.shape[1]):
+            v = x[a:a + block, j]
+            v = v[~np.isnan(v)]
+            if len(v) >= 60 and abs(np.median(v)) > 0.03:
+                raise ValueError("第 %d 个标的从第 %d 天起，收盘天天比开盘差 %.0f%% 左右：两者复权口径不一致。开盘价要乘上"
+                                 "「复权收盘 ÷ 原始收盘」；期货的收盘价加了利息，开盘价也要乘同一个系数" % (j, a, 100 * np.median(v)))
+
+
+def judge(close, weights, qqq, spy, rf, dates, published, *, market, frequency, fixed_names, open_=None,
+          cash_like=(), cost_bps=None, borrow_ann=GC_BORROW_FLOOR, ours=False, todays_list=None):
+    """从目标权重一步到档：次日成交、成本和两倍成本、持有天数、「拿着不动」对照都在这里算，两个 agent 别各写各的。
+    给了 open_ 就次日开盘、次日收盘各算一次，取差的；没有开盘价只算次日收盘。
+    qqq / spy：日收益；cash_like：当现金用的列号（短债 ETF），不进持有天数，也不进「拿着不动」的篮子。
+    cost_bps：单边成本，波段默认 5；价差大的标的传更大的数，可以每个标的一个。短线没有默认值，不传会报错，用 ib_cost_bps() 逐个算。
+    borrow_ann：借券年费率，默认下限 0.5%。日内不走这里：自己按 bar 模拟，再用 site_tier()。
+    ours=True：规则是我们自己改过的或自研的，published 填改的那天。
+    todays_list：只有选股（market="美股"）要填，True = 今天的名单，False = 当时的名单。
+    「拿着不动」= 每天等权拿着当天有价格的标的：选股拿整个池子，其余只拿真的买过的那几样，没买过的放进来也不算。
+    反向 ETF 会把等权冲淡，所以再和平均仓位最大的那个标的比一次。选股池里换来换去的名字当成一个标的看持有天数。"""
+    if frequency == "日内":
+        raise ValueError("judge() 只管一天最多决策一次的。日内自己按 bar 模拟，合成日收益后用 site_tier()")
+    c, w = np.asarray(close, float), np.asarray(weights, float)
+    pool = market == "美股"
+    if pool and todays_list is None:
+        raise ValueError("选股要写清名单：todays_list=True 是今天的名单，False 是当时的名单")
+    risky = [j for j in range(c.shape[1]) if j not in set(cash_like)]
+    basket = [j for j in risky if pool or (w[:, j] != 0).any()]
+    if not basket or not (w[:, risky] != 0).any():
+        raise ValueError("除了 cash_like，从头到尾没有买过任何标的")
+    if open_ is not None:
+        _check_open(c, open_)
+    has = np.isfinite(c)
+    has[:, [j for j in range(c.shape[1]) if j not in set(basket)]] = False
+    has &= np.vstack([has[1:], has[-1:]]) & np.vstack([has[2:], has[-1:], has[-1:]])   # 后两天也要有价，才买得进、卖得出
+    cnt = has.sum(axis=1, keepdims=True)
+    own_w = np.where(has, 1.0 / np.maximum(cnt, 1), 0.0)
+    cost = np.asarray(COST_BPS if cost_bps is None else cost_bps, float)
+    run = lambda x, bps, o=open_: next_day_returns(c, x, rf, o, bps, borrow_ann)
+    top = c[:, risky[int(np.argmax(np.abs(w[:, risky]).mean(axis=0)))]]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        top = np.nan_to_num(top / np.concatenate([top[:1], top[:-1]]) - 1, posinf=0.0, neginf=0.0)   # 还没上市的日子算 0
+    a = int(np.argmax(np.abs(w).sum(axis=1) > 0)) + 2        # 第一笔成交之后再开始算，免得空仓的日子充数
+    cut = lambda x: np.asarray(x)[a:]
+    out = site_tier(cut(run(w, cost)), cut(qqq), cut(spy), cut(run(own_w, 0.0)), cut(rf), cut(dates), published,
+                    market=market, frequency=frequency, fixed_names=fixed_names, ours=ours, todays_list=bool(todays_list),
+                    hold_days=avg_hold_days(w[:, risky]), trades=count_trades(w[:, risky]),
+                    short=0.0 if pool else short_buys(w[:, risky]), top=cut(top), strat_2x=cut(run(w, 2 * cost)),
+                    strat_late=None if open_ is None else cut(run(w, cost, None)), cost_bps=cost_bps)
+    out.update(fill="次日收盘" if open_ is None else "次日开盘和次日收盘，取差的", cost_bps=np.round(cost, 3).tolist(),
+               cash_like=[int(j) for j in cash_like], basket=len(basket))
+    return out

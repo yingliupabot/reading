@@ -77,6 +77,22 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .filter-row select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
 .stats-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 2; }
 .stats-box b { font-size: 18px; }
+.tier-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 14px 0; font-size: 14px; }
+.tier-card summary { cursor: pointer; }
+.tier-card p { margin: 10px 0 2px; line-height: 1.9; }
+.tier-wrap { overflow-x: auto; margin-top: 10px; }
+table.tier-t { border-collapse: collapse; width: 100%; font-size: 13px; margin: 0; }
+table.tier-t th, table.tier-t td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border: 0; border-top: 1px solid var(--border); background: none; line-height: 1.6; }
+table.tier-t thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+table.tier-t td:first-child { font-weight: 600; }
+table.tier-t td:first-child, table.tier-t td:nth-child(2), table.tier-t td:last-child { white-space: nowrap; }
+@media (max-width: 640px) {
+  table.tier-t, table.tier-t tbody { display: block; } table.tier-t thead { display: none; }
+  table.tier-t tr { display: block; border-top: 1px solid var(--border); padding: 8px 0; }
+  table.tier-t td { display: inline; border: 0; padding: 0 8px 0 0; }
+  table.tier-t td:nth-child(3) { display: block; padding: 2px 0; }
+  table.tier-t td:last-child { color: var(--muted); } table.tier-t td:last-child::before { content: "谁定："; }
+}
 .rule-box { font-size: 13px; color: var(--muted); margin-top: 14px; line-height: 1.9; }
 .pill.by-muse { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .pill.who-lyra { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
@@ -267,6 +283,21 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     </section>
     <!-- DAILY-DIGEST-CARD:END -->
 
+    <details class="tier-card" id="tier-card">
+      <summary><b>怎么算过关</b>：和 lyra 的 OMS 用同一把尺子，一层比一层严</summary>
+      <div class="tier-wrap"><table class="tier-t">
+        <thead><tr><th>层</th><th>谁做</th><th>过关线</th><th>谁定</th></tr></thead>
+        <tbody>
+          <tr><td>0 范围</td><td>本站，回测之前</td><td>美股、美国 ETF、写死规则的期货、期权收租和长期限看涨。波段优先，交易越少越好；日内也收，最快 5 分钟决策一次，成本按真实收费算。高频、外汇、加密币、海外市场不收</td><td>自动</td></tr>
+          <tr><td>1 初筛</td><td>本站，免费数据</td><td>全段 t ≥ 2，发表后 t ≥ 1。次日开盘和次日收盘各算一遍，取差的；对照 QQQ、SPY 和拿着不动，取最难的；扣成本</td><td>自动</td></tr>
+          <tr><td>2 正式回测</td><td>lyra 的 OMS</td><td>干净数据、必须扣真实成本、不再调参：全段 t ≥ 3，发表后 t ≥ 1，加进现有组合有增量</td><td>人</td></tr>
+          <tr><td>3 模拟盘</td><td>lyra，至少 3 个月</td><td>和回测对得上，没碰止损线</td><td>人</td></tr>
+          <tr><td>4 小资金</td><td>人</td><td>人工批准</td><td>人</td></tr>
+        </tbody>
+      </table></div>
+      <p>本站给四种档：<span class="pill v-win">A 档</span> 免费数据上已经够第二层的线；<span class="pill v-cand">B 档</span> 过了初筛；<span class="pill v-inc">等数据</span> 历史够好，但发表不满一年，规则冻结、到日子重跑；<span class="pill v-fail">C 档</span> 没过，写明差多少。每天交 1 条给 OMS。过了初筛只说明值得正式测，不说明能赚钱。</p>
+      <p>夏普照样写在每条旁边，但不当门槛。t 约等于去掉大盘之后的夏普乘以年数的平方根，比夏普多看了年数和大盘：只拿 QQQ 不动，任意一年里也有三成多的时候夏普超过 1.3。</p>
+    </details>
     <div class="search-wrap">
       <input id="search" type="search" placeholder="搜索标题、claim、tag 或备注…" autocomplete="off">
     </div>
@@ -275,6 +306,10 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
         <button type="button" data-kill="hide" aria-pressed="true">不显示已杀</button>
         <button type="button" data-kill="only" aria-pressed="false">只显示已杀</button>
         <button type="button" data-kill="all" aria-pressed="false">全部</button>
+      </div>
+      <div class="kill-seg" id="scope-seg" role="group" aria-label="lyra 不做的交易要不要显示">
+        <button type="button" data-scope="in" aria-pressed="true">lyra 会做的</button>
+        <button type="button" data-scope="all" aria-pressed="false">连不做的也显示</button>
       </div>
       <select id="f-status">
         <option value="">全部状态</option>
@@ -300,10 +335,14 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       </select>
       <select id="f-verdict">
         <option value="">全部结论</option>
-        <option value="win">过门（win）</option>
-        <option value="fail">未过门</option>
-        <option value="inconclusive">难定论</option>
-        <option value="candidate">候选（t 在 2 到 3 之间）</option>
+        <option value="tier:A">A 档</option>
+        <option value="tier:B">B 档</option>
+        <option value="tier:等数据">等数据</option>
+        <option value="tier:C">C 档</option>
+        <option value="win">旧门：过门（win）</option>
+        <option value="fail">旧门：未过门</option>
+        <option value="inconclusive">旧门：难定论</option>
+        <option value="candidate">旧门：候选（t 在 2 到 3 之间）</option>
         <option value="none">资料型（无回测）</option>
       </select>
       <select id="f-kind">
@@ -363,12 +402,12 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       </select>
     </div>
     <p id="row-count" class="row-count" aria-live="polite"></p>
-    <p class="legend"><span class="dot dot-win"></span>过门（win）&ensp;·&ensp;<span class="dot dot-fail"></span>未过门&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型<br><b>筛选段</b> = in-sample：回测窗口前 80%&ensp;·&ensp;<b>留出段</b> = out-of-sample：后 20%（2026-12-09 起：全窗口 alpha t≥max(3.0, Bonferroni 门）且留出段 alpha t≥1.0、Sharpe&gt;0；此前条目按当时判它的门，不重算）&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按窗口切分比例推到月的，备注没写确切分割日</p>
+    <p class="legend"><b>2026-12-23 起的新条目</b>看档：A、B 值得用 OMS 正式测，等数据是发表不满一年、到日子重跑，C 没过。<br><b>更早的条目</b>按当时的门判，不重算：<span class="dot dot-win"></span>过门（win）&ensp;·&ensp;<span class="dot dot-fail"></span>未过门&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型&ensp;·&ensp;<b>筛选段</b>是回测窗口前 80%，<b>留出段</b>是后 20%&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按切分比例推到月的，备注没写确切分割日</p>
 
     <div class="table-scroll">
       <table class="ideas">
         <thead>
-          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>策略类型</th><th>频率</th><th>资产</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>Sharpe<small>分段对门 / SPY · 全窗口对基准</small></th><th>回测窗口</th><th>笔记</th></tr>
+          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>策略类型</th><th>频率</th><th>资产</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>成绩<small>新条目看 t · 旧条目看分段 Sharpe 对门 / SPY</small></th><th>回测窗口</th><th>笔记</th></tr>
         </thead>
         <tbody id="idea-body">
           <tr><td colspan="15" style="color:var(--muted)">加载中…</td></tr>
@@ -410,7 +449,8 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     </section>
     <!-- SOURCES-CARD:END -->
 
-    <p class="rule-box">口径统一：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。现行合规门（2026-12-09 起，v2026-12-09）：一道门加一个标签，另加三项复核。门 = 策略扣成本收益对同期 SPY buy-and-hold 回归，策略和 SPY 都先减国库券利率，全窗口 alpha 的 t 值 ≥ max(3.0, Bonferroni 单侧门，N_eff 为家族数）才算 win；t 在 3.0 到 Bonferroni 门之间记 provisional（暂定 win），补齐复核后才能升 win；2 到 3 记「候选」（留在表里，不算 win）、不到 2 判 killed。留出段（月度后 30%、日度/日内后 20%，分割点事先定死）须 alpha t ≥ 1.0 且 Sharpe &gt; 0。复核：FF5+Mom 回归 alpha t &lt; 2.0 的降级为 factor tilt（不是 alpha win）；10bps 单边成本压力测试不过的不算 win；DSR / SPA / PBO 在试验矩阵攒够前仅报告、不进判定。标签 = 全窗口 Sharpe ≥ SPY + 0.2 且熊市段不输 SPY 的标「可替代 SPY」，否则「只当组合零件」。累计/超额只报告、不作过关条件。此前的门：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、筛选段与留出段两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2；2026-12-08 起 alpha t 门（全窗口 alpha t≥3、2–3 候选、留出段 alpha&gt;0）。表里现在的 win 都是按现行门判的；2026-09 按历史规则（累计超额 ≥10pp 且 Sharpe 同时跑赢）定的 3 条旧 win 已在 2026-12-14 按现行门复核，都没过（2 条 alpha t 不到 2，1 条只有 1 笔交易、卡在交易数），「旧门 win，未复核」这一类随之取消。<br>
+    <p class="rule-box">口径：Sharpe = 平均收益 / 收益标准差 × √年化周期，rf=0，策略与基准同口径；绿色=策略 Sharpe ≥ 基准，粉色=低于基准。t 衡量超额收益有多不像运气，2 以下基本分不清。<br>
+      现行的门是 2026-12-23 起的「分层门」，见页面上方的表，全文在仓库 <a href="https://github.com/yingliupabot/reading/blob/main/AGENT.md" target="_blank" rel="noopener">AGENT.md</a>。更早的条目不重算，按收录那天的门看：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2；2026-12-08 起全窗口 alpha t ≥ 3、留出段 alpha &gt; 0；2026-12-09 起全窗口 alpha t ≥ 3.69 才算 win，3 到 3.69 暂定，2 到 3 候选，留出段 t ≥ 1（<a href="https://github.com/yingliupabot/reading/blob/main/trading-ideas/ideas/GATE-v2026-12-09.md" target="_blank" rel="noopener">原文</a>）。<br>
       最后更新：这一行最后一次变动的日期。取 catalog.json 的 <code>date_updated</code>，没有就是加入日期；lyra 杀的点子取 lyra-killed.json 里它的 <code>date_updated</code>，两个都有取较晚的。表按它从新到旧排。<br>
       更新者：这一行最后一次变动是谁写进来的。取 catalog.json 的 <code>updated_by</code>（<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude）；最后一次变动来自 lyra-killed.json 的写 <b>lyra</b>；没写的显示「—」。2026-11-30 之前的行按 git 提交历史回填。<br>
       谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的。先列判词：哪一段没过门、差多少（差得多的排前面），再给一句机制原因；判词和分段 Sharpe 优先读条目的 <code>result.segments</code> 和 <code>kill_reason</code>，旧条目没有这两个字段的从备注里解析，同一条里有多组数字、分不清以谁为准的不显示分段、只标「见备注」，全文在「备注 / 死因」里。门显示的是当时判它用的门（2026-12-05 之前是 SPY+0.5，2026-12-05 到 12-07 是 SPY+0.2，2026-12-08 当天是 alpha t 门：全窗口 t≥3、留出段 alpha&gt;0，2026-12-09 起是 v2026-12-09，见上），不替旧条目按新门改判。待扒的行写的是卡在哪（数据、窗口、交易数）。<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
@@ -687,6 +727,19 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     return text ? '<div class="kr-why">' + esc(text) + '</div><button type="button" class="kr-more" hidden>展开</button>' : "";
   }
 
+  // 分层门（v2026-12-23 起）：条目级 tier 是 common/gate.py 的 judge() 原样输出，页面只显示，不再判一遍
+  var TIER = { A: ["A 档", "v-win"], B: ["B 档", "v-cand"], "等数据": ["等数据", "v-inc"], C: ["C 档", "v-fail"] };
+  function tierOf(it) { return it.tier && TIER[it.tier.grade] ? it.tier : null; }
+  function pct(v) { return (v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%"; }
+  function tierCell(t) {
+    var o = t.report_only || {}, h = '<div class="seg"><div><span class="seg-n">全段 t</span> ' + f2(t.t) + "</div>";
+    h += '<div><span class="seg-n">发表后 t</span> ' + (typeof t.post_t === "number" ? f2(t.post_t) : "—") + '</div><div class="seg-h">' + esc(t.published || "") + " 发表 · " + (typeof t.post_years === "number" ? t.post_years.toFixed(1) + " 年" : "") + "</div></div>";
+    if (typeof o.cagr === "number" && typeof o.cagr_qqq === "number") h += '<div class="seg">年化 ' + pct(o.cagr) + ' <span class="num-base">/ QQQ ' + pct(o.cagr_qqq) + "</span></div>";
+    if (typeof o.max_drawdown === "number") h += '<div class="seg">回撤 ' + pct(o.max_drawdown) + "</div>";
+    var x = [t.use, typeof t.hold_days === "number" ? "平均拿 " + Math.round(t.hold_days) + " 天" : "", t.recheck_on ? t.recheck_on + " 重跑" : ""].filter(Boolean).join(" · ");
+    return h + (x ? '<div class="seg-gate">' + esc(x) + "</div>" : "");
+  }
+
   // 新门条目：不写「对门」的 ✓/✗ 判词，改给一行中性摘要（只有数字，没有过/不过）；
   // 字段缺失时只显示有的部分。alpha_t 等在 result 内，gate_version 在条目级
   function f3(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(3); }
@@ -707,6 +760,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   // trading-ideas 自己杀的：判词 + 一句机制原因，全文在「备注 / 死因」里
   function ownKill(it) {
     var seg = segOf(it), why = SegParser.reason(it), r = it.result || {}, head;
+    if (tierOf(it)) return '<div class="kill"><span class="pill">trading-ideas</span><div class="kv kv-note">' + esc(it.tier.why || "") + "</div>" + whyHtml(it.kill_reason || "") + "</div>";
     // 新门条目没有按段的门，分段对 SPY 只是展示，不当判词；死因看备注里的 t 值 / 留出段 alpha 那句
     var isNewGate = segOk(seg) && (seg.newGate || (typeof it.gate_version === "string" && it.gate_version >= "v2026-12-08"));
     if (segOk(seg)) head = isNewGate ? gateSummary(r) : verdictLines(seg);
@@ -782,6 +836,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
 
   // Sharpe 列：有分段的列筛选段 / 留出段 / 熊市段 / 全窗口；没有的保持全窗口两个数，标「无分段」
   function sharpeCell(it) {
+    if (tierOf(it)) return tierCell(it.tier);
     var r = it.result, seg = segOf(it), full = "";
     if (r && r.sharpe != null) {
       var sp = r.sharpe, bp = r.baseline_sharpe, fS = function (v) { return (typeof v === "number") ? v.toFixed(2) : '<span class="num-text">' + esc(String(v)) + "</span>"; };
@@ -841,6 +896,26 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   }
   function bucketOf(it) { if (it._ab === undefined) it._ab = assetBucket(it.asset); return it._ab; }
 
+  // lyra 不做的交易（AGENT.md「第零层」）：2026-12-23 之前收的旧条目里有一批，默认收起，条目和结论都不动。日内和短线照常显示。
+  // 只看最后买卖什么；用范围外的数据决定买不买美股的不算。资产没填的看标题。
+  var scopeMode = "in";
+  function scopeOut(it) {
+    if (it._so !== undefined) return it._so;
+    var a = String(it.asset || ""), up = a.toUpperCase(), t = String(it.title || ""), r = "";
+    if (it.lyraOnly || it.market || it.kind !== "strategy") r = "";
+    else if (/BTC|ETH|CRYPTO|永续/.test(up) || /加密货币|on crypto/i.test(t)) r = "加密币";
+    else if (/外汇/.test(a) || /^[A-Z]{3}\/USD$/.test(up) || /G10|外汇价值/.test(t)) r = "外汇";
+    else if (/A股|沪深|中证|中国(指数|股票|期货|ETF)|可转债|\.TW/.test(a) || /A ?股|沪深|日经|BigQuant|聚宽/.test(t)) r = "海外市场";
+    return (it._so = r);
+  }
+  function setScope(m) {
+    if (m !== "in" && m !== "all") return;
+    scopeMode = m;
+    var bs = document.getElementById("scope-seg").querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-scope") === m ? "true" : "false");
+    assetCounts();
+  }
+
   function setKillMode(m, keepStatus) {
     if (m !== "hide" && m !== "only" && m !== "all") return;
     killMode = m;
@@ -861,6 +936,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       var k = isKilled(it);
       if (killMode === "hide" && k) return;
       if (killMode === "only" && !k) return;
+      if (scopeMode === "in" && scopeOut(it)) return;
       var b = bucketOf(it); c[b] = (c[b] || 0) + 1; tot++;
     });
     var sel = document.getElementById("f-asset");
@@ -947,7 +1023,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   function rowHtml(it, idx) {
     if (it._row != null) return it._row;
     var st = STATUS[it.status] || [it.status, ""];
-    var v = it.verdict ? (VERDICT[it.verdict] || [it.verdict, ""]) : null;
+    var v = tierOf(it) ? TIER[it.tier.grade] : it.verdict ? (VERDICT[it.verdict] || [it.verdict, ""]) : null;
     var noteUrl = (it.note_url || "").replace(/^\.\.\//, "");
     var title = noteUrl ? '<a class="idea-title" href="' + esc(noteUrl) + '">' + esc(it.title) + "</a>" : '<span class="idea-title">' + esc(it.title) + "</span>";
     var sharpe = sharpeCell(it);
@@ -997,10 +1073,10 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var fb = document.getElementById("f-by").value;
     var fa = document.getElementById("f-asset").value;
     var body = document.getElementById("idea-body");
-    var key = [q, fs, fo, fv, fk, ft, ff, fw, fb, fa, killMode].join("\u0001");
+    var key = [q, fs, fo, fv, fk, ft, ff, fw, fb, fa, killMode, scopeMode].join("\u0001");
     if (key === lastKey) return;
     lastKey = key;
-    var shown = [], hidKilled = 0, hidAlive = 0, killedAll = 0, killedTotal = 0;
+    var shown = [], hidKilled = 0, hidAlive = 0, killedAll = 0, killedTotal = 0, hidScope = 0;
     ideas.forEach(function (it) { if (isKilled(it)) killedTotal++; });
     ideas.forEach(function (it, idx) {
       if (fs && it.status !== fs) return false;
@@ -1009,7 +1085,8 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       if (ft && it.strategy_type !== ft) return false;
       if (ff && it.frequency !== ff) return false;
       if (fv === "none" && (it.verdict !== null || it.lyraOnly)) return false;
-      if (fv && fv !== "none" && it.verdict !== fv) return false;
+      if (fv.indexOf("tier:") === 0) { if (!tierOf(it) || it.tier.grade !== fv.slice(5)) return false; }
+      else if (fv && fv !== "none" && (tierOf(it) || it.verdict !== fv)) return false;
       if (fw === "lyra" && !it.lyra) return false;
       if (fw === "trading-ideas" && !killedHere(it)) return false;
       if (fb === "none" && updatedBy(it)) return false;
@@ -1017,10 +1094,11 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       if (fa && bucketOf(it) !== fa) return false;
       if (q && hayOf(it).indexOf(q) < 0) return false;
       // 其余条件都符合之后才按档位分：符合但被档位挡掉的单独数出来，好在计数行里提示
-      var k = isKilled(it);
-      if (k) killedAll++;
+      var k = isKilled(it), so = scopeMode === "in" && scopeOut(it);
+      if (k && !so) killedAll++;
       if (killMode === "hide" && k) { hidKilled++; return false; }
       if (killMode === "only" && !k) { hidAlive++; return false; }
+      if (so) { hidScope++; return false; }
       shown.push(idx);
     });
     var filtered = !!(q || fs || fo || fv || fk || ft || ff || fw || fb || fa);
@@ -1035,9 +1113,11 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     } else {
       cnt = "显示全部：<b>" + shown.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + "，其中已杀 " + killedAll + " 条 · <button type=\"button\" class=\"linkish\" data-kill-to=\"hide\">收起已杀</button>";
     }
+    if (hidScope) cnt += " · 另有 <b>" + hidScope + "</b> 条是 lyra 不做的（加密币、外汇、海外市场），<button type=\"button\" class=\"linkish\" data-scope-to=\"all\">点此显示</button>";
     document.getElementById("row-count").innerHTML = ideas.length ? cnt : "";
     var nr = document.getElementById("no-result");
-    nr.innerHTML = (killMode === "hide" && hidKilled) ? "没死的点子里没有匹配的；已杀的里有 " + hidKilled + " 条匹配，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此显示</button>。"
+    nr.innerHTML = hidScope ? "lyra 会做的里没有匹配的；它不做的里有 " + hidScope + " 条匹配，<button type=\"button\" class=\"linkish\" data-scope-to=\"all\">点此显示</button>。"
+      : (killMode === "hide" && hidKilled) ? "没死的点子里没有匹配的；已杀的里有 " + hidKilled + " 条匹配，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此显示</button>。"
       : (killMode === "only" && hidAlive) ? "已杀的点子里没有匹配的；没死的里有 " + hidAlive + " 条匹配，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此显示</button>。"
       : "没有匹配的点子，换个关键词试试。";
     var n = shown.length, seq = ++renderSeq, done = 0, checked = 0, first = true;
@@ -1080,11 +1160,12 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   });
 
   function stats() {
-    var c = { total: ideas.length, backlog: 0, in_progress: 0, published: 0, killed: 0, win: 0, lyraOnly: 0 };
+    var c = { total: ideas.length, backlog: 0, in_progress: 0, published: 0, killed: 0, win: 0, lyraOnly: 0 }, g = { A: 0, B: 0, "等数据": 0 };
     var byLyra = {};
     ideas.forEach(function (it) {
       if (c[it.status] != null) c[it.status]++;
       if (it.verdict === "win") c.win++;
+      if (tierOf(it) && g[it.tier.grade] != null) g[it.tier.grade]++;
       if (it.lyraOnly) c.lyraOnly++;
       if (it.lyra) byLyra[it.lyra.id] = true;
     });
@@ -1092,7 +1173,8 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       "共 <b>" + c.total + "</b> 个点子" + (c.lyraOnly ? "（" + c.lyraOnly + " 个只在 lyra）" : "") + "<br>" +
       "待扒 <b>" + c.backlog + "</b> · 扒取中 <b>" + c.in_progress + "</b><br>" +
       "已发布 <b>" + c.published + "</b> · 已杀 <b>" + c.killed + "</b><br>" +
-      "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 过门 win <b>" + c.win + "</b>";
+      "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 旧门 win <b>" + c.win + "</b><br>" +
+      "A 档 <b>" + g.A + "</b> · B 档 <b>" + g.B + "</b> · 等数据 <b>" + g["等数据"] + "</b>";
   }
 
   // 表下面「点子都是哪挖的」卡片：按 source 实时统计
@@ -1108,7 +1190,8 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     function blank() { return { n: 0, win: 0, cand: 0, killed: 0, backlog: 0, tn: 0, hit: 0 }; }
     // 来源评分：口径照搬 tools/source-scores/score_sources.py（只算 catalog.json 里的条目，lyra 独有的不算）
     function tally(o, it) {
-      var r = it.result || {}, t = r.alpha_t, h = r.holdout_t;
+      var r = it.result || {}, w = tierOf(it), t = w ? w.t : r.alpha_t, h = w ? w.post_t : r.holdout_t;
+      if (w && w.grade === "等数据") return;   // 发表后的数据还不够，先不算命中也不算没中
       if (typeof t === "number") { o.tn++; if (t >= 2 && typeof h === "number" && h >= 1) o.hit++; }
     }
     // 站点归并：域名小写、去掉 www.；GitHub 按 owner/repo 分；没链接的归一组
@@ -1221,10 +1304,17 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     setKillMode(b.getAttribute("data-kill"));
     render();
   });
-  function killLink(e) {
-    var b = e.target.closest ? e.target.closest("[data-kill-to]") : null;
+  document.getElementById("scope-seg").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-scope]") : null;
     if (!b) return;
-    setKillMode(b.getAttribute("data-kill-to"));
+    setScope(b.getAttribute("data-scope"));
+    render();
+  });
+  function killLink(e) {
+    var b = e.target.closest ? e.target.closest("[data-kill-to],[data-scope-to]") : null;
+    if (!b) return;
+    if (b.hasAttribute("data-scope-to")) setScope(b.getAttribute("data-scope-to"));
+    else setKillMode(b.getAttribute("data-kill-to"));
     render();
   }
   document.getElementById("row-count").addEventListener("click", killLink);
