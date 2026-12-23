@@ -1,0 +1,177 @@
+{
+ "gate_version": "v2026-12-09",
+ "tier": "killed",
+ "reason": "全窗口 alpha t 值 0.02，离 2 差 1.98",
+ "label": "只当组合零件",
+ "label_version": "v2026-12-11",
+ "label_checks": {
+  "sharpe_full_ge_spy_plus_0.2": false,
+  "sharpe_bear_ge_spy_bear": true,
+  "no_factor_tilt": false,
+  "factor_tilt_checked": true,
+  "max_dd_not_deeper_than_spy": true
+ },
+ "max_drawdown": {
+  "strategy": -0.2837165320593348,
+  "spy": -0.5078482152461243
+ },
+ "full": {
+  "n": 233,
+  "alpha_per_period": 3.958329172330666e-05,
+  "alpha_annual": 0.00047499950067967994,
+  "beta": 0.5377718246053433,
+  "corr": 0.6773351229178084,
+  "t_ols": 0.022710183980739106,
+  "t_nw": 0.020588078278599337,
+  "nw_lag": 4,
+  "t_gate": 0.020588078278599337,
+  "excess_over_tbill": true
+ },
+ "holdout": {
+  "n": 70,
+  "alpha_per_period": -0.0010252912161599688,
+  "alpha_annual": -0.012303494593919627,
+  "beta": 0.6355855024962526,
+  "corr": 0.7217605366909816,
+  "t_ols": -0.3158521217512117,
+  "t_nw": -0.35974586613980364,
+  "nw_lag": 3,
+  "t_gate": -0.35974586613980364,
+  "excess_over_tbill": true
+ },
+ "segments": {
+  "screen": {
+   "n": 163,
+   "sharpe": 0.4865463854212413,
+   "spy_sharpe": 0.6323785075601196,
+   "gate": 0.6323785075601196
+  },
+  "holdout": {
+   "n": 70,
+   "sharpe": 0.6791447151539478,
+   "spy_sharpe": 0.9452389092412732,
+   "gate": 0.9452389092412732
+  },
+  "full": {
+   "n": 233,
+   "sharpe": 0.5490779856426924,
+   "spy_sharpe": 0.724453066502027,
+   "gate": 0.724453066502027
+  },
+  "gate_version": "v2026-12-09",
+  "vs_spy": true,
+  "bear": {
+   "n": 25,
+   "sharpe": -0.3174752403940115,
+   "spy_sharpe": -0.4627832394590929
+  },
+  "non_bear": {
+   "n": 208,
+   "sharpe": 0.7049868955028031,
+   "spy_sharpe": 1.020314555363512
+  }
+ },
+ "rf_periods_filled": 1,
+ "sharpe_convention": "rf=0",
+ "self_financing": false,
+ "n_eff": 450,
+ "bonferroni_threshold": 3.692314726024294,
+ "win_threshold": 3.692314726024294,
+ "ff": {
+  "ff_alpha_ann": -0.009402991482946219,
+  "ff_alpha_t": -0.49591665043440397,
+  "ff_alpha_t_ols": -0.49591665043440397,
+  "ff_alpha_t_nw": -0.43743136769292307,
+  "betas": {
+   "Mkt-RF": 0.5999120197695648,
+   "SMB": 0.14227528322255742,
+   "HML": -0.13972902132375326,
+   "RMW": -0.07563996526595511,
+   "CMA": 0.2771292667994482,
+   "Mom": 0.2294705712253272
+  },
+  "factor_names": [
+   "Mkt-RF",
+   "SMB",
+   "HML",
+   "RMW",
+   "CMA",
+   "Mom"
+  ],
+  "holdout": {
+   "ff_alpha_ann": 0.00803770018096179,
+   "ff_alpha_t": 0.20419638971091955,
+   "ff_alpha_t_ols": 0.20419638971091955,
+   "ff_alpha_t_nw": 0.22303720329271845,
+   "betas": {
+    "Mkt-RF": 0.6340520576184274,
+    "SMB": 0.21502639827302572,
+    "HML": -0.10161969471012361,
+    "RMW": -0.04119740583759679,
+    "CMA": 0.11622221572468924,
+    "Mom": 0.20198758255579274
+   }
+  },
+  "factor_tilt": true,
+  "note": "留出段 FF alpha 只报告、不判定；FF alpha t<2.0 为 factor tilt"
+ },
+ "factor_tilt": true,
+ "nw_sensitivity": {
+  "andrews_bandwidth": 0.9154913588526786,
+  "andrews_lag": 0,
+  "t_andrews": 0.021582662046145576,
+  "qs_bandwidth": 1.1523620018407965,
+  "t_qs": 0.021431196755351534,
+  "t_prewhitened": 0.020433622117508318,
+  "block_bootstrap_p": 0.99,
+  "block_bootstrap_B": 199,
+  "block_length": 6
+ },
+ "dsr": null,
+ "spa_p": null,
+ "pbo": null,
+ "dsr_note": "DSR/SPA/PBO 未算：试验收益矩阵尚未攒够，仅报告、不进判定（见 common/trials.py）",
+ "cost_sensitivity": {
+  "10": {
+   "t_gate": -0.12025778896386907,
+   "tier": "killed",
+   "holdout_t": -0.42784341173594115,
+   "holdout_alpha_annual": -0.014747943078023119
+  },
+  "20": {
+   "t_gate": -0.40628298854849043,
+   "tier": "killed",
+   "holdout_t": -0.5605078793383083,
+   "holdout_alpha_annual": -0.019636840046228635
+  }
+ },
+ "cost_drag_bps_per_year": 30.643776824034333,
+ "turnover_per_year": 6.1287553648068664,
+ "cost_bps": 5.0,
+ "borrow_fee_ann": null,
+ "has_short_leg": false,
+ "short_available": true,
+ "rf_source": "dartmouth-monthly",
+ "cost_10bps_pass": false,
+ "window": {
+  "start": "2007-07-31",
+  "end": "2026-11-30",
+  "n_periods": 233,
+  "split_index": 163,
+  "split_date": "2021-02-28"
+ },
+ "cumulative": {
+  "strategy_total": 2.1936511931389027,
+  "spy_total": 5.926396099180231
+ },
+ "annualized": {
+  "strategy": 0.061626834227890726,
+  "spy": 0.10481085046464678
+ },
+ "legs": 119,
+ "cash_convention": "CASH=max(0,1-long)",
+ "meta": {
+  "id": "r860b",
+  "rule": "fixed 10m momentum top1 ablation"
+ }
+}
