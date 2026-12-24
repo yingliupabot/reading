@@ -1,0 +1,53 @@
+{
+ "id": "r759-qs-nq-gap-rebound-60m",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 0.98，离 2 差 1.02（卡在对QQQ，晚一根 bar 成交）",
+  "t": 0.9791,
+  "t_by": {
+   "QQQ": 1.5601,
+   "SPY": 1.5977,
+   "拿着不动": 1.5601,
+   "拿得最多的那个标的": 1.5601
+  },
+  "t_late": 0.9791,
+  "beta_qqq": 0.0032,
+  "window": [
+   "2016-12-27",
+   "2026-12-22"
+  ],
+  "published": "2026-12-20",
+  "post_years": 0.01,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "recheck_on": null,
+  "hold_days": 0.1,
+  "short_buys": 0.0,
+  "short_line": true,
+  "trades": 318,
+  "cost_bps": [
+   0.424
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0336,
+   "cagr_qqq": 0.196,
+   "win3y_vs_qqq": 0.0,
+   "max_drawdown": -0.0162,
+   "sharpe_excess": 0.5321,
+   "sharpe_excess_qqq": 0.7829
+  }
+ },
+ "rf_source": "hybrid（Ken French 到 2021-11-30 + FRED DTB3/252，GitHub 副本）",
+ "cost_bps_one_way": 0.4236253471946671,
+ "total": 0.3902162944344907,
+ "total_qqq": 4.949854918073231,
+ "total_spy": 2.7728521436204776,
+ "t_gross_vs_qqq": 1.8356430524562035,
+ "t_2x_vs_qqq": 1.2822581196269145,
+ "late_total": 0.35045800397709637,
+ "diag_t_enter_at_0930_open": 2.4147218906080434
+}

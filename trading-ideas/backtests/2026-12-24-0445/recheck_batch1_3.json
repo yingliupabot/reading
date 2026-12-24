@@ -1,0 +1,37 @@
+{
+ "r914b-qqq-noise-area-vwap-voltarget": {
+  "t": 3.6592,
+  "t_main": 3.6593,
+  "post_t": 1.3969,
+  "post_t_main": 1.3969,
+  "ok": true
+ },
+ "r13-noise-area-nq": {
+  "t": 3.4563,
+  "t_main": 3.4565,
+  "post_t": 1.5787,
+  "post_t_main": 1.5787,
+  "ok": true
+ },
+ "r647-qqq-opex-friday-short": {
+  "t": 2.2488,
+  "t_main": 2.2488,
+  "post_t": null,
+  "post_t_main": null,
+  "ok": true
+ },
+ "r91-tqqq-5min-orb": {
+  "t": 2.184,
+  "t_main": 2.184,
+  "post_t": null,
+  "post_t_main": null,
+  "ok": true
+ },
+ "r94-concretum-atr-breakout-baseline": {
+  "t": 2.6328,
+  "t_main": 2.633,
+  "post_t": null,
+  "post_t_main": null,
+  "ok": true
+ }
+}

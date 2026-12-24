@@ -1,0 +1,58 @@
+{
+ "id": "r914b-qqq-noise-area-vwap-voltarget",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "A",
+  "why": "全段 t 3.66，发表后 2.3 年 t 1.40，成本加倍也过",
+  "t": 3.6593,
+  "t_by": {
+   "QQQ": 4.5433,
+   "SPY": 4.4724,
+   "拿着不动": 4.5433,
+   "拿得最多的那个标的": 4.5433
+  },
+  "t_late": 3.6593,
+  "beta_qqq": -0.053,
+  "window": [
+   "2016-12-19",
+   "2026-12-22"
+  ],
+  "published": "2024-08-31",
+  "post_years": 2.3,
+  "post_t": 1.3969,
+  "post_alpha_ann": 0.1381,
+  "recheck_on": null,
+  "hold_days": 0.3,
+  "short_buys": 0.0,
+  "short_line": true,
+  "trades": 4462,
+  "cost_bps": [
+   0.424
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.2379,
+   "cagr_qqq": 0.1962,
+   "win3y_vs_qqq": 0.6071,
+   "max_drawdown": -0.152,
+   "sharpe_excess": 1.3689,
+   "sharpe_excess_qqq": 0.7843
+  }
+ },
+ "rf_source": "hybrid（Ken French 到 2021-11-30 + FRED DTB3/252，GitHub 副本）",
+ "cost_bps_one_way": 0.4236253471946671,
+ "total": 7.420853182539487,
+ "total_qqq": 4.979703613036699,
+ "total_spy": 2.784085087419348,
+ "t_gross_vs_qqq": 5.395549482515839,
+ "t_2x_vs_qqq": 3.6924343879326655,
+ "late_total": 4.4992230243040865,
+ "if_published_2024_05_10": {
+  "grade": "A",
+  "post_t": 1.4899,
+  "post_years": 2.6,
+  "post_alpha_ann": 0.1359
+ }
+}
