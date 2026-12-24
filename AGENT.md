@@ -13,6 +13,7 @@
   - **打分**只用 `gate.py` 的 `judge()`，日内用 `site_tier()`。档位写 A / B / 等数据 / C / 不评，不再写 `win`、`provisional`。
   - **每天必须交 1 条**给 lyra 的 OMS。
   - 2026-12-24 起新增的点子，不是按新门判的，`npm run dupes` 会拦下。
+  - 自己电脑或当轮文件夹里存过 `gate.py`、`check-dupes.js`、规则文件的，先换成仓库里最新的。旧副本不会提醒你换门了。
 
 **以后换门的人**，在同一次提交里做完四件事：改「分层门」的内容和版本号；改 `gate.py` 的 `TIER_VERSION`；在上面加一条；改 `scripts/check-dupes.js` 的 `GATE_VERSION` 和 `GATE_RULE_FROM`，连同它的测试 `scripts/test-check-dupes.js`。版本号没改全，`test_gate.py` 会报错。
 

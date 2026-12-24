@@ -285,7 +285,7 @@ function lookup(cards, vault, ideas, lyra) {
   for (const w of warns) console.log('\n提醒：' + w);
   for (const e of errors) console.log('\n重复：' + e);
   for (const e of gateErrors) console.log('\n没按现行的门判：' + e);
-  if (gateErrors.length) console.log('\n旧门 2026-12-23 起作废。读 AGENT.md「规则改动记录」和「分层门」，用 gate.py 的 judge() 重判上面这几条再提交。\n只更新读 Blog 的，上面这几条不是你加的就不用管，照常提交，在简报里写一句。');
+  if (gateErrors.length) console.log('\n旧门 2026-12-23 起作废。读 AGENT.md「规则改动记录」和「分层门」，用 gate.py 的 judge() 重判上面这几条再提交。自己存过 gate.py 副本的，先换成仓库里最新的。\n只更新读 Blog 的，上面这几条不是你加的就不用管，照常提交，在简报里写一句。');
   const bad = [];
   if (errors.length) bad.push(errors.length + ' 处重复');
   if (gateErrors.length) bad.push(gateErrors.length + ' 条没按现行的门判');
