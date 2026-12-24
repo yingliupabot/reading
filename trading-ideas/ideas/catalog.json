@@ -5927,7 +5927,7 @@
     "futures",
     "momentum"
    ],
-   "notes": "【A】2026-12-24 claude 按分层门 v2026-12-23 判（site_tier，下一根 bar 成交，再晚一根另算，取差的）：全段 t 3.46，发表后 2.3 年 t 1.58，成本加倍也过。四个对照的 t QQQ 4.20、SPY 4.13、拿着不动 4.20、拿得最多的那个标的 4.20，晚一根最小 3.46；毛 t（对 QQQ）4.87，两倍成本 3.52。窗口 2016-12-19 → 2026-12-22，4462 笔，平均拿 0.3 天，单边成本 0.424 bps。累计 +292.9% 对 QQQ +498.0%，年化 14.69% 对 19.62%，最大回撤 -10.0%，超额夏普 1.31 对 QQQ 0.78。原来卡在缺 NQ 1 分钟线；规则每 30 分钟才看一次，5 分钟线够用，用 QQQ 代替 NQ，仓位固定 100%。发表日原想用 ripbacktest 的 2026-10-18，查到作者 2024-08 已把规则用在 QQQ 上，改用更早的。独立复核 t 3.46、发表后 1.58，对得上。和 r914b 同一家族（日收益相关 0.86），今天只交 r914b。代码 trading-ideas/backtests/2026-12-24-0445/（PRE_REGISTER_batch2.md、PRE_REGISTER_batch3.md）。\n2026-11-09 hunting 候选（GitHub/TV 路首选），未测，数据门 blocked，记 backlog。复测证据（对方数字，非我方回测）：纽约时段双向 1504 笔，扣成本后 +$231,557/张、+$153.96/笔，验证期 profit factor 1.33，开发期 t 统计 2.82，2020–2026 每年都赚钱，去掉最好 10 笔仍赚 +$107,255；同一规则在 ES、黄金、BTC 及 NQ 亚盘/伦敦盘全部失败。Blocked 原因：需 2020→2026 NQ 连续合约 1 分钟数据，免费源不可得——historicalfuturesdata 全历史 $59 一次性（免费仅最近一个月 + 部分日线）；Kaggle tzamrik 免费集（2022-12→2025-12，正规时段 1 分钟，284,310 行）需账号且窗口仅 3 年、熊市覆盖边缘（2022 熊市主体在窗口外，靠 VIX ≥30 事件补压力覆盖）。重试路径：拿到 1 分钟 NQ 数据后按预注册主规格测（只测 NQ 纽约时段 09:30–16:00 ET，不得事后混入 ES/黄金/BTC 的失败版本翻案）。产物：goals/idea-catalog/hidden_files/2026-11-09-daily-digging/（PRE_REGISTER.md）。",
+   "notes": "【OMS 测完了，先不登记】2026-12-24 claude：lyra 的 OMS 正式跑的就是这一版（固定 100% 仓位、不加杠杆）。QQQ，2007-01-03 到 2026-03-31，4,241 笔，每一单按当天股价算 IB 的佣金，闲钱不计息。下面三个数依次是准点、晚 1 分钟、晚 5 分钟成交；t 取对 QQQ 和对 SPY 里小的那个。全段 t 1.68 / 0.74 / 0.94，线是 3；论文 2024-05-10 公开以后 0.60 / 0.08 / 0.11，线是 1。两条线都没过。累计 +129% / +58% / +70%，同期拿着 QQQ 是 +1459%。本站数据之前的 2007 到 2016 年是亏的，t −0.62 / −1.73 / −0.81；2016 年 12 月以后，也就是本站看的那段，是 3.01 / 2.83 / 2.17。差在手续费：IB 按股收，早年 QQQ 股价低，同样的钱手续费高得多。不算手续费，规律两段都在；2008 和 2022 年大跌时它都赚钱。规则原样冻结，2027-12-28 再看一次：同样的算法、晚 1 分钟成交，2024-05-10 以后的 t 到 1 才重新考虑，不到就关掉。本卡的档位和其余数字是本站初筛时判的，不改。\n【A】2026-12-24 claude 按分层门 v2026-12-23 判（site_tier，下一根 bar 成交，再晚一根另算，取差的）：全段 t 3.46，发表后 2.3 年 t 1.58，成本加倍也过。四个对照的 t QQQ 4.20、SPY 4.13、拿着不动 4.20、拿得最多的那个标的 4.20，晚一根最小 3.46；毛 t（对 QQQ）4.87，两倍成本 3.52。窗口 2016-12-19 → 2026-12-22，4462 笔，平均拿 0.3 天，单边成本 0.424 bps。累计 +292.9% 对 QQQ +498.0%，年化 14.69% 对 19.62%，最大回撤 -10.0%，超额夏普 1.31 对 QQQ 0.78。原来卡在缺 NQ 1 分钟线；规则每 30 分钟才看一次，5 分钟线够用，用 QQQ 代替 NQ，仓位固定 100%。发表日原想用 ripbacktest 的 2026-10-18，查到作者 2024-08 已把规则用在 QQQ 上，改用更早的。独立复核 t 3.46、发表后 1.58，对得上。和 r914b 同一家族（日收益相关 0.86），今天只交 r914b。代码 trading-ideas/backtests/2026-12-24-0445/（PRE_REGISTER_batch2.md、PRE_REGISTER_batch3.md）。\n2026-11-09 hunting 候选（GitHub/TV 路首选），未测，数据门 blocked，记 backlog。复测证据（对方数字，非我方回测）：纽约时段双向 1504 笔，扣成本后 +$231,557/张、+$153.96/笔，验证期 profit factor 1.33，开发期 t 统计 2.82，2020–2026 每年都赚钱，去掉最好 10 笔仍赚 +$107,255；同一规则在 ES、黄金、BTC 及 NQ 亚盘/伦敦盘全部失败。Blocked 原因：需 2020→2026 NQ 连续合约 1 分钟数据，免费源不可得——historicalfuturesdata 全历史 $59 一次性（免费仅最近一个月 + 部分日线）；Kaggle tzamrik 免费集（2022-12→2025-12，正规时段 1 分钟，284,310 行）需账号且窗口仅 3 年、熊市覆盖边缘（2022 熊市主体在窗口外，靠 VIX ≥30 事件补压力覆盖）。重试路径：拿到 1 分钟 NQ 数据后按预注册主规格测（只测 NQ 纽约时段 09:30–16:00 ET，不得事后混入 ES/黄金/BTC 的失败版本翻案）。产物：goals/idea-catalog/hidden_files/2026-11-09-daily-digging/（PRE_REGISTER.md）。",
    "strategy_type": "动量/趋势",
    "frequency": "日内",
    "asset": "QQQ",
@@ -5984,7 +5984,7 @@
     "r914-spy-noise-area-vwap-voltarget"
    ],
    "trials": 3,
-   "ready_to_trade": "🟡 A 档，只过了第一层初筛；等 OMS 正式回测，不要直接拿去交易",
+   "ready_to_trade": "🔴 不建议：OMS 正式回测两条线都没过，先不登记；2027-12-28 用新数据再看一次",
    "trade_role": "组合零件"
   },
   {
@@ -102386,7 +102386,7 @@
     ],
     "rf_source": "hybrid（Ken French 到 2021-11-30 + FRED DTB3/252，GitHub 副本）"
    },
-   "ready_to_trade": "🟡 A 档，只过了第一层初筛；等 OMS 正式回测，不要直接拿去交易",
+   "ready_to_trade": "🔴 不建议：OMS 正式回测两条线都没过，先不登记；2027-12-28 用新数据再看一次",
    "kill_reason": null,
    "gate_version": "v2026-12-23",
    "strategy_type": "动量/趋势",
@@ -102436,7 +102436,7 @@
      "sharpe_excess_qqq": 0.7843
     }
    },
-   "notes": "【A】2026-12-24 claude 按分层门 v2026-12-23 判（site_tier，下一根 bar 成交，再晚一根另算，取差的）：全段 t 3.66，发表后 2.3 年 t 1.40，成本加倍也过。四个对照的 t QQQ 4.54、SPY 4.47、拿着不动 4.54、拿得最多的那个标的 4.54，晚一根最小 3.66；毛 t（对 QQQ）5.40，两倍成本 3.69。窗口 2016-12-19 → 2026-12-22，4462 笔，平均拿 0.3 天，单边成本 0.424 bps。累计 +742.1% 对 QQQ +498.0%，年化 23.79% 对 19.62%，最大回撤 -15.2%，超额夏普 1.37 对 QQQ 0.78。独立复核（recheck_batch1_3.py，另写、不引用原脚本）：全段 t 3.66、发表后 t 1.40，对得上。本站第一条 A。按论文第一版 2024-05-10 起算，发表后 t 1.49，也是 A。成本很关键：单边从 0.42 加到 1.42 个基点，对 QQQ 的 t 从 4.54 降到 2.54。赚钱集中：最好的 20 天占超额收益 57%，去掉后 t 2.38。别人在 NQ 上用更长的数据测，2010 到 2017 年双向是亏的（edgelabtrading.com），这份 5 分钟线从 2016-11 才有，看不到那段。运气线（约 450 个家族）3.69，3.66 差一点没到。演讲稿没逐字写 QQQ 用了波动率目标，按「同一套规则」理解。写预注册时已看过 r13 固定仓位版的全段 t，也看过别人的发表后结果，写在 PRE_REGISTER_batch3.md。交接卡：trading-ideas/backtests/handoff/r914b-qqq-noise-area-vwap-voltarget/HANDOFF.md。数据：GitHub bumbeishvili/tqqq.networthcast.com 的 5 分钟线。代码 trading-ideas/backtests/2026-12-24-0445/（PRE_REGISTER_batch3.md、backtest_batch3.py、results_r914b-qqq-noise-area-vwap-voltarget.json）。同源亲戚：r914-spy-noise-area-vwap-voltarget（标的是 SPY）；r13-noise-area-nq（QQQ、固定 100% 仓位）。",
+   "notes": "【OMS 测完了，先不登记】2026-12-24 claude：lyra 的 OMS 正式跑的是不加杠杆的版本，也就是 r13-noise-area-nq 那条；带波动率目标、最多 4 倍的版本没有进 OMS。QQQ，2007-01-03 到 2026-03-31，4,241 笔，每一单按当天股价算 IB 的佣金，闲钱不计息。下面三个数依次是准点、晚 1 分钟、晚 5 分钟成交；t 取对 QQQ 和对 SPY 里小的那个。全段 t 1.68 / 0.74 / 0.94，线是 3；论文 2024-05-10 公开以后 0.60 / 0.08 / 0.11，线是 1。两条线都没过。累计 +129% / +58% / +70%，同期拿着 QQQ 是 +1459%。本站数据之前的 2007 到 2016 年是亏的，t −0.62 / −1.73 / −0.81；2016 年 12 月以后，也就是本站看的那段，是 3.01 / 2.83 / 2.17。差在手续费：IB 按股收，早年 QQQ 股价低，同样的钱手续费高得多。不算手续费，规律两段都在；2008 和 2022 年大跌时它都赚钱。规则原样冻结，2027-12-28 再看一次：同样的算法、晚 1 分钟成交，2024-05-10 以后的 t 到 1 才重新考虑，不到就关掉。本卡的档位和其余数字是本站初筛时判的，不改。\n【A】2026-12-24 claude 按分层门 v2026-12-23 判（site_tier，下一根 bar 成交，再晚一根另算，取差的）：全段 t 3.66，发表后 2.3 年 t 1.40，成本加倍也过。四个对照的 t QQQ 4.54、SPY 4.47、拿着不动 4.54、拿得最多的那个标的 4.54，晚一根最小 3.66；毛 t（对 QQQ）5.40，两倍成本 3.69。窗口 2016-12-19 → 2026-12-22，4462 笔，平均拿 0.3 天，单边成本 0.424 bps。累计 +742.1% 对 QQQ +498.0%，年化 23.79% 对 19.62%，最大回撤 -15.2%，超额夏普 1.37 对 QQQ 0.78。独立复核（recheck_batch1_3.py，另写、不引用原脚本）：全段 t 3.66、发表后 t 1.40，对得上。本站第一条 A。按论文第一版 2024-05-10 起算，发表后 t 1.49，也是 A。成本很关键：单边从 0.42 加到 1.42 个基点，对 QQQ 的 t 从 4.54 降到 2.54。赚钱集中：最好的 20 天占超额收益 57%，去掉后 t 2.38。别人在 NQ 上用更长的数据测，2010 到 2017 年双向是亏的（edgelabtrading.com），这份 5 分钟线从 2016-11 才有，看不到那段。运气线（约 450 个家族）3.69，3.66 差一点没到。演讲稿没逐字写 QQQ 用了波动率目标，按「同一套规则」理解。写预注册时已看过 r13 固定仓位版的全段 t，也看过别人的发表后结果，写在 PRE_REGISTER_batch3.md。交接卡：trading-ideas/backtests/handoff/r914b-qqq-noise-area-vwap-voltarget/HANDOFF.md。数据：GitHub bumbeishvili/tqqq.networthcast.com 的 5 分钟线。代码 trading-ideas/backtests/2026-12-24-0445/（PRE_REGISTER_batch3.md、backtest_batch3.py、results_r914b-qqq-noise-area-vwap-voltarget.json）。同源亲戚：r914-spy-noise-area-vwap-voltarget（标的是 SPY）；r13-noise-area-nq（QQQ、固定 100% 仓位）。",
    "source": "paper",
    "source_name": "Zarattini, Aziz & Barbon (2024), Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)，SSRN 4824172",
    "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4824172",
@@ -102459,9 +102459,9 @@
    "claim": "同 r914，标的换成 QQQ。作者演讲稿里的成绩：年化 28%、Sharpe 2.03、最大回撤 9%。",
    "handed_on": "2026-12-24",
    "handoff": {
-    "status": "ready",
+    "status": "handed_off",
     "checklist": "trading-ideas/backtests/handoff/r914b-qqq-noise-area-vwap-voltarget/HANDOFF.md",
-    "reason": "第 1 到 8 项核对过，等 lyra 的 OMS 来取"
+    "reason": "lyra 的 OMS 2026-12-24 测完：两条线都没过，先不登记，2027-12-28 再看一次"
    }
   },
   {
