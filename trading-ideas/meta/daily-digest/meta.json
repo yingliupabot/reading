@@ -1,24 +1,24 @@
 {
-  "catalog_head": "d78fbfd1639eaf9a35cda6681bd4806d3239f1bf",
-  "catalog_updated": "2026-12-23",
+  "catalog_head": "1e425f253e36314a618564efa65c173fd5713b28",
+  "catalog_updated": "2026-12-24",
   "catalog_version": 2,
   "date_added": "2026-12-06",
-  "date_updated": "2026-12-23",
+  "date_updated": "2026-12-24",
   "id": "00-daily-digest",
   "kind": "blog",
-  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-23 08:50（美国太平洋时间）。",
+  "notes": "每日简报（muse 维护），每天重读 catalog.json 更新。Last update 2026-12-24 08:51（美国太平洋时间）。",
   "snapshot": {
-    "total": 1314,
+    "total": 1350,
     "published": 14,
-    "killed": 1027,
-    "backlog": 227,
+    "killed": 1056,
+    "backlog": 232,
     "win": 4,
-    "fail": 1025,
+    "fail": 1054,
     "inconclusive": 1,
     "null": 27,
-    "blocked": 205,
+    "blocked": 210,
     "legacy_win": 0,
-    "other": 52
+    "other": 54
   },
   "source": "self",
   "source_name": "自研 · Muse 每日复盘",
@@ -66,110 +66,110 @@
       "date_updated": "2026-12-05"
     }
   },
-  "last_update_time": "2026-12-23 08:50",
+  "last_update_time": "2026-12-24 08:51",
   "gate_version": "v2026-12-09",
   "sources": {
     "paper": {
-      "n": 648,
-      "share": 49.3,
+      "n": 661,
+      "share": 49.0,
       "win": 4,
-      "last_added": "2026-12-23",
-      "new_30d": 525
+      "last_added": "2026-12-24",
+      "new_30d": 537
     },
     "blog": {
-      "n": 282,
-      "share": 21.5,
+      "n": 294,
+      "share": 21.8,
       "win": 0,
-      "last_added": "2026-12-23",
-      "new_30d": 184
+      "last_added": "2026-12-24",
+      "new_30d": 196
+    },
+    "github": {
+      "n": 75,
+      "share": 5.6,
+      "win": 0,
+      "last_added": "2026-12-24",
+      "new_30d": 70
     },
     "self": {
       "n": 72,
-      "share": 5.5,
+      "share": 5.3,
       "win": 0,
       "last_added": "2026-12-03",
       "new_30d": 32
     },
-    "github": {
-      "n": 71,
-      "share": 5.4,
-      "win": 0,
-      "last_added": "2026-12-19",
-      "new_30d": 66
-    },
     "book": {
-      "n": 61,
-      "share": 4.6,
+      "n": 67,
+      "share": 5.0,
       "win": 0,
-      "last_added": "2026-12-23",
-      "new_30d": 50
+      "last_added": "2026-12-24",
+      "new_30d": 56
     },
     "tradingview": {
       "n": 42,
-      "share": 3.2,
+      "share": 3.1,
       "win": 0,
       "last_added": "2026-12-06",
       "new_30d": 4
     },
     "community": {
       "n": 37,
-      "share": 2.8,
+      "share": 2.7,
       "win": 0,
       "last_added": "2026-12-23",
       "new_30d": 37
     },
     "other": {
       "n": 27,
-      "share": 2.1,
+      "share": 2.0,
       "win": 0,
       "last_added": "2026-12-19",
       "new_30d": 26
+    },
+    "index": {
+      "n": 24,
+      "share": 1.8,
+      "win": 0,
+      "last_added": "2026-12-24",
+      "new_30d": 24
     },
     "industry": {
       "n": 24,
       "share": 1.8,
       "win": 0,
       "last_added": "2026-12-14",
-      "new_30d": 13
-    },
-    "index": {
-      "n": 23,
-      "share": 1.8,
-      "win": 0,
-      "last_added": "2026-12-23",
-      "new_30d": 23
+      "new_30d": 6
     },
     "academic": {
       "n": 18,
-      "share": 1.4,
+      "share": 1.3,
       "win": 0,
       "last_added": "2026-12-23",
       "new_30d": 18
     },
     "altdata": {
       "n": 2,
-      "share": 0.2,
+      "share": 0.1,
       "win": 0,
       "last_added": "2026-12-18",
       "new_30d": 2
     },
     "data": {
       "n": 2,
-      "share": 0.2,
+      "share": 0.1,
       "win": 0,
       "last_added": "2026-12-23",
       "new_30d": 2
     },
     "forum": {
       "n": 2,
-      "share": 0.2,
+      "share": 0.1,
       "win": 0,
       "last_added": "2026-12-15",
       "new_30d": 2
     },
     "reddit": {
       "n": 2,
-      "share": 0.2,
+      "share": 0.1,
       "win": 0,
       "last_added": "2026-11-14",
       "new_30d": 0
@@ -183,22 +183,22 @@
     },
     "stalest": {
       "source": "news",
-      "days": 89,
+      "days": 90,
       "last_added": "2026-09-25"
     },
     "standing_venues": {
       "xiaohongshu": 0,
       "x": 0,
       "reddit": 2,
-      "book": 61
+      "book": 67
     }
   },
   "gate": {
     "version": "v2026-12-09",
     "n_eff": 450,
     "threshold": 3.69,
-    "tested": 1082,
-    "implied_threshold": 3.91,
+    "tested": 1113,
+    "implied_threshold": 3.92,
     "win": 4,
     "win_ids": [
       "r129-shortinterest",
@@ -217,9 +217,9 @@
       "t": 3.66,
       "short": 0.03
     },
-    "candidate": 26,
-    "fail": 1031,
-    "blocked": 205,
+    "candidate": 28,
+    "fail": 1060,
+    "blocked": 210,
     "legacy_win": 0,
     "other": 28
   }
