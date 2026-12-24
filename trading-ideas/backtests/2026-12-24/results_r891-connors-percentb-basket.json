@@ -1,0 +1,83 @@
+{
+ "id": "r891-connors-percentb-basket",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 0.79，离 2 差 1.21（卡在对QQQ，晚半天成交）",
+  "t": 0.7933,
+  "t_by": {
+   "QQQ": 1.4753,
+   "SPY": 1.6132,
+   "拿着不动": 1.6413,
+   "拿得最多的那个标的": 1.71
+  },
+  "t_late": 0.7933,
+  "beta_qqq": 0.0268,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2009-01-01",
+  "post_years": 17.94,
+  "post_t": 0.0618,
+  "post_alpha_ann": 0.0009,
+  "recheck_on": null,
+  "hold_days": 4.5,
+  "short_buys": 0.8558,
+  "short_line": true,
+  "trades": 3560,
+  "cost_bps": [
+   12.702,
+   12.353,
+   12.719,
+   2.687,
+   12.677,
+   11.399,
+   5.906,
+   10.946,
+   11.537
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0405,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.125,
+   "max_drawdown": -0.1053,
+   "sharpe_excess": 0.3853,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 9
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ],
+ "cost_bps": [
+  12.701664177098552,
+  12.353276132555477,
+  12.719448971616638,
+  2.6871074324614685,
+  12.67692966393382,
+  11.399003543722468,
+  5.906198794730496,
+  10.945723678134145,
+  11.536997385683723
+ ],
+ "turnover_per_year_oneway": 18.886,
+ "cum_qqq": 17.9735,
+ "cum_spy": 7.445,
+ "ib_cost_rerun": true
+}

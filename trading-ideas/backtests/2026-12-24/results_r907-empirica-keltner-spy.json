@@ -1,0 +1,59 @@
+{
+ "id": "r907-empirica-keltner-spy",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -1.08，离 2 差 3.08（卡在对QQQ，晚半天成交）",
+  "t": -1.0814,
+  "t_by": {
+   "QQQ": -0.3259,
+   "SPY": -0.301,
+   "拿着不动": -0.301,
+   "拿得最多的那个标的": -0.301
+  },
+  "t_late": -1.0814,
+  "beta_qqq": 0.0731,
+  "window": [
+   "2006-01-24",
+   "2026-12-23"
+  ],
+  "published": "2026-10-11",
+  "post_years": 0.21,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "recheck_on": null,
+  "hold_days": 1.7,
+  "short_buys": 1.0,
+  "short_line": true,
+  "trades": 164,
+  "cost_bps": [
+   0.672
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0234,
+   "cagr_qqq": 0.1522,
+   "win3y_vs_qqq": 0.1111,
+   "max_drawdown": -0.1942,
+   "sharpe_excess": 0.1205,
+   "sharpe_excess_qqq": 0.6717
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY"
+ ],
+ "cost_bps": [
+  0.6719718207198162
+ ],
+ "turnover_per_year_oneway": 7.805,
+ "cum_qqq": 18.1933,
+ "cum_spy": 7.5004,
+ "ib_cost_rerun": true
+}

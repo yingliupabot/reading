@@ -1,0 +1,82 @@
+{
+ "id": "r899-quant100-sector-seasonality",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -3.74，离 2 差 5.74（卡在对拿着不动，晚半天成交）",
+  "t": -3.7364,
+  "t_by": {
+   "QQQ": -2.9893,
+   "SPY": -3.3237,
+   "拿着不动": -3.5564,
+   "拿得最多的那个标的": -2.6556
+  },
+  "t_late": -3.7364,
+  "beta_qqq": 0.7771,
+  "window": [
+   "2007-02-02",
+   "2026-12-23"
+  ],
+  "published": "2026-12-02",
+  "post_years": 0.06,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "recheck_on": null,
+  "hold_days": 43.5,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 687,
+  "cost_bps": [
+   20.0,
+   20.0,
+   20.0,
+   5.0,
+   20.0,
+   20.0,
+   5.0,
+   20.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0443,
+   "cagr_qqq": 0.1567,
+   "win3y_vs_qqq": 0.0,
+   "max_drawdown": -0.5971,
+   "sharpe_excess": 0.2357,
+   "sharpe_excess_qqq": 0.6908
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 9
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "XLE",
+  "XLB",
+  "XLP",
+  "XLI",
+  "XLY",
+  "XLK",
+  "XLU",
+  "XLV",
+  "XLF"
+ ],
+ "cost_bps": [
+  20.0,
+  20.0,
+  20.0,
+  5.0,
+  20.0,
+  20.0,
+  5.0,
+  20.0,
+  20.0
+ ],
+ "turnover_per_year_oneway": 11.48,
+ "cum_qqq": 16.9541,
+ "cum_spy": 6.2936
+}

@@ -1,0 +1,63 @@
+{
+ "id": "r887-si-high-yield-timing",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -3.87，离 2 差 5.87（卡在对拿得最多的那个标的，晚半天成交）",
+  "t": -3.8685,
+  "t_by": {
+   "QQQ": -3.0581,
+   "SPY": -2.9527,
+   "拿着不动": -3.5414,
+   "拿得最多的那个标的": -3.5414
+  },
+  "t_late": -3.8685,
+  "beta_qqq": 0.079,
+  "window": [
+   "2007-04-13",
+   "2026-12-23"
+  ],
+  "published": "2014-11-10",
+  "post_years": 12.09,
+  "post_t": -6.0383,
+  "post_alpha_ann": -0.0897,
+  "recheck_on": null,
+  "hold_days": 11.5,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 569,
+  "cost_bps": [
+   20.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": -0.0178,
+   "cagr_qqq": 0.1576,
+   "win3y_vs_qqq": 0.0896,
+   "max_drawdown": -0.58,
+   "sharpe_excess": -0.4777,
+   "sharpe_excess_qqq": 0.6944
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   1
+  ],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "HYG",
+  "SHY"
+ ],
+ "cost_bps": [
+  20.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 57.751,
+ "cum_qqq": 16.7459,
+ "cum_spy": 6.2393
+}

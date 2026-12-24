@@ -1,0 +1,82 @@
+{
+ "id": "r893-ehlers-cyber-cycle-basket",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -4.72，离 2 差 6.72（卡在对QQQ）",
+  "t": -4.7198,
+  "t_by": {
+   "QQQ": -4.7198,
+   "SPY": -4.682,
+   "拿着不动": -4.6572,
+   "拿得最多的那个标的": -4.6325
+  },
+  "t_late": -4.1141,
+  "beta_qqq": 0.146,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2004-01-01",
+  "post_years": 20.93,
+  "post_t": -4.7198,
+  "post_alpha_ann": -0.1398,
+  "recheck_on": null,
+  "hold_days": 6.4,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 14163,
+  "cost_bps": [
+   20.0,
+   20.0,
+   20.0,
+   5.0,
+   20.0,
+   20.0,
+   5.0,
+   20.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": -0.1052,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.0417,
+   "max_drawdown": -0.9117,
+   "sharpe_excess": -0.815,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 9
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ],
+ "cost_bps": [
+  20.0,
+  20.0,
+  20.0,
+  5.0,
+  20.0,
+  20.0,
+  5.0,
+  20.0,
+  20.0
+ ],
+ "turnover_per_year_oneway": 75.13,
+ "cum_qqq": 17.9735,
+ "cum_spy": 7.445
+}

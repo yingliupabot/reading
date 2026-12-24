@@ -1,0 +1,78 @@
+{
+ "id": "r908-keller-faa-original",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 1.63，离 2 差 0.37（卡在对QQQ，晚半天成交）",
+  "t": 1.6273,
+  "t_by": {
+   "QQQ": 1.6374,
+   "SPY": 1.944,
+   "拿着不动": 2.3277,
+   "拿得最多的那个标的": 2.8546
+  },
+  "t_late": 1.6273,
+  "beta_qqq": 0.1738,
+  "window": [
+   "2006-07-05",
+   "2026-12-23"
+  ],
+  "published": "2012-01-01",
+  "post_years": 14.94,
+  "post_t": -0.4371,
+  "post_alpha_ann": -0.0076,
+  "recheck_on": null,
+  "hold_days": 67.7,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 322,
+  "cost_bps": [
+   20.0,
+   5.0,
+   20.0,
+   5.0,
+   5.0,
+   8.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0713,
+   "cagr_qqq": 0.1589,
+   "win3y_vs_qqq": 0.1571,
+   "max_drawdown": -0.1896,
+   "sharpe_excess": 0.6312,
+   "sharpe_excess_qqq": 0.6986
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   1
+  ],
+  "basket": 6
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "DBC",
+  "SHY",
+  "VNQ",
+  "IEF",
+  "SPY",
+  "EEM",
+  "EFA"
+ ],
+ "cost_bps": [
+  20.0,
+  5.0,
+  20.0,
+  5.0,
+  5.0,
+  8.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 6.262,
+ "cum_qqq": 19.8198,
+ "cum_spy": 7.3949
+}

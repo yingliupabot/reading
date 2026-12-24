@@ -1,0 +1,72 @@
+{
+ "id": "r884-varadi-percentile-channels",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 1.22，离 2 差 0.78（卡在对QQQ，晚半天成交）",
+  "t": 1.2209,
+  "t_by": {
+   "QQQ": 1.5014,
+   "SPY": 1.7652,
+   "拿着不动": 1.9789,
+   "拿得最多的那个标的": 2.2896
+  },
+  "t_late": 1.2209,
+  "beta_qqq": 0.1304,
+  "window": [
+   "2006-04-04",
+   "2026-12-23"
+  ],
+  "published": "2015-02-09",
+  "post_years": 11.85,
+  "post_t": -0.5689,
+  "post_alpha_ann": -0.0104,
+  "recheck_on": null,
+  "hold_days": 79.4,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 175,
+  "cost_bps": [
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0569,
+   "cagr_qqq": 0.1527,
+   "win3y_vs_qqq": 0.1408,
+   "max_drawdown": -0.1716,
+   "sharpe_excess": 0.5801,
+   "sharpe_excess_qqq": 0.6738
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   4
+  ],
+  "basket": 4
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "LQD",
+  "DBC",
+  "VTI",
+  "ICF",
+  "SHY"
+ ],
+ "cost_bps": [
+  20.0,
+  20.0,
+  20.0,
+  20.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 6.307,
+ "cum_qqq": 17.8299,
+ "cum_spy": 7.2067
+}

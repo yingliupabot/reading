@@ -1,0 +1,61 @@
+{
+ "id": "r895-cooper-vrp-switch",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "不评",
+  "why": "窗口只有 8.9 年，日频要 10 年",
+  "t": -0.1027,
+  "t_by": {
+   "QQQ": 0.3861,
+   "SPY": 0.4115,
+   "拿着不动": 0.972,
+   "拿得最多的那个标的": 0.6399
+  },
+  "t_late": -0.1027,
+  "beta_qqq": 0.1645,
+  "window": [
+   "2018-01-29",
+   "2026-12-23"
+  ],
+  "published": "2013-04-01",
+  "post_years": 8.88,
+  "post_t": -0.1027,
+  "post_alpha_ann": -0.0198,
+  "recheck_on": null,
+  "hold_days": 24.4,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 183,
+  "cost_bps": [
+   20.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": -0.081,
+   "cagr_qqq": 0.1752,
+   "win3y_vs_qqq": 0.8333,
+   "max_drawdown": -0.9395,
+   "sharpe_excess": 0.2078,
+   "sharpe_excess_qqq": 0.6702
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SVXY",
+  "VXX"
+ ],
+ "cost_bps": [
+  20.0,
+  20.0
+ ],
+ "turnover_per_year_oneway": 20.484,
+ "cum_qqq": 3.217,
+ "cum_spy": 1.9556
+}

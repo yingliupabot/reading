@@ -1,0 +1,78 @@
+{
+ "id": "r890-antonacci-regional-top2",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 1.83，离 2 差 0.17（卡在对QQQ，晚半天成交）",
+  "t": 1.8339,
+  "t_by": {
+   "QQQ": 1.8734,
+   "SPY": 2.1914,
+   "拿着不动": 2.2831,
+   "拿得最多的那个标的": 2.1866
+  },
+  "t_late": 1.8339,
+  "beta_qqq": 0.2926,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2011-05-10",
+  "post_years": 15.59,
+  "post_t": 0.1163,
+  "post_alpha_ann": 0.0032,
+  "recheck_on": null,
+  "hold_days": 85.6,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 233,
+  "cost_bps": [
+   20.0,
+   5.0,
+   20.0,
+   20.0,
+   5.0,
+   5.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1079,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.1667,
+   "max_drawdown": -0.294,
+   "sharpe_excess": 0.6695,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   5
+  ],
+  "basket": 6
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "EWJ",
+  "GLD",
+  "IEV",
+  "EPP",
+  "IEF",
+  "SHY",
+  "IWB"
+ ],
+ "cost_bps": [
+  20.0,
+  5.0,
+  20.0,
+  20.0,
+  5.0,
+  5.0,
+  20.0
+ ],
+ "turnover_per_year_oneway": 5.972,
+ "cum_qqq": 17.9735,
+ "cum_spy": 7.445
+}

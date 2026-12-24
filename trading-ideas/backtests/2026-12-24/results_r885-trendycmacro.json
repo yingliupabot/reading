@@ -1,0 +1,63 @@
+{
+ "id": "r885-trendycmacro",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "不评",
+  "why": "只有 23 笔交易，不到 100 笔",
+  "t": 0.9686,
+  "t_by": {
+   "QQQ": 1.1187,
+   "SPY": 1.483,
+   "拿着不动": 1.483,
+   "拿得最多的那个标的": 1.483
+  },
+  "t_late": 0.9686,
+  "beta_qqq": 0.1374,
+  "window": [
+   "2007-06-04",
+   "2026-12-23"
+  ],
+  "published": "2023-08-18",
+  "post_years": 3.33,
+  "post_t": -1.0335,
+  "post_alpha_ann": -0.0326,
+  "recheck_on": null,
+  "hold_days": 139.8,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 23,
+  "cost_bps": [
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0527,
+   "cagr_qqq": 0.1551,
+   "win3y_vs_qqq": 0.0448,
+   "max_drawdown": -0.1446,
+   "sharpe_excess": 0.5081,
+   "sharpe_excess_qqq": 0.6846
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   1
+  ],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "BIL"
+ ],
+ "cost_bps": [
+  5.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 2.355,
+ "cum_qqq": 15.6531,
+ "cum_spy": 5.8268
+}

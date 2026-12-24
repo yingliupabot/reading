@@ -1,0 +1,64 @@
+{
+ "id": "r111-accelerating-dual-momentum",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 1.91，离 2 差 0.09（卡在对QQQ）",
+  "t": 1.9113,
+  "t_by": {
+   "QQQ": 1.9113,
+   "SPY": 2.2052,
+   "拿着不动": 2.1806,
+   "拿得最多的那个标的": 2.2052
+  },
+  "t_late": 2.0292,
+  "beta_qqq": 0.2819,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2018-05-02",
+  "post_years": 8.62,
+  "post_t": 0.7158,
+  "post_alpha_ann": 0.0356,
+  "recheck_on": null,
+  "hold_days": 80.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 131,
+  "cost_bps": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.115,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.2083,
+   "max_drawdown": -0.3614,
+   "sharpe_excess": 0.6421,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 3
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "TLT",
+  "EFA",
+  "SPY"
+ ],
+ "cost_bps": [
+  5.0,
+  5.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 6.21,
+ "cum_qqq": 17.9735,
+ "cum_spy": 7.445
+}

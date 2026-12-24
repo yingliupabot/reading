@@ -1,0 +1,61 @@
+{
+ "id": "r853-kalman-gld-gdx-pairs",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -0.17，离 2 差 2.17（卡在对拿着不动，晚半天成交）",
+  "t": -0.1746,
+  "t_by": {
+   "QQQ": 0.2903,
+   "SPY": 0.2477,
+   "拿着不动": 0.1743,
+   "拿得最多的那个标的": 0.2108
+  },
+  "t_late": -0.1746,
+  "beta_qqq": -0.0361,
+  "window": [
+   "2006-06-23",
+   "2026-12-23"
+  ],
+  "published": "2019-09-19",
+  "post_years": 7.24,
+  "post_t": 0.3454,
+  "post_alpha_ann": 0.0179,
+  "recheck_on": null,
+  "hold_days": 43.2,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 474,
+  "cost_bps": [
+   5.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0101,
+   "cagr_qqq": 0.1598,
+   "win3y_vs_qqq": 0.0,
+   "max_drawdown": -0.3451,
+   "sharpe_excess": 0.0257,
+   "sharpe_excess_qqq": 0.7021
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "GLD",
+  "GDX"
+ ],
+ "cost_bps": [
+  5.0,
+  20.0
+ ],
+ "turnover_per_year_oneway": 11.583,
+ "cum_qqq": 19.8198,
+ "cum_spy": 7.5724
+}

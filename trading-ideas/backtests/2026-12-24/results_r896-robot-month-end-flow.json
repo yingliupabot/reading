@@ -1,0 +1,61 @@
+{
+ "id": "r896-robot-month-end-flow",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 1.08，离 2 差 0.92（卡在对拿着不动，晚半天成交）",
+  "t": 1.0772,
+  "t_by": {
+   "QQQ": 1.2957,
+   "SPY": 1.4059,
+   "拿着不动": 1.1369,
+   "拿得最多的那个标的": 2.005
+  },
+  "t_late": 1.0772,
+  "beta_qqq": 0.1146,
+  "window": [
+   "2006-01-26",
+   "2026-12-23"
+  ],
+  "published": "2025-01-01",
+  "post_years": 1.97,
+  "post_t": 0.2282,
+  "post_alpha_ann": 0.0105,
+  "recheck_on": null,
+  "hold_days": 5.9,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 504,
+  "cost_bps": [
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0579,
+   "cagr_qqq": 0.1523,
+   "win3y_vs_qqq": 0.1389,
+   "max_drawdown": -0.1607,
+   "sharpe_excess": 0.4519,
+   "sharpe_excess_qqq": 0.6719
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "TLT"
+ ],
+ "cost_bps": [
+  5.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 24.094,
+ "cum_qqq": 18.1424,
+ "cum_spy": 7.4463
+}

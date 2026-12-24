@@ -1,0 +1,67 @@
+{
+ "id": "r905-cssa-growth-inflation-sector",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -1.85，离 2 差 3.85（卡在对拿着不动，晚半天成交）",
+  "t": -1.8471,
+  "t_by": {
+   "QQQ": -0.8915,
+   "SPY": -0.6183,
+   "拿着不动": -1.3318,
+   "拿得最多的那个标的": 0.2946
+  },
+  "t_late": -1.8471,
+  "beta_qqq": 0.5834,
+  "window": [
+   "2006-03-20",
+   "2026-12-23"
+  ],
+  "published": "2025-03-20",
+  "post_years": 1.76,
+  "post_t": -0.5705,
+  "post_alpha_ann": -0.0957,
+  "recheck_on": null,
+  "hold_days": 14.2,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 737,
+  "cost_bps": [
+   20.0,
+   20.0,
+   20.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0515,
+   "cagr_qqq": 0.1531,
+   "win3y_vs_qqq": 0.0986,
+   "max_drawdown": -0.3782,
+   "sharpe_excess": 0.2614,
+   "sharpe_excess_qqq": 0.6753
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 4
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "XLK",
+  "XLE",
+  "XLV",
+  "XLP"
+ ],
+ "cost_bps": [
+  20.0,
+  20.0,
+  20.0,
+  20.0
+ ],
+ "turnover_per_year_oneway": 35.497,
+ "cum_qqq": 18.129,
+ "cum_spy": 7.2161
+}

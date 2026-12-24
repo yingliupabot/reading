@@ -1,0 +1,82 @@
+{
+ "id": "r904-wilder-volatility-basket",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -0.92，离 2 差 2.92（卡在对拿得最多的那个标的，晚半天成交）",
+  "t": -0.9206,
+  "t_by": {
+   "QQQ": -0.4185,
+   "SPY": -0.4702,
+   "拿着不动": -0.4946,
+   "拿得最多的那个标的": -0.8925
+  },
+  "t_late": -0.9206,
+  "beta_qqq": -0.168,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "1978-01-01",
+  "post_years": 20.93,
+  "post_t": -0.5031,
+  "post_alpha_ann": -0.0149,
+  "recheck_on": null,
+  "hold_days": 31.8,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 2981,
+  "cost_bps": [
+   20.0,
+   20.0,
+   20.0,
+   5.0,
+   20.0,
+   20.0,
+   5.0,
+   20.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": -0.0306,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.125,
+   "max_drawdown": -0.6395,
+   "sharpe_excess": -0.2489,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 9
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "XLB",
+  "XLE",
+  "XLF",
+  "XLI",
+  "XLK",
+  "XLP",
+  "XLU",
+  "XLV",
+  "XLY"
+ ],
+ "cost_bps": [
+  20.0,
+  20.0,
+  20.0,
+  5.0,
+  20.0,
+  20.0,
+  5.0,
+  20.0,
+  20.0
+ ],
+ "turnover_per_year_oneway": 15.776,
+ "cum_qqq": 17.9735,
+ "cum_spy": 7.445
+}

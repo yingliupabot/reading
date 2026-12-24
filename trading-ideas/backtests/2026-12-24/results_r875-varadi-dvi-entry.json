@@ -1,0 +1,58 @@
+{
+ "id": "r875-varadi-dvi-entry",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 0.08，离 2 差 1.92（卡在对QQQ，晚半天成交）",
+  "t": 0.0815,
+  "t_by": {
+   "QQQ": 0.3837,
+   "SPY": 0.8414,
+   "拿着不动": 0.8414,
+   "拿得最多的那个标的": 0.8414
+  },
+  "t_late": 0.0815,
+  "beta_qqq": 0.3275,
+  "window": [
+   "2006-07-11",
+   "2026-12-23"
+  ],
+  "published": "2011-11-29",
+  "post_years": 15.03,
+  "post_t": 0.4677,
+  "post_alpha_ann": 0.0103,
+  "recheck_on": null,
+  "hold_days": 22.2,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 276,
+  "cost_bps": [
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0718,
+   "cagr_qqq": 0.1614,
+   "win3y_vs_qqq": 0.1571,
+   "max_drawdown": -0.2922,
+   "sharpe_excess": 0.4885,
+   "sharpe_excess_qqq": 0.7087
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY"
+ ],
+ "cost_bps": [
+  5.0
+ ],
+ "turnover_per_year_oneway": 13.464,
+ "cum_qqq": 20.1019,
+ "cum_spy": 7.3725
+}

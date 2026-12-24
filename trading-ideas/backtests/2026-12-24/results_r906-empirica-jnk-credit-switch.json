@@ -1,0 +1,63 @@
+{
+ "id": "r906-empirica-jnk-credit-switch",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -2.25，离 2 差 4.25（卡在对拿得最多的那个标的，晚半天成交）",
+  "t": -2.2471,
+  "t_by": {
+   "QQQ": -1.3667,
+   "SPY": -1.2704,
+   "拿着不动": -1.6211,
+   "拿得最多的那个标的": -1.6211
+  },
+  "t_late": -2.2471,
+  "beta_qqq": 0.0802,
+  "window": [
+   "2007-12-06",
+   "2026-12-23"
+  ],
+  "published": "2026-10-11",
+  "post_years": 0.21,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "recheck_on": null,
+  "hold_days": 12.8,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 463,
+  "cost_bps": [
+   20.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0043,
+   "cagr_qqq": 0.1544,
+   "win3y_vs_qqq": 0.0615,
+   "max_drawdown": -0.2699,
+   "sharpe_excess": -0.1187,
+   "sharpe_excess_qqq": 0.6847
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   1
+  ],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "JNK",
+  "SHY"
+ ],
+ "cost_bps": [
+  20.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 48.696,
+ "cum_qqq": 14.1247,
+ "cum_spy": 5.9071
+}
