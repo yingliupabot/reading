@@ -567,4 +567,21 @@ assert _u2["use"] == "替代 QQQ", _u2
 assert _late["fill"].startswith("次日开盘和次日收盘") and _late["cost_bps"] == 5.0 and _late["cash_like"] == [], _late
 print("tiers v2026-12-23 OK: A t=%.2f 发表后 t=%.2f | 偷看明天的信号次日成交后 t=%.2f" % (_a["t"], _a["post_t"], _j["t"]))
 
+# ---------- 换门的时候，几处要一起改（AGENT.md「规则改动记录」）----------
+import re, warnings
+_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
+_read = lambda rel: open(os.path.join(_root, rel), encoding="utf-8").read()
+_js, _agent = _read("scripts/check-dupes.js"), _read("AGENT.md")
+_v = {"gate.py": gate.TIER_VERSION,
+      "check-dupes.js": re.search(r"const GATE_VERSION = '([^']+)'", _js).group(1),
+      "AGENT.md 分层门": re.search(r"^## 分层门 (v[\d-]+)", _agent, re.M).group(1),
+      "AGENT.md 改动记录": "v" + re.search(r"^- \*\*(\d{4}-\d\d-\d\d)，判点子", _agent, re.M).group(1)}
+assert len(set(_v.values())) == 1, "换门没换全：%s" % _v
+# 旧入口还能复算旧条目，但每次都要说一声它作废了
+with warnings.catch_warnings(record=True) as _w:
+    warnings.simplefilter("always")
+    _r = gate.evaluate(_good, _spy, _rf, int(_n * 0.7), sensitivity=False)
+assert _r["gate_version"] == "v2026-12-09" and any("作废" in str(x.message) for x in _w), _w
+print("换门同步 OK: %s" % sorted(set(_v.values())))
+
 print("ALL OK")

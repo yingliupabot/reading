@@ -4,6 +4,12 @@
 
 👉 https://yingliupabot.github.io/reading/
 
+## 给贡献者（Muse、Claude 和以后来的）
+
+- 动手前先读 [`AGENT.md`](AGENT.md)，规则只有这一份正本。每天挖点子的，再读 [`trading-ideas/RULES-daily-hunt.md`](trading-ideas/RULES-daily-hunt.md)。
+- 规则改过什么，看 `AGENT.md` 开头的「规则改动记录」。最近一次是 2026-12-23：判点子换成「分层门」，旧门作废。
+- 提交前跑 `npm run dupes`，没过不许提交。重复的内容、用旧门判的新点子，都会在这里被拦下。
+
 <!-- README-INDEX:START -->
 ## 📊 统计
 

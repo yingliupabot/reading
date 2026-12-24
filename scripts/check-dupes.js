@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 查重：读 Blog 卡片 + 点子库。提交前跑，有重复就退出码非零。
+// 查重：读 Blog 卡片 + 点子库。提交前跑，有重复就退出码非零。新点子不是按现行的门判的，也非零。
 // 两个 agent（Muse、Claude）都往这两处加东西，这是共用的一道闸，规则见 AGENT.md「查重」。
 //
 //   node scripts/check-dupes.js                 查仓库里现有文件（本地 checkout）
@@ -31,6 +31,18 @@ const SHARED_LINK_OK = new Set([
 
 // 这一天起新增的点子，和旧条目同一个来源链接时，notes 里必须点名那个亲戚的 id。
 const RELATIVE_RULE_FROM = '2026-12-01';
+
+// 现行的门，和从哪天起新增的点子必须按它判。换门时这两行跟着改，见 AGENT.md「规则改动记录」。
+const GATE_VERSION = 'v2026-12-23';
+const GATE_RULE_FROM = '2026-12-24';
+// 档位对应的 status 和 verdict，照 AGENT.md「写进 catalog」。写成了研读页的，status 可以是 published。
+const GRADES = {
+  'A': ['candidate', 'candidate'],
+  'B': ['candidate', 'candidate'],
+  '等数据': ['candidate', 'inconclusive'],
+  'C': ['killed', 'fail'],
+  '不评': ['backlog', 'blocked'],
+};
 
 // ---------- 参数 ----------
 const args = process.argv.slice(2);
@@ -122,7 +134,7 @@ function parseCatalog(json) { const c = JSON.parse(json); return Array.isArray(c
 function parseLyra(json) { const l = JSON.parse(json); return Array.isArray(l) ? l : l.ideas; }
 
 // ---------- 检查 ----------
-const errors = [], warns = [];
+const errors = [], warns = [], gateErrors = [];
 const err = (s) => errors.push(s), warn = (s) => warns.push(s);
 
 function checkBlog(cards) {
@@ -189,6 +201,26 @@ function checkCatalog(ideas, lyra) {
   }
 }
 
+// 新点子是不是按现行的门判的。还没判的（待扒、扒取中、资料型）不查。
+function checkGate(ideas) {
+  for (const it of ideas) {
+    if (!(it.date_added >= GATE_RULE_FROM)) continue;
+    const judged = it.verdict != null || it.tier != null || !['backlog', 'in_progress', 'published'].includes(it.status);
+    if (!judged) continue;
+    if (it.gate_version !== GATE_VERSION) {
+      gateErrors.push(it.id + ' 的 gate_version 是「' + (it.gate_version || '没写') + '」，现行的门是 ' + GATE_VERSION);
+      continue;
+    }
+    if (it.verdict === 'blocked' && it.tier == null) continue; // 数据拿不到，没法跑 judge()
+    const grade = it.tier && it.tier.grade;
+    const want = GRADES[grade];
+    if (!want) gateErrors.push(it.id + ' 没有档位：把 judge() 的输出整个放进 tier，grade 只能是 ' + Object.keys(GRADES).join(' / '));
+    else if (it.verdict !== want[1] || (it.status !== want[0] && it.status !== 'published')) {
+      gateErrors.push(it.id + ' 是 ' + grade + ' 档，status / verdict 该写 ' + want.join(' / ') + '，现在是 ' + it.status + ' / ' + it.verdict);
+    }
+  }
+}
+
 function nextId(ideas) {
   let max = 0;
   for (const it of ideas) { const n = ideaNumber(it.id); if (n !== null && n > max) max = n; }
@@ -245,12 +277,18 @@ function lookup(cards, vault, ideas, lyra) {
 
   checkBlog(cards);
   checkCatalog(ideas, lyra);
+  checkGate(ideas);
 
   const by = {}; for (const c of cards) by[c.by] = (by[c.by] || 0) + 1;
   console.log('读 Blog ' + cards.length + ' 张卡（' + Object.entries(by).map(([k, v]) => k + ' ' + v).join('，') + '）；Vault ' + vault.length + ' 条；点子库 ' + ideas.length + ' 条；lyra ' + lyra.length + ' 条。' + (opt.remote ? '（线上 main）' : ''));
   console.log('点子库下一个可用编号：' + nextId(ideas));
   for (const w of warns) console.log('\n提醒：' + w);
   for (const e of errors) console.log('\n重复：' + e);
-  console.log('\n' + (errors.length ? '查重没过：' + errors.length + ' 处重复' : '查重通过') + (warns.length ? '，' + warns.length + ' 条提醒' : '') + '。');
-  process.exit(errors.length ? 1 : 0);
+  for (const e of gateErrors) console.log('\n没按现行的门判：' + e);
+  if (gateErrors.length) console.log('\n旧门 2026-12-23 起作废。读 AGENT.md「规则改动记录」和「分层门」，用 gate.py 的 judge() 重判上面这几条再提交。\n只更新读 Blog 的，上面这几条不是你加的就不用管，照常提交，在简报里写一句。');
+  const bad = [];
+  if (errors.length) bad.push(errors.length + ' 处重复');
+  if (gateErrors.length) bad.push(gateErrors.length + ' 条没按现行的门判');
+  console.log('\n' + (bad.length ? '查重没过：' + bad.join('，') : '查重通过') + (warns.length ? '，' + warns.length + ' 条提醒' : '') + '。');
+  process.exit(bad.length ? 1 : 0);
 })().catch((e) => { console.error(String(e && e.message || e)); process.exit(2); });

@@ -2,6 +2,20 @@
 
 在这个仓库里干活时必须遵守的约定。
 
+## 规则改动记录
+
+最新的在最上面。只记会让你做法变的大改，小修看 git 记录。
+
+- **2026-12-23，判点子换成「分层门」（用户定）。** 旧门 v2026-12-09 作废。和以前不一样的：
+  - **先看范围**：高频、外汇、加密币、海外市场不收。日内可以收，成本按真实收费算。
+  - **过关线**：全段 t ≥ 2，而且发表以后 t ≥ 1。跟四个对照比，取最差的那个。
+  - **成交**：次日开盘、次日收盘各算一遍，取差的那个。
+  - **打分**只用 `gate.py` 的 `judge()`，日内用 `site_tier()`。档位写 A / B / 等数据 / C / 不评，不再写 `win`、`provisional`。
+  - **每天必须交 1 条**给 lyra 的 OMS。
+  - 2026-12-24 起新增的点子，不是按新门判的，`npm run dupes` 会拦下。
+
+**以后换门的人**，在同一次提交里做完四件事：改「分层门」的内容和版本号；改 `gate.py` 的 `TIER_VERSION`；在上面加一条；改 `scripts/check-dupes.js` 的 `GATE_VERSION` 和 `GATE_RULE_FROM`，连同它的测试 `scripts/test-check-dupes.js`。版本号没改全，`test_gate.py` 会报错。
+
 ## 回测规范
 - 任何回测必须同时跑 baseline 对照（默认 buy-and-hold，同标的可比基准如 SPY）。
 - 只报策略收益、不报 baseline 的回测结果视为未完成，不许交付。
@@ -173,7 +187,7 @@ lyra 以波段为主，一笔拿几天到几个月，交易越少越好；日内
 
 ## 查重（读 Blog + 点子库）
 
-2026-11-30 用户定：Muse 和 Claude 都往读 Blog 和点子库加东西，提交前都跑同一个查重脚本。
+2026-11-30 用户定：Muse 和 Claude 都往读 Blog 和点子库加东西，提交前都跑同一个查重脚本。2026-12-24 起它也查新点子是不是按现行的门判的，见上面「规则改动记录」。
 
 - **提交前**跑 `npm run dupes`（就是 `node scripts/check-dupes.js`）。没有本地 checkout 的用 `node scripts/check-dupes.js --remote` 读线上 main，或 `--root <目录>` 查发布前的暂存版。退出码非零不许提交；「提醒」不拦，但要看一眼再定。提交后再跑一次 `--remote` 确认线上干净。
 - **选料前**先问一句：`node scripts/check-dupes.js --remote --url <链接> --title <标题>`。在读 Blog、Vault、点子库、lyra-killed 任何一处命中，就不当新内容发。

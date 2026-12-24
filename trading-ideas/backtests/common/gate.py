@@ -52,7 +52,7 @@
 
 strat / spy 是逐期简单收益（小数，策略已扣成本），等长、同日期。
 """
-import csv, datetime, io, math, statistics, urllib.request, zipfile, os
+import csv, datetime, io, math, statistics, urllib.request, warnings, zipfile, os
 import numpy as np
 
 FF_URL = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip"
@@ -512,6 +512,8 @@ def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, 
     borrow_fee_ann / has_short_leg / short_available：空头腿借券费钩子；有空头腿且费率
       > 5%/年或不可借时直接判 killed（GC 下限 0.5%/年由调用方在计提时执行）。
     rf_source：RF 来源字符串（"cache"/"dartmouth"/"fred-dtb3"），写进输出备查。"""
+    warnings.warn("evaluate() 是旧门 " + GATE_VERSION + "，2026-12-23 起作废，只用来复算旧条目。"
+                  "判新点子用 judge()，日内用 site_tier()，规则见仓库根目录 AGENT.md「分层门」。", stacklevel=2)
     strat = np.asarray(strat, float); spy = np.asarray(spy, float); rf = np.asarray(rf, float)
     # 输入防护（2026-12-11）：NaN/Inf 直接 raise，不出判定
     _require_finite("strat", strat); _require_finite("spy", spy); _require_finite("rf", rf)
