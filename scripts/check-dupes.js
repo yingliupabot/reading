@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 查重：读 Blog 卡片 + 点子库。提交前跑，有重复就退出码非零。新点子不是按现行的门判的、初筛成绩写成字母的，也非零。
+// 查重：读 Blog 卡片 + 点子库。提交前跑，有重复就退出码非零。新点子不是按现行的门判的、初筛成绩写成字母的、没成绩又没写分组的，也非零。
 // 两个 agent（Muse、Claude）都往这两处加东西，这是共用的一道闸，规则见 AGENT.md「查重」。
 //
 //   node scripts/check-dupes.js                 查仓库里现有文件（本地 checkout）
@@ -43,6 +43,8 @@ const GRADES = {
   '初筛不及格': ['killed', 'fail'],
   '不评': ['backlog', 'blocked'],
 };
+// 还没有成绩的（status 是 backlog）分到哪一组，写在 wait.group。前三组在网页的「还没测」表，后两组在「测过」表。
+const WAIT_GROUPS = ['能测', '缺东西', '不用测', '重新打分', '没法打分'];
 
 // ---------- 参数 ----------
 const args = process.argv.slice(2);
@@ -134,7 +136,7 @@ function parseCatalog(json) { const c = JSON.parse(json); return Array.isArray(c
 function parseLyra(json) { const l = JSON.parse(json); return Array.isArray(l) ? l : l.ideas; }
 
 // ---------- 检查 ----------
-const errors = [], warns = [], gateErrors = [], omsErrors = [], wordErrors = [];
+const errors = [], warns = [], gateErrors = [], omsErrors = [], wordErrors = [], waitErrors = [];
 const err = (s) => errors.push(s), warn = (s) => warns.push(s);
 
 function checkBlog(cards) {
@@ -212,7 +214,21 @@ function checkOms(ideas) {
   }
 }
 
-// 新点子是不是按现行的门判的。还没判的（待扒、扒取中、资料型）不查。
+// 用户 2026-12-25 定：没有成绩的要写清是能测、缺东西还是不用测，测过没法打分的另算一组。有了成绩就把 wait 删掉，不然网页会把它放错表。
+function checkWait(ideas) {
+  for (const it of ideas) {
+    const w = it.wait;
+    if (it.status !== 'backlog') {
+      if (w != null && it.status !== 'in_progress') waitErrors.push(it.id + ' 已经是 ' + it.status + ' 了，把 wait 删掉');
+      continue;
+    }
+    if (!w || !WAIT_GROUPS.includes(w.group)) waitErrors.push(it.id + ' 的 wait.group 是「' + ((w && w.group) || '没写') + '」，只能写 ' + WAIT_GROUPS.join(' / '));
+    else if (typeof w.why !== 'string' || !w.why.trim()) waitErrors.push(it.id + ' 的 wait.why 没写：能测的写数据从哪来，缺东西的写缺什么，不用测和没法打分的写为什么');
+    else if (it.tier && it.tier.grade === '不评' && w.group !== '没法打分') waitErrors.push(it.id + ' 测过了、成绩是「不评」，wait.group 该写「没法打分」，现在是「' + w.group + '」');
+  }
+}
+
+// 新点子是不是按现行的门判的。还没判的（没有成绩、正在测、资料型）不查。
 function checkGate(ideas) {
   for (const it of ideas) {
     if (!(it.date_added >= GATE_RULE_FROM)) continue;
@@ -304,6 +320,7 @@ function lookup(cards, vault, ideas, lyra) {
   checkCatalog(ideas, lyra);
   checkGate(ideas);
   checkOms(ideas);
+  checkWait(ideas);
   checkWords(ideas, page);
 
   const by = {}; for (const c of cards) by[c.by] = (by[c.by] || 0) + 1;
@@ -315,11 +332,14 @@ function lookup(cards, vault, ideas, lyra) {
   if (gateErrors.length) console.log('\n门在 2026-12-25 换过。读 AGENT.md「规则改动记录」和「分层门」，用 gate.py 的 judge() 重判上面这几条再提交。自己存过 gate.py 副本的，先换成仓库里最新的。\n只更新读 Blog 的，上面这几条不是你加的就不用管，照常提交，在简报里写一句。');
   for (const e of omsErrors) console.log('\nOMS 结果写法不对：' + e);
   for (const e of wordErrors) console.log('\n初筛成绩写法不对：' + e);
+  for (const e of waitErrors) console.log('\n没写分组：' + e);
+  if (waitErrors.length) console.log('\n分组怎么写，见 trading-ideas/ideas/README.md 的 wait 一行。');
   const bad = [];
   if (errors.length) bad.push(errors.length + ' 处重复');
   if (gateErrors.length) bad.push(gateErrors.length + ' 条没按现行的门判');
   if (omsErrors.length) bad.push(omsErrors.length + ' 条 OMS 结果写法不对');
   if (wordErrors.length) bad.push(wordErrors.length + ' 处初筛成绩写法不对');
+  if (waitErrors.length) bad.push(waitErrors.length + ' 条没写清分组');
   console.log('\n' + (bad.length ? '查重没过：' + bad.join('，') : '查重通过') + (warns.length ? '，' + warns.length + ' 条提醒' : '') + '。');
   process.exit(bad.length ? 1 : 0);
 })().catch((e) => { console.error(String(e && e.message || e)); process.exit(2); });

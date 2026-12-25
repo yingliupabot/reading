@@ -21,7 +21,7 @@
   对应 lyra 的哪个 `id`。这个文件由 lyra 生成，不要手改。
   点子库页面把它并进了大表：「谁杀的 · 死因」一列标 lyra 的就是它，只有 lyra 有的点子另起一行。
 - 没搜到 → 先看在不在范围里（根目录 AGENT.md「第零层」）。不在的不进表，简报里数一条。
-  在的新增一条 `backlog`，字段按 schema 填：
+  在的新增一条 `backlog`，写上 `wait`（能测、缺东西还是不用测，理由是什么），字段按 schema 填：
   `claim` 必须写清楚——这个点子到底在 claim 什么，
   一句话，含糊的 claim 等于没法证伪，优先杀掉这种。
 
@@ -29,7 +29,9 @@
 同一个点子的 N 个实现（比如 Supertrend 的 50 个版本）算**一个点子**，
 不要每个版本开一条；跑过几个版本，记进该条目的 `trials`。
 
-### 3. 评分 — backlog 里先扒哪个
+### 3. 排队 — 库里先测哪个
+先按 `wait` 拿：「重新打分」的，再「能测」里标了 `first` 的，再其余「能测」的，
+见 `../RULES-daily-hunt.md`「先测库里的，再去找新的」。新点子之间怎么排，看下面。
 `priority`: high / medium / low，凭三条打分：
 1. **可证伪性**：claim 越具体分越高，“感觉能赚钱”直接 low。
 2. **与已杀点子的距离**：跟 32 个已杀 sweep 点子同类的，先看死因，
@@ -69,8 +71,9 @@
 | `aliases` | 同一点子的其他名字/实现，数组 |
 | `date_added` | 入库日期 |
 | `date_updated` | 可选。这一条最后一次改动的日期，YYYY-MM-DD，不早于 `date_added`；新增时不用填。页面的「最后更新」读它，没有就用 `date_added`。lyra 同步时也读它，格式不对会报错 |
-| `status` | backlog 待扒 / in_progress 扒取中 / candidate 候选（初筛高分、初筛及格）/ killed 已杀（初筛不及格）/ published 已发布 |
-| `verdict` | candidate（初筛高分、初筛及格）/ inconclusive（旧条目的难定论）/ fail（初筛不及格）/ blocked 卡住测不了（新门的「不评」也记这个） / null 资料型无回测。`win`、`provisional` 只有旧条目有 |
+| `status` | backlog 还没有成绩（分到哪一组看 `wait`）/ in_progress 正在测 / candidate 候选（初筛高分、初筛及格）/ killed 已杀（初筛不及格）/ published 已发布 |
+| `verdict` | candidate（初筛高分、初筛及格）/ inconclusive（旧条目的难定论）/ fail（初筛不及格）/ blocked 没有成绩（「不评」和测不了的都记这个，为什么看 `wait`） / null 资料型无回测。`win`、`provisional` 只有旧条目有 |
+| `wait` | `status` 是 `backlog` 的必须写，有了成绩就删掉。`group` 只有五种，前三种在网页的「还没测」表，后两种在「测过」表：`能测`（规则写全、数据现在就有）/ `缺东西`（缺数据、缺规则）/ `不用测`（不在范围，或者测了也没法打分）/ `重新打分`（测过，按现在的数法交易够了）/ `没法打分`（测过，交易太少或者历史太短）。`why`：能测的写数据从哪来、要留意什么，缺东西的写缺什么，其余写为什么。`first`：可选，true 是排最前。只补分组、没动点子本身的，不用改 `date_updated` |
 | `tier` | 2026-12-23 起。`gate.py` 的 `judge()` 输出原样存入，在条目级，不在 `result` 里：`grade`（初筛高分 / 初筛及格 / 初筛不及格 / 不评）、`why`、`t`（全段，取最差的）、`t_by`（次日开盘成交，对四个对照各多少）、`t_late`（次日收盘成交）、`published`、`post_years`、`post_t`（发表后，不满 250 个交易日的是空的）、`hold_days`、`short_buys`（多大比例的买入平均拿不到 5 天）、`short_line`（是不是短线）、`cost_bps`（短线按真实收费算的单边成本，逐个标的）、`trades`（笔数）、`ours`（是不是自己改的）、`todays_list`（选股用的是不是今天的名单）、`use`（替代 QQQ / 组合零件）、`report_only`（年化、最大回撤、超额夏普，都带同期 QQQ 的；三年窗口胜率） |
 | `market` | 美股 / 美国ETF / 期货 / 期权收租 / 长期限看涨 |
 | `published_source` | 发表日怎么查到的：网址加一句话 |
@@ -115,4 +118,4 @@ python3 -c "import json; d=json.load(open('trading-ideas/ideas/catalog.json')); 
 ```
 
 然后本地开个静态服务器看 `trading-ideas/ideas/` 页面渲染是否正常，
-再按 `trading-ideas/RULES-daily-hunt.md`「每轮流程」第 10 步提交。
+再按 `trading-ideas/RULES-daily-hunt.md`「每轮流程」第 11 步提交。

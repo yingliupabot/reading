@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-dupes.js 里「新点子是不是按现行的门判的」「OMS 结果写法对不对」「初筛成绩有没有写成字母」三段的测试。
+// check-dupes.js 里「新点子是不是按现行的门判的」「OMS 结果写法对不对」「初筛成绩有没有写成字母」「没成绩的有没有写分组」四段的测试。
 // 造几份假的点子库，跑真的脚本，看退出码和报的话。跑法：node scripts/test-check-dupes.js
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -34,7 +34,7 @@ const cases = [
   ['成绩写成旧叫法，拦', { status: 'candidate', verdict: 'candidate', gate_version: NEW, tier: { grade: 'win' } }, 1, '没有初筛成绩'],
   ['不及格却写成候选，拦', { ...FAIL, status: 'candidate', verdict: 'candidate' }, 1, 'killed / fail'],
   ['高分结论还写 win，拦', { ...HIGH, status: 'published', verdict: 'win' }, 1, 'candidate / candidate'],
-  ['有成绩没写版本，拦', { status: 'backlog', verdict: null, tier: { grade: '初筛高分' } }, 1, '没写'],
+  ['有成绩没写版本，拦', { status: 'backlog', verdict: null, wait: { group: '没法打分', why: '交易太少：34 笔' }, tier: { grade: '初筛高分' } }, 1, '没写'],
   ['状态是候选但没结论，拦', { status: 'candidate', verdict: null }, 1, '没写'],
   ['不及格写对了，过', FAIL, 0, '查重通过'],
   ['及格写对了，过', { ...HIGH, tier: { grade: '初筛及格' } }, 0, '查重通过'],
@@ -44,11 +44,18 @@ const cases = [
   ['还写「等数据」，拦', { ...HIGH, verdict: 'inconclusive', tier: { grade: '等数据' } }, 1, '的 tier.grade 是「等数据」'],
   ['备注里写字母，拦', { ...HIGH, notes: '【B】2026-12-26 全段 t 2.5' }, 1, '的 notes 里写了「【B】」'],
   ['交易建议里写字母，拦', { ...FAIL, ready_to_trade: '🔴 不建议：C 档未过分层门' }, 1, '的 ready_to_trade 里写了「C 档」'],
-  ['数据拿不到的备注里写「等数据」三个字，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, notes: '免费口子未通。等数据。' }, 0, '查重通过'],
+  ['数据拿不到的备注里写「等数据」三个字，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '缺东西', why: '缺数据：木材期货' }, notes: '免费口子未通。等数据。' }, 0, '查重通过'],
   ['网页里写字母，拦', HIGH, 1, '第 2 行写了「A 档」', '<p>\n<b>A 档</b></p>'],
-  ['不评写对了，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, tier: { grade: '不评' } }, 0, '查重通过'],
-  ['拿不到数据、没跑 judge() 的 blocked，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW }, 0, '查重通过'],
-  ['还没扒的，不查', { status: 'backlog', verdict: null }, 0, '查重通过'],
+  ['不评写对了，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '没法打分', why: '交易太少：34 笔' }, tier: { grade: '不评' } }, 0, '查重通过'],
+  ['拿不到数据、没跑 judge() 的 blocked，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '缺东西', why: '缺数据：木材期货' } }, 0, '查重通过'],
+  ['还没测、写了分组的，过', { status: 'backlog', verdict: null, wait: { group: '能测', why: '数据：SPY 日线', first: true } }, 0, '查重通过'],
+  ['没成绩又没写分组，拦', { status: 'backlog', verdict: null }, 1, '的 wait.group 是「没写」'],
+  ['旧条目没写分组，也拦', { date_added: '2026-12-01', status: 'backlog', verdict: 'blocked' }, 1, '的 wait.group 是「没写」'],
+  ['分组写成别的词，拦', { status: 'backlog', verdict: null, wait: { group: '待扒', why: '以后再说' } }, 1, '的 wait.group 是「待扒」'],
+  ['分组没写理由，拦', { status: 'backlog', verdict: null, wait: { group: '缺东西', why: ' ' } }, 1, 'wait.why 没写'],
+  ['测过没法打分的写成能测，拦', { status: 'backlog', verdict: 'blocked', gate_version: NEW, tier: { grade: '不评' }, wait: { group: '能测', why: '数据：SPY 日线' } }, 1, '该写「没法打分」'],
+  ['有了成绩还留着分组，拦', { ...FAIL, wait: { group: '能测', why: '数据：SPY 日线' } }, 1, '把 wait 删掉'],
+  ['正在测的留着分组，过', { status: 'in_progress', verdict: null, wait: { group: '能测', why: '数据：SPY 日线' } }, 0, '查重通过'],
   ['OMS 没过，写对了，过', { ...HIGH, oms: { pass: false, on: '2026-12-24', next: '2027-12-28' } }, 0, '查重通过'],
   ['OMS 过了，没写再看的日子，过', { ...HIGH, oms: { pass: true, on: '2026-12-24' } }, 0, '查重通过'],
   ['OMS 结果写成一句话，拦', { ...HIGH, oms: '没过' }, 1, 'OMS 结果写法不对'],
@@ -62,7 +69,7 @@ const cases = [
 let bad = 0;
 for (const [name, idea, code, text, page] of cases) {
   const r = run(idea, page);
-  const ok = r.code === code && r.out.includes(text) && (code === 0 || idea.oms != null || /写成字母|写字母|等数据/.test(name) || r.out.includes('AGENT.md「规则改动记录」'));
+  const ok = r.code === code && r.out.includes(text) && (code === 0 || idea.oms != null || /写成字母|写字母|等数据/.test(name) || r.out.includes('AGENT.md「规则改动记录」') || r.out.includes('ideas/README.md 的 wait'));
   if (!ok) { bad++; console.log('没过：' + name + '\n  期望退出码 ' + code + ' 且含「' + text + '」，实际 ' + r.code + '\n' + r.out.replace(/^/gm, '    ')); }
 }
 console.log(bad ? bad + ' 条没过' : 'ALL OK（' + cases.length + ' 条）');

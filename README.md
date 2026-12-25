@@ -14,7 +14,7 @@
 ## 📊 统计
 
 - **已发布笔记**: 17 篇（交易研读 14 篇 + 读书笔记 3 篇）
-- **点子库**: 1383 条（已发布 14 · 已杀 1073 · 待扒 245）
+- **点子库**: 1383 条（已发布 14 · 已杀 1074 · 测过没法打分 98 · 还没测 147）
 - **回测结论**: 跑赢 baseline 4 条（SmileSlope：个股期权波动率微笑斜率截面多空（Yan 2011）、ShortInterest：做空比率截面多空（Dechow et al. 2001）、AQR Century 分资产因子 Intl Stock Selection Momentum 月频多空、AQR Century 分资产因子 Intl Stock Selection Multi-style 月频多空）
 - **读书笔记**: 《逃不开的经济周期》已发布 3 / 33 章
 - **世界地图词条**: 37 条

@@ -50,7 +50,8 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .idea-claim summary { cursor: pointer; color: var(--accent); font-size: 13px; }
 .idea-claim details p { margin: 6px 0 0; }
 .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; white-space: nowrap; border: 1px solid var(--border); color: var(--muted); }
-.pill.st-backlog { border-color: var(--border); }
+.pill.w-can { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.pill.w-lack { background: var(--neutral-bg); border-color: var(--border); color: var(--text); }
 .pill.st-progress { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .pill.st-published { background: var(--win-bg); border-color: var(--win-border); color: var(--green); }
 .pill.st-killed { background: var(--fail-bg); border-color: var(--fail-border); color: var(--red); }
@@ -73,6 +74,22 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .kill-seg button small { font-size: 12px; opacity: .8; margin-left: 3px; font-weight: 400; }
 .row-count { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.7; }
 .row-count b { color: var(--text); }
+/* 两张表：还没测 / 测过 */
+.t-head { font-size: 20px; margin: 30px 0 0; scroll-margin-top: 80px; }
+.t-head small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.t-sub { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.7; }
+.t-jump { display: flex; gap: 8px 18px; flex-wrap: wrap; font-size: 14px; margin: 12px 0 0; }
+.todo-scroll { max-height: min(640px, calc(100vh - 96px)); }
+table.todo { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 860px; }
+table.todo th, table.todo td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.todo th { background: var(--panel); color: var(--muted); font-weight: 600; white-space: nowrap; position: sticky; top: -1px; z-index: 2; }
+table.todo tr:last-child td { border-bottom: none; }
+table.todo td:nth-child(1) { min-width: 230px; width: 36%; }
+table.todo td.todo-why { min-width: 210px; width: 30%; font-size: 13.5px; line-height: 1.6; overflow-wrap: anywhere; }
+table.todo td.todo-src { font-size: 13px; min-width: 9em; max-width: 12em; }
+table.todo td:nth-child(2) .pill { display: block; width: max-content; }
+table.todo td:nth-child(2) .pill + .pill { margin-top: 4px; }
+.table-scroll table { margin: 0; }
 .linkish { background: none; border: 0; padding: 0; color: var(--accent); font-size: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; }
 @media (max-width: 640px) { .kill-seg { display: flex; width: 100%; } .kill-seg button { flex: 1 1 0; padding: 9px 4px; font-size: 13px; } }
 .filter-row select { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
@@ -225,7 +242,8 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     <div class="rule-box">
       铁律：动手前先查表。<br>
       表里有的 → 跳过，不重复扒。<br>
-      表里没有的 → 新增一条 backlog，再开工。<br>
+      表里没有的 → 新增一条，写清能测、缺东西还是不用测。<br>
+      每天先测一条「能测」的，再去找新的。<br>
       杀掉的点子留死因，死因也是资产。
     </div>
     <h4>Knowledge Vault</h4>
@@ -259,7 +277,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   <main class="content">
     <div class="top">
       <h1>点子库</h1>
-      <p class="sub">TradingView、论文、博客、Reddit——所有点子的唯一入口。已发布的研读笔记也在表里，点「笔记 →」进入。一个个扒，扒过的留记录，没扒的排队。lyra 用自己的证据杀掉的点子也并在表里，「谁杀的 · 死因」一列写明是谁杀的、为什么。</p>
+      <p class="sub">TradingView、论文、博客、Reddit——所有点子的唯一入口。下面分两张表：<b>还没测</b>的写清能测、缺东西还是不用测，<b>测过</b>的留成绩和死因。已发布的研读笔记在「测过」那张，点「笔记 →」进入。lyra 用自己的证据杀掉的点子也并在里面，「谁杀的 · 死因」一列写明是谁杀的、为什么。</p>
     </div>
 
     <!-- DAILY-DIGEST-CARD:START -->
@@ -302,23 +320,6 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       <input id="search" type="search" placeholder="搜索标题、claim、tag 或备注…" autocomplete="off">
     </div>
     <div class="filter-row">
-      <div class="kill-seg" id="kill-seg" role="group" aria-label="已杀的点子要不要显示">
-        <button type="button" data-kill="hide" aria-pressed="true">不显示已杀</button>
-        <button type="button" data-kill="only" aria-pressed="false">只显示已杀</button>
-        <button type="button" data-kill="all" aria-pressed="false">全部</button>
-      </div>
-      <div class="kill-seg" id="scope-seg" role="group" aria-label="lyra 不做的交易要不要显示">
-        <button type="button" data-scope="in" aria-pressed="true">lyra 会做的</button>
-        <button type="button" data-scope="all" aria-pressed="false">连不做的也显示</button>
-      </div>
-      <select id="f-status">
-        <option value="">全部状态</option>
-        <option value="backlog">待扒</option>
-        <option value="in_progress">扒取中</option>
-        <option value="candidate">候选</option>
-        <option value="published">已发布</option>
-        <option value="killed">已杀</option>
-      </select>
       <select id="f-source">
         <option value="">全部来源</option>
         <option value="tradingview">TradingView</option>
@@ -332,17 +333,6 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
         <option value="news">新闻</option>
         <option value="other">其他</option>
         <option value="lyra">lyra</option>
-      </select>
-      <select id="f-verdict">
-        <option value="">全部结论</option>
-        <option value="tier:初筛高分">初筛高分</option>
-        <option value="tier:初筛及格">初筛及格</option>
-        <option value="tier:初筛不及格">初筛不及格</option>
-        <option value="win">旧门：过门（win）</option>
-        <option value="fail">旧门：未过门</option>
-        <option value="inconclusive">旧门：难定论</option>
-        <option value="candidate">旧门：候选（t 在 2 到 3 之间）</option>
-        <option value="none">资料型（无回测）</option>
       </select>
       <select id="f-kind">
         <option value="">全部类型</option>
@@ -387,11 +377,6 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
         <option value="intl">非美市场</option>
         <option value="other">其他 / 未填</option>
       </select>
-      <select id="f-killer">
-        <option value="">谁杀的：全部</option>
-        <option value="lyra">lyra 杀的</option>
-        <option value="trading-ideas">trading-ideas 杀的</option>
-      </select>
       <select id="f-by">
         <option value="">更新者：全部</option>
         <option value="muse">muse</option>
@@ -400,8 +385,69 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
         <option value="none">没写</option>
       </select>
     </div>
+    <p class="t-jump"><a href="#todo">还没测 <b id="jump-todo"></b> ↓</a><a href="#done">测过 <b id="jump-done"></b> ↓</a></p>
+
+    <h2 class="t-head" id="todo">还没测<small id="todo-n"></small></h2>
+    <p class="t-sub"><b>能测</b>：规则写全了，数据现在就有，每天从这里拿。<b>缺东西</b>：写了缺什么，补齐就能测。<b>不用测</b>：不在 lyra 的交易范围里，或者测了也没法打分。</p>
+    <div class="filter-row">
+      <div class="kill-seg" id="todo-seg" role="group" aria-label="还没测的看哪一组">
+        <button type="button" data-todo="" aria-pressed="true">全部</button>
+        <button type="button" data-todo="能测" aria-pressed="false">能测</button>
+        <button type="button" data-todo="缺东西" aria-pressed="false">缺东西</button>
+        <button type="button" data-todo="不用测" aria-pressed="false">不用测</button>
+      </div>
+    </div>
+    <p id="todo-count" class="row-count" aria-live="polite"></p>
+    <div class="table-scroll todo-scroll">
+      <table class="todo">
+        <thead>
+          <tr><th>点子</th><th>能不能测</th><th>数据从哪来 / 缺什么 / 为什么不用</th><th>来源</th><th>策略类型</th><th>频率</th><th>资产</th><th>加入</th><th>更新者</th></tr>
+        </thead>
+        <tbody id="todo-body">
+          <tr><td colspan="9" style="color:var(--muted)">加载中…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="t-head" id="done">测过<small id="done-n"></small></h2>
+    <p class="t-sub">有成绩的、没过的都在这里。灰色的是测过但没法打分（交易太少或者历史太短），或者没有回测的资料。</p>
+    <div class="filter-row">
+      <div class="kill-seg" id="kill-seg" role="group" aria-label="已杀的点子要不要显示">
+        <button type="button" data-kill="hide" aria-pressed="true">不显示已杀</button>
+        <button type="button" data-kill="only" aria-pressed="false">只显示已杀</button>
+        <button type="button" data-kill="all" aria-pressed="false">全部</button>
+      </div>
+      <div class="kill-seg" id="scope-seg" role="group" aria-label="lyra 不做的交易要不要显示">
+        <button type="button" data-scope="in" aria-pressed="true">lyra 会做的</button>
+        <button type="button" data-scope="all" aria-pressed="false">连不做的也显示</button>
+      </div>
+      <select id="f-status">
+        <option value="">全部状态</option>
+        <option value="candidate">候选</option>
+        <option value="published">已发布</option>
+        <option value="killed">已杀</option>
+      </select>
+      <select id="f-verdict">
+        <option value="">全部结论</option>
+        <option value="tier:初筛高分">初筛高分</option>
+        <option value="tier:初筛及格">初筛及格</option>
+        <option value="tier:初筛不及格">初筛不及格</option>
+        <option value="wait:重新打分">测过，等重新打分</option>
+        <option value="wait:没法打分">测过，没法打分</option>
+        <option value="win">旧门：过门（win）</option>
+        <option value="fail">旧门：未过门</option>
+        <option value="inconclusive">旧门：难定论</option>
+        <option value="candidate">旧门：候选（t 在 2 到 3 之间）</option>
+        <option value="none">资料型（无回测）</option>
+      </select>
+      <select id="f-killer">
+        <option value="">谁杀的：全部</option>
+        <option value="lyra">lyra 杀的</option>
+        <option value="trading-ideas">trading-ideas 杀的</option>
+      </select>
+    </div>
     <p id="row-count" class="row-count" aria-live="polite"></p>
-    <p class="legend"><b>2026-12-23 起的新条目</b>看初筛成绩：高分和及格的值得用 OMS 正式测，不及格的没过。<br><b>更早的条目</b>按当时的门判，不重算：<span class="dot dot-win"></span>过门（win）&ensp;·&ensp;<span class="dot dot-fail"></span>未过门&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型&ensp;·&ensp;<b>筛选段</b>是回测窗口前 80%，<b>留出段</b>是后 20%&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按切分比例推到月的，备注没写确切分割日</p>
+    <p class="legend"><b>2026-12-23 起的新条目</b>看初筛成绩：高分和及格的值得用 OMS 正式测，不及格的没过。<br><b>更早的条目</b>按当时的门判，不重算：<span class="dot dot-win"></span>过门（win）&ensp;·&ensp;<span class="dot dot-fail"></span>未过门&ensp;·&ensp;<span class="dot dot-info"></span>没法打分 / 难定论 / 资料型&ensp;·&ensp;<b>筛选段</b>是回测窗口前 80%，<b>留出段</b>是后 20%&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按切分比例推到月的，备注没写确切分割日</p>
 
     <div class="table-scroll">
       <table class="ideas">
@@ -443,7 +489,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
         <li>每轮至少翻 4 类，其中至少 2 类是最近两周没翻过的，免得老逛同一两处。</li>
         <li>动手前先查重：这张表和 lyra 杀过的清单里已经有的、或者同家族亲戚已经死过的，不重复测。</li>
         <li>「自研」不是凭空想的：大多是某条死了之后按死因改的抢救版，或者把两个已有信号拼在一起。</li>
-        <li>要付费或注册才拿得到的数据不自行开通，记成待扒、等人定。</li>
+        <li>要付费或注册才拿得到的数据不自行开通，记成「缺东西」、等人定。</li>
       </ul>
     </section>
     <!-- SOURCES-CARD:END -->
@@ -452,7 +498,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       现行的门是 2026-12-23 起的「分层门」，见页面上方的表，全文在仓库 <a href="https://github.com/yingliupabot/reading/blob/main/AGENT.md" target="_blank" rel="noopener">AGENT.md</a>。更早的条目不重算，按收录那天的门看：2026-10-31 起 Sharpe ≥ SPY + 0.5 且 &gt; 0.6、两段都过、熊市段不低于 SPY；2026-12-05 起 +0.5 降为 +0.2；2026-12-08 起全窗口 alpha t ≥ 3、留出段 alpha &gt; 0；2026-12-09 起全窗口 alpha t ≥ 3.69 才算 win，3 到 3.69 暂定，2 到 3 候选，留出段 t ≥ 1（<a href="https://github.com/yingliupabot/reading/blob/main/trading-ideas/ideas/GATE-v2026-12-09.md" target="_blank" rel="noopener">原文</a>）。<br>
       最后更新：这一行最后一次变动的日期。取 catalog.json 的 <code>date_updated</code>，没有就是加入日期；lyra 杀的点子取 lyra-killed.json 里它的 <code>date_updated</code>，两个都有取较晚的。表按它从新到旧排。<br>
       更新者：这一行最后一次变动是谁写进来的。取 catalog.json 的 <code>updated_by</code>（<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude）；最后一次变动来自 lyra-killed.json 的写 <b>lyra</b>；没写的显示「—」。2026-11-30 之前的行按 git 提交历史回填。<br>
-      谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的。先列判词：哪一段没过门、差多少（差得多的排前面），再给一句机制原因；判词和分段 Sharpe 优先读条目的 <code>result.segments</code> 和 <code>kill_reason</code>，旧条目没有这两个字段的从备注里解析，同一条里有多组数字、分不清以谁为准的不显示分段、只标「见备注」，全文在「备注 / 死因」里。门显示的是当时判它用的门（2026-12-05 之前是 SPY+0.5，2026-12-05 到 12-07 是 SPY+0.2，2026-12-08 当天是 alpha t 门：全窗口 t≥3、留出段 alpha&gt;0，2026-12-09 起是 v2026-12-09，见上），不替旧条目按新门改判。待扒的行写的是卡在哪（数据、窗口、交易数）。<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
+      谁杀的：<b>trading-ideas</b> 是这个仓库自己的回测和收录门杀的。先列判词：哪一段没过门、差多少（差得多的排前面），再给一句机制原因；判词和分段 Sharpe 优先读条目的 <code>result.segments</code> 和 <code>kill_reason</code>，旧条目没有这两个字段的从备注里解析，同一条里有多组数字、分不清以谁为准的不显示分段、只标「见备注」，全文在「备注 / 死因」里。门显示的是当时判它用的门（2026-12-05 之前是 SPY+0.5，2026-12-05 到 12-07 是 SPY+0.2，2026-12-08 当天是 alpha t 门：全窗口 t≥3、留出段 alpha&gt;0，2026-12-09 起是 v2026-12-09，见上），不替旧条目按新门改判。测过但没法打分的行写的是为什么没法打分。<b>lyra</b> 是私有仓库 lyra 用自己的数据测过后杀的，粗体是死因，旁边是它测过的变体数，点「证据」看死因的解释和 lyra 的一句英文证据，都来自 lyra-killed.json。</p>
 
     <footer>Reading · 内容仅作学习交流，不构成投资建议</footer>
   </main>
@@ -460,9 +506,19 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
 <script src="../theme.js"></script>
 <script>
 (function () {
-  var STATUS = { backlog: ["待扒", "st-backlog"], in_progress: ["扒取中", "st-progress"], candidate: ["候选", "st-progress"], published: ["已发布", "st-published"], killed: ["已杀", "st-killed"] };
+  var STATUS = { backlog: ["测过", ""], candidate: ["候选", "st-progress"], published: ["已发布", "st-published"], killed: ["已杀", "st-killed"] };
   var KIND = { strategy: "策略", paper: "论文", data: "数据", industry: "行业", blog: "博客" };
   var VERDICT = { win: ["过门", "v-win"], fail: ["未过门", "v-fail"], inconclusive: ["难定论", "v-inc"], candidate: ["候选", "v-cand"], provisional: ["暂定", "v-cand"] };
+  // 还没有成绩的点子分到哪一组，写在 catalog.json 的 wait.group。前三组在「还没测」表，后两组测过了，在「测过」表
+  var WAIT = { "能测": ["能测", "w-can"], "缺东西": ["缺东西", "w-lack"], "不用测": ["不用测", ""], "重新打分": ["等重新打分", "v-cand"], "没法打分": ["没法打分", "v-inc"] };
+  var TODO_ORDER = { "正在测": 0, "能测": 1, "没分组": 2, "缺东西": 3, "不用测": 4 };
+  function waitOf(it) { return it.status === "backlog" && it.wait && WAIT[it.wait.group] ? it.wait : null; }
+  function todoGroup(it) {
+    if (it.status === "in_progress") return "正在测";
+    if (it.status !== "backlog") return "";
+    var w = waitOf(it);
+    return !w ? "没分组" : TODO_ORDER[w.group] ? w.group : "";
+  }
   var ideas = [];
   var causes = {};
   var lastKey = null;
@@ -676,7 +732,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     }
 
     var BLOCK_MARKS = [/Blocked\s*(理由|原因)[^：:。\n]{0,12}[：:]/i, /阻塞原因\s*[：:]/, /数据缺口\s*[：:]/, /blocked\s*[：:]/i, /BLOCKED\s*（/];
-    // 待扒的条目卡在哪：数据 / 窗口 / 交易数 / 事件清单
+    // 没写分组的条目卡在哪：数据 / 窗口 / 交易数 / 事件清单
     function blocked(it) {
       var t = String(it.notes || ""), kind = "", text = "";
       var bf = it.blocked_reason ? String(it.blocked_reason).match(/^\s*(数据|窗口|交易数|工具|事件清单)\s*[：:]\s*([\s\S]+)$/) : null;
@@ -776,7 +832,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     return '<div class="kill"><span class="pill">trading-ideas</span>' + head + whyHtml(why.text) + tail + "</div>";
   }
 
-  // 待扒的：卡在哪
+  // 没写分组的：从备注里找卡在哪
   function blockedCell(it) {
     var bl = SegParser.blocked(it);
     if (!bl.text) return "";
@@ -921,6 +977,15 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     assetCounts();
   }
 
+  // 「还没测」那张表看哪一组，空的是全部
+  var todoMode = "";
+  function setTodo(m) {
+    todoMode = m;
+    var bs = document.getElementById("todo-seg").querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-todo") === m ? "true" : "false");
+    assetCounts();
+  }
+
   function setKillMode(m, keepStatus) {
     if (m !== "hide" && m !== "only" && m !== "all") return;
     killMode = m;
@@ -939,9 +1004,8 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var c = {}, tot = 0;
     ideas.forEach(function (it) {
       var k = isKilled(it);
-      if (killMode === "hide" && k) return;
-      if (killMode === "only" && !k) return;
-      if (scopeMode === "in" && scopeOut(it)) return;
+      if (todoGroup(it)) { if (todoMode && todoGroup(it) !== todoMode) return; }
+      else if ((killMode === "hide" && k) || (killMode === "only" && !k) || (scopeMode === "in" && scopeOut(it))) return;
       var b = bucketOf(it); c[b] = (c[b] || 0) + 1; tot++;
     });
     var sel = document.getElementById("f-asset");
@@ -949,10 +1013,14 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       var o = sel.options[i];
       o.textContent = o.value ? ASSET_LABEL[o.value] + "（" + (c[o.value] || 0) + "）" : "全部资产（" + tot + "）";
     }
-    var nk = 0; ideas.forEach(function (it) { if (isKilled(it)) nk++; });
+    var nk = 0, nt = 0, tg = {}; ideas.forEach(function (it) { var g = todoGroup(it); if (g) { nt++; tg[g] = (tg[g] || 0) + 1; } else if (isKilled(it)) nk++; });
     var bs = document.getElementById("kill-seg").querySelectorAll("button");
-    var num = { hide: ideas.length - nk, only: nk, all: ideas.length }, name = { hide: "不显示已杀", only: "只显示已杀", all: "全部" };
+    var num = { hide: ideas.length - nt - nk, only: nk, all: ideas.length - nt }, name = { hide: "不显示已杀", only: "只显示已杀", all: "全部" };
     for (i = 0; i < bs.length; i++) { var m = bs[i].getAttribute("data-kill"); bs[i].innerHTML = name[m] + (ideas.length ? "<small>" + num[m] + "</small>" : ""); }
+    bs = document.getElementById("todo-seg").querySelectorAll("button");
+    for (i = 0; i < bs.length; i++) { m = bs[i].getAttribute("data-todo"); bs[i].innerHTML = (m || "全部") + (ideas.length ? "<small>" + (m ? tg[m] || 0 : nt) + "</small>" : ""); }
+    document.getElementById("todo-n").textContent = document.getElementById("jump-todo").textContent = nt + " 条";
+    document.getElementById("done-n").textContent = document.getElementById("jump-done").textContent = (ideas.length - nt) + " 条";
   }
 
   function killedHere(it) { return it.status === "killed" && !it.lyraOnly; }
@@ -984,7 +1052,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     if (killedHere(it)) {
       parts.push(ownKill(it));
     } else if (it.status === "backlog" && !it.lyraOnly) {
-      var bc = blockedCell(it);
+      var w = waitOf(it), bc = w ? '<div class="kill"><div class="kv kv-note">' + esc(w.why) + "</div></div>" : blockedCell(it);
       if (bc) parts.push(bc);
     }
     if (it.lyra) {
@@ -1022,13 +1090,13 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   function hayOf(it) {
     if (it._hay != null) return it._hay;
     var lyraText = it.lyra ? [it.lyra.id, it.lyra.title, it.lyra.why, causeName(it.lyra.cause)].join(" ") : "";
-    it._hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.kill_reason || "") + " " + (it.aliases || []).join(" ") + " " + (it.strategy_type || "") + " " + (it.frequency || "") + " " + (it.asset || "") + " " + it.id + " " + (it.family || "") + " " + lyraText).toLowerCase();
+    it._hay = (it.title + " " + it.claim + " " + (it.tags || []).join(" ") + " " + (it.notes || "") + " " + (it.kill_reason || "") + " " + (it.aliases || []).join(" ") + " " + (it.strategy_type || "") + " " + (it.frequency || "") + " " + (it.asset || "") + " " + it.id + " " + (it.family || "") + " " + (it.wait ? it.wait.group + " " + it.wait.why : "") + " " + lyraText).toLowerCase();
     return it._hay;
   }
   function rowHtml(it, idx) {
     if (it._row != null) return it._row;
     var st = STATUS[it.status] || [it.status, ""];
-    var v = tierOf(it) ? TIER[it.tier.grade] : it.verdict ? (VERDICT[it.verdict] || [it.verdict, ""]) : null;
+    var v = waitOf(it) ? WAIT[it.wait.group] : tierOf(it) ? TIER[it.tier.grade] : it.verdict ? (VERDICT[it.verdict] || [it.verdict, ""]) : null;
     var noteUrl = (it.note_url || "").replace(/^\.\.\//, "");
     var title = noteUrl ? '<a class="idea-title" href="' + esc(noteUrl) + '">' + esc(it.title) + "</a>" : '<span class="idea-title">' + esc(it.title) + "</span>";
     var sharpe = sharpeCell(it);
@@ -1054,6 +1122,32 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     it._row = row;
     return row;
   }
+  // 「还没测」表的一行
+  function todoHtml(it, idx) {
+    if (it._row != null) return it._row;
+    var g = todoGroup(it), w = waitOf(it), p = WAIT[g] || [g, "st-progress"];
+    var noteUrl = (it.note_url || "").replace(/^\.\.\//, "");
+    var title = noteUrl ? '<a class="idea-title" href="' + esc(noteUrl) + '">' + esc(it.title) + "</a>" : '<span class="idea-title">' + esc(it.title) + "</span>";
+    var detail = it.notes ? '<details class="note-lazy" data-i="' + idx + '"><summary>备注</summary></details>' : "";
+    var row = "<tr><td>" + title + '<div class="idea-claim">' + esc(it.claim) + detail + "</div></td>" +
+      '<td><span class="pill ' + p[1] + '">' + p[0] + "</span>" + (w && w.first ? '<span class="pill v-win">先测</span>' : "") + "</td>" +
+      '<td class="todo-why">' + (w ? esc(w.why) : blockedCell(it)) + (it.lyra ? killerCell({ lyra: it.lyra }) : "") + "</td>" +
+      '<td class="todo-src"><span class="src-name" title="' + esc(it.source_name) + '">' + esc(it.source_name) + "</span></td>" +
+      '<td class="col-dim">' + esc(it.strategy_type || "—") + "</td>" + '<td class="col-dim">' + esc(it.frequency || "—") + "</td>" + '<td class="col-dim">' + esc(it.asset || "—") + "</td>" +
+      '<td class="idea-date">' + esc(it.date_added || "—") + "</td>" + "<td>" + byCell(it) + "</td></tr>";
+    it._row = row;
+    return row;
+  }
+  function todoRender(list, matched, filtered) {
+    list.sort(function (x, y) {
+      var a = ideas[x], b = ideas[y], ga = TODO_ORDER[todoGroup(a)], gb = TODO_ORDER[todoGroup(b)];
+      if (ga !== gb) return ga - gb;
+      var fa = a.wait && a.wait.first ? 0 : 1, fb = b.wait && b.wait.first ? 0 : 1;
+      return fa - fb || x - y;
+    });
+    document.getElementById("todo-count").innerHTML = "显示 <b>" + list.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + (todoMode && matched > list.length ? " · 别的组里还有 <b>" + (matched - list.length) + "</b> 条，<button type=\"button\" class=\"linkish\" data-todo-to=\"\">点此一起显示</button>" : "");
+    document.getElementById("todo-body").innerHTML = list.length ? list.map(function (i) { return todoHtml(ideas[i], i); }).join("") : '<tr><td colspan="9" style="color:var(--muted)">没有匹配的</td></tr>';
+  }
 
   // 死因句超过 3 行的才露出「展开」。先把高度全量完、再统一改按钮：
   // 原来量一个改一个，每改一次浏览器就把整张表重排一遍，八百多行要重排八百多遍，这是页面卡的主因
@@ -1078,26 +1172,31 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var fb = document.getElementById("f-by").value;
     var fa = document.getElementById("f-asset").value;
     var body = document.getElementById("idea-body");
-    var key = [q, fs, fo, fv, fk, ft, ff, fw, fb, fa, killMode, scopeMode].join("\u0001");
+    var key = [q, fs, fo, fv, fk, ft, ff, fw, fb, fa, killMode, scopeMode, todoMode].join("\u0001");
     if (key === lastKey) return;
     lastKey = key;
-    var shown = [], hidKilled = 0, hidAlive = 0, killedAll = 0, killedTotal = 0, hidScope = 0;
-    ideas.forEach(function (it) { if (isKilled(it)) killedTotal++; });
+    var todo = [], todoAll = 0, shown = [], hidKilled = 0, hidAlive = 0, killedAll = 0, killedTotal = 0, hidScope = 0, todoTotal = 0;
+    ideas.forEach(function (it) { if (todoGroup(it)) todoTotal++; else if (isKilled(it)) killedTotal++; });
     ideas.forEach(function (it, idx) {
-      if (fs && it.status !== fs) return false;
+      // 上面那排筛选和搜索两张表都管
       if (fo && it.source !== fo) return false;
       if (fk && it.kind !== fk) return false;
       if (ft && it.strategy_type !== ft) return false;
       if (ff && it.frequency !== ff) return false;
-      if (fv === "none" && (it.verdict !== null || it.lyraOnly)) return false;
-      if (fv.indexOf("tier:") === 0) { if (!tierOf(it) || it.tier.grade !== fv.slice(5)) return false; }
-      else if (fv && fv !== "none" && (tierOf(it) || it.verdict !== fv)) return false;
-      if (fw === "lyra" && !it.lyra) return false;
-      if (fw === "trading-ideas" && !killedHere(it)) return false;
       if (fb === "none" && updatedBy(it)) return false;
       if (fb && fb !== "none" && updatedBy(it) !== fb) return false;
       if (fa && bucketOf(it) !== fa) return false;
       if (q && hayOf(it).indexOf(q) < 0) return false;
+      var g = todoGroup(it);
+      if (g) { todoAll++; if (!todoMode || g === todoMode) todo.push(idx); return false; }
+      // 「测过」表自己的筛选
+      if (fs && it.status !== fs) return false;
+      if (fv === "none" && (it.verdict !== null || it.lyraOnly)) return false;
+      if (fv.indexOf("wait:") === 0) { if (!waitOf(it) || it.wait.group !== fv.slice(5)) return false; }
+      else if (fv.indexOf("tier:") === 0) { if (!tierOf(it) || it.tier.grade !== fv.slice(5)) return false; }
+      else if (fv && fv !== "none" && (tierOf(it) || it.verdict !== fv)) return false;
+      if (fw === "lyra" && !it.lyra) return false;
+      if (fw === "trading-ideas" && !killedHere(it)) return false;
       // 其余条件都符合之后才看「不显示已杀」这几个开关：符合但被开关挡掉的单独数出来，好在计数行里提示
       var k = isKilled(it), so = scopeMode === "in" && scopeOut(it);
       if (k && !so) killedAll++;
@@ -1106,6 +1205,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       if (so) { hidScope++; return false; }
       shown.push(idx);
     });
+    todoRender(todo, todoAll, !!(q || fo || fk || ft || ff || fb || fa));
     var filtered = !!(q || fs || fo || fv || fk || ft || ff || fw || fb || fa);
     var cnt = "";
     if (killMode === "hide") {
@@ -1113,7 +1213,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       if (filtered && hidKilled) cnt += "，其中 <b>" + hidKilled + "</b> 条也符合当前条件，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此一起显示</button>";
       else if (!filtered) cnt += "，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">显示全部</button>";
     } else if (killMode === "only") {
-      cnt = "只显示已杀：<b>" + shown.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + " · 没死的 " + (ideas.length - killedTotal) + " 条没显示";
+      cnt = "只显示已杀：<b>" + shown.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + " · 没死的 " + (ideas.length - todoTotal - killedTotal) + " 条没显示";
       if (filtered && hidAlive) cnt += "，其中 <b>" + hidAlive + "</b> 条也符合当前条件，<button type=\"button\" class=\"linkish\" data-kill-to=\"all\">点此一起显示</button>";
     } else {
       cnt = "显示全部：<b>" + shown.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + "，其中已杀 " + killedAll + " 条 · <button type=\"button\" class=\"linkish\" data-kill-to=\"hide\">收起已杀</button>";
@@ -1147,7 +1247,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   }
 
   // 「备注 / 死因」全文：点开那一下才生成（全表的备注加起来两百多万字，原来一上来全塞进页面）
-  document.getElementById("idea-body").addEventListener("toggle", function (e) {
+  document.querySelector("main.content").addEventListener("toggle", function (e) {
     var d = e.target;
     if (!d.classList || !d.classList.contains("note-lazy") || !d.open || d.querySelector("p")) return;
     var it = ideas[+d.getAttribute("data-i")];
@@ -1157,7 +1257,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     d.appendChild(p);
   }, true);
 
-  document.getElementById("idea-body").addEventListener("click", function (e) {
+  document.querySelector("main.content").addEventListener("click", function (e) {
     var t = e.target;
     if (!t.classList || !t.classList.contains("kr-more")) return;
     var open = t.previousElementSibling.classList.toggle("open");
@@ -1165,10 +1265,11 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   });
 
   function stats() {
-    var c = { total: ideas.length, backlog: 0, in_progress: 0, published: 0, killed: 0, win: 0, lyraOnly: 0 }, g = { "初筛高分": 0, "初筛及格": 0 };
+    var w = {}, c = { total: ideas.length, published: 0, killed: 0, win: 0, lyraOnly: 0 }, g = { "初筛高分": 0, "初筛及格": 0 };
     var byLyra = {};
     ideas.forEach(function (it) {
       if (c[it.status] != null) c[it.status]++;
+      var wg = todoGroup(it) || (waitOf(it) ? it.wait.group : ""); if (wg) w[wg] = (w[wg] || 0) + 1;
       if (it.verdict === "win") c.win++;
       if (tierOf(it) && g[it.tier.grade] != null) g[it.tier.grade]++;
       if (it.lyraOnly) c.lyraOnly++;
@@ -1176,10 +1277,22 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     });
     document.getElementById("stats").innerHTML =
       "共 <b>" + c.total + "</b> 个点子" + (c.lyraOnly ? "（" + c.lyraOnly + " 个只在 lyra）" : "") + "<br>" +
-      "待扒 <b>" + c.backlog + "</b> · 扒取中 <b>" + c.in_progress + "</b><br>" +
+      "能测 <b>" + (w["能测"] || 0) + "</b> · 缺东西 <b>" + (w["缺东西"] || 0) + "</b><br>不用测 <b>" + (w["不用测"] || 0) + "</b> · 没法打分 <b>" + (w["没法打分"] || 0) + "</b><br>" +
+      (w["正在测"] || w["没分组"] ? "正在测 <b>" + (w["正在测"] || 0) + "</b> · 没分组 <b>" + (w["没分组"] || 0) + "</b><br>" : "") +
+      "等重新打分 <b>" + (w["重新打分"] || 0) + "</b><br>" +
       "已发布 <b>" + c.published + "</b> · 已杀 <b>" + c.killed + "</b><br>" +
       "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 旧门 win <b>" + c.win + "</b><br>" +
       "初筛高分 <b>" + g["初筛高分"] + "</b> · 初筛及格 <b>" + g["初筛及格"] + "</b>";
+  }
+
+  // 每日简报卡片的源码是 Muse 的脚本每天改写的，那里的旧叫法「待扒」只在显示时换掉，条数用实时的
+  function digestWords() {
+    var card = document.querySelector(".digest-card"), n = { todo: 0, unscored: 0 };
+    if (!card) return;
+    ideas.forEach(function (it) { if (todoGroup(it)) n.todo++; else if (waitOf(it)) n.unscored++; });
+    var snap = card.querySelector(".digest-card-snap");
+    if (snap) snap.innerHTML = snap.innerHTML.replace(/待扒 <b>\d+<\/b>/, "测过没法打分 <b>" + n.unscored + "</b> · 还没测 <b>" + n.todo + "</b>");
+    card.querySelectorAll(".st").forEach(function (x) { x.textContent = x.textContent.replace("待扒", "还没测"); });
   }
 
   // 表下面「点子都是哪挖的」卡片：按 source 实时统计
@@ -1192,7 +1305,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   function sources() {
     var box = document.getElementById("src-rows");
     if (!box) return;
-    function blank() { return { n: 0, win: 0, cand: 0, killed: 0, backlog: 0, tn: 0, hit: 0 }; }
+    function blank() { return { n: 0, win: 0, cand: 0, killed: 0, unscored: 0, todo: 0, tn: 0, hit: 0 }; }
     // 来源评分：只算 catalog.json 里的条目，lyra 独有的不算。hit = 好点子：新条目看初筛成绩，老条目看全段 t 和留出段 t
     function tally(o, it) {
       var r = it.result || {}, w = tierOf(it), t = w ? w.t : r.alpha_t;
@@ -1215,7 +1328,8 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       if (it.verdict === "win") o.win++;
       else if (it.status === "candidate" || it.verdict === "candidate") o.cand++;
       else if (it.status === "killed" || (it.status === "published" && (it.verdict === "fail" || it.verdict === "inconclusive"))) o.killed++;
-      else if (it.status === "backlog" || it.status === "in_progress") o.backlog++;
+      else if (todoGroup(it)) o.todo++;
+      else if (waitOf(it)) o.unscored++;
     }
     var cat = {}, site = {}, by = {}, all = blank();
     ideas.forEach(function (it) {
@@ -1242,15 +1356,15 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       return '<td class="src-tier"><span class="' + LEVEL_CLS[lv] + '">' + lv + "</span></td><td" + (sc === null ? ' class="src-zero">—' : ">" + sc.toFixed(3)) + "</td><td" + (o.tn ? ">" + o.hit + " / " + o.tn : ' class="src-zero">—') + "</td>";
     }
     function cells(o, noTier) {
-      var tested = o.win + o.cand + o.killed;
-      return scoreCells(o, noTier) + "<td>" + o.n + "</td><td>" + tested + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td><td>" + o.cand + "</td><td>" + o.killed + "</td><td>" + o.backlog + "</td>";
+      var tested = o.win + o.cand + o.killed + o.unscored;
+      return scoreCells(o, noTier) + "<td>" + o.n + "</td><td>" + tested + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td><td>" + o.cand + "</td><td>" + o.killed + "</td><td>" + o.unscored + "</td><td>" + o.todo + "</td>";
     }
     function siteName(k) {
       if (k === "(无链接)") return "没登记链接（多为自研和早期条目）";
       var lab = HOST_LABEL[k];
       return esc(k) + (lab && lab !== k ? ' <span class="src-host">' + esc(lab) + "</span>" : "");
     }
-    var head = "<thead><tr><th>来源</th><th>好点子多不多</th><th>评分</th><th>好点子 / 有 t 值</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
+    var head = "<thead><tr><th>来源</th><th>好点子多不多</th><th>评分</th><th>好点子 / 有 t 值</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>没法打分</th><th>还没测</th></tr></thead>";
     var ck = Object.keys(cat).sort(function (a, b) { return cat[b].n - cat[a].n; });
     var t1 = '<div class="src-tablewrap"><table class="src-t">' + head + "<tbody>" + ck.map(function (k) {
       return '<tr class="src-row" data-src="' + esc(k) + '" title="点一下把上面的表筛到这个来源" data-level="' + level(cat[k]) + '"><td>' + esc(SRC_LABEL[k] || k) + "</td>" + cells(cat[k]) + "</tr>";
@@ -1262,7 +1376,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     });
     var top = sk.filter(function (k) { return site[k].tn > 0 || site[k].n >= 5; });
     var rest = blank();
-    sk.forEach(function (k) { if (top.indexOf(k) < 0) ["n", "win", "cand", "killed", "backlog"].forEach(function (f) { rest[f] += site[k][f]; }); });
+    sk.forEach(function (k) { if (top.indexOf(k) < 0) ["n", "win", "cand", "killed", "unscored", "todo"].forEach(function (f) { rest[f] += site[k][f]; }); });
     var best = sk.filter(function (k) { return level(site[k]) === "好点子多"; });
     var nLv = ["好点子多", "好点子少", "没有好点子", "说不准"].map(function (lv) { return lv + " " + top.filter(function (k) { return level(site[k]) === lv; }).length + " 个"; });
     var aBox = document.getElementById("src-a");
@@ -1277,7 +1391,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     }).join("") + "<tr><td>其余 " + (sk.length - top.length) + " 个站（没有 t 值、每个不到 5 条）</td>" + cells(rest, true) + "</tr></tbody></table></div></details>";
     box.innerHTML = t1 + t2;
     var foot = document.getElementById("src-foot");
-    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是过门（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但未过门或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。<b>好点子 / 有 t 值</b>是评分用的：只数回测结果里记了全窗口 t 值的条目，早期按 Sharpe 判的和还没测的不算，所以会比「测过」少。按网站的表一个域名算一个站，GitHub 按仓库分开算。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
+    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是过门（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但未过门或难定论的）+ 没法打分（交易太少或者历史太短，含等重新打分的）；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。<b>好点子 / 有 t 值</b>是评分用的：只数回测结果里记了全窗口 t 值的条目，早期按 Sharpe 判的和还没测的不算，所以会比「测过」少。按网站的表一个域名算一个站，GitHub 按仓库分开算。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
     box.onclick = function (e) {
       var t = e.target.closest ? e.target.closest(".src-row") : null;
       if (!t) return;
@@ -1287,7 +1401,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       if (!has) return;
       sel.value = sel.value === k ? "" : k;
       render();
-      var tb = document.querySelector(".table-scroll");
+      var tb = document.getElementById("todo");
       if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: "smooth", block: "start" });
     };
   }
@@ -1311,6 +1425,17 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var b = e.target.closest ? e.target.closest("button[data-scope]") : null;
     if (!b) return;
     setScope(b.getAttribute("data-scope"));
+    render();
+  });
+  document.getElementById("todo-seg").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button[data-todo]") : null;
+    if (!b) return;
+    setTodo(b.getAttribute("data-todo"));
+    render();
+  });
+  document.getElementById("todo-count").addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-todo-to]")) return;
+    setTodo("");
     render();
   });
   function killLink(e) {
@@ -1351,11 +1476,13 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
     });
     stats();
+    digestWords();
     assetCounts();
     render();
     sources();
   }).catch(function () {
     document.getElementById("idea-body").innerHTML = '<tr><td colspan="15" style="color:var(--muted)">catalog.json 加载失败</td></tr>';
+    document.getElementById("todo-body").innerHTML = '<tr><td colspan="9" style="color:var(--muted)">catalog.json 加载失败</td></tr>';
   });
 })();
 </script>

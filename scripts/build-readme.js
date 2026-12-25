@@ -11,6 +11,8 @@ const root = path.resolve(__dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'trading-ideas', 'ideas', 'catalog.json'), 'utf8'));
 const ideas = catalog.ideas || [];
 const count = (s) => ideas.filter((i) => i.status === s).length;
+const TESTED = ['重新打分', '没法打分']; // 测过、但还没有成绩的两组，见 trading-ideas/ideas/README.md 的 wait
+const unscored = ideas.filter((i) => i.status === 'backlog' && i.wait && TESTED.includes(i.wait.group)).length;
 const published = ideas.filter((i) => i.status === 'published')
   .sort((a, b) => String(b.date_added || '').localeCompare(String(a.date_added || '')));
 const wins = ideas.filter((i) => i.verdict === 'win');
@@ -36,7 +38,7 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles'
 const block = [
   '## 📊 统计', '',
   `- **已发布笔记**: ${rows.length} 篇（交易研读 ${published.length} 篇 + 读书笔记 ${reading.length} 篇）`,
-  `- **点子库**: ${ideas.length} 条（已发布 ${count('published')} · 已杀 ${count('killed')} · 待扒 ${count('backlog')}）`,
+  `- **点子库**: ${ideas.length} 条（已发布 ${count('published')} · 已杀 ${count('killed')} · 测过没法打分 ${unscored} · 还没测 ${count('backlog') - unscored}）`,
   `- **回测结论**: 跑赢 baseline ${wins.length} 条（${winNames}）` + (legacy.length ? `；另有旧门 win、未按现行门复核 ${legacy.length} 条（${legacy.map((i) => i.title).join('、')}），不计入` : ''),
   `- **读书笔记**: 《逃不开的经济周期》已发布 ${reading.length} / 33 章`,
   `- **世界地图词条**: ${mapCount} 条`,

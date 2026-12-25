@@ -1,7 +1,7 @@
 {
  "version": 2,
  "updated": "2026-12-25",
- "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=待扒 in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
+ "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=还没有成绩(分到哪一组看 wait) in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
  "ideas": [
   {
    "id": "momentum-regime-overlay",
@@ -1911,7 +1911,11 @@
    "notes": "FRED BAMLH0A0HYM2 免 key 路径结构性限流（2026-09-24 重试确认）：fredgraph.csv 无论带何种日期参数（cosd/coed、observation_start/end 均实测）都只返回 2023-09-25→2026-09-23 共 795 行；对照实验证明是序列特有授权限制（同参数对 DGS10 可拉回 1996 年，p10 成功）。第三方交叉确认：2026 年 4 月起 FRED 将该 ICE 授权序列限制为滚动约 3 年窗口，1996 年以来的全历史只能走带 key 的 FRED API。DBnomics API 本机网络不可达，无其他免费全历史源。'靠谱' bar 要求 ≥10 年且覆盖 2008，仅 2-3 年数据无法满足；用 BAA-AAA/VIX 等代理序列会改变规则量纲与 500bp 阈值，不忠实，故不硬测。重试路径：用户在 fredaccount.stlouisfed.org/apikey 注册免费 key 后，用 api.stlouisfed.org/fred/series/observations?series_id=BAMLH0A0HYM2&api_key=KEY&file_type=csv 拉全量再重跑。验证记录：sweeps/marathon/p8-credit-spread/DATA_NOTES.md（含 2 年样本 oas.csv 作为限流证据）。2026-11-01复探：live browser只读核查FRED BAMLH0A0HYM2，2023-10-31→2026-10-29，约794点，仍约3年滚动窗口（FRED注：2026-04起该序列只含3年观测），仍不满足≥10年且覆盖2008，仍blocked，仍需用户FRED key走带key API。",
    "strategy_type": "配置轮动",
    "frequency": null,
-   "asset": "HYG/LQD/AGG"
+   "asset": "HYG/LQD/AGG",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：公司债利差的完整历史，要注册 FRED 的免费钥匙"
+   }
   },
   {
    "id": "p9-crypto-xsmom",
@@ -3085,7 +3089,11 @@
    "notes": "BLOCKED（数据不行，不硬测）。pytrends 对本机出口 IP 限流：裸请求/带 cookie 均 HTTP 429；TrendReq 初始化后 widget 请求 read timeout（60s/90s 均试过）；feasibility（15 ticker x 3 采样）跑 13 分钟 0 batch 完成；60 分钟冷却后单次探针 PROBE_OK（1.6s 返回 93 行，证明按量限流非永久封禁），但探针后连续 12 次尝试全部失败（411/ProxyError 交替）。全样本需 69 次成功请求（92 ticker / 4 每批 x 3 采样），以观测到的限流行为（冷却 60 分钟换 1 次成功）不可完成。重试路径：scripts/download_trends.py + backtest.py 已就绪并通过合成数据端到端验证（anchor=AAPL 跨批归一化、3 采样中位数、歧义 ticker 剔除名单已编码）；data/prices.csv（S&P 100 + SPY，2007-06→2026-09，4860 天）已缓存。待 IP 解限或换出口后重跑。产物见 sweeps/marathon/r3-attention-reversal/。2026-11-01复探：单次pytrends探针（AAPL，2026-06→2026-09，geo=US），1.3秒即411，与10-31形态一致，全样本69次成功请求仍不可完成，仍blocked。2026-11-08 复探：venv 内装好 pytrends（系统 pip 被 PEP 668 锁，改 venv；另降 urllib3 到 1.26.18 绕过 method_whitelist 不兼容），单次 AAPL 探针（2026-06→2026-09，geo=US）1.5 秒即 Google 411，与 11-01 形态一致；全样本 69 次成功请求仍不可完成，仍 blocked。",
    "strategy_type": "均值回归",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：谷歌搜索量，下载被限流"
+   }
   },
   {
    "id": "r4-hash-ribbons-regime",
@@ -3912,7 +3920,11 @@
    "notes": "强制前置 gate：先确认 FINRA 双周 CSV 免费历史是否够 10 年、disclosure 日期是否 PIT；不满足则此条作废（blocked），不硬测。gate 未过，blocked，不硬测。FINRA 官方口径（2026-10-31 实查 finra.org）：互动表与 API 均为 5 年滚动；档案文件回溯至 2014，但 2021-06 前仅含 OTC、不含交易所上市股——对 IWM 上市小盘而言，FINRA 渠道的交易所上市股免费历史约 2021→2026（约 5 年），不够 10 年。PIT 部分本身可构造：结算日为每月 15 日/月末最后一个结算日，报告在结算日后第 2 个营业日 18:00 前上报、公布于结算日后第 7 个营业日，结算日+公布日历均可查，故交易日可定在公布日之后；但历史长度已判死，不因 PIT 可构造而放行。NYSE 集团短 interest 文件为订阅制（SFTP/AWS），非免费渠道，不作为替代。产物：本 diff 与运行日志 goals/idea-catalog/hidden_files/2026-10-31-daily-digging-2219.md。",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：2021 年以前的做空数据"
+   }
   },
   {
    "id": "r5-insider-buying-cluster",
@@ -3986,7 +3998,11 @@
    "notes": "与已杀 p10（久期择时）不同：这是行业轮动不是久期押注。数据：FRED 30 年期抵押贷款利率（周度，1971 年起）+ XHB/SPY。主规格（事前定死）：周度信号，过去 12 周抵押贷款利率变化 > +0.25pp 则下周持 SPY、否则持 XHB，切换一次扣 10bps（卖+买），周收益 Sharpe（rf=0，×√52），窗口 2006-02-17→2026-10-30（XHB 上市起，1081 周，含 2008/2020/2022 熊市）。点估计全败：全样本 Sharpe 策略 0.339 vs SPY 0.677（门 1.177）、vs XHB 0.315（门 0.815），累计 +227.1% vs XHB +181.71% / SPY +771.2%，最大回撤 -73.51%；筛选段（2006→2022-09）0.297 vs SPY 0.569，留出段（2022-09→2026-10）0.592 vs SPY 1.225 / XHB 0.649；熊市段（SPY 回撤 ≥20% 的 116 周）-0.772 < SPY -0.375。但正式判决为 blocked 而非 killed：20 年仅 69 次切换，低于新规交易数 ≥100 的下限，点估计失败不作定论，不硬杀。FRED MORTGAGE30US 本轮实测全量可拉（1971-04-02→2026-10-29），数据不是瓶颈。产物：goals/idea-catalog/hidden_files/r5-mortgage-homebuilder-rotation/（backtest.py、results.json、MORTGAGE30US.csv、weekly.csv）。",
    "strategy_type": "套利/配对",
    "frequency": "周频",
-   "asset": "XHB/SPY"
+   "asset": "XHB/SPY",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r5-gasoline-discretionary",
@@ -4051,7 +4067,11 @@
    "notes": "P4 争议条目：强制前置证伪——第一步在可交易微盘 universe 上复现 Martineau vs 2025 论文分歧（是否含微盘股+如何度量），扣除 5bps 后超额不存在则直接杀。与目录\"公告日溢价\"不同（漂移 vs 当日），不算重叠2026-11-01 午间轮次数据 gate 未过（blocked，未回测）：SUE 需付费 IBES 一致预期+离散度时点 vintage（EDGAR 仅有实际 EPS，算不出 SUE；随机游走代理是另一信号，不得代测；价格型 EAR 代理属循环定义，不得主测）；公告日无免费带盘前/盘后时刻的时点面板（8-K 申报日 ≠ 发布日）；微盘时点成分需 NYSE 市值断点历史（现名单回测属后视选股）；免费价格缺 CRSP 退市收益（微盘退市为一阶成分）。文献分歧（UCLA 2026-01-21）：Martineau 2022 称非微盘 PEAD 2006 后消失；2025 复活两篇均未剔微盘；Subrahmanyam 2025 复现含微盘 t=2.18、剔微盘 t=1.43——先验指向复活表象由微盘驱动，但不得直接当作本条 killed 证据，仍需自己的 IBES SUE 回测。重试路径：WRDS（IBES+CRSP）到位后按预注册主规格执行（极端十分位多空、60 交易日、5bps、80/20 留出、熊市段、门 max(0.6, SPY Sharpe+0.5)）并附价差敏感性。产物：goals/idea-catalog/hidden_files/2026-11-01-daily-digging-1100/pead-microcap/（PRE_REGISTER.md、DATA_FEASIBILITY.md、RESULT.md）。。",
    "strategy_type": "事件驱动",
    "frequency": "日频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：分析师预测，要付费"
+   }
   },
   {
    "id": "r6-sector-xsmom-top3",
@@ -4150,7 +4170,11 @@
    "notes": "2026-11-01 新点子实测（blocked）：23 年仅 30 次切换（61 腿）<100 笔下限，点估计不作定论。点估计照常报告：筛选段 Sharpe 0.518 vs 门 1.271 不过，留出段 0.926 vs 门 1.426 不过（留出段 56 个月未换仓，数字与 SPY 完全相同），熊市段 0.171 vs SPY 0.243 不过；回撤保护真实（-27.50% vs -50.78%）但复利代价更大，与 GEM 同方向。Yahoo 复权价，单边 5bps。产物：goals/idea-catalog/hidden_files/2026-11-01-daily-digging-1100/new-ideas/03-spy-tlt-relmom/。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/TLT"
+   "asset": "SPY/TLT",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 61 笔"
+   }
   },
   {
    "id": "r6-tom-spy",
@@ -5254,7 +5278,11 @@
    "verdict": "blocked",
    "strategy_type": "其他",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：杜邦 2005 到 2014 年的股价和分红"
+   }
   },
   {
    "aliases": [],
@@ -5476,7 +5504,11 @@
    "verdict": "blocked",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "VIX"
+   "asset": "VIX",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 12 笔"
+   }
   },
   {
    "aliases": [],
@@ -5615,7 +5647,11 @@
    "verdict": "blocked",
    "strategy_type": "配置轮动",
    "frequency": "日频",
-   "asset": "TQQQ/QQQ/SPY"
+   "asset": "TQQQ/QQQ/SPY",
+   "wait": {
+    "group": "不用测",
+    "why": "交易太少：约 30 笔"
+   }
   },
   {
    "aliases": [],
@@ -6523,7 +6559,11 @@
    "notes": "2026-11-11 新点子实测（blocked）：19 年仅 47 次袖进出，低于新规交易数 ≥100 的下限，点估计失败不作定论，不硬杀。点估计照常报告：筛选段 Sharpe 0.775 vs 门 1.122（SPY 0.622+0.5）不过，留出段 1.298 vs 门 1.900（SPY 1.400+0.5）不过，熊市段 0.863 vs SPY -0.438 过；全窗口 Sharpe 0.894 vs SPY 0.751，累计 +1975.65% vs SPY +637.27%，最大回撤 -25.33% vs SPY -50.78%。±3% 缓冲带使袖状态极粘，47 次变化是机制本身的慢，不是数据问题。合成版说明：原基金 GDE/NTSX 历史太短，2006–2026 全窗口无法直接跑；本测试以无杠杆 ETF 收益 × 敞口倍数合成，超 100% 的部分按 BIL 收益计融资成本（E=0 时公式给出 BIL 收益），非原基金实盘版。Bug 修正：首版 MonthEnd 偏移使约 30% 持有月被静默跳过（日收益 3401 天），已按月末清单位置重算（4844 天），累计由 +984.89% 修正为 +1975.65%，判决不变。产物：goals/idea-catalog/hidden_files/2026-11-11-daily-digging/（PRE_REGISTER.md、backtest_stacked.py、results_stacked.json）。（熊市段 Sharpe 为日收益 √252 计）",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 47 笔"
+   }
   },
   {
    "aliases": [],
@@ -6625,7 +6665,11 @@
    "notes": "2026-11-11 新点子 hunting，规则已预注册、先数切换次数：2006–2026 仅 2 次切换，低于新规交易数 ≥100 的下限，直接判 blocked，不硬测。计数口径：multpl 月度 S&P 500 盈利收益率（E/P，1871 年起；Shiller 原始 xls 已 404）+ FRED DGS10 月均值；超额收益用 ^GSPC 月收益 − TB3MS/12；expanding OLS（最少 24 个月历史），1964–2026 共 753 次决策、434 个 SPY 月 vs 319 个 SHY 月，2006–2026 窗口内仅 2 次翻转——YG 是慢变量，回归预测符号几乎不动。Quantpedia 自述样本外回测“略负”、alpha 衰减，与计数结论一致。重试路径：无（切换次数是信号本身的性质，换窗口不改结论）。产物：goals/idea-catalog/hidden_files/2026-11-11-daily-digging/（PRE_REGISTER.md、count_fedmodel.py、fedmodel_count.json）。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/SHY"
+   "asset": "SPY/SHY",
+   "wait": {
+    "group": "不用测",
+    "why": "交易太少：20 年只换 2 次"
+   }
   },
   {
    "aliases": [],
@@ -7514,7 +7558,11 @@
    "notes": "2026-11-13 新点子实测（blocked）：18 次年再平衡尝试，仅 7 腿，低于新规交易数 ≥100 的下限，点估计失败不作定论，不硬杀。价值桶（B/M 前 20%）每年 56–84 只，但九项 F-Score 需全部输入齐全——2024 年桶内 84 只中有 74 只缺毛利（银行/保险/REIT 不报毛利），另有 29 只缺净利润、38 只缺流动资产/负债，历年仅 0–9 只可完整打分。点估计照常报告（不作定论）：筛选段 Sharpe 0.589 vs 门 1.150（SPY 0.650+0.5）不过；留出段 0.122 vs 门 1.173（SPY 0.673+0.5）不过；熊市段 Sharpe 未定义（窗口内持仓日为 0）；全窗口 Sharpe 0.497 vs SPY 0.633，累计 +133.73% vs SPY +77.98%，最大回撤 -39.50% vs SPY -13.53%。多头腿单独 Sharpe 0.417、累计 +105.59%。阻塞原因：免费 EDGAR 数据上九项齐全的 S&P 500 价值股太少——是数据问题，不是策略被证伪。后续线索：去掉毛利率一项的 8 项版可作新候选重走预注册流程（本轮不测）。产物：goals/idea-catalog/hidden_files/2026-11-13-daily-digging/（PRE_REGISTER.md、backtest_piotroski.py、results_piotroski.json）。（熊市段 Sharpe 为日收益 √252 计）",
    "strategy_type": "截面因子",
    "frequency": "日频",
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 7 笔"
+   }
   },
   {
    "aliases": [],
@@ -7602,7 +7650,11 @@
    ],
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 42 笔"
+   }
   },
   {
    "aliases": [],
@@ -7680,7 +7732,11 @@
    "notes": "2026-11-13 新点子实测（blocked）：20 年仅 54 次入场，低于新规交易数 ≥100 的下限，点估计失败不作定论，不硬杀。点估计照常报告：筛选段 Sharpe -0.007 vs 门 1.014（SPY 0.514+0.5）不过；留出段 0.043 vs 门 1.852（SPY 1.352+0.5）不过；熊市段 -0.776 vs SPY -0.310不过；全窗口 Sharpe 0.001 vs SPY 0.655，累计 -0.61% vs SPY +495.64%，最大回撤 -17.33% vs SPY -52.20%。死因（除交易数不足外）：信号本身极弱——三条件叠加（周线 MACD 柱上升 + 日线 Stochastic 超卖回升 + 次日收盘突破信号日高点）20 年仅触发 54 次，且熊市段亦败（-0.776 vs SPY -0.310，周线趋势门滞后、熊市里仍持多）。MACD 用 EMA 快速启动、首信号 2006-08（warmup 短，已注）；第三屏原版是日内挂 buy-stop，本轮用日线改编（Yahoo 无免费 1 小时线 10–20 年历史）。与 sweep-macd-strategy、sweep-stochrsi 同族但三时间框架系统，分家见 PRE_REGISTER。阻塞原因：信号太稀疏——是机制本身的罕见，不是数据问题。产物：goals/idea-catalog/hidden_files/2026-11-13-daily-digging/（PRE_REGISTER.md、backtest_triple_screen.py、results_triple_screen.json）。（熊市段 Sharpe 为日收益 √252 计）",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "aliases": [],
@@ -7873,7 +7929,11 @@
    "notes": "2026-11-14 抢救变体实测（blocked）：17 次年再平衡、仅 59 腿，低于新规交易数 ≥100 的下限，点估计失败不作定论，不硬杀。点估计照常报告（不作定论）：筛选段 Sharpe 1.261 vs 门 1.492（SPY 0.992+0.5）不过；留出段 0.743 vs 门 1.869（SPY 1.369+0.5）不过；熊市段 -0.248 vs SPY -0.967过；全窗口 Sharpe 1.155 vs SPY 1.060，累计 +2173.46% vs SPY +880.97%，最大回撤 -27.13% vs SPY -23.93%。阻塞原因：top 十分位成员高度粘性（每年约 16 只、17 年仅 59 次新进入），是机制本身的慢，不是数据问题。多头腿全窗口 Sharpe 1.155、累计 +2173.46%，但留出段 0.743 vs 门 1.869 大败，点估计本身也不过门。2026 年重排多沿用 FY2024（facts 缓存中 FY2025 覆盖仅 65 只）。产物：goals/idea-catalog/hidden_files/2026-11-14-daily-digging/（PRE_REGISTER.md、backtest_rescue_longs.py、results_r18-gpa-long.json）。（熊市段 Sharpe 为日收益 √252 计）",
    "strategy_type": "日历效应",
    "frequency": "日频",
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "aliases": [],
@@ -8064,7 +8124,11 @@
    "notes": "2026-11-14 新点子实测（blocked）：18 次年再平衡尝试，仅 22 腿，低于新规交易数 ≥100 的下限，点估计失败不作定论，不硬杀。价值桶每年 56–84 只，八项齐全者历年仅 0–23 只（2024 年 19 只、2026 年 12 只）。点估计照常报告（不作定论）：筛选段 Sharpe 0.591 vs 门 1.167（SPY 0.667+0.5）不过；留出段 0.248 vs 门 1.076（SPY 0.576+0.5）不过；熊市段 -1.661 vs SPY -1.079不过；全窗口 Sharpe 0.535 vs SPY 0.642，累计 +174.97% vs SPY +154.41%，最大回撤 -39.50% vs SPY -23.93%。多头腿单独 Sharpe 0.558、累计 +220.81%。阻塞原因：去掉毛利率只解了一半——价值桶里银行/保险占大头，另有 38/84 只缺流动资产/负债口径（2024 年），八项仍凑不齐；是数据问题，不是策略被证伪。无学术标准的八项版定义，是本库自研改编，notes 明说。2026 年重排多沿用 FY2024（facts 缓存中 FY2025 覆盖仅 65 只）。产物：goals/idea-catalog/hidden_files/2026-11-14-daily-digging/（PRE_REGISTER.md、backtest_piotroski_f8.py、results_piotroski_f8.json）。（熊市段 Sharpe 为日收益 √252 计）",
    "strategy_type": "截面因子",
    "frequency": "日频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 22 笔"
+   }
   },
   {
    "aliases": [],
@@ -8141,7 +8205,11 @@
    "notes": "2026-11-14 新点子实测（blocked）：238 次月再平衡、仅 95 腿，低于新规交易数 ≥100 的下限，点估计失败不作定论，不硬杀。111/238 个月持 SHY。点估计照常报告（不作定论）：筛选段 Sharpe 0.414 vs 门 1.115（SPY 0.615+0.5）不过；留出段 0.002 vs 门 1.879（SPY 1.379+0.5）不过；熊市段 0.722 vs SPY -0.438过；全窗口 Sharpe 0.315 vs SPY 0.741，累计 +66.36% vs SPY +647.75%，最大回撤 -31.21% vs SPY -50.78%。阻塞原因：MOVE 波动率区制极粘，238 个月仅约 48 次切换——是机制本身的慢，不是数据问题。点估计本身也不过门（筛选段差 0.701、留出段差 1.877）。实现教训：首版因 MOVE 序列比 SPY 少约 91 天、reindex 后 rolling 窗口含 NaN 导致信号恒为假（SHY 月数 0/238），已修复为先 ffill 到 SPY 日历再算 rolling 统计，重跑后 SHY 月数 111/238；本条数字为修复后版本。产物：goals/idea-catalog/hidden_files/2026-11-14-daily-digging/（PRE_REGISTER.md、backtest_move_duration.py、results_move_duration.json）。（熊市段 Sharpe 为日收益 √252 计）",
    "strategy_type": "波动率",
    "frequency": "月频",
-   "asset": "SHY/TLT/SPY"
+   "asset": "SHY/TLT/SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 95 笔"
+   }
   },
   {
    "aliases": [],
@@ -9226,7 +9294,11 @@
    "notes": "2026-11-16 新点子实测（blocked，信号太少，不硬测）。20 年仅 17 个原始信号、交易 16 笔，<100 下限。点估计（不作定论）：筛选段 Sharpe 0.170 vs 门 1.044，留出段 2.398 vs 门 1.611（仅 ~3 笔，噪声）；熊市段 0.332 vs SPY -0.438 过；全窗口 Sharpe 0.612 vs SPY 0.637，累计 +23.75% vs SPY +769.24%，最大回撤 -6.69%。死因：五条件流星线定义在 SPY 日线上过于严格，信号稀疏到无法统计检验。与已杀亲戚区别：r15-oops-spy 是跳空失败做多，close-near-low（已发布）是收盘近低点均值回归做多，本条是顶部反转形态做空。产物：goals/idea-catalog/hidden_files/2026-11-16-daily-digging/（PRE_REGISTER.md §3f、backtest_shooting_star.py）。",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 16 笔"
+   }
   },
   {
    "aliases": [],
@@ -9267,7 +9339,11 @@
    "notes": "2026-11-16 新点子实测（blocked，翻转太少，不硬测）。50 根摆动定义：摆动高点 194 个、摆动低点 666 个，但 20 年仅 69 次 SPY/SHY 切换，<100 下限。点估计（不作定论）：筛选段 Sharpe 0.621 vs 门 1.044，留出段 0.971 vs 门 1.611；熊市段 0.841 vs SPY -0.438 过；全窗口 Sharpe 0.699 vs SPY 0.637，累计 +438.26% vs SPY +769.24%，最大回撤 -26.64%；在市 SPY 4068 天 / SHY 1024 天 / 现金 158 天。死因：50 根摆动在日线上过于迟钝，翻转次数不够（首版摆动窗口方向 bug——向后看导致 0 个摆动点，已修正重跑）。指标改编为策略：翻转规则为本轮预注册写死（非 LuxAlgo 原生策略）。与已杀亲戚区别：本质是趋势择时，但信号源为摆动结构（价格结构本身）而非均线/ATR 通道；sweep-supertrend / sweep-ut-bot / r9-spy-52wh 等趋势家族全部 killed。产物：goals/idea-catalog/hidden_files/2026-11-16-daily-digging/（PRE_REGISTER.md §3g、backtest_smc_bos.py）。",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
-   "asset": "SPY/SHY"
+   "asset": "SPY/SHY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 69 笔"
+   }
   },
   {
    "aliases": [],
@@ -9297,7 +9373,12 @@
    "notes": "2026-11-16 新点子 hunting，未测，翻转次数门 blocked：T10YIE 63 日变化月频信号，240 个月（2006-11→2026-10）中 TIP 130 月 / IEF 110 月，仅 87 次翻转 → legs 88 <100，直接 blocked，未跑回测。FRED T10YIE 数据已验证可拉（2003-01-02 起）。与已杀亲戚区别：r4-inflation-hedge-rotation 是通胀冲击事件切换防守腿（TLT vs GLD/短债），本条用盈亏平衡通胀率的动量轮动 TIP/IEF。产物：goals/idea-catalog/hidden_files/2026-11-16-daily-digging/（PRE_REGISTER.md §3h）。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "TIP/IEF/SPY"
+   "asset": "TIP/IEF/SPY",
+   "wait": {
+    "group": "能测",
+    "why": "数据：美国财政部的利率。以前说交易太少，按现在的数法约 174 笔，够了。",
+    "first": true
+   }
   },
   {
    "aliases": [],
@@ -9453,7 +9534,11 @@
    "notes": "2026-11-16 新点子 hunting，数据门 blocked，记 backlog。探针结果：SEC EDGAR submissions JSON 可用（Berkshire CIK 1067983：recent 块 39 份 13F-HR，自 2017-02 起；另有 submissions-001.json 覆盖 1998–2017）；最新 13F-HR 主文档可拉（xslForm13F_X02/primary_doc.xml）。Blocked 原因有二：① 65 家名单无法忠实重建——原文只举例、未给全表，“选股型 ≤500 只”的定义不足以唯一确定名单；② 全量规模（65 家 × ~80 季 ≈ 5000 份文件 + 2013 年前 TXT 持仓表解析 + CUSIP→ticker 映射 + 时点 S&P 500 成分）超本轮预算。原文自报：卖出篮子年均 +1.9pp（t=1.0，不显著），是三个篮子里唯一跑赢的腿。与已杀亲戚区别：r3-insider-cluster / r8-insider-value 是 Form 4 内幕人交易，本条信号源是机构季报持仓变化。产物：goals/idea-catalog/hidden_files/2026-11-16-daily-digging/（PRE_REGISTER.md §3k、RUN_LOG.md §5）。",
    "strategy_type": "事件驱动",
    "frequency": "季频",
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：65 家基金的名单，原文没列全"
+   }
   },
   {
    "aliases": [],
@@ -9482,7 +9567,11 @@
    "notes": "2026-11-16 新点子 hunting，数据门 blocked，记 backlog：木材期货连续合约 LBS=F 在 Yahoo 已下架（query1 404、yfinance “possibly delisted”；LB=F 同样无数据），无免费替代源（FRED 只有月度 PPI、WOOD 是木材股 ETF、非论文的期货标的）。与已杀亲戚区别：r5-copper-gold（铜金比风险开关）已 killed——同属“商品比值定风险开关”家族，机制高度相似，这是本条最大的负先验；区别是木材=住房/建筑需求（周期更纯）、形成期 13 周（铜金用 200 日均线）、周频。产物：goals/idea-catalog/hidden_files/2026-11-16-daily-digging/（PRE_REGISTER.md §3、hunting_routeA.md）。",
    "strategy_type": "配置轮动",
    "frequency": "周频",
-   "asset": "SPY/TLT"
+   "asset": "SPY/TLT",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：木材期货价格"
+   }
   },
   {
    "aliases": [],
@@ -9749,7 +9838,11 @@
    "notes": "2026-11-17 新点子 hunting，窗口门 blocked，记 backlog，未硬测。规则已按 Alpha Architect 四篇系列钉死。Blocked 理由（本轮实测）：特许经营四项指标全部要求 8 年连续财报史；EDGAR XBRL 探针（10 只大盘股）显示 NetIncomeLoss 最早财年多为 2009（MSFT 2010、Abbott 2013），GrossProfit 对 XOM/JPM/WMT/PG/CVX 缺失（银行/零售不单列毛利）；最早可形成组合约 2017 年，窗口约 2017→2026 ≈ 9 年，远低于 15 年下限。附注：Alpha Architect Part 3a 的 FCF 定义文字为“NI − D&A − ΔWC − CapEx”，与会计恒等式（NI + D&A − ΔWC − CapEx）符号相悖，疑为原文笔误；若未来重测，须按书的标准式并在 PRE_REGISTER 里写明此偏差。产物：goals/idea-catalog/hidden_files/2026-11-17-daily-digging/（PRE_REGISTER.md §3a）。",
    "strategy_type": "配置轮动",
    "frequency": "日频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "不用测",
+    "why": "历史太短：约 9 年"
+   }
   },
   {
    "aliases": [],
@@ -9779,7 +9872,11 @@
    "notes": "2026-11-17 新点子 hunting，窗口门 blocked，记 backlog，未硬测。Blocked 理由：5 年销售增长需 EDGAR 2009 年起的销售数据，最早可形成组合约 2014-04，窗口约 2014→2026 ≈ 12 年，低于 15 年下限。3 年增长版等于改论文，不做。产物：goals/idea-catalog/hidden_files/2026-11-17-daily-digging/（PRE_REGISTER.md §3b）。",
    "strategy_type": "其他",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "不用测",
+    "why": "历史太短：约 12 年"
+   }
   },
   {
    "aliases": [],
@@ -9809,7 +9906,11 @@
    "notes": "2026-11-17 新点子 hunting，交易数门 blocked，记 backlog，未硬测。Blocked 理由（本轮实数）：QQQ 日线 2014→2026，200 日均线穿越 62 次 → 约 62 腿 <100 下限（与 r6-spy-tlt-relmom、r12-tqqq-qqq-band 同一 legs 口径：切换次数计腿）。FinLab 自测亦 Fails（Sharpe 0.89 vs QQQ 0.93）。与已杀亲戚区别：防守腿是备兑 ETF（卖出看涨期权收权利金、平滑收益）而非 TLT/现金/BIL，库内尚无以备兑 ETF 作防守腿的条目。产物：goals/idea-catalog/hidden_files/2026-11-17-daily-digging/（PRE_REGISTER.md §3c）。",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
-   "asset": "QQQ/SPY"
+   "asset": "QQQ/SPY",
+   "wait": {
+    "group": "能测",
+    "why": "数据：Yahoo 价格。以前说交易太少，按现在的数法约 124 笔，够了。"
+   }
   },
   {
    "aliases": [],
@@ -9839,7 +9940,11 @@
    "notes": "2026-11-17 新点子 hunting，数据门 blocked，记 backlog，未硬测。Blocked 理由（本轮实测）：FRED 各国 CLI 序列（*LOLITONOSTSAM，20 国面板已下载）真实数据止于 2024-01-01；OECD SDMX API 多条路径均 404/301（api.oecd.org/sdmx-json/data/MEI_CLI/...、MEI/M.USA.CLI/...、stats.oecd.org/...），无可用 CLI 数据源，DI 算不出，legs 无法计数（作者自报每年约 1.7 次配置调整 → 窗口内约 31 次配置切换，选股切换未计，legs 可能接近 100 阈值）。前视声明：若未来重测，用最新 vintage CLI（AllocateSmartly 指出最早 vintage 更干净，但本轮无 vintage 面板）。产物：goals/idea-catalog/hidden_files/2026-11-17-daily-digging/（PRE_REGISTER.md §3f、hunting_routeB.md）。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/IEF/BIL"
+   "asset": "SPY/IEF/BIL",
+   "wait": {
+    "group": "能测",
+    "why": "数据：OECD 领先指标，今天试过能下。先数交易够不够 100 笔。"
+   }
   },
   {
    "aliases": [],
@@ -10141,7 +10246,11 @@
    "notes": "2026-11-18 新点子 hunting，SG&A 覆盖门 blocked，记 backlog，未硬测。Blocked 理由（本轮实测）：EDGAR 本地缓存 annual_r21.pkl（471 只）与 annual_r19.pkl（461 只）均无 SG&A 列——两版解析器的 TAG_LISTS 均未拉取 SellingGeneralAndAdministrativeExpense；覆盖 0/471 只，首年、形成年可比宇宙均不存在，按 PRE_REGISTER §3c 规则记 blocked（窗口门，QV 先例）。简化版“过去 5 年 SG&A 累计 / 总资产”是另一规格，须另立 PRE_REGISTER，本轮不做。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3c、hunting_routeA.md）。",
    "strategy_type": "其他",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。先看有多少家公司报了销售管理费。"
+   }
   },
   {
    "aliases": [],
@@ -10170,7 +10279,11 @@
    "notes": "2026-11-18 新点子 hunting，窗口门 blocked，记 backlog，未硬测。Blocked 理由：IPO ETF 2013-10-14 上市，全历史仅 13.1 年，低于 monthly 再平衡 15 年下限 1.9 年。按 daily 口径跑等于改策略（月频再平衡是规格本身），不做。借券费未计（5bps 单边口径下），notes 披露。背景：Ritter 数据 IPO 3 年买入持有跑输市场 -20.5pp（年化 -5.5%），5 年跑输风格匹配公司 -2.1%/年。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3e、hunting_routeA.md）。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "不用测",
+    "why": "历史太短：约 13 年"
+   }
   },
   {
    "aliases": [],
@@ -10200,7 +10313,11 @@
    "notes": "2026-11-18 新点子 hunting，数据门 blocked，记 backlog，未硬测。Blocked 理由：managed futures 腿 2019 年前无 Yahoo 历史（KMLM 始于 2020-12、DBMF 始于 2019-05）；本轮搜索未找到免费可下载的 BTOP50 / SG CTA 日历史（BarclayHedge 仅 BTOP FX 日收益可下载，非 BTOP50；其余为付费源），15–20 年月频窗口建不起来。其余腿可重建（TQQQ = 3×QQQ 日收益模拟 2010-02 前、ZROZ = TLT×1.4 2009-11 前、RSST = SPY+KMLM 组合、GDE = SPY+GLD 组合），但 managed futures 腿是 binding 约束。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3f、hunting_routeB.md）。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：期货趋势基金 2019 年以前的价格"
+   }
   },
   {
    "aliases": [],
@@ -10229,7 +10346,11 @@
    "notes": "2026-11-18 新点子 hunting，规则不完整 blocked，记 backlog，未硬测。Blocked 理由：可公开读到的来源未给全规则——TIP 金丝雀的确切定义、“13612 动量”的确切定义、部分撤退的具体留仓腿均未完整写明；原文 r/LETFs 帖因 Reddit 被墙无法直读；BestFolio Signals 页为 Pro 付费墙。规则钉不死，不硬测。近亲：r17-haa、r17-haa-simple、r18-daa、r20-vaa-g12、r20-baa-g12 全部 killed（金丝雀 + top-N 动量轮动家族）；Chimeric 共享骨架但打分机制（相关系数调整 Vitral 分）、杠杆宇宙、部分撤退三点不同，应作为不同实现测试、不是 HAA 重测。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3g、hunting_routeB.md）。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：打分方法没公开全"
+   }
   },
   {
    "aliases": [],
@@ -10257,7 +10378,11 @@
    "notes": "2026-11-18 新点子 hunting，事件清单门 blocked，记 backlog，未硬测。Blocked 理由：全量事件清单须从 SEC Form 10 自建；Ceta 仅有 30 起 2011–2024 种子清单，远不足 100 事件；Wikipedia 最大分拆列表不全。本轮只测了 CSD 参考规格（r22-spinoff-csd，killed），事件层记 backlog。文献称子公司 3 年超额约 +25%（McConnell & Ovtchinnikov 2004），S&P Global：分拆后首 30 天 -2.28%（抛压），随后 1 年累计超额 +8.39%、3 年 +22.08%。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3h、hunting_routeA.md）。",
    "strategy_type": "事件驱动",
    "frequency": "日频",
-   "asset": "SHY/SPY"
+   "asset": "SHY/SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：分拆公司的清单"
+   }
   },
   {
    "aliases": [],
@@ -10286,7 +10411,11 @@
    "notes": "2026-11-18 新点子 hunting，数据门 blocked，记 backlog，未硬测。Blocked 理由：借券费率数据（Markit/FIS）不在现有数据栈；宇宙需 CRSP 时点成分，Yahoo 给不出；loan fee 数据始于 2013-07，月频窗口仅约 9 年 <15 年下限。用 short interest 作代理属于未验证的改规格，不做。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3i、hunting_routeB.md）。",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：借券费率，要付费"
+   }
   },
   {
    "aliases": [],
@@ -10315,7 +10444,11 @@
    "notes": "2026-11-18 新点子 hunting，规则不完整 blocked，记 backlog，未硬测。Blocked 理由：可公开读到的摘要/解读未完整列出 6 成分与打分方法（仅确认 P/S、CAPE 超额收益率、利润率、保证金债务增速、股债相关性与 sector 序列六项的存在，sector 序列定义不明）；完整重建须 SSRN 全文（abstract 7541883），本轮未取到。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3j、hunting_routeB.md）。",
    "strategy_type": "其他",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：六个指标怎么打分没写清"
+   }
   },
   {
    "aliases": [],
@@ -10344,7 +10477,11 @@
    "notes": "2026-11-18 新点子 hunting，数据工程量 blocked，记 backlog，未硬测。Blocked 理由：每年数千份 13D，需过滤初始申报 + 激进意图（Item 4 文本），数据集须另建；本轮不做。制度变化：2023-10 起 13D 申报截止从 10 天缩至 5 个工作日。先验提示：文献 +7% 是 (-20,+20) 公告窗口收益，大多发生在申报前（建仓拉升+泄漏），申报日收盘买入 capture 不到；Greenwood & Schor (2009)：最终被收购的目标长期异常收益高，未被收购的与零无异——可交易 edge 只剩收购概率溢价。与 r3-insider-cluster / r8-insider-value（Form 4 内幕人）不同数据源，不算近亲。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3l、hunting_routeA.md）。",
    "strategy_type": "事件驱动",
    "frequency": "日频",
-   "asset": "SHY/SPY"
+   "asset": "SHY/SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：激进股东申报的清单"
+   }
   },
   {
    "aliases": [],
@@ -10371,7 +10508,11 @@
    "notes": "2026-11-18 新点子 hunting，数据工程量 + 先验弱 blocked，记 backlog，未硬测。Blocked 理由：S&P 500 内 2006–2026 分拆估计仅 40–70 起 <100，须扩全市场；且先验最弱——Fama et al. (1969)、Lakonishok & Lev (1987)：除权日之后无长期超额；文献的 +7.93% 一年超额是从公告月起算，含公告跳涨 +3.38%，除权日买入会错过公告段（口径差已记录）。公告效应逐期衰减（1975–1980 的 4.26% → 1985–1990 的 2.02%）；分拆股都是前期大涨股，动量混杂，回测须附动量对照。产物：goals/idea-catalog/hidden_files/2026-11-18-daily-digging/（PRE_REGISTER.md §3l、hunting_routeA.md）。",
    "strategy_type": "事件驱动",
    "frequency": "日频",
-   "asset": "SHY/SPY"
+   "asset": "SHY/SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：全市场股票分拆的清单"
+   }
   },
   {
    "aliases": [],
@@ -11172,7 +11313,11 @@
    "date_updated": "2026-12-13",
    "strategy_type": "情绪/资金流",
    "frequency": "月频",
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 26 笔"
+   }
   },
   {
    "aliases": [],
@@ -11202,7 +11347,11 @@
    "notes": "2026-11-19 新点子 hunting，实现门 blocked，记 backlog，未硬测。Blocked 理由：ARMA-GARCH + copula 情景生成管线未建（arch/copulas 实现 + 30 只 ETF 优化，工作量中高）；论文样本 2018-12→2026-10 仅约 8 年，低于 monthly 15 年下限——把宇宙收窄到 2006 年即存在的 ETF 属改规则，须另立 PRE_REGISTER。本轮不测，记 backlog。另注：论文自报条件情景“没有持续降低已实现下行风险”，结论偏负面。产物：goals/idea-catalog/hidden_files/2026-11-19-daily-digging/（PRE_REGISTER.md §3m）。",
    "strategy_type": "其他",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "不用测",
+    "why": "历史太短：约 8 年"
+   }
   },
   {
    "aliases": [],
@@ -11230,7 +11379,11 @@
    "notes": "2026-11-19 新点子 hunting，实现门 blocked，记 backlog，未硬测。Blocked 理由：预测模型本身须按 SSRN 全文实现（BYU 版与 Kenan 版摘要数字不一致：年化 2.80% vs 3.65%），本轮未取到全文、模型未复现；hunter 自己的条件：模型做不出来就撤回、不硬测。记 backlog。降级为“滞后值代替预测值”属改规则，不做。产物：goals/idea-catalog/hidden_files/2026-11-19-daily-digging/（PRE_REGISTER.md §3n）。",
    "strategy_type": "事件驱动",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：论文全文没拿到"
+   }
   },
   {
    "aliases": [],
@@ -11259,7 +11412,11 @@
    "notes": "2026-11-19 新点子 hunting，数据门 + 交易数门 blocked，记 backlog，未硬测。Blocked 理由：Yahoo ^CPC 0 行；CBOE API 307 Cloudflare 跳转；无免费 2006–2026 日频 Total PCR 长历史。另：窗口内预估仅 55–65 个事件 <100 笔下限。阈值放宽到 97.5 百分位属改规则，不做。记 backlog。产物：goals/idea-catalog/hidden_files/2026-11-19-daily-digging/（PRE_REGISTER.md §3o）。\n2026-11-25 方向 1 复核与勘误（HUNT_dir1_options.md §三-R2/§四-P1）：CBOE Total/Equity/Index/SPX PCR 日频 CSV 可免费直下（cdn.cboe.com/resources/options/volume_and_call_put_ratios/，2006-11-01→2019-10-04，3,253 个交易日），“无免费长历史”的旧记录已过时，真正缺口是 2019-10→2026 无免费回填；另 claim 写 Total PCR >1.0 与 Scheler 原文序列不符（Total 版 30.9% 的日子 >1.0、n≈1,004；Scheler n=61、均值 ~0.6 的序列更像 Equity PCR，>1.0 仅 26 天），死因描述应以 Equity PCR 为准。结论不变：按 Scheler 自己的表算 Fear 买入 30 日版 Sharpe ≈0.68（年化 +9.5%/波动 13.9%），且 2000–2022 仅 61 个事件 <100 笔下限，算术与交易数双死，仍 blocked，不复活。付费选项（ORATS $599 + $99/月、Unusual Whales API $99/月起）只能解数据门、解不了算术门，未注册未付费，等用户定。\n2026-11-26 补充（方向 1 猎手，HUNT_dir1_options.md）：Sugra 免费档（$0、50 请求/天、全部 1,715 个端点、无信用卡）可把 Total/Equity PCR 从 2019-10-04 续到 2026（GET /api/v1/cboe/put-call-ratio/history?family=total，六个 family，6 次请求拉完），但须注册免费 key——本轮未注册（注册决定权在用户）。Wayback 续接已证伪：最多约 32 个散日（约 2% 覆盖），2019-10→2021-01 完全空白、2022→2026-05 旧 URL 快照无值，r23 不能用 Wayback 复活。2026 新文献反而收紧结论：spboucher 修正版把 v1 的 implied kurtosis long-short Sharpe 2.33 撤回（目标错位 bug），修正后 −0.33；14 个排序里成本后唯一幸存的是 ATM IV 水平排序（10bps 后净 Sharpe 0.34），long-only 翻译约 0.6–0.75，仍够不着两段门。结论不变：仍 blocked，不复活。\n2026-11-27 新窗口探索性回测（exploratory，不合规、不记 win，未走两门 + 分段 + 留出段；PRE_REGISTER_r23_newwindow.md）。数据口子：CBOE 每日统计页 ?dt= 参数可免费重建 2019-10-07→2026-11-25 的日频 PCR（约 1,790 交易日，无需 key、无需注册；2021-01-11、2024-01-02 两处 parent 独立抽查与猎手表逐数对上；2019-10-04 之前与周末为空壳页），r23 近期一段不再被 Sugra 注册卡住。本轮全量抓取 1,795 个交易日、1,795 条成功、0 缺失（fetch_pcr.py，每 2 秒 1 次，约 2 小时 23 分；只存解析后的 ratios，未存原始 HTML）。窗口 2019-10-07→2026-11-25（1,795 个交易日），规则为 11-19 预注册原样（Total PCR >1.0 → 次日收盘买 SPY、持 30 交易日、窗口并集、现金 0 收益、每次新开仓 5bps）。主规则：348 个事件日、16 个独立窗口、82.0% 时间在场；日 Sharpe 0.863 对 SPY 0.800（+0.063，远不到 +0.5 门），月 Sharpe 0.992 对 0.919；累计 +180.1% 对 SPY +169.1%；最大回撤 −33.7% 与 SPY 相同（2020-03 暴跌全程在场）；熊市段 56 天 Sharpe −1.079 与 SPY 相同。敏感性 (A) Equity PCR >1.0：30 事件、6 窗口、在场 20.3%，日 Sharpe 0.675 对 0.800，累计 +74.6% 对 +169.1%，熊市段 −0.348 对 −1.079（躲掉部分熊市但牺牲更多上涨）。敏感性 (B) 30 自然日（Total）：日 Sharpe 0.771 对 0.800，累计 +144.6% 对 +169.1%。结论：新窗口仍不合规（窗口 7.1 年 <10 年下限；Total 版近乎全程在场、无择时信号；Equity 版跑输 SPY），仍 blocked，不复活；抢救放弃——Total 版信号幅度太小（在场 82%）、Equity 版机制跑输，改阈值属改规则（11-19 预注册已禁），且 Goncalves-Pinto & Sala（SSRN 2026-09-29 修订）证实期权量预测力约 90% 是股/期共同信息、期权领先上限约 1/10。独立复核：全新 stdlib 脚本重算三变体全部指标 + 熊市段，全部对上（recheck_r23_newwindow.py）。产物：goals/idea-catalog/hidden_files/2026-11-27-daily-digging/（PRE_REGISTER_r23_newwindow.md、fetch_pcr.py、pcr_2019_2026.csv、spy_2019.json、backtest_r23_newwindow.py、results_r23_newwindow.json、recheck_r23_newwindow.py）。\n2026-11-28 补充（方向 1 猎手，HUNT_dir1_options.md）：PCR 序列延至 2026-11-27（1,796 个交易日；11-27 半日市 TOTAL 0.83 / EQUITY 0.58 / INDEX 1.08 / ETP 0.81 / VIX 0.90 / SPX 1.09；11-26 感恩节休市为空壳页，无数据）。结构性下移：留出段（2025-06-25→2026-11-27，360 天）极值 TOTAL 最高 1.13、EQUITY 0.92、INDEX 1.27、SPX 1.46——除 TOTAL>1.0（25 天）外，所有阈值变体（TOTAL>1.2、EQUITY>1.0/1.2、INDEX>1.5/2.0、SPX>1.5/2.0、PCR 变化率、PCR+VIX 组合）留出段事件数均为 0；最后一个 INDEX>1.5 日是 2025-04-07、最后一个 SPX>1.5 日是 2025-04-08（均在 4 月关税暴跌周）；SPX PCR 年均值 2022 年 1.51 → 2025 年 1.24。结论：PCR 家族在数据与协议双重意义上穷尽——按现行 80/20 协议，没有下一条可测的规则（留出段无法验证，不是跑输）；parent 已用 CSV 独立复算留出段极值与事件数，全部对上。INDEX PCR>1.5 恐慌买入预注册草稿已冻结（HUNT_dir1_options.md §五，分割点 2025-06-24/25、持 30 交易日、5bps、rf=0），但建议不跑：224 个事件日全在筛选段、留出段 0 事件，协议上无法验证；独立窗口仅 26 个；同族两条已测死、先验已塌。新负面证据：Desai (2026-11-12, SSRN 7687260) 预注册测试 15 个 QQQ 期权策略 + 6 个已发表期权信号（含 put/call imbalance），按买卖价成交、经 Holm 多重检验校正后全部失败（parent 已核 ml-quant 摘要：15 个预注册策略与已发表信号经成本与多重比较校正后无一产生可交易 edge）；spboucher 同行评审 v2.0（2026-11-03/04 大修）：OOS 方差增益未存活（中位 MSE 比 1.001、QLIKE 比 1.284），压力关联经多重检验校正后不存活；L1 记录应更新为 v2.0 口径（v1 Sharpe 2.33 已撤 → 十月版边际 → v2.0 均不存活）。Hilliard et al. 2026 CPIR/CPVR 长空组合（年化 61–68%）已拒：需 OPRA 级逐合约数据、样本仅 3 年、无 Sharpe、无 long-only 版。OCC volume-query 2 年硬上限未变（距今天恰好 2 年的 2024-11-28 已无记录，有效窗口严格小于 2 年）。新免费源线索：Squawkflow 每日 UOA 板（squawkflow.com/options-flow/），档案仅从 2026-11-12 起、约 2 周，不够回测，若持续更新数月后可作监测源，是否纳入监测待定。结论不变：仍 blocked，PCR 家族不再写新预注册，下轮只复核当日值 + 扫新文献。\n2026-11-29 补充（方向 1 猎手，HUNT_dir1_options.md）：周日无新交易日，PCR 序列仍为 2019-10-07→2026-11-27 的 1,796 天；CBOE ?dt= 端点仍活，2026-11-27 值单次重拉与 11-28 轮逐值一致（TOTAL 0.83 / EQUITY 0.58 / INDEX 1.08 / ETP 0.81 / VIX 0.90 / SPX 1.09，455,974 字节）。新负面证据：Zaki Amin Ahmad《Does options flow predict stock returns? Twelve nulls and one thin pass》（2026-11-08，zakiamin.com/batin，parent 已读原文核实）——约 42.5 亿笔 OPRA 逐笔交易、预注册 + 锁仓测试：跟随大单方向持有年命中率 49.4%（11,389 个事件，区间含 50%），反向 51.1% 亦含 50%；唯一薄通过的财报前大单倾向规则（+56 bps/5 日，95% 区间 5.1–108.2，命中率仅 50.6%，Carvana 一只票贡献约 1/4 的 gap）作者自评真实概率 40–50%、若真有效应也只有测得值一半、扣成本后约等于零；数据需付费 ThetaData（$80/月起），按规则不注册不付费。结论：Desai + Goncalves-Pinto + Batin 三重阴性——“跟随大单/聪明钱”再有同类主张需自带锁仓 OOS + 成本，否则直接拒。新免费源：SectorTape（th.turriate.com/sectortape）每日 UOA 板，档案实测回溯到 2026-07-29（约 4 个月、~85 个交易日），是目前最长的免费 UOA 档案，但仍远低于 10 年窗口；其 conviction score 定向规则已拒（只有轶事：2026-07-29 一天 LLY/AMD/MSFT/INTC 都对、但指数层面对冲全错 SPY +1.6%、TSLA 看空也错 +4%；score 权重未公开、不可复现为精确规则）。Squawkflow 档案仍不足 1 个月（始于 2026-11-12，约 11 个交易日）；Tapeboard（始于 2026-09-30）、ApexVol、Flowproof、SharePredictions 均为当日型监测源，无长档案。下轮关注：约 2–3 个月后（2027-02 左右）复核 SectorTape/Tapeboard/Squawkflow 档案深度，若 SectorTape 满 1 年可考虑对 conviction score 做一次探索性回测；Batin 财报前规则二次测试 Read 1 在 2027 年 10 月、Read 2 在 2028 年 10 月，确认前不立项。结论不变：仍 blocked，PCR 家族不再写新预注册。\n2026-11-30 补充（方向 1 猎手，HUNT_dir1_options.md）：周一美股未开盘，上个收盘日仍是 11-27（半日市），PCR 序列仍为 2019-10-07→2026-11-27 的 1,796 天，无新增行；CBOE ?dt= 端点仍活，2026-11-27 值第三次重拉与 11-28/11-29 轮逐值一致（TOTAL 0.83 / EQUITY 0.58 / INDEX 1.08 / ETP 0.81 / VIX 0.90 / SPX 1.09，455,974 字节）；?dt=2026-11-30 为 394,588 字节空壳页、无 ratios（收盘后才有，未硬拉），11-28/11-29 周末同为空壳页，符合预期。新拒项 R23：Tradytics《Does following unusual options activity work?》（2026-11-01 发布、11-16 更新，厂商教育文，全文已读）——作者自己结论“跟单 flow 不能作为独立买卖信号”；引用的 Pan & Poteshman（2004）数字（低 put/call 比组次日 +40bps、一周 +1% 以上）来自非公开的买方发起开仓数据，公开 tape 复现不了；Tradytics 自己的 Signals（称 5.6 亿组合、1,090 万 print、378 天测试）全文不给任何收益/胜率/Sharpe 数字，完整 tape/API/backtester 均在付费档。结论：Desai + Goncalves-Pinto + Batin 三重阴性之外，厂商自己又补一刀——公开 tape 分不清开仓/平仓与对冲/方向。档案日期更正（不改结论）：Squawkflow 最早板实为 2026-10-30（不是 11-28 轮说的 11-12，当时只看了分页索引；直接抓 /options-flow/2026-10-30 为 535,594 字节真实当日板），跨度约 1 个月；SectorTape 最早完整板为 2026-07-28（不是 07-29；?date=2026-07-28 为 37,066 字节完整板，07-27 内容偏薄、07-26 为 503），跨度约 4 个月、满 1 年约在 2027-07-28。ORTEX 11 月 3–7 日那周 PCR z-score 警报清单（描述性新闻，无策略无回测）与 Vilkov & Xiao 2013 年旧文（期权隐含尾部度量，无收益数字、需 OptionMetrics 付费数据）均只记一笔，不构成候选。下轮关注：11-30 收盘 PCR 值；Batin 二次测试 Read 1 在 2027 年 10 月；约 2027-02 复核免费源档案深度。结论不变：仍 blocked，PCR 家族不再写新预注册。\n2026-12-01 补充（方向 1 猎手，HUNT_dir1_options.md）：CBOE 11-30（周一）收盘值已拿到：TOTAL 0.89 / EQUITY 0.57 / INDEX 1.06 / ETP 1.02 / VIX 0.81 / SPX 1.11，27 个 ratios，455,978 字节；11-27 值第三次重拉逐值一致（0.83/0.58/1.08/1.09）；PCR 序列现为 2019-10-07→2026-11-30，共 1,797 个交易日。新拒项 R24：Han《公开期权链指标预测财报次日方向》（2026-04→05，434 个 ticker-day）：composite 命中率 48.16%，低于 chance、p=0.926，干净的 null。R25：Sebastian 本科论文《隐含方差不对称预测财报窗口收益》（Dartmouth，2026-06-04）：高–低五分位 5 日 +45bps、FF4 alpha +60bps，但未同行评审、无样本量/Sharpe/成本，且需付费全期权面数据。R26：Tradytics《What spreads and fees do to unusual options flow signals》（更新 2026-11-17）：15,754 个 UOA 结果、380 个交易日，8 个自选 flow 模式成本后中位 −$58.30/合约、正收益仅 39.0%——卖 flow 数据的厂商用自家 tape 自证跟单盖不住成本；方向 1 的阴性证据现为五重（Desai、Goncalves-Pinto、Batin、Tradytics L21、Tradytics L26）。R27/R28：DoltHub option_chain 表实测无 volume/OI 列（vol 是 IV）、halfonadouble 只有个股 OI 日频（SPY 1,433 行，2020-12-01 起，无量）——r44 的免费个股期权量缺口仍解不了。厂商动态：FlowAlgo 已于 2026-10-30 下线，Q1 2027 重开。免费源档案：Squawkflow 新板 11-30 已确认（416,999 字节真实板），最早仍 10-30；SectorTape 本轮两次 curl 均 HTTP 000（站点不可达，不是“无数据”），最新确认板仍为 11-27。结论不变：仍 blocked；r37 见同日重测（已从 blocked 改为 killed，数据缺口说法被证伪）。\n2026-12-02 补充（方向 1 猎手，HUNT_dir1_options.md）：**CBOE 官网改版，`?dt=` 取数桥断了。**https://www.cboe.com/us/options/market_statistics/?dt=2026-12-01 返回 HTTP 302 → 新站 https://www.cboe.com/markets/us/options/market-statistics（Next.js）；跟随跳转后正文里“Put/Call”出现 0 次、RSC payload 里也没有比率数据。新 daily 页（/markets/us/options/market-statistics/daily?dt=2026-12-01）HTTP 200、456,130 字节，表头在但 tbody 为空，比率值不在 HTML 里；9 个相关 JS chunk 里 grep 不到 XHR 端点。ADHQ 提到的 CDN JSON 侧门三个文件名猜测（daily.json、daily_market_statistics.json、data.json）全部 HTTP 403。**PCR 序列目前停在 2026-11-30（1,797 个交易日），12-01 值今天拿不到。**CDN 2006–2019 旧档重拉、字节数与前两轮一致（不受改版影响）。恢复取数需找到新 XHR 端点（建议浏览器任务开新 daily 页看网络请求）或等用户批 Sugra 免费 key。这不是 r23/r37 判决的变化（两条结论都不依赖 12-01 之后的值），只是取数管道的中断。新拒项 R29：OptionWhales《Does Modern Option Flow Still Predict Next-Session Stock Returns?》（2026-04 白皮书，全文已读）：自家日内 flow 数据 2021-04→2026-04、1.88 亿笔订单，两个 call-focused 变体 holdout long-short Sharpe 1.81/1.61、累计 +107.9%/+92.6%（约 20 个月）——方向 1 迄今唯一报正收益的现代 flow 研究；但全文 6 处明说不公开 score 方程、screens、阈值与权重（“not a reconstruction manual”），无规则写不出 PRE_REGISTER；数据付费、样本仅 5 年；数字是 gross（无成本、无 turnover 交代），FM 回归 t 仅 1.17–1.46，5 个 finalist 里 2 个在 holdout 崩掉。不可复现，按规矩拒掉、只记一笔防重复“发现”。免费源档案：SectorTape 12-01 真实板已确认（63 行，44,519 字节，档案现约 4.3 个月）；Squawkflow 12-01 真实板已确认（413,978 字节）。结论不变：仍 blocked。\n2026-12-03 补充（方向 1 猎手 + 主流程，HUNT_dir1_options.md、PCR_BRIDGE_RESTORE.md）：**CBOE 取数桥恢复了，换了一条路。**新站 daily 页 https://www.cboe.com/markets/us/options/market-statistics/daily?dt=YYYY-MM-DD curl 直取（普通 UA，HTTP 200，约 456KB）即含当日全部 PCR 与成交量——内嵌 JSON 里 `PUT/CALL RATIO\",\"value\":\"0.81\"` 这类字段（大写键名）。解析正则取 Total/Index/Equity/VIX/SPX 五值与 SUM OF ALL PRODUCTS 成交量。旧 CDN JSON 路径（daily.json/intraday.json）已死（S3 AccessDenied，CDN API 域名另有 Cloudflare 硬墙）；新站 overview 页忽略 `?dt=`，只有 daily 页认日期；daily 页无下载链接、无区间参数（一天一请求）。**三方独立核对一致**：浏览器任务实读新站 daily 页、主流程 curl 解析 HTML、OptionStrategiesInsider 页面（第三源）——12-01 Total 0.88 / Index 1.10 / Equity 0.56 / SPX 1.10、12-02 Total 0.81 / Index 1.00 / Equity 0.55 / SPX 1.04，成交量亦逐数对上（12-01 call 7,342,947 / put 6,450,390；12-02 call 7,736,318 / put 6,295,465）。注意：Cboe 在 12-03 上午仍在修订 12-01/12-02 的拆分与 OI，上面是抓取时点的值，作回测输入前以 settled 值为准再核一次。更正 12-02 轮猎手笔记的说法：本轮方向 1 猎手 §一-C/§五 称新 daily 页“Put/Call 0 次、curl 仍断”，是大小写 grep 漏检（页内是全大写 PUT/CALL RATIO），以三方一致的实测为准，桥已恢复。序列续接：`probes/pcr_stitched_2006_2026-12-02.csv`（5,050 行 → 5,052 行，止于 2026-12-02），两日 Total PCR 均 < 1.0，**无新 r23 事件日**，结论不变。下轮起每天 1 次 curl 追加即可，别连发。新拒项 R32：QuantDecoded 博客《SKEW >145 + VIX Contango》（2026 年，2006–2025 回测，60/40+overlay Sharpe 0.72→0.81）——快速探针杀死：按博客原规则跑 SPY 择时（SKEW>145 且 VIX/VIX3M<0.85，离场 60 天或信号清除），全窗口 Sharpe 0.618 对 SPY 0.648（累计 +650.2% 对 +767.3%），筛选段 0.492 对门 1.028、留出段 1.312 对门 1.763，两段全败；headline 无法复现——博客 10 个 episodes 里至少 6 个在 Yahoo ^SKEW 里不存在（2006–2013 年 SKEW>145 共 0 天，各期最高仅 125–138，博客称 146–151；疑似 2021 年 CBOE 改 SKEW 方法后阈值无法平移）；信号后 60 天 >10% 回撤概率 14.1% 对无条件 14.4%，毫无区分度；“信号清除即回场”使 2019-12-19 触发两天后即重新入场，571 个熊市段交易日没有一天离场，熊市 Sharpe 与 SPY 分毫不差（−0.440）。探针是单实现、无 PRE_REGISTER，但失败幅度大（两段各差约 0.45–0.54）且 headline 不可复现，不进 catalog、不跑完整流程。新拒项 R33：0DTE 量占比信号——无任何已发表规则（CBOE 自家文章与 2026-11 核查只给月度占比，SPX Q3 2026 约 65%）；占比序列只有月度发布，分钟级同日期权流需 OPRA、免费拿不到；唯一量化过的同类尝试 OOS AUC 约 0.53、扣成本为负。OptionWhales（R29）无新版本；Li & Wang、Goncalves-Pinto、Batin 均无新修订；spboucher main 新 commit d1c55d7 只是 README 文档改动，v2.0 结论不变。结论不变：仍 blocked。 2026-12-04（muse，全猎场首轮）：CBOE 12-03 Total PCR 0.80（Index 0.93 / Equity 0.47 / SPX 1.09，用 12-03 恢复的 ?dt= 桥 fetch_cboe_daily.py 单次拉取；CBOE 次日上午仍会修订拆分与 OI，本值视为暂定，但离 1.0 阈值很远）、12-01 0.88、12-02 0.81——三日均 <1.0，无新 r23 事件日；序列续到 2026-12-03。本轮三个旧方向降为普通方向，不再例行刷新数据；r23 家族在免费数据上已穷尽，结论不变：仍 blocked。",
    "strategy_type": "事件驱动",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：原文用的是哪条期权比例，没对上"
+   }
   },
   {
    "aliases": [],
@@ -11685,7 +11842,11 @@
    "notes": "2026-11-20 新点子 hunting，交易数门 blocked，记 backlog，未硬测。Blocked 理由（本轮预检实测）：BTC MACD(12/26/9) 零线穿越 2014→2026 全历史仅 63 个 round trip < 100 笔下限（r12-mom-rsi-vix 12 笔 blocked 是先例）。与已杀 sweep-macd-strategy（MACD 直方图符号持仓，SPY，Sharpe 0.047 killed）区别在标的是 BTC 且为零线穿越、不是直方图符号，但同属 MACD 族。产物：goals/idea-catalog/hidden_files/2026-11-20-daily-digging/（PRE_REGISTER.md §3h、hunting_routeA.md）。",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
-   "asset": "BTC"
+   "asset": "BTC",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "aliases": [],
@@ -11715,7 +11876,11 @@
    "notes": "2026-11-20 新点子 hunting，交易数门 blocked，记 backlog，未硬测。Blocked 理由（本轮预检实测）：ETH 全历史（2017-11→2026-11）仅 19 笔交易 < 100 笔下限；Minara 窗口内亦仅 19 笔。与 backlog 的 r12-mom-rsi-vix（动量选股 + RSI 超卖入场 + VIX 门控，股票截面）机制不同。产物：goals/idea-catalog/hidden_files/2026-11-20-daily-digging/（PRE_REGISTER.md §3h、hunting_routeA.md）。",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "ETH"
+   "asset": "ETH",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "aliases": [],
@@ -11745,7 +11910,11 @@
    "notes": "2026-11-20 新点子 hunting，实现门 blocked，记 backlog，未硬测。Blocked 理由：来源未披露具体配置（BB/KC/EMA 参数、diff>0 判定细节、是否用 RSI-on-diff），Minara 实测的具体配置亦未披露——测了等于编规则；且同为低频 BTC 趋势，交易数大概率 <100 笔下限。产物：goals/idea-catalog/hidden_files/2026-11-20-daily-digging/（PRE_REGISTER.md §3h、hunting_routeA.md）。",
    "strategy_type": "波动率",
    "frequency": "日频",
-   "asset": "BTC"
+   "asset": "BTC",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "aliases": [],
@@ -12198,7 +12367,11 @@
    "verdict": "blocked",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：ISM 制造业指数的历史"
+   }
   },
   {
    "aliases": [],
@@ -12962,7 +13135,11 @@
    "verdict": "blocked",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：每家上市公司的大客户名单"
+   }
   },
   {
    "aliases": [],
@@ -12995,7 +13172,11 @@
    "verdict": "blocked",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/TLT"
+   "asset": "SPY/TLT",
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：1 年"
+   }
   },
   {
    "aliases": [],
@@ -13059,7 +13240,11 @@
    "verdict": "blocked",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/TLT"
+   "asset": "SPY/TLT",
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：3.6 年"
+   }
   },
   {
    "aliases": [],
@@ -13092,7 +13277,11 @@
    "verdict": "blocked",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/TLT"
+   "asset": "SPY/TLT",
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：11 个月"
+   }
   },
   {
    "aliases": [],
@@ -13126,7 +13315,11 @@
    "verdict": "blocked",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/TLT"
+   "asset": "SPY/TLT",
+   "wait": {
+    "group": "不用测",
+    "why": "历史太短：约 5 年"
+   }
   },
   {
    "aliases": [],
@@ -13532,7 +13725,11 @@
    "verdict": "blocked",
    "strategy_type": "其他",
    "frequency": "季频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 36 笔"
+   }
   },
   {
    "aliases": [],
@@ -13573,7 +13770,11 @@
    "verdict": "blocked",
    "strategy_type": "宏观择时",
    "frequency": "日内",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：1.4 年"
+   }
   },
   {
    "aliases": [],
@@ -13614,7 +13815,11 @@
    "verdict": "blocked",
    "strategy_type": "均值回归",
    "frequency": "日内",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：1.4 年"
+   }
   },
   {
    "aliases": [],
@@ -13643,7 +13848,11 @@
    "verdict": "blocked",
    "strategy_type": "截面因子",
    "frequency": "日频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：个股期权成交量，要付费"
+   }
   },
   {
    "aliases": [],
@@ -13768,7 +13977,11 @@
    "verdict": "blocked",
    "strategy_type": "宏观择时",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 45 笔"
+   }
   },
   {
    "aliases": [],
@@ -13810,7 +14023,11 @@
    "verdict": "blocked",
    "strategy_type": "宏观择时",
    "frequency": "季频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 45 笔"
+   }
   },
   {
    "aliases": [],
@@ -13852,7 +14069,11 @@
    "verdict": "blocked",
    "strategy_type": "宏观择时",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：1.3 年"
+   }
   },
   {
    "aliases": [],
@@ -14300,7 +14521,11 @@
    "notes": "2026-12-02 探索性回测（claude，exploratory，不合规、不记 win）。亲戚 r18（Lucca & Moench 会前漂移，已 killed，死在 2015 年后衰减）、r3（公告日溢价）、r31/r48（Kalshi 利率路径）。问题：用预测市场测出的不确定性能不能筛出漂移还在的会议。数据：Polymarket Fed 决议四档（cut50+/cut25/no change/hike）小时价，2024-09→2026-06 共 15 次会议；不确定性 U = 1 − 决议日前一交易日美东 16:00 时最热门档价格。按预注册阈值 U ≥ 0.10 只有 1 次会议入选（2024-09-18，热门档 57%，当天 SPY −29.7bp）。无条件对照（15 次全做）：平均每次 -24.4bp、胜率 33%，全窗口 Sharpe -0.973 对同期 SPY 1.069，累计 -5.11% 对 +35.61%。条件版：筛选段（2024-09-03→2026-02-17）Sharpe -0.941 对门 1.411（SPY 0.911+0.5，有效门取 max(0.6, ·)），差 2.353；留出段（2026-02-18→2026-06-30）— 对门 2.316，无持仓、无法算；窗口内没有熊市段（SPY 未跌破前高 −20%），熊市段门无法检验；全窗口 Sharpe -0.841 对 SPY 1.069，累计 -0.40% 对 SPY +35.61%，超额 -36.01 点，最大回撤 -0.40%（SPY -18.76%），交易 1 笔。 样本缺口：15 个月里只有 15 次会议、条件版 1 笔，远低于 daily 10 年下限和 100 笔下限，窗口内无熊市段。能说明的：2024–26 这段会前漂移已经没有了（无条件版均值为负），Polymarket 在大多数会议前一天给出 ≥95% 的确定性，可筛的不确定会议极少；不能说明的：长样本里不确定性条件是否有用。代码：trading-ideas/backtests/2026-12-02-2217/（PRE_REGISTER.md、lib.py 照抄 2026-12-01-1245 版即 muse 2026-11-23/lib.py 只换读价格、download_data.sh、build_history.py、backtest_r55.py、results_<id>.json）。\n2026-12-03 补充（方向 2 猎手，HUNT_dir2_polymarket.md）：r55 数据源 GitHubMagnus/polymarket-fed-decisions 最后提交 2026-07-12、数据止于 2026-06，**源头已停更**。本轮改用 Polymarket CLOB /prices-history（fidelity=720）按 r55 的 U 口径逐个核对窗口后新增的 3 次已完成会议：2026-07-29 U=0.255 入选、SPY 漂移 −153.9bp；2026-09-16 U=0.125 入选、漂移 −44.1bp；2026-10-28 约 U≈0.05 不入选（事件 slug 未找到，依据 94.9–96% 的新闻快照，结论对估计误差不敏感）、漂移 +34.4bp。补充后：条件版 1 笔 → 3 笔，均值 −29.7bp → **−75.9bp**，胜率仍 0/3；无条件版 15 次 → 18 次，均值 −24.4bp → −29.4bp，胜率 33%（6/18）。**补充数据加强、而非推翻 r55 的结论**（2024–26 年会前漂移已无，不确定性筛选救不活；新入选的两场恰恰是跌得最惨的两场）。12 月 8–9 日会议当前 fav hike25 0.9555 → U ≈ 0.045，即使现在测也不会入选；12 月 10 日后样本可扩到 19 次会议（条件版仍 3 笔）。本轮不重跑（样本仍只有 3 笔条件交易）。结论不变：仍 blocked。",
    "strategy_type": "其他",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：不到 2 年"
+   }
   },
   {
    "aliases": [],
@@ -14468,7 +14693,11 @@
    "notes": "2026-12-03 新点子（claude，补跑轮，方向 1，完整流程，规则跑前写进 PRE_REGISTER.md）。亲戚 r23（Total PCR>1.0 恐慌事件买入）、r37（Index−Equity 价差穿越 20 日线，已 killed）；本条用 Equity PCR 的平滑水平做区制，库里没测过。数据：CBOE 官方 equitypc.csv 的两份 GitHub 公开副本（2006-11-01→2019-10-04，3,253 天，两份逐日完全一致）；云端拿不到 2019-10 之后的分项 PCR（muse 本地有 2019–2026 的 ?dt= 抓取序列，可续测），窗口止于 2019-10，约 12 年，含 2008–09 熊市段，满足 daily 窗口下限。按规则交易数 <100 判 blocked：进场仅 89 次（切换 176 次）。数字照常报告：筛选段（2007-11-15→2017-05-18）Sharpe 0.133 对门 0.942（SPY 0.442+0.5，有效门取 max(0.6, ·)），差 0.810；留出段（2017-05-19→2019-10-04）0.293 对门 1.374，差 1.081；熊市段（muse 口径：SPY 收盘低于 2006 年起前高 −20% 的 518 个交易日）-1.027 对 SPY -0.340，不过；非熊市段 0.758 对 SPY 0.982。全窗口 Sharpe 0.154 对 SPY 0.499，累计 +15.13% 对 SPY +155.20%，超额 -140.07 点，最大回撤 -42.01%（SPY -53.91%），交易 89 笔，持仓天数占 46.1%；无成本版 Sharpe 0.199（筛选段 0.173）。 即使交易数够也过不了：三道门全败。机制诊断：本样本里逆向方向不成立——在场日 SPY 日均 2.85bp，离场日反而 4.8bp；恐慌偏高的日子集中在 2008 年下跌途中，熊市段 -1.027 远差于 SPY。 抢救：预注册条件是无成本版筛选段过门才跑周频版，实际 0.173 对门 0.942，信号本身不够，放弃（反方向是看结果后翻方向，不立项）。代码：trading-ideas/backtests/2026-12-03-1729/（PRE_REGISTER.md、lib.py 照抄 2026-12-02-2217 版即 muse 2026-11-23/lib.py 只换读价格、download_data.sh、backtest_r58.py、results_<id>.json）。 2026-12-04 独立复核（muse，不 import 对方代码，只按 PRE_REGISTER.md 从头实现；RECHECK_NOTE_r58.md）：两份 GitHub PCR 副本各 3253 行、逐日完全一致（max diff 0.0）；16 项核对里 8 项在小数点后三位精确对上，其余 8 项在 0.007 以内或属计数口径差——交易数 89（含首日进场；只计切换为 88）、熊市段天数 517 对 518（SPY 价格源不同：本轮用 Yahoo 复权价，对方用 Johnbrick123 时点价，熊市段 Sharpe 差 0.001/0.007）。复核初版曾用当日 z 定当日仓位（前视），数字全线为负，当场发现并改回 t+1 滞后才对上；结论不变：仍 killed/blocked，三段门全败（筛选 0.133 对门 0.942、留出 0.293 对门 1.374、熊市 -1.027 对 SPY -0.340）。",
    "strategy_type": "动量/趋势",
    "frequency": "周频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "aliases": [],
@@ -14509,7 +14738,11 @@
    "notes": "2026-12-03 探索性回测（claude，exploratory，不合规、不记 win）。亲戚 r48（同一信号持有 SPY，探索性 blocked）、r31（下次会议隐含路径水平、月频 SPY/TLT）；本条直接用受利率影响的 TLT，测利率重定价后债券有没有漂移。信号用 r48 跑后修正的按实际档距积分公式（预注册写明）。数据：fcela/frb-heat-index `data/predmarkets/fed_funds.csv`，2025-08-06→2026-12-02，每天中位 6 个会议在市。筛选段（2025-08-14→2026-08-28）Sharpe 0.473 对门 1.987（SPY 1.487+0.5，有效门取 max(0.6, ·)），差 1.513；留出段（2026-08-31→2026-12-02）-0.037 对门 0.600，差 0.637；窗口内没有熊市段（SPY 未跌破前高 −20%），熊市段门无法检验；全窗口 Sharpe 0.368 对 SPY 0.874，累计 +3.17% 对 SPY +16.13%，超额 -12.95 点，最大回撤 -4.93%（SPY -11.46%），交易 41 笔，持仓天数占 52.7%；无成本版 Sharpe 0.799；同期 TLT 买入持有 Sharpe -0.240、累计 -3.64%（在场日 TLT 日均 4.34bp，离场日 -6.83bp）。 跑后诊断（不作过关依据）：Kalshi 日价取的是当天收盘值，时点可能晚于美股 16:00 收盘（fcela 数据只写 daily close，本轮未核对具体时点），信号与次日 TLT 收益可能有几小时重叠；把信号再晚一天用，无成本 Sharpe 从 0.799 掉到 0.187、扣成本后全窗口 -0.236——看起来的优势大部分集中在信号当晚到次日，很可能是时间重叠，不是可交易的漂移。 样本缺口：约 16 个月、328 个交易日、进场 41 次，远低于 daily 10 年下限和 100 笔下限，窗口内无熊市段。能说明的：这段时间 TLT 对 Kalshi 重定价有同日反应；不能说明的：有没有能交易的次日漂移。代码：trading-ideas/backtests/2026-12-03-1729/（PRE_REGISTER.md、lib.py 照抄 2026-12-02-2217 版即 muse 2026-11-23/lib.py 只换读价格、download_data.sh、backtest_r59.py（由 2026-12-01-1245/backtest_r48.py 复制，只改资产与窗口；--lag2 跑诊断）、results_<id>.json）。",
    "strategy_type": "宏观择时",
    "frequency": "日频",
-   "asset": "TLT"
+   "asset": "TLT",
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：1.3 年"
+   }
   },
   {
    "aliases": [],
@@ -14592,7 +14825,11 @@
    "notes": "2026-12-03 新点子（claude，补跑轮，方向 1，完整流程，规则跑前追加写进 PRE_REGISTER.md）。亲戚 r58（同一数据的 put/call 比）、r44（个股期权/股票成交量比，缺逐股数据 blocked）；本条只用全市场 call 成交量水平，不用比值。数据同 r58（CBOE equitypc.csv CALL 列，2006-11→2019-10）。按规则交易数 <100 判 blocked：进场仅 39 次。数字照常报告：筛选段（2007-11-30→2017-05-22）Sharpe 0.482 对门 0.951（SPY 0.451+0.5，有效门取 max(0.6, ·)），差 0.470；留出段（2017-05-23→2019-10-04）0.807 对门 1.341，差 0.534；熊市段（muse 口径：SPY 收盘低于 2006 年起前高 −20% 的 518 个交易日）-0.172 对 SPY -0.340，过；非熊市段 0.886 对 SPY 0.992。全窗口 Sharpe 0.525 对 SPY 0.502，累计 +142.00% 对 SPY +156.05%，超额 -14.05 点，最大回撤 -39.11%（SPY -53.91%），交易 39 笔，持仓天数占 79.4%；无成本版 Sharpe 0.544（筛选段 0.496）。 方向对、幅度不够：离场日 SPY 日均 1.25bp、在场日 4.61bp，熊市段比 SPY 好，但筛选段只比 SPY 高 0.03，离门差 0.47。 抢救：预注册条件是无成本版筛选段过门才跑周频版，实际 0.496 对门 0.951，放弃。2012-06 起 Equity 量剔除 ETP 的断点由滚动标准化吸收，未修正。代码：trading-ideas/backtests/2026-12-03-1729/（PRE_REGISTER.md、lib.py 照抄 2026-12-02-2217 版即 muse 2026-11-23/lib.py 只换读价格、download_data.sh、backtest_r61.py（由 backtest_r58.py 复制，只改信号）、results_<id>.json）。",
    "strategy_type": "其他",
    "frequency": "周频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 39 笔"
+   }
   },
   {
    "aliases": [],
@@ -15340,7 +15577,11 @@
    "notes": "2026-12-04 新点子（muse，全猎场首轮，类别 D，backlog 级，未测）。亲戚 r20-13f-sold（反向：买管理人卖出的股票）；r22-activist-13d（13D 激进事件，持股 5%+ 的主动干预）；国会跟单是另一机制（议员 vs 职业管理人）。规则已写死（见 PRE_REGISTER 思路，猎手 HUNT_catCD.md 候选 3）：管理人宇宙每季度末按上一季度 13F 持仓市值取前 50 名；共识买入 = 季度申报窗口内被 ≥5 家管理人新建仓或加仓；取加仓家数最多的前 20 只等权；窗口截止日（约 2/14、5/15、8/14、11/14）后第一个交易日收盘建仓，持有一个季度；只用已提交的申报（filingDate ≤ 交易日），杜绝前视；窗口 2006-01→2026-11，80/20 分割点定死在 2022-Q3 末；成本单边 5bps；基准同期 SPY。Blocked 理由：数据工程量超本轮预算——50 家 × 80 季 ≈ 4000 份申报，每份解析 holdings 表（100–500 行），另需 CUSIP→ticker 映射与退市处理，数小时级。探针：data.sec.gov/submissions 通（Berkshire 近期 13F-HR 40 份，最新 2026-11-16）；efts.sec.gov 全文检索与 www.sec.gov/Archives 索引页用默认 curl UA 返回 403（疑似 UA 墙，建数前须用声明 UA 重探，不硬闯）；单份 13F-HR 的 information table XML 拉取未探通——回测启动前必须先探通 1 份再立项。预估交易数 80 季 × 20 只 ≈ 1600 腿。先验：13F 跟随的文献 alpha 在费用与 45 天滞后期后很小，历史 Sharpe 估计 0.5–0.8，大概率够不上门；立项价值在于这是 D 类里最后一个没测过的数据源家族。重开条件：先由探针证明 1 份 XML 拉取 + 解析可行，再评估全量工程。 2026-12-05 更新（muse）：单份探针已打通——data.sec.gov/submissions CIK0001067983.json 200（声明 UA），最新 13F-HR accession 0001193125-26-463399（filingDate 2026-11-16，reportDate 2026-09-30）；index.json 200，信息表 60471.xml 200（44,737 字节），解析得 89 行持仓、总值 $304,196,581,325（CUSIP/value 齐全；股数在子元素 sshPrnamt 里）。单份管道已证实可行。仍 blocked：全量约 4000 份申报 + CUSIP→ticker 映射 + 退市处理，数小时级工程，超本轮预算。重开条件不变：先由探针证明全量拉取速率可行，再评估工程。",
    "strategy_type": "事件驱动",
    "frequency": "季频",
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：50 家基金 20 年的持仓表，约 4000 份"
+   }
   },
   {
    "aliases": [],
@@ -15473,7 +15714,11 @@
    "notes": "2026-12-05 新点子（muse，全猎场第二轮，类别 A，backlog 级，未测；规则全文已抠出，见 HUNT_catA.md §2.1）。亲戚 r29/r31（预测市场区制切换 SPY/TLT，信号源不同）；momentum-regime-overlay（动量熊市 overlay，单信号阈值，本条是 12 指标联合区制推断）；r4-hash-ribbons-regime（killed）；lyra 的 gmm-volume-profile 是量价均值回归，不是宏观区制配置。Blocked 理由三条：① 精确复现数据门过不去——SG Trend 指数、Bloomberg 综合信用 OAS、BCOMTR、BCIT1T、LF98TRUU 均为 licensed，无免费长历史；② 免费代理（SPY/TLT/DBC + FRED，NEIXCTAT 用论文自带 Eq.(A.2) 趋势代理）在 12 个指标里 换了 5–6 个，是代理改编、不是复现，立项须在标题/notes 明标；③ headline 数字本身已低于本库两段门——论文全样本 （1990–2026）all-weather Sharpe 1.19、bond-floor 1.29，筛选段门 1.273、留出段门约 1.235，离散单区制版仅 0.81，且 1.19 里约 0.38 来自分数混合而非区制判断；anchor 回顾性挑选（作者自认），样本外 13 个 anchor 只找回 7 个，3 个 2022 Inflation 全错判成 Crisis；1.19 无置信区间。重开条件：先做小规模实现探针（OACI-EM 每月 expanding refit × EM ≤200 迭代 × 436 月，工程量大；先跑 2006–2015 验证能跑通），再决定是否全量跑代理版；精确复现版等用户批付费数据。\n2026-12-06 实现探针（muse，全猎场第三轮；非正式回测，无 80/20、无完整窗口、无熊市段，不作合规判定）：代理版管线跑通（手写前向–后向 EM + 锚点钳制 + 均值模板投影 + β=0.4 倾斜 + EMA 平滑，43 次 expanding refit 全收敛，单次 0.10 秒；hmmlearn 交叉验证对数似然同一量级）。探针窗策略期 2012-06→2015-12（43 个月）：策略 Sharpe −0.88 对同期 SPY +1.49，累计 −24.4%（累计）对 +67.5%（累计），最大回撤 −26.9% 对 −8.5%；敏感性（EWMA 最少 24 观测，55 个月）Sharpe +0.10 对 SPY +0.98。死因已定位（机制性）：Inflation 区制在 2009–2015 训练窗里无法识别（窗内无通胀样本），退化成残差桶占 42% 权重 → DBC 超配撞上 2014–15 油价崩盘；Expansion 仅 12.7%，牛市里股票腿长期不足。全量窗口筛选段（2006–2021）同样不含通胀样本，会重演同一失败。结论：不建议全量实现为合规候选；精确复现仍 blocked 于 licensed 数据。更正：本条旧 notes 里'headline 1.19 低于门'按旧门 SPY+0.5 算；按现门 SPY+0.2，筛选段门 0.973、留出段约 0.935，headline 1.19 其实过两段门——但代理版离 headline 很远，headline 过门不等于代理版能过。FRED 本轮又死（探针 03:50 PT 两次超时）；2008 三个 Crisis 锚点因 EWMA 暖机进不了训练，全量跑也一样。代码与结果：trading-ideas/backtests/2026-12-06/（PROBE_r77.md、hmm_probe.py、fetch_panel.py、probe_results_min36.json、probe_results_min24.json）。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/TLT/DBC"
+   "asset": "SPY/TLT/DBC",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：几个付费指数"
+   }
   },
   {
    "aliases": [],
@@ -15634,7 +15879,11 @@
    "notes": "2026-12-05 新点子（claude，每日挖掘第二轮——muse 当天早些已跑 2026-12-05/；完整流程，规则跑前写进 PRE_REGISTER.md）。亲戚：r12-corr-accel-overlay（ETF 相关性加速对冲）、r12-ivol（特质波动率截面）；本条用截面偏度的离散度做指数择时，库里没有。⚠️ 代理：原文用 5 分钟日内收益算每日已实现偏度（Kibot 付费数据），云端没有日内数据，本条用 21 日日收益偏度代理，不是原文信号。判 blocked：月度调仓里仓位真变动的只有 85 次（<100）。门也全不过：筛选段 2006-12→2022-11（192 月）、留出段 2022-12→2026-11（48 月）。筛选段 Sharpe 0.661 对门 1.126（SPY 0.626），差 0.464；留出段 1.330 对门 1.806（SPY 1.306）；熊市段 -0.681 对 SPY -0.443，不过；非熊市段 0.919 对 SPY 0.994。全窗口 Sharpe 0.795 对 SPY 0.739，累计 +496.12% 对 +652.20%，最大回撤 -30.10%（SPY -50.80%），85 笔。诊断：1990–2006 训练段里代理信号和下月收益相关 -0.123（方向同原文），但 2006-11→2026-10 窗口内只有 0.005，基本无预测力；平均仓位 0.89，75% 的月份满仓，收益主要来自持 SPY。要判得了：需要日内数据重建原文信号。抢救 r80b（原文仓位上下限）见该条。代码：trading-ideas/backtests/2026-12-05-0450/（PRE_REGISTER.md、lib.py 照抄 2026-12-04 版、common.py、download_data.sh、backtest_r80.py、results_r80-skew-dispersion-timing.json）。",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 85 笔"
+   }
   },
   {
    "aliases": [],
@@ -16493,7 +16742,11 @@
    "notes": "2026-12-07 新点子（muse，全猎场第四轮，类别 A，backlog 级，未测）。亲戚：r18-gpa（GP/A 多空，killed，全窗口 Sharpe −0.041）、r18-sloan（Sloan 应计，killed，0.582）、r18-gpa-long（多头腿，blocked）——同属盈利/现金流家族，但本条信号机制不同（对 25 家产品市场同业中位数做差，而非绝对排序），是真变体不是重复。规则草稿（以全文为准；摘要未给分位/权重细节）：信号=经营现金流 + 加回费用化研发 → 除以总资产（PR-CP）或市值（PR-CFY）；减去该公司 25 家最接近同业（历史 10-K 文本识别、按当日可得文件）的中位数；PR-CP-Q 用单季财报而非滚动四季。组合：月度截面多空（分位细节待全文：大概率十分位多空，等权或市值加权）；2000-07→2025-12。已发表数字：CRSP/Compustat + Shumway 退市收益，1998–2025 共 15,238 只；2000-07→2025-12（306 个月）：PR-CP 年化 5.61%、Sharpe 0.92（t=3.80）、10 因子 alpha 4.65%（t=5.53）；单季财报版 PR-CP-Q Sharpe 1.16、10 因子 alpha 5.61%（t=5.89）；PR-CFY alpha 6.02%（t=4.94）。同期 SPY Sharpe 约 0.5，门约 0.7，1.16 机械过门；月频窗口 25.5 年，306 次调仓，交易数够。Blocked 理由：数据工程是 binding 约束——需 CRSP/Compustat（付费，WRDS）+ 历史 10-K 同业网络（EDGAR 文本解析工程量大）。本库 EDGAR facts API（r18/r19/r21 用过）可供现金流与总资产，但 25 家同业网络需从 10-K 文本现建。重开条件：先探针 EDGAR 能否批量拿到历史同业文本、能否复现作者的同业定义；建不起来记 blocked，不硬测。另：作者称 $10B 以上大市值估值价差消失、PR-CP 集中在低 13F 持仓 mega-cap，宇宙与权重细节影响大；月频换手下 5bps/边年成本约 1.2%/年量级，对 5.61% 年收益、Sharpe 1.16 的侵蚀约 0.2 Sharpe，须在回测里实算。",
    "strategy_type": "事件驱动",
    "frequency": "月频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：付费的财报数据库"
+   }
   },
   {
    "aliases": [],
@@ -16523,7 +16776,11 @@
    "notes": "2026-12-07 新点子（muse，全猎场第四轮，类别 A，backlog 级，未测）。无亲戚。规则（全文公式已抠全，可写死）：价值分=1/价格的截面百分位（0–1）；反转分=−10 日收益的截面 z-score；BASE=0.7×价值+0.3×反转。区制门：UpFraction=过去 63 个交易日正收益天数占比；>0.60 时 REGIME=1 否则 0；EDGE=BASE×REGIME（平均 35% 股票-日激活，危机时 8%、牛市 67%）。组合：每日取 EDGE≠0 的股票，z-score 标准化后分多空两桶，各边权重和 50%（总 gross 100%、净约 0）；波动率缩放 s*=min(12%/训练波动，15%/|训练最大回撤|)，训练期定死、测试期冻结；kill-switch：绝对回撤 30% 或滚动 63 日 −10% 时全关、评估期内不重启。已发表数字：S&P 500 现成分股、2004–2024；walk-forward（5 年训练 + 1 年测试，仅 3 个测试窗：2010–11、2015–16、2020–21）；合并 OOS Sharpe 13.19（对 S&P 500 等权 0.99），年化收益 158.6%、波动 12.0%、最大回撤 −11.9%；分窗 Sharpe 16.89/22.87/5.11。先验极低，红旗已核：① 幸存者偏差一阶问题——宇宙是现行 S&P 500 成分，作者自认可能抬高 20–30% 且未修正，与 r19-rnd-intensity-long 同款缺陷（那条修市值后机械过门仍保持 killed 等用户定）；② OOS 只有 3 年，所谓 20 年 walk-forward 实际测试窗仅 3 年，2008 在训练窗内；③ 阈值峰值——UpFraction 0.60 时 Sharpe 13.2，0.42 时 3.2、0.78 时 4.1，峰值尖锐，疑似窗内调参；④ 论文内数字自相矛盾三处：合并 OOS 总收益 +10,938% 对三窗年化连乘约 +1,500%，差约 7 倍；成本敏感性（+0.1bp→Sharpe −1.2~2.4）对自报 42% 日换手差约 100 倍；成本表非单调。⑤ 成本假设 0.6bp/单位交易（本库 5bps/边），但按自报 42% 日换手算 5bps 年成本仅约 5%/年，吃不掉 158% 的毛收益——成本不是本条的死因，宇宙与调参才是。Blocked 理由：必须用时点成分表（r19 待定的第三条路：Wikipedia「Selected changes」按月回推 2006 年起成分）；用现成分股跑只能标 exploratory/biased-proxy，不能出 win 结论。重开条件：等用户点头走第三条路；未点头前不跑现成分股版当 win 证据。回测要求（若立项）：成本单边 5bps；窗口 2006 起 daily（≥10 年）；80/20 分段 + 熊市段；另须报告阈值 0.51/0.69 与窗口 54/72 日的敏感性（论文自报 Sharpe 仍 >7，若复现不到则是调参证据）。",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 日线。作者的成绩好得不真实，多半过不了。"
+   }
   },
   {
    "aliases": [],
@@ -17437,7 +17694,11 @@
    "notes": "2026-12-08 新点子（muse，全猎场第五轮，类别 B，backlog 级，未测——本轮在 r104 处已挖到合规点子、按任务体停下；不是数据死刑）。亲戚：r106-bestfolio-buy-the-dip（同一来源 BestFolio〈Leveraged Tactical Strategies〉的另一条策略，区别：r106 是 QQQ 三态 RSI/SMA 状态机 + SQQQ 反向腿的日频战术，本条是 5 sleeve 多资产杠杆风险平价 + 逐 sleeve 均线择时的月频配置；两条共享 BestFolio 杠杆战术家族与合成 3x 数据门）；r12-tqqq-qqq-band（backlog/blocked）、r22-tqqq-quadrant-stack（backlog/blocked）、r88-kofn-soxl-leg（killed）、r91-tqqq-5min-orb（backlog/blocked）——都是单腿/双腿 LETF 趋势切换；本条是 9→5 sleeve 的多资产杠杆风险平价 + 逐 sleeve 均线择时，规则不同；r10-hfea-quarterly（killed）是固定配比无择时，也不同。规则草稿（PRE_REGISTER 前须再读一遍 BestFolio 策略页核对精确权重与各 sleeve 信号细节）：5 只高流动杠杆 ETF（UPRO、TQQQ、EDC、UGL、UTSL），风险平价思想固定权重；UPRO/MIDU/TQQQ 看 SPY 8 月均线、EDC 看对应指数均线、UGL 看黄金 2 月 vs 12 月均线交叉、UTSL 看 SPY 7 月均线（MIDU 只出现在信号描述里、不在 5 只之列，须核对）；信号失效时该 sleeve 转防御 TMF；月再平衡。已发表数字：1992→2026（34 年，月频），CAGR 30.96%（年化）、Sharpe 0.92、Sortino 1.61、Calmar 0.41、MaxDD −76.05%（2022 年利率冲击）；同期 SPY Sharpe 约 0.55。未测原因：2010 年前无真实 LETF，须用合成 3x 序列回填（testfol.io 1A 分解口径，指数日收益 ×3 减借成本）；多参数（9→5 sleeve、每 sleeve 各自均线窗口）原位调参风险高；MaxDD −76% 意味着熊市段 Sharpe 大概率输 SPY。重开条件：先建合成 3x 序列并验证 2010 年后与真实 LETF 一致，再写 PRE_REGISTER 全量跑。\n\n2026-12-09 复查（muse，全猎场第六轮，类别 E/F/G/H 回顾 backlog）：仍 blocked。两点新结论：(1) 合成 3x 序列技术上可行——GitHub bumbeishvili/tqqq.networthcast.com 仓库含 1953 年起的 synthetic-tqqq/sqqq/spxl/gld.tsv，公式公开；但本条的 Simplified 权重从未发表（BestFolio 只给了 Full 版思路，Simplified 具体权重查无出处），BestFolio 已下架 Full/Simplified 两版（2022 年 −76% 后未恢复），博客数字已过期（2026-04）；无权重就无法写 PRE_REGISTER，数据门未解。(2) r106 的 DBMF 腿 2019 年前无公开代理（SG CTA 指数须授权），见 r106。重开条件：BestFolio 重新公布权重，或用户拍板按 Full 版思路自定权重（等于新策略，须另立 PRE_REGISTER）；否则维持 blocked。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "UPRO/TQQQ/TMF"
+   "asset": "UPRO/TQQQ/TMF",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：各部分的权重没公开"
+   }
   },
   {
    "aliases": [],
@@ -17467,7 +17728,11 @@
    "notes": "2026-12-08 新点子（muse，全猎场第五轮，类别 B，backlog 级，未测——本轮在 r104 处已挖到合规点子、按任务体停下；不是数据死刑）。亲戚：r105-bestfolio-rpea-simplified（同一来源 BestFolio〈Leveraged Tactical Strategies〉的另一条策略，区别：r105 是 5 sleeve 多资产杠杆风险平价 + 逐 sleeve 均线择时的月频配置，本条是 QQQ 三态 RSI/SMA 状态机 + SQQQ 反向腿的日频战术；两条共享 BestFolio 杠杆战术家族与合成 3x 数据门）；r12/r22/r88/r91（见 r105）均无 RSI 状态机 + SQQQ 反向腿 + 动量默认篮子的三态结构；Ngoma 杠杆抄底梯是另一套梯式加仓，无 SQQQ 腿。规则草稿（PRE_REGISTER 前须再读一遍 BestFolio 策略页核对 fallback 腿细节）：QQQ 日频三状态机（滞后带 ±0.5 防抖）：(a) 超卖 RSI(14)<29.7 → 100% TQQQ；(b) 过热 RSI(14)>80.8 → 100% SQQQ；(c) 动量态（QQQ 价 > 200 日均线 +3%）→ 20% TQQQ + 30% DBMF + 10% UGL + 20% USMV + 20% ZROZ；(d) 其余 fallback → 风险-off（TQQQ 换成中期债）；日评估。已发表数字：1985→2026（41 年，日频），CAGR 25.94%（年化）、Sharpe 0.93、Sortino 1.60、Calmar 0.34、MaxDD −76.23%（1987 年 10 月崩盘，3x 杠杆穿仓式下跌）。⚠️ RSI 阈值 29.7/80.8 精确到小数点后一位，明显是优化过的数字——按发表规则原样测是合法的，但须在 notes 写明阈值系发表值、未重优化；SQQQ 腿是结构性空头（波动率衰减反噬），慢涨市双向亏损；1985–2009 段全是合成 LETF 数据；MaxDD −76% 熊市段必输。未测原因：须合成 3x 序列（同 r105）+ DBMF（2020 年前无，须用管理期货代理）。重开条件：同 r105，先建合成 3x 序列并验证，再写 PRE_REGISTER 全量跑。\n\n2026-12-09 复查（muse，全猎场第六轮）：仍 blocked。DBMF 腿 2019 年前无公开代理（SG CTA 趋势指数须授权；无免费日度代理），合成 3x 序列虽有公开公式（见 r105），但 DBMF 缺口仍在；RSI 阈值 29.7/80.8 系发表优化值，须原样测。重开条件：DBMF 代理解决 + 合成 3x 序列验证通过；否则维持 blocked。",
    "strategy_type": "均值回归",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：DBMF 2019 年以前的价格"
+   }
   },
   {
    "aliases": [],
@@ -17498,7 +17763,11 @@
    "notes": "2026-12-08 探索性探针（muse，全猎场第五轮，类别 A/H 跟进线索；探索性回测，明标 exploratory，不算合规、不记 win）。公式来源：arXiv:2612.05866 全文（12-07 轮已抠出）：OFI_{i,t} = (2·TakerBuyVol − TotalVol)/TotalVol（分钟级）；AlgoCrowding_h = −mean_t SD_i(OFI_{i,t})（小时内分钟均值的 20 币截面标准差取负，越接近 0 越拥挤）。本探针改编：用 Binance 1 小时 K 线算小时级 OFI（taker buy base volume 为 K 线标准字段），16 只币（BTC/ETH/BNB/XRP/DOGE/ADA/LTC/BCH/LINK/DOT/UNI/XLM/TRX/ETC/ATOM/SOL），截面标准差取负得 AlgoCrowding_h；处于过去 30 天（720 小时）分布最高 20% 时，下一小时 BTC 仓位降至 15%，否则 100% 满仓；只在状态切换时交易；成本单边 5bps。⚠️ 未写 PRE_REGISTER（12-07 轮线索草稿，阈值“最高分位”未定死；本轮在脚本头写死为过去 30 天最高 20%、降仓至 15%，跑前定死、跑后未改——但无 PRE_REGISTER 文件，正式立项须补）。探针结果（2021-01→2026-10，51,106 小时）：拥挤小时 9,808（19.2%），状态切换 12,257 次，平均仓位 0.837。成本前累计 +88.1% 对 BTC 买入持有 +167.6%——信号本身就不赚钱；成本后累计 −99.0%（总成本拖累 520.9%，12,257 次切换 × 5bps × 85% 本金）。分段（成本前）：筛选段 +178.7% 对 BTC +273.0%，留出段 −32.5% 对 BTC −28.3%——两段都输。机制诊断：拥挤是同期现象、不是预测信号——拥挤小时当小时 BTC 平均 −0.0456%/小时（跌的时候挤），但下一小时 BTC 平均 +0.0076%/小时、高于非拥挤后的 +0.0029%/小时；降险等于在反弹前卖出。结论：放弃，不再抢救（信号在小时频率上无预测内容 + 切换太频，结构性死因；放慢到日频是另一条规则，不属本条抢救）。工程备注：Binance 1 小时月度 zip 里混有微秒时间戳与毫秒时间戳（ETH 的 51,106 行里 16,056 行是微秒），v1 加载器因此溢出崩溃；v2 按量级归一化 + 线程拉取修复；另有 Series.union 的 AttributeError 一并修复。数据：trading-ideas/backtests/2026-12-08-0343/（download_algocrowd.py、overlay_hourly.csv；1 小时 K 线 parquet 是数据文件，不进仓库）。",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "BTC"
+   "asset": "BTC",
+   "wait": {
+    "group": "没法打分",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "aliases": [],
@@ -17758,7 +18027,11 @@
    "gate_version": "v2026-12-08",
    "strategy_type": "波动率",
    "frequency": "日频",
-   "asset": "SPY/IEF"
+   "asset": "SPY/IEF",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 97 笔"
+   }
   },
   {
    "aliases": [],
@@ -18446,7 +18719,11 @@
    "deployment": null,
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "期货"
+   "asset": "期货",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：论文全文没拿到"
+   }
   },
   {
    "aliases": [],
@@ -18486,7 +18763,11 @@
    "deployment": null,
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": "期货"
+   "asset": "期货",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：论文全文没拿到；期货价格已经有了"
+   }
   },
   {
    "aliases": [],
@@ -18526,7 +18807,11 @@
    "deployment": null,
    "strategy_type": "动量/趋势",
    "frequency": "周频",
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：论文全文没拿到"
+   }
   },
   {
    "aliases": [],
@@ -18565,7 +18850,11 @@
    "deployment": null,
    "strategy_type": "动量/趋势",
    "frequency": "日内",
-   "asset": "TQQQ"
+   "asset": "TQQQ",
+   "wait": {
+    "group": "能测",
+    "why": "数据：QQQ 的 5 分钟线。用 QQQ 代替纳指 100 差价合约。"
+   }
   },
   {
    "aliases": [],
@@ -18858,7 +19147,11 @@
    "deployment": null,
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "GLD/IEF"
+   "asset": "GLD/IEF",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 34 笔"
+   }
   },
   {
    "aliases": [],
@@ -19094,7 +19387,11 @@
    "deployment": null,
    "strategy_type": "日历效应",
    "frequency": "月频",
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：外汇平台"
+   }
   },
   {
    "aliases": [],
@@ -19231,7 +19528,11 @@
    "verdict": "blocked",
    "strategy_type": "日历效应",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：外汇平台"
+   }
   },
   {
    "aliases": [],
@@ -19436,7 +19737,11 @@
    "verdict": "blocked",
    "strategy_type": "套利/配对",
    "frequency": "日频",
-   "asset": "EWA/EWC"
+   "asset": "EWA/EWC",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 23 笔"
+   }
   },
   {
    "aliases": [],
@@ -23904,7 +24209,11 @@
    "verdict": "blocked",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "aliases": [],
@@ -23942,7 +24251,11 @@
    "verdict": "blocked",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "aliases": [],
@@ -23981,7 +24294,11 @@
    "verdict": "blocked",
    "strategy_type": "日历效应",
    "frequency": null,
-   "asset": "期货"
+   "asset": "期货",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：规则还没从论文里抄下来，论文是公开的"
+   }
   },
   {
    "aliases": [],
@@ -24016,7 +24333,11 @@
    "verdict": "blocked",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：付费的股价数据库"
+   }
   },
   {
    "aliases": [],
@@ -24057,7 +24378,11 @@
    "verdict": "blocked",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：小盘股价格，要含已退市的"
+   }
   },
   {
    "aliases": [],
@@ -24096,7 +24421,11 @@
    "verdict": "blocked",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：付费的股价数据库"
+   }
   },
   {
    "aliases": [],
@@ -25177,7 +25506,11 @@
    "deployment": null,
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 80 笔"
+   }
   },
   {
    "aliases": [],
@@ -26095,7 +26428,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "均值回归",
    "frequency": "月频",
-   "asset": "SPY/AGG"
+   "asset": "SPY/AGG",
+   "wait": {
+    "group": "不用测",
+    "why": "只调大小、几乎不进出，凑不够 100 笔"
+   }
   },
   {
    "id": "r192-sadek-diversified-momentum",
@@ -26298,7 +26635,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY/QQQ"
+   "asset": "SPY/QQQ",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r194-har-vol-timing-spy",
@@ -27304,7 +27645,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r204-btc-donchian-4h-v2",
@@ -27740,7 +28085,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：每家公司的财报公告日期"
+   }
   },
   {
    "id": "r209-quantlab-system12-btc",
@@ -27776,7 +28125,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": "BTC"
+   "asset": "BTC",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r210-peer-index-avramov",
@@ -27813,7 +28166,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：同行名单；作者的数据包 3.15 GB，还没打开看过"
+   }
   },
   {
    "id": "r211-commodity-factor-momentum",
@@ -27853,7 +28210,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "能测",
+    "why": "数据：公开的期货日线。数据只到 2024 年 3 月。"
+   }
   },
   {
    "id": "r212-large-tick-trend",
@@ -27893,7 +28254,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：买哪些合约没定"
+   }
   },
   {
    "id": "r213-qs-calendar-rotation",
@@ -28134,7 +28499,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "事件驱动",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：打分公式没核对"
+   }
   },
   {
    "id": "r216-olympus-bestfolio",
@@ -28169,7 +28538,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：两个触发数字没公开"
+   }
   },
   {
    "id": "r217-msp-open-alpha-2-usdjpy-h1",
@@ -28208,7 +28581,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：外汇平台"
+   }
   },
   {
    "id": "r218-msp-open-alpha-1-xauusd-m30",
@@ -28246,7 +28623,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：外汇平台"
+   }
   },
   {
    "id": "r219-letf-baseline-upro-zroz-gld-kmlm",
@@ -28284,7 +28665,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "UPRO/ZROZ/GLD"
+   "asset": "UPRO/ZROZ/GLD",
+   "wait": {
+    "group": "不用测",
+    "why": "买了就不动，没有交易可评"
+   }
   },
   {
    "id": "r220-dvol-vrp-sell-straddle",
@@ -28321,7 +28706,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "波动率",
    "frequency": null,
-   "asset": "BTC/ETH"
+   "asset": "BTC/ETH",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r221-bigquant-double-low-convertibles",
@@ -28357,7 +28746,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "套利/配对",
    "frequency": "月频",
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r222-qqq-sma200-timing",
@@ -28395,7 +28788,11 @@
    "date_updated": "2026-12-11",
    "strategy_type": "宏观择时",
    "frequency": null,
-   "asset": "QQQ"
+   "asset": "QQQ",
+   "wait": {
+    "group": "不用测",
+    "why": "交易太少：17 年 11 次"
+   }
   },
   {
    "aliases": [],
@@ -29454,7 +29851,11 @@
    "deployment": null,
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 25 笔"
+   }
   },
   {
    "aliases": [],
@@ -30316,7 +30717,11 @@
    "deployment": null,
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "国家ETF"
+   "asset": "国家ETF",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "aliases": [],
@@ -30412,7 +30817,11 @@
    "deployment": null,
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 15 笔"
+   }
   },
   {
    "id": "r235-uso-tlt-position-timing",
@@ -35297,7 +35706,11 @@
    "date_updated": "2026-12-12",
    "strategy_type": "事件驱动",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：怎么组合没抄全"
+   }
   },
   {
    "id": "r285-gld-gdx-johansen-pairs",
@@ -36034,7 +36447,11 @@
    "date_updated": "2026-12-12",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": "中国期货"
+   "asset": "中国期货",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r293-eia-natgas-storage-ung",
@@ -36070,7 +36487,11 @@
    "date_updated": "2026-12-12",
    "strategy_type": "日历效应",
    "frequency": "周频",
-   "asset": "UNG"
+   "asset": "UNG",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：天然气库存，EIA 网站今天仍拒绝访问"
+   }
   },
   {
    "aliases": [],
@@ -36452,7 +36873,11 @@
    "deployment": null,
    "strategy_type": "动量/趋势",
    "frequency": "周频",
-   "asset": "DIA"
+   "asset": "DIA",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "aliases": [],
@@ -36742,7 +37167,11 @@
    "deployment": null,
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "aliases": [],
@@ -36837,7 +37266,11 @@
    "deployment": null,
    "strategy_type": "配置轮动",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 6 笔"
+   }
   },
   {
    "aliases": [],
@@ -36934,7 +37367,11 @@
    "deployment": null,
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 20 笔"
+   }
   },
   {
    "aliases": [],
@@ -41648,7 +42085,11 @@
    "date_updated": "2026-12-13",
    "strategy_type": "动量/趋势",
    "frequency": "周频",
-   "asset": "BTC"
+   "asset": "BTC",
+   "wait": {
+    "group": "没法打分",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r343-nyc-sunshine-spy",
@@ -41846,7 +42287,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 46 笔"
+   }
   },
   {
    "id": "r345-8k-auditor-resignation-short",
@@ -41883,7 +42328,11 @@
    "date_updated": "2026-12-13",
    "strategy_type": "事件驱动",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：审计师辞职公告的清单"
+   }
   },
   {
    "id": "r346-federal-contract-award-long",
@@ -41919,7 +42368,11 @@
    "date_updated": "2026-12-13",
    "strategy_type": "事件驱动",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：拿到合同的公司对应哪只股票"
+   }
   },
   {
    "aliases": [],
@@ -42046,7 +42499,11 @@
     ],
     "basket": 4
    },
-   "kill_reason": "只有 16 笔交易，不到 100 笔"
+   "kill_reason": "只有 16 笔交易，不到 100 笔",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 16 笔"
+   }
   },
   {
    "aliases": [],
@@ -48527,7 +48984,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 49 笔"
+   }
   },
   {
    "id": "r403-cp-forward-factor-ief",
@@ -48626,7 +49087,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "IEF"
+   "asset": "IEF",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 4 笔"
+   }
   },
   {
    "id": "r404-hkm-icr-timing-spy",
@@ -48725,7 +49190,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 64 笔"
+   }
   },
   {
    "id": "r405-ads-timing-spy",
@@ -48824,7 +49293,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 78 笔"
+   }
   },
   {
    "id": "r406-gw-log-dp",
@@ -48861,7 +49334,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": null,
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "信号 20 年没变过"
+   }
   },
   {
    "id": "r407-gw-log-ep",
@@ -48898,7 +49375,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": null,
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "信号 20 年只变 4 次"
+   }
   },
   {
    "id": "r408-gw-bm",
@@ -48935,7 +49416,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": null,
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "信号 20 年没变过"
+   }
   },
   {
    "id": "r409-gw-dfy",
@@ -49034,7 +49519,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 24 笔"
+   }
   },
   {
    "id": "r410-gw-tms",
@@ -49133,7 +49622,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 10 笔"
+   }
   },
   {
    "id": "r412-gw-svar",
@@ -49232,7 +49725,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 81 笔"
+   }
   },
   {
    "id": "r413-gw-tbl",
@@ -49331,7 +49828,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 2 笔"
+   }
   },
   {
    "id": "r414-gw-lty",
@@ -49430,7 +49931,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 17 笔"
+   }
   },
   {
    "id": "r415-gw-ntis",
@@ -49529,7 +50034,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 5 笔"
+   }
   },
   {
    "id": "r416-gw-infl",
@@ -49628,7 +50137,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 77 笔"
+   }
   },
   {
    "id": "r417-gw-log-de",
@@ -49727,7 +50240,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 5 笔"
+   }
   },
   {
    "id": "r418-gw-Rfree",
@@ -49826,7 +50343,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 2 笔"
+   }
   },
   {
    "id": "r368-elm-eey-valuation",
@@ -49962,7 +50483,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：动量那一步的公式没抄全"
+   }
   },
   {
    "id": "r419-acm-term-premium-ief",
@@ -50060,7 +50585,11 @@
    "date_updated": "2026-12-15",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "IEF"
+   "asset": "IEF",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 11 笔"
+   }
   },
   {
    "id": "r420-gpr-timing-spy",
@@ -50158,7 +50687,11 @@
    "date_updated": "2026-12-15",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 66 笔"
+   }
   },
   {
    "id": "r421-ch3-smb",
@@ -50195,7 +50728,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r422-ch3-vmg",
@@ -50231,7 +50768,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "美股截面"
+   "asset": "美股截面",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r423-volmanaged-mom-bear-switch",
@@ -50268,7 +50809,11 @@
    "date_updated": "2026-12-14",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：论文全文没拿到"
+   }
   },
   {
    "id": "r424-momentum-based-balancing",
@@ -50868,7 +51413,11 @@
    "date_updated": "2026-12-19",
    "strategy_type": "宏观择时",
    "frequency": "日频",
-   "asset": "沪深300/国债ETF"
+   "asset": "沪深300/国债ETF",
+   "wait": {
+    "group": "没法打分",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r437-fed-net-liquidity-spy",
@@ -54437,7 +54986,11 @@
    "date_updated": "2026-12-15",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "TLT/SHY"
+   "asset": "TLT/SHY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 95 笔"
+   }
   },
   {
    "id": "r471-quant100-005-siegel-200d-band",
@@ -54536,7 +55089,11 @@
    "date_updated": "2026-12-15",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 70 笔"
+   }
   },
   {
    "id": "r472-quant100-006-ema-50-100-ma9",
@@ -55328,7 +55885,11 @@
    "date_updated": "2026-12-15",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 6 笔"
+   }
   },
   {
    "id": "r480-quant100-072-breakeven-proxy-real-assets",
@@ -55724,7 +56285,11 @@
    "date_updated": "2026-12-15",
    "strategy_type": "宏观择时",
    "frequency": "周频",
-   "asset": "GLD/TIP"
+   "asset": "GLD/TIP",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 70 笔"
+   }
   },
   {
    "id": "r484-quant100-078-growth-inflation-quadrant",
@@ -68684,7 +69249,11 @@
    "date_updated": "2026-12-16",
    "strategy_type": "波动率",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r597-initial-claims-trend-timing",
@@ -68785,7 +69354,11 @@
    "date_updated": "2026-12-16",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 49 笔"
+   }
   },
   {
    "id": "r598-building-permits-yoy-timing",
@@ -68885,7 +69458,11 @@
    "date_updated": "2026-12-16",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY/SHY"
+   "asset": "SPY/SHY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 91 笔"
+   }
   },
   {
    "id": "r599-michigan-sentiment-contrarian",
@@ -68985,7 +69562,11 @@
    "date_updated": "2026-12-16",
    "strategy_type": "宏观择时",
    "frequency": "月频",
-   "asset": "SPY/SHY"
+   "asset": "SPY/SHY",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 93 笔"
+   }
   },
   {
    "id": "r600-pkw-buyback-hedged",
@@ -69899,7 +70480,11 @@
    "date_updated": "2026-12-16",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r609-eia-gasoline-inventory-uga",
@@ -70635,7 +71220,11 @@
    "date_updated": "2026-12-16",
    "strategy_type": "截面因子",
    "frequency": null,
-   "asset": null
+   "asset": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：分析师预测，没有免费历史"
+   }
   },
   {
    "id": "r617-btc-cme-weekend-gap-fade",
@@ -70672,7 +71261,11 @@
    "date_updated": "2026-12-16",
    "strategy_type": "日历效应",
    "frequency": null,
-   "asset": "BTC"
+   "asset": "BTC",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "aliases": [],
@@ -70773,7 +71366,11 @@
    "deployment": null,
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "aliases": [],
@@ -72568,7 +73165,11 @@
    "date_updated": "2026-12-17",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
-   "asset": "A股"
+   "asset": "A股",
+   "wait": {
+    "group": "没法打分",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r633-spy-pivot-fade",
@@ -72907,7 +73508,11 @@
    "date_updated": "2026-12-17",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "wait": {
+    "group": "不用测",
+    "why": "交易太少：约 60 笔"
+   }
   },
   {
    "id": "r637-ic-futures-roll-yield",
@@ -72944,7 +73549,11 @@
    "date_updated": "2026-12-17",
    "strategy_type": "其他",
    "frequency": "日频",
-   "asset": "期货"
+   "asset": "期货",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r638-ah-premium-rotation",
@@ -72980,7 +73589,11 @@
    "date_updated": "2026-12-17",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "aliases": [],
@@ -77138,7 +77751,11 @@
    "date_updated": "2026-12-18",
    "strategy_type": "情绪/资金流",
    "frequency": "日频",
-   "asset": "TLT"
+   "asset": "TLT",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 85 笔"
+   }
   },
   {
    "id": "r670-btc-ema-vhf-4h",
@@ -77370,7 +77987,11 @@
    "date_updated": "2026-12-18",
    "strategy_type": "事件驱动",
    "frequency": null,
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：标普 500 纳入的公告日"
+   }
   },
   {
    "id": "r672-buyback-announcement-drift",
@@ -77404,7 +78025,11 @@
    "date_updated": "2026-12-18",
    "strategy_type": "事件驱动",
    "frequency": null,
-   "asset": "SPY"
+   "asset": "SPY",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：回购公告的清单"
+   }
   },
   {
    "id": "r673-qc-efficiency-ratio-rotation",
@@ -77535,7 +78160,11 @@
    "date_updated": "2026-12-18",
    "strategy_type": "动量/趋势",
    "frequency": null,
-   "asset": "ETF"
+   "asset": "ETF",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：两个常数没找到"
+   }
   },
   {
    "id": "r675-cu-al-ratio-zscore",
@@ -77569,7 +78198,11 @@
    "date_updated": "2026-12-18",
    "strategy_type": "套利/配对",
    "frequency": null,
-   "asset": "中国期货"
+   "asset": "中国期货",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "aliases": [],
@@ -79498,7 +80131,11 @@
    "date_updated": "2026-12-19",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "BTC/ETH"
+   "asset": "BTC/ETH",
+   "wait": {
+    "group": "没法打分",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r684-income-etf-momentum-top2",
@@ -80280,7 +80917,11 @@
    "date_updated": "2026-12-19",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "0056/0050.TW"
+   "asset": "0056/0050.TW",
+   "wait": {
+    "group": "没法打分",
+    "why": "不在范围：台湾市场"
+   }
   },
   {
    "id": "r691-macro-announcement-days-spy",
@@ -80414,7 +81055,11 @@
    "date_updated": "2026-12-19",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "中证转债/沪深300"
+   "asset": "中证转债/沪深300",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r692-semivariance-asymmetry-xs",
@@ -80449,7 +81094,11 @@
    "date_updated": "2026-12-19",
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 日线。原文用日内数据，这里是日线版。"
+   }
   },
   {
    "id": "r693-crypto-upside-idiovar-reversal",
@@ -80483,7 +81132,11 @@
    "date_updated": "2026-12-19",
    "strategy_type": "截面因子",
    "frequency": "周频",
-   "asset": "crypto永续"
+   "asset": "crypto永续",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r694-ipo-lockup-expiry-short",
@@ -80518,7 +81171,11 @@
    "date_updated": "2026-12-19",
    "strategy_type": "事件驱动",
    "frequency": "日频",
-   "asset": "美股IPO"
+   "asset": "美股IPO",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：每只新股的锁定期到期日"
+   }
   },
   {
    "id": "r695-csi-dividend-rotation",
@@ -80552,7 +81209,11 @@
    "date_updated": "2026-12-19",
    "strategy_type": "动量/趋势",
    "frequency": "月频",
-   "asset": "中证红利/沪深300"
+   "asset": "中证红利/沪深300",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r696-qs-demarker-spy",
@@ -87530,7 +88191,11 @@
     "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)"
    },
    "notes": "【探索性】腿次 90<100，判 blocked 不算合规；以下数字为探索性回测。标签「可替代 SPY」。\n\n2026-12-21 全猎场第十八轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-21/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r74-fng-timing。trials=1。\n窗口 2021-09-03→2026-11-30（1914 期，分割点 2025-11-13）。全窗口 alpha 年化 +11.64%、beta 0.05、相关 0.06、t_ols 2.49 / t_nw 2.45，t=2.45（门 3.69）；留出段 alpha 年化 +0.28%、t 0.14、Sharpe 1.70；10bps t 2.33（留出 t 0.07）、20bps t 2.09。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 1.29 对 SPY 0.60；留出 1.70 对 SPY 0.49；熊市 24.07 对 SPY -3.36；非熊市 1.22 对 SPY 0.73；全窗 1.21 对 SPY 0.58。累计（累计口径）+208.3% 对 SPY +73.5%，年化 +15.98%/年 对 +7.52%/年，最大回撤 -12.1% 对 SPY -24.5%。腿次 90，换手 17.16/年，成本拖累约 86bps/年。现金口径：CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)。\nFF6 alpha 年化 +12.23%、t=2.52，factor_tilt=false。\n缺陷：信号数据 2020-09 起、365 日暖机后窗口 2021-09 起；腿次 90<100 降探索性；作者样本 2021-02 起与本实现窗口重叠\n死因：全窗口 t=2.45 在候选区，离暂定线 3 差 0.55；留出段 alpha 年化 +0.28%、t=0.14 不过留出三项；10bps 压力档 t=2.33 判 killed，死硬门。机制：极端低多空比后 BTC 反弹在筛选段强、留出段消失，拥挤度信号衰减或样本期特异\n抢救：抢救版 r754b（百分位≤20%）已测仍 killed（留出 t=-0.16）\n代码：trading-ideas/backtests/2026-12-21/（results_r754.json）。",
-   "kill_reason": "探索性 blocked：腿次 90<100；全窗口 t=2.45 在候选区，离暂定线 3 差 0.55；留出段 alpha 年化 +0.28%、t=0.14 不过留出三项；10bps 压力档 t=2.33 判 killed，死硬门"
+   "kill_reason": "探索性 blocked：腿次 90<100；全窗口 t=2.45 在候选区，离暂定线 3 差 0.55；留出段 alpha 年化 +0.28%、t=0.14 不过留出三项；10bps 压力档 t=2.33 判 killed，死硬门",
+   "wait": {
+    "group": "没法打分",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r755-crypto-liquidation-cascade-long",
@@ -87562,7 +88227,11 @@
    "frequency": "日内",
    "asset": "crypto",
    "result": null,
-   "notes": "2026-12-20 全猎场第十七轮新点子（muse）。状态：backlog——本轮已挖到合规点子 r733/r735 按规则停工，未测排队。亲戚 无直接亲戚。\n2026-12-21 第十八轮复查：30 永续 5m OI+K线归档工程量过大，保留 backlog；下轮可用 BTC/ETH/SOL 子池先探事件数。"
+   "notes": "2026-12-20 全猎场第十七轮新点子（muse）。状态：backlog——本轮已挖到合规点子 r733/r735 按规则停工，未测排队。亲戚 无直接亲戚。\n2026-12-21 第十八轮复查：30 永续 5m OI+K线归档工程量过大，保留 backlog；下轮可用 BTC/ETH/SOL 子池先探事件数。",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r756-crypto-funding-xs-weekly",
@@ -87596,7 +88265,11 @@
    "frequency": "周频",
    "asset": "crypto",
    "result": null,
-   "notes": "2026-12-20 全猎场第十七轮新点子（muse）。状态：backlog——本轮已挖到合规点子 r733/r735 按规则停工，未测排队。亲戚 r2-crypto-funding-gate。\n2026-12-21 第十八轮复查：30 币 funding+日线月归档数千文件、时点宇宙重建未做，保留 backlog。"
+   "notes": "2026-12-20 全猎场第十七轮新点子（muse）。状态：backlog——本轮已挖到合规点子 r733/r735 按规则停工，未测排队。亲戚 r2-crypto-funding-gate。\n2026-12-21 第十八轮复查：30 币 funding+日线月归档数千文件、时点宇宙重建未做，保留 backlog。",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r757-weak-treasury-auction-long-ief",
@@ -87693,7 +88366,11 @@
     "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)"
    },
    "notes": "【探索性】触发 36 次、腿次 72<100，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-21 全猎场第十八轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-21/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r3-treasury-auction-cycle。trials=1。\n窗口 2006-01-03→2026-12-18（5274 期，分割点 2022-10-06）。全窗口 alpha 年化 +0.16%、beta -0.00、相关 -0.02、t_ols 0.61 / t_nw 0.61，t=0.61（门 3.69）；留出段 alpha 年化 +0.70%、t 1.05、Sharpe 4.00；10bps t -0.06（留出 t 0.81）、20bps t -1.38。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.90 对 SPY 0.53；留出 4.00 对 SPY 1.14；熊市 1.45 对 SPY -0.44；非熊市 1.66 对 SPY 1.00；全窗 1.62 对 SPY 0.63。累计（累计口径）+49.1% 对 SPY +755.7%，年化 +1.93%/年 对 +10.80%/年，最大回撤 -3.4% 对 SPY -55.2%。腿次 72，换手 3.44/年，成本拖累约 17bps/年。现金口径：CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)。\nFF6 alpha 年化 +0.15%、t=0.56，factor_tilt=true。\n缺陷：10 年期拍卖含重开每月约 1 次、触发 36 次腿次 72<100 降探索性；FiscalData 历史 bid-to-cover 覆盖不全\n死因：全窗口 t=0.61，离候选线 2 差 1.39（离 win 门槛 3.69 差 3.08）。机制：弱拍卖后 IEF 5 日漂移幅度小、与成本同量级\n抢救：放弃：事件数结构性不足，扩到全部期限会换机制\n代码：trading-ideas/backtests/2026-12-21/（results_r757.json）。",
-   "kill_reason": "探索性 blocked：触发 36 次、腿次 72<100；全窗口 t=0.61，离候选线 2 差 1.39（离 win 门槛 3.69 差 3.08）"
+   "kill_reason": "探索性 blocked：触发 36 次、腿次 72<100；全窗口 t=0.61，离候选线 2 差 1.39（离 win 门槛 3.69 差 3.08）",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 72 笔"
+   }
   },
   {
    "id": "r758-alphapilot-btc-volume-oi-trend",
@@ -88642,7 +89319,11 @@
    "frequency": "月频",
    "asset": "中国股票",
    "result": null,
-   "notes": "2026-12-20 全猎场第十七轮新点子（muse）。状态：backlog——本轮已挖到合规点子 r733/r735 按规则停工，未测排队。亲戚 无直接亲戚。\n2026-12-21 第十八轮复查：akshare index_hist_sw 31 行业全线 ProxyError（swsresearch 不可达），保留 backlog。\n2026-12-22 第十九轮复查：申万口子未恢复迹象，保留 backlog。"
+   "notes": "2026-12-20 全猎场第十七轮新点子（muse）。状态：backlog——本轮已挖到合规点子 r733/r735 按规则停工，未测排队。亲戚 无直接亲戚。\n2026-12-21 第十八轮复查：akshare index_hist_sw 31 行业全线 ProxyError（swsresearch 不可达），保留 backlog。\n2026-12-22 第十九轮复查：申万口子未恢复迹象，保留 backlog。",
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r768-sse-volume-event-20d",
@@ -89712,7 +90393,11 @@
     "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)"
    },
    "notes": "【探索性】腿次 30<100，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-21 全猎场第十八轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-21/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r774-move-high-exit-spy。trials=1。\n窗口 2010-01-05→2026-12-18（4181 期，分割点 2023-08-10）。全窗口 alpha 年化 -0.73%、beta 0.20、相关 0.44、t_ols -0.42 / t_nw -0.40，t=-0.42（门 3.69）；留出段 alpha 年化 -6.87%、t -2.09、Sharpe -0.04；10bps t -0.47（留出 t -2.11）、20bps t -0.58。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.51 对 SPY 0.75；留出 -0.04 对 SPY 1.01；熊市 6.98 对 SPY -0.97；非熊市 0.42 对 SPY 1.06；全窗 0.41 对 SPY 0.80。累计（累计口径）+62.7% 对 SPY +665.4%，年化 +2.98%/年 对 +13.05%/年，最大回撤 -19.3% 对 SPY -33.7%。腿次 30，换手 1.81/年，成本拖累约 9bps/年。现金口径：CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)。\nFF6 alpha 年化 -0.62%、t=-0.36，factor_tilt=true。\n缺陷：腿次 30<100 降探索性\n死因：全窗口 t=-0.42，离候选线 2 差 2.42（离 win 门槛 3.69 差 4.11）；留出段 alpha 年化 -6.87%、t=-2.09 不过留出三项。机制：再入太慢错过反弹，全窗转负\n抢救：放弃：两版均死\n代码：trading-ideas/backtests/2026-12-21/（results_r774b.json）。",
-   "kill_reason": "探索性 blocked：腿次 30<100；全窗口 t=-0.42，离候选线 2 差 2.42（离 win 门槛 3.69 差 4.11）；留出段 alpha 年化 -6.87%、t=-2.09 不过留出三项"
+   "kill_reason": "探索性 blocked：腿次 30<100；全窗口 t=-0.42，离候选线 2 差 2.42（离 win 门槛 3.69 差 4.11）；留出段 alpha 年化 -6.87%、t=-2.09 不过留出三项",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 30 笔"
+   }
   },
   {
    "id": "r775-concretum-industry-trends-kf48",
@@ -90688,7 +91373,11 @@
     "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)"
    },
    "notes": "【探索性】月频 174 期<180，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-21 全猎场第十八轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-21/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r695-csi-dividend-rotation。trials=1。\n窗口 2012-06-30→2026-11-30（174 期，分割点 2022-07-31）。全窗口 alpha 年化 +1.74%、beta -0.12、相关 -0.12、t_ols 0.47 / t_nw 0.53，t=0.47（门 3.69）；留出段 alpha 年化 +5.15%、t 0.56、Sharpe 0.32；10bps t 0.45（留出 t 0.55）、20bps t 0.42。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 -0.00 对 SPY 0.98；留出 0.32 对 SPY 1.20；熊市 nan 对 SPY nan；非熊市 0.11 对 SPY 1.12；全窗 0.13 对 SPY 1.05。累计（累计口径）+14.1% 对 SPY +616.2%，年化 +0.92%/年 对 +14.54%/年，最大回撤 -42.4% 对 SPY -23.9%。腿次 348，换手 1.31/年，成本拖累约 7bps/年。现金口径：CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)。\nFF6 alpha 年化 +1.28%、t=0.36，factor_tilt=true。\n缺陷：510300 2012-05 上市窗口 174 期<180 降探索性；人民币口径\n死因：全窗口 t=0.47，离候选线 2 差 1.53（离 win 门槛 3.69 差 3.22）；留出段 alpha 年化 +5.15%、t=0.56 不过留出三项。机制：探索性 t=0.47，红利对冲无 alpha\n抢救：放弃：窗口与信号双弱\n代码：trading-ideas/backtests/2026-12-21/（results_r784.json）。",
-   "kill_reason": "探索性 blocked：月频 174 期<180；全窗口 t=0.47，离候选线 2 差 1.53（离 win 门槛 3.69 差 3.22）；留出段 alpha 年化 +5.15%、t=0.56 不过留出三项"
+   "kill_reason": "探索性 blocked：月频 174 期<180；全窗口 t=0.47，离候选线 2 差 1.53（离 win 门槛 3.69 差 3.22）；留出段 alpha 年化 +5.15%、t=0.56 不过留出三项",
+   "wait": {
+    "group": "没法打分",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r785-aapl-williams-r2-dip",
@@ -91467,7 +92156,11 @@
     "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)"
    },
    "notes": "【探索性】入场 74 笔<100，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-21 全猎场第十八轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-21/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r647-qqq-expiry-short。trials=1。\n窗口 2006-01-04→2026-12-18（5273 期，分割点 2022-10-06）。全窗口 alpha 年化 +2.72%、beta -0.08、相关 -0.29、t_ols 2.35 / t_nw 2.46，t=2.35（门 3.69）；留出段 alpha 年化 +1.17%、t 0.71、Sharpe 1.81；10bps t 2.09（留出 t 0.61）、20bps t 1.55。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.54 对 SPY 0.52；留出 1.81 对 SPY 1.14；熊市 0.95 对 SPY -0.44；非熊市 0.69 对 SPY 0.99；全窗 0.66 对 SPY 0.63。累计（累计口径）+107.5% 对 SPY +740.9%，年化 +3.55%/年 对 +10.71%/年，最大回撤 -11.1% 对 SPY -55.2%。腿次 128，换手 6.12/年，成本拖累约 31bps/年。现金口径：CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)。\nFF6 alpha 年化 +2.53%、t=2.22，factor_tilt=false。\n缺陷：入场 74 笔<100 降探索性；次日收盘近似开盘\n死因：全窗口 t=2.35 在候选区，离暂定线 3 差 0.65；留出段 alpha 年化 +1.17%、t=0.71 不过留出三项；10bps 压力档 t=2.09 判 killed，死硬门。机制：探索性 t=2.35、留出 t=0.71，样本太少\n抢救：放弃：事件结构性稀疏\n代码：trading-ideas/backtests/2026-12-21/（results_r792.json）。",
-   "kill_reason": "探索性 blocked：入场 74 笔<100；全窗口 t=2.35 在候选区，离暂定线 3 差 0.65；留出段 alpha 年化 +1.17%、t=0.71 不过留出三项；10bps 压力档 t=2.09 判 killed，死硬门"
+   "kill_reason": "探索性 blocked：入场 74 笔<100；全窗口 t=2.35 在候选区，离暂定线 3 差 0.65；留出段 alpha 年化 +1.17%、t=0.71 不过留出三项；10bps 压力档 t=2.09 判 killed，死硬门",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r793-notfinancial-med-momentum",
@@ -91564,7 +92257,11 @@
     "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)"
    },
    "notes": "【探索性】翻转 85 次<100，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-21 全猎场第十八轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-21/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r364-defense-first。trials=1。\n窗口 2006-01-31→2026-11-30（251 期，分割点 2020-08-31）。全窗口 alpha 年化 +0.90%、beta 0.47、相关 0.68、t_ols 0.53 / t_nw 0.48，t=0.48（门 3.69）；留出段 alpha 年化 -2.51%、t -0.82、Sharpe 0.63；10bps t 0.37（留出 t -0.88）、20bps t 0.15。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.72 对 SPY 0.66；留出 0.63 对 SPY 1.00；熊市 -0.10 对 SPY -0.46；非熊市 0.81 对 SPY 1.06；全窗 0.69 对 SPY 0.76。累计（累计口径）+298.3% 对 SPY +759.4%，年化 +6.83%/年 对 +10.83%/年，最大回撤 -26.8% 对 SPY -50.8%。腿次 85，换手 4.06/年，成本拖累约 20bps/年。现金口径：CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)。\nFF6 alpha 年化 +0.42%、t=0.24，factor_tilt=true。\n缺陷：翻转 85 次<100 降探索性\n死因：全窗口 t=0.48，离候选线 2 差 1.52（离 win 门槛 3.69 差 3.21）；留出段 alpha 年化 -2.51%、t=-0.82 不过留出三项。机制：探索性 t=0.48\n抢救：放弃：月频择时家族同死因\n代码：trading-ideas/backtests/2026-12-21/（results_r793.json）。",
-   "kill_reason": "探索性 blocked：翻转 85 次<100；全窗口 t=0.48，离候选线 2 差 1.52（离 win 门槛 3.69 差 3.21）；留出段 alpha 年化 -2.51%、t=-0.82 不过留出三项"
+   "kill_reason": "探索性 blocked：翻转 85 次<100；全窗口 t=0.48，离候选线 2 差 1.52（离 win 门槛 3.69 差 3.21）；留出段 alpha 年化 -2.51%、t=-0.82 不过留出三项",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 85 笔"
+   }
   },
   {
    "id": "r794-gold-cross-asset-momentum",
@@ -91661,7 +92358,11 @@
     "cash_convention": "CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)"
    },
    "notes": "【探索性】翻转 34 次<100，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-21 全猎场第十八轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-21/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 p7-gold-silver-ratio。trials=1。\n窗口 2006-01-31→2026-11-30（251 期，分割点 2020-08-31）。全窗口 alpha 年化 +6.78%、beta 0.11、相关 0.11、t_ols 2.13 / t_nw 2.22，t=2.13（门 3.69）；留出段 alpha 年化 +5.98%、t 0.98、Sharpe 0.65；10bps t 2.10（留出 t 0.97）、20bps t 2.05。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.66 对 SPY 0.66；留出 0.65 对 SPY 1.00；熊市 0.46 对 SPY -0.46；非熊市 0.70 对 SPY 1.06；全窗 0.66 对 SPY 0.76。累计（累计口径）+486.1% 对 SPY +759.4%，年化 +8.82%/年 对 +10.83%/年，最大回撤 -29.1% 对 SPY -50.8%。腿次 34，换手 1.63/年，成本拖累约 8bps/年。现金口径：CASH=max(0,1-long) for long/short; leveraged cash<0 pays rf (r763)。\nFF6 alpha 年化 +6.15%、t=1.90，factor_tilt=true。\n缺陷：翻转 34 次<100 降探索性\n死因：全窗口 t=2.13 在候选区，离暂定线 3 差 0.87；留出段 alpha 年化 +5.98%、t=0.98 不过留出三项；10bps 压力档 t=2.10 判 killed，死硬门。机制：探索性 t=2.13、留出 t=0.98，样本太少\n抢救：放弃：事件稀疏\n代码：trading-ideas/backtests/2026-12-21/（results_r794.json）。",
-   "kill_reason": "探索性 blocked：翻转 34 次<100；全窗口 t=2.13 在候选区，离暂定线 3 差 0.87；留出段 alpha 年化 +5.98%、t=0.98 不过留出三项；10bps 压力档 t=2.10 判 killed，死硬门"
+   "kill_reason": "探索性 blocked：翻转 34 次<100；全窗口 t=2.13 在候选区，离暂定线 3 差 0.87；留出段 alpha 年化 +5.98%、t=0.98 不过留出三项；10bps 压力档 t=2.10 判 killed，死硬门",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 34 笔"
+   }
   },
   {
    "id": "r795-nt-ratio-rotation",
@@ -91985,7 +92686,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r14-stride-turtle。缺陷/卡点：unit 风险%原文未给须预注册写死；时点宇宙含退市重建",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r800-alphapilot-taker-flow-xs",
@@ -92020,7 +92725,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r754-btc-longshort-ratio-contrarian。缺陷/卡点：metrics 归档 50 币工程量",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r801-alphapilot-fade-crowd-xs",
@@ -92055,7 +92764,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r754-btc-longshort-ratio-contrarian。缺陷/卡点：metrics 归档工程量",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r802-alphapilot-crypto-range-breakout-xs",
@@ -92090,7 +92803,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r13-range-proximity-xs。缺陷/卡点：成本敏感；时点宇宙重建",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r803-alphapilot-crypto-momentum-60d-xs",
@@ -92125,7 +92842,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r24-crypto-xs-momentum。缺陷/卡点：时点宇宙+funding 管线",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r804-alphapilot-cluster-escape",
@@ -92158,7 +92879,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 无。缺陷/卡点：状态机复杂、原文隐藏出场须写死",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r805-alphapilot-calm-longs-stormy-shorts",
@@ -92193,7 +92918,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r692-semivariance-asymmetry-xs。缺陷/卡点：原文 2024 起、拉长后币种缺席处理",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r806-alphapilot-btc-gated-trend-ensemble",
@@ -92228,7 +92957,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r278-btc-eth-rotation。缺陷/卡点：8 币 funding+日线管线",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r807-alphapilot-triple-filter-trend",
@@ -92263,7 +92996,11 @@
    "asset": "crypto",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r806-alphapilot-btc-gated-trend-ensemble。缺陷/卡点：4h 管线",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r808-margin-credit-timing",
@@ -92296,7 +93033,11 @@
    "asset": "指数ETF",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 无。缺陷/卡点：信号列 2010-02 起、扩张窗 burn-in 可能压窗至 15 年下限以下，先定口径可能降探索性\n2026-12-22 第十九轮探索性：FINRA free_margin 2010-02起，60月均线+60月z burn-in后仅82月<180月频下限，判blocked探索性；探索性 alpha年化+0.84% t0.34 Sharpe0.90对SPY0.89，累计+62.3%对SPY+150.5%(累计口径,2020-02至2026-11)。不缩短burn-in调参。",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：不到 7 年"
+   }
   },
   {
    "id": "r809-williams-ultimate-oscillator-divergence",
@@ -92522,7 +93263,12 @@
    "asset": "个股",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r21-trending-value, r812-cornerstone-growth。缺陷/卡点：EDGAR 管线、约 2011 起月频贴线",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。财报约从 2010 年起，历史刚好 15 年。",
+    "first": true
+   }
   },
   {
    "id": "r812-cornerstone-growth",
@@ -92557,7 +93303,11 @@
    "asset": "个股",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r16-canslim。缺陷/卡点：同 r811",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。财报约从 2010 年起，历史刚好 15 年。"
+   }
   },
   {
    "id": "r813-montier-c-score",
@@ -92592,7 +93342,11 @@
    "asset": "个股",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r17-piotroski。缺陷/卡点：空头腿只数先数；EDGAR 管线",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。先数能做空的有几只。"
+   }
   },
   {
    "id": "r814-beneish-m-score-short",
@@ -92627,7 +93381,11 @@
    "asset": "个股",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r813-montier-c-score。缺陷/卡点：空头腿先数；EDGAR 两年字段",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。先数能做空的有几只。"
+   }
   },
   {
    "id": "r815-altman-z-score-ls",
@@ -92662,7 +93420,11 @@
    "asset": "个股",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r19-distress-oscore。缺陷/卡点：S&P500 困境股少先数；市值口径规矩",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。标普 500 里快破产的公司很少，先数。"
+   }
   },
   {
    "id": "r816-csi300-pe-percentile-position",
@@ -92697,7 +93459,11 @@
    "asset": "中国指数",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r436-graham-valuation。缺陷/卡点：原文三档切换不足改连续版声明改编；PE 数据口子待探",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r817-spyg-spyv-broad-style",
@@ -92829,7 +93595,11 @@
    "asset": "中国指数",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r781-rpg-rpv-pure-style。缺陷/卡点：编制细则待核原文；价格口径",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r819-h30269-dividend-lowvol",
@@ -92864,7 +93634,11 @@
    "asset": "中国指数",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r695-csi-dividend-rotation。缺陷/卡点：指数序列探针失败（东财限流）；ETF 512890 2019 起窗口不够",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r820-cn-convertible-double-low",
@@ -92899,7 +93673,11 @@
    "asset": "可转债",
    "result": null,
    "notes": "2026-12-21 全猎场第十八轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r690-cn-convertible-index-rotation。缺陷/卡点：历史截面面板无免费口子；2019 前转债数量少",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r821-concretum-factor-momentum",
@@ -93964,7 +94742,11 @@
     "cash_convention": "CASH=max(0,1-long)"
    },
    "notes": "【探索性】切换33次<100,月频222期，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-22 全猎场第十九轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-22/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 p2-dual-momentum-gem。trials=1。\n窗口 2008-07-31→2026-11-30（221 期，分割点 2021-05-31）。全窗口 alpha 年化 +2.40%、beta 0.15、相关 0.39、t_ols 1.78 / t_nw 1.60，t=1.60（门 3.69）；留出段 alpha 年化 -0.88%、t -0.74、Sharpe 0.95；10bps t 1.48（留出 t -0.83）、20bps t 1.24。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.92 对 SPY 0.80；留出 0.95 对 SPY 0.83；熊市 0.81 对 SPY -0.46；非熊市 0.97 对 SPY 1.15；全窗 0.90 对 SPY 0.81。累计（累计口径）+164.6% 对 SPY +698.1%，年化 +5.43%/年 对 +11.94%/年，最大回撤 -8.8% 对 SPY -41.8%。腿次 67，换手 3.64/年，成本拖累约 18bps/年。现金口径：CASH=max(0,1-long)。\nFF6 alpha 年化 +1.83%、t=1.37，factor_tilt=true。\n缺陷：切换33次<100\n死因：全窗口 t=1.60，离候选线 2 差 0.40（离 win 门槛 3.69 差 2.09）；留出段 alpha 年化 -0.88%、t=-0.74 不过留出三项。机制：探索性t1.60留出负\n抢救：放弃:切换稀疏\n代码：trading-ideas/backtests/2026-12-22/（results_r831.json）。",
-   "kill_reason": "探索性 blocked：切换33次<100,月频222期；全窗口 t=1.60，离候选线 2 差 0.40（离 win 门槛 3.69 差 2.09）；留出段 alpha 年化 -0.88%、t=-0.74 不过留出三项"
+   "kill_reason": "探索性 blocked：切换33次<100,月频222期；全窗口 t=1.60，离候选线 2 差 0.40（离 win 门槛 3.69 差 2.09）；留出段 alpha 年化 -0.88%、t=-0.74 不过留出三项",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 67 笔"
+   }
   },
   {
    "id": "r832-rebalancing-threshold-us",
@@ -94255,7 +95037,11 @@
     "cash_convention": "CASH=max(0,1-long)"
    },
    "notes": "【探索性】入场92次<100，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-22 全猎场第十九轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-22/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r329-aqr-tsmom。trials=1。\n窗口 2006-01-03→2026-11-30（5260 期，分割点 2022-09-21）。全窗口 alpha 年化 -0.05%、beta -0.01、相关 -0.14、t_ols -0.16 / t_nw -0.17，t=-0.17（门 3.69）；留出段 alpha 年化 -0.59%、t -1.33、Sharpe 3.62；10bps t -0.33（留出 t -1.41）、20bps t -0.64。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.73 对 SPY 0.54；留出 3.62 对 SPY 1.11；熊市 -0.32 对 SPY -0.44；非熊市 1.29 对 SPY 1.00；全窗 1.16 对 SPY 0.63。累计（累计口径）+39.6% 对 SPY +759.4%，年化 +1.61%/年 对 +10.86%/年，最大回撤 -5.2% 对 SPY -55.2%。腿次 184，换手 0.88/年，成本拖累约 4bps/年。现金口径：CASH=max(0,1-long)。\nFF6 alpha 年化 -0.03%、t=-0.11，factor_tilt=true。\n缺陷：衍生规则;入场92<100\n死因：全窗口 t=-0.17，离候选线 2 差 2.17（离 win 门槛 3.69 差 3.86）；留出段 alpha 年化 -0.59%、t=-1.33 不过留出三项。机制：探索性t-0.17\n抢救：放弃:降阈值调参\n代码：trading-ideas/backtests/2026-12-22/（results_r834.json）。",
-   "kill_reason": "探索性 blocked：入场92次<100；全窗口 t=-0.17，离候选线 2 差 2.17（离 win 门槛 3.69 差 3.86）；留出段 alpha 年化 -0.59%、t=-1.33 不过留出三项"
+   "kill_reason": "探索性 blocked：入场92次<100；全窗口 t=-0.17，离候选线 2 差 2.17（离 win 门槛 3.69 差 3.86）；留出段 alpha 年化 -0.59%、t=-1.33 不过留出三项",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r835-qs-donchian-75-25-rescue",
@@ -94776,7 +95562,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r123-sp500-pretom-momentum-window。缺陷/卡点：需时点S&P500成分+500股日线面板工程;窗口全样本发现;2024 T+1窗口前移二选一",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 日线。一个月只拿 6 天，成本要算真的。"
+   }
   },
   {
    "id": "r841-noaa-degreeday-ung",
@@ -94811,7 +95601,11 @@
    "asset": "UNG",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r293-eia-natgas-storage-ung。缺陷/卡点：预报档2014起窗口12年;预报已定价先验弱;UNG展期衰减",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：NOAA 天气预报存档。预报从 2014 年起，约 12 年。"
+   }
   },
   {
    "id": "r842-ndx-annual-reconstitution",
@@ -94846,7 +95640,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r671-sp500-addition-window。缺陷/卡点：21事件簇检验力弱;名单逐年人工核;动量暴露",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：纳指 100 每年的调整名单"
+   }
   },
   {
    "id": "r843-lobbying-intensity-quintile",
@@ -94881,7 +95679,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r346-federal-contract-award-long。缺陷/卡点：客户名到ticker实体匹配工程;XBRL窗口贴线",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：游说公司对应哪只股票"
+   }
   },
   {
    "id": "r844-industry-relative-value-profit",
@@ -94914,7 +95716,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 无。缺陷/卡点：摘要衍生规则;EDGAR XBRL面板;价值质量收敛",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：只看过摘要"
+   }
   },
   {
    "id": "r845-fundamental-volatility-ls",
@@ -94949,7 +95755,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r692-semivariance-asymmetry-xs。缺陷/卡点：全文未得14项清单未知;XBRL窗口边缘",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：14 个指标是哪些，不知道"
+   }
   },
   {
    "id": "r846-nasdaq-capex-achievers",
@@ -94982,7 +95792,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 无。缺陷/卡点：EDGAR面板形成年晚窗口贴线;ROIC口径待核;幸存者偏差",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：资本回报率怎么算没核对"
+   }
   },
   {
    "id": "r847-bloomberg-rd-top50",
@@ -95015,7 +95829,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 无。缺陷/卡点：EDGAR面板;科技集中;腿次先数",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。先数交易笔数。"
+   }
   },
   {
    "id": "r848-sp-new-style-value-score",
@@ -95051,7 +95869,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r781-rpg-rpv-pure-style, r817-spyg-spyv-broad-style。缺陷/卡点：前瞻E/P数据门;规则刚生效事后选规则",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：分析师预测，没有免费历史"
+   }
   },
   {
    "id": "r849-chan-johansen-energy-basket",
@@ -95086,7 +95908,11 @@
    "asset": "能源ETF",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r285-gld-gdx-johansen-pairs。缺陷/卡点：原书参数未核;USO/UNG展期;配对家族收敛",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：原书的参数没核对"
+   }
   },
   {
    "id": "r850-earl-dividend-chinext-weekly",
@@ -95122,7 +95948,11 @@
    "asset": "中国指数",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r695-csi-dividend-rotation, r829-earl-weekly-4asset-rotation。缺陷/卡点：H00922全收益数据门未通;ETF改编口径差",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r851-cn-dividend-smallcap",
@@ -95157,7 +95987,11 @@
    "asset": "A股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r175-a-share-smallcap-nonmargin。缺陷/卡点：全A历史截面面板数据门;5只集中涨停依赖",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r852-volmanaged-developed-wml",
@@ -95192,7 +96026,11 @@
    "asset": "发达市场因子",
    "result": null,
    "notes": "2026-12-22 全猎场第十九轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r538-country-etf-volmanaged-momentum。缺陷/卡点：缩放公式须SSRN原文钉死;纸面因子",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "买不到：是论文里的因子，不是能下单的东西"
+   }
   },
   {
    "id": "r853-kalman-gld-gdx-pairs",
@@ -96467,7 +97305,11 @@
     "cash_convention": "CASH=max(0,1-long)"
    },
    "notes": "【探索性】月频173期<180下限，判 blocked 不算合规；以下数字为探索性回测。标签「只当组合零件」。\n\n2026-12-23 全猎场第二十轮（muse；规则跑前写进 PRE_REGISTER_batch*.md，见 backtests/2026-12-23/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r601-sdy-dividend-aristocrats-hedged, r611-vig-dividend-growers-hedged。trials=8。\n窗口 2012-07-31→2026-11-30（173 期，分割点 2022-08-31）。全窗口 alpha 年化 +0.29%、beta 0.80、相关 0.91、t_ols 0.21 / t_nw 0.23，t=0.21（门 3.69）；留出段 alpha 年化 -1.23%、t -0.49、Sharpe 0.94；10bps t 0.09（留出 t -0.52）、20bps t -0.15。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 1.02 对 SPY 1.00；留出 0.94 对 SPY 1.10；熊市 nan 对 SPY nan；非熊市 1.08 对 SPY 1.11；全窗 1.00 对 SPY 1.04。累计（累计口径）+412.2% 对 SPY +588.3%，年化 +12.00%/年 对 +14.32%/年，最大回撤 -18.6% 对 SPY -23.9%。腿次 94，换手 3.26/年，成本拖累约 16bps/年。现金口径：CASH=max(0,1-long)。\nFF6 alpha 年化 -0.99%、t=-0.92，factor_tilt=true。\n缺陷：池事后选;因子择时先验弱;173月<180\n死因：全窗口 t=0.21，离候选线 2 差 1.79（离 win 门槛 3.69 差 3.48）；留出段 alpha 年化 -1.23%、t=-0.49 不过留出三项。机制：探索性t0.21留出负\n抢救：放弃:月数不够且信号弱\n代码：trading-ideas/backtests/2026-12-23/（results_r863.json）。",
-   "kill_reason": "探索性 blocked：月频173期<180下限；全窗口 t=0.21，离候选线 2 差 1.79（离 win 门槛 3.69 差 3.48）；留出段 alpha 年化 -1.23%、t=-0.49 不过留出三项"
+   "kill_reason": "探索性 blocked：月频173期<180下限；全窗口 t=0.21，离候选线 2 差 1.79（离 win 门槛 3.69 差 3.48）；留出段 alpha 年化 -1.23%、t=-0.49 不过留出三项",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 94 笔"
+   }
   },
   {
    "id": "r864-vix9d-vix-gate",
@@ -96892,7 +97734,11 @@
    "asset": "HO期货",
    "result": null,
    "notes": "2026-12-22 全猎场第二十轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r609-eia-gasoline-inventory-uga, r293-eia-natgas-storage-ung。缺陷/卡点：EIA dnav/API本轮403被拒不绕;HO换月跳空",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：馏分油库存，EIA 网站今天仍拒绝访问"
+   }
   },
   {
    "id": "r869-fed-net-liquidity",
@@ -97040,7 +97886,11 @@
    "asset": "中国指数",
    "result": null,
    "notes": "2026-12-22 全猎场第二十轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r287-cn-28-rotation, r829-earl-weekly-4asset-rotation。缺陷/卡点：中证2000全收益序列口子未通;指数回填偏差;CNY汇率",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r871-cn-convertible-triple-low",
@@ -97075,7 +97925,11 @@
    "asset": "可转债",
    "result": null,
    "notes": "2026-12-22 全猎场第二十轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r820-cn-convertible-double-low。缺陷/卡点：需全市场转债历史面板含退市;2017前数量少",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r872-chan-xs-reversal-50",
@@ -97111,7 +97965,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第二十轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r692-semivariance-asymmetry-xs, r849-chan-johansen-energy-basket。缺陷/卡点：需时点成分+退市面板;换手极高成本死因候选",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 日线。天天全换，成本多半吃光。"
+   }
   },
   {
    "id": "r873-feature-neutral-momentum",
@@ -97144,7 +98002,11 @@
    "asset": "美股截面",
    "result": null,
    "notes": "2026-12-22 全猎场第二十轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 无。缺陷/卡点：需时点面板+基本面;特征事后选",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。"
+   }
   },
   {
    "id": "r874-joinquant-vq42-epo",
@@ -97179,7 +98041,11 @@
    "asset": "中国ETF",
    "result": null,
    "notes": "2026-12-22 全猎场第二十轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r766-cn-four-etf-momentum-score。缺陷/卡点：月频158期<180只能探索性;池事后挑作者自曝;EPO拟合",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：中国市场"
+   }
   },
   {
    "id": "r875-varadi-dvi-entry",
@@ -97318,7 +98184,11 @@
    "asset": "BTC",
    "result": null,
    "notes": "2026-12-22 全猎场第二十轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 无。缺陷/卡点：三脚本默认参数未核;事后选周期标的",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "不用测",
+    "why": "不在范围：加密币"
+   }
   },
   {
    "id": "r877-fx2owl-trend-hedge",
@@ -97353,7 +98223,11 @@
    "asset": "多市场期货",
    "result": null,
    "notes": "2026-12-22 全猎场第二十轮新点子（muse）。状态：backlog——够硬条件未测排队。亲戚 r329-aqr-tsmom。缺陷/卡点：缩放公式未钉死;连续期货/FX数据口子未通",
-   "kill_reason": null
+   "kill_reason": null,
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：仓位公式没核对"
+   }
   },
   {
    "id": "r878-sp500-realized-semibeta-mix",
@@ -98417,7 +99291,11 @@
     "cash_convention": "满仓或择时：未投资部分按 RF"
    },
    "kill_reason": "交易数 36 次 <100，按规则 blocked（探索性 t -0.74）",
-   "notes": "标签「只当组合零件」。2026-12-23 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER_batch*.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 6 个新点子 14 个版本：0 win、0 暂定、0 候选，11 killed、3 blocked（交易数 <100）；另一 agent 当天 04:15 PT 已用到 r868，本轮从 r878 起编号）。\n家族 spy-average-correlation-timing；亲戚 [\"r881-spy-average-correlation-timing\"]。本点子共试 3 个版本（见抢救一行）。\nSPY 复权收盘（Johnbrick123/sp500-data）+ 日 RF（Ken French 日 RF 到 2021-11-30 接 FRED DTB3/252，GitHub 副本）；占用本金的择时，策略收益 = w·SPY + (1−w)·RF，策略侧扣 RF；成本单边 5bps × |Δw|；月内每日按固定 w 计（等价每日再平衡，换手只计月末调整，偏乐观）。AC 同 r881；AC ≥ 过去 120 个月 AC 中位数 → 100% SPY，否则 50% SPY + 50% 现金。全窗口平均仓位 0.75。\n窗口 2006-12-29→2026-11-30（月度评估，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 -0.60%、beta 0.85、相关 0.96，t_ols -0.74、t_nw -0.68，取 t=-0.74（win 门槛 3.69）；留出段 alpha 年化 -1.01%（t=-0.67）、Sharpe 0.89；10bps 下 t -0.79（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.62 对 SPY 0.65；留出段 0.89 对 0.96；熊市段 -0.64 对 -0.64；非熊市段 1.20 对 1.16；全窗口 0.69 对 0.74。累计 +425.85%（累计）对 SPY +652.20%（累计），年化 +8.65% 对 +10.62%，最大回撤 -50.8% 对 -50.8%；交易 36 次，换手 0.9 倍/年，年化成本拖累约 4bps。\n0bps 毛版：t -0.68、alpha 年化 -0.56%，留出段 alpha -0.99%（t -0.66）。\n结论：blocked：20 年只换仓 36 次，不到 100 次的下限，按规则判 blocked，下面是探索性数字。全窗口 t −0.74，alpha 年化 −0.60%、beta 0.85；留出段 alpha −1.01%/年、t −0.67；毛版 t −0.68。即使交易数够也过不了第一关。\n抢救：交易数不足的结构性问题，换参数也不会多出换仓；不救。\n代码：trading-ideas/backtests/2026-12-23-0445/（PRE_REGISTER_batch4.md、backtest_batch4.py、results_r881c-spy-average-correlation-binary.json、returns_r881c-spy-average-correlation-binary.csv；共用 lib.py、xs_engine.py、etf_engine.py、run_common.py）。数据：Yahoo、Ken French 官网、HuggingFace、FRED 云端仍连不上，未算 FF5+Mom 回归（只有 win 才需要）。"
+   "notes": "标签「只当组合零件」。2026-12-23 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER_batch*.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 6 个新点子 14 个版本：0 win、0 暂定、0 候选，11 killed、3 blocked（交易数 <100）；另一 agent 当天 04:15 PT 已用到 r868，本轮从 r878 起编号）。\n家族 spy-average-correlation-timing；亲戚 [\"r881-spy-average-correlation-timing\"]。本点子共试 3 个版本（见抢救一行）。\nSPY 复权收盘（Johnbrick123/sp500-data）+ 日 RF（Ken French 日 RF 到 2021-11-30 接 FRED DTB3/252，GitHub 副本）；占用本金的择时，策略收益 = w·SPY + (1−w)·RF，策略侧扣 RF；成本单边 5bps × |Δw|；月内每日按固定 w 计（等价每日再平衡，换手只计月末调整，偏乐观）。AC 同 r881；AC ≥ 过去 120 个月 AC 中位数 → 100% SPY，否则 50% SPY + 50% 现金。全窗口平均仓位 0.75。\n窗口 2006-12-29→2026-11-30（月度评估，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 -0.60%、beta 0.85、相关 0.96，t_ols -0.74、t_nw -0.68，取 t=-0.74（win 门槛 3.69）；留出段 alpha 年化 -1.01%（t=-0.67）、Sharpe 0.89；10bps 下 t -0.79（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.62 对 SPY 0.65；留出段 0.89 对 0.96；熊市段 -0.64 对 -0.64；非熊市段 1.20 对 1.16；全窗口 0.69 对 0.74。累计 +425.85%（累计）对 SPY +652.20%（累计），年化 +8.65% 对 +10.62%，最大回撤 -50.8% 对 -50.8%；交易 36 次，换手 0.9 倍/年，年化成本拖累约 4bps。\n0bps 毛版：t -0.68、alpha 年化 -0.56%，留出段 alpha -0.99%（t -0.66）。\n结论：blocked：20 年只换仓 36 次，不到 100 次的下限，按规则判 blocked，下面是探索性数字。全窗口 t −0.74，alpha 年化 −0.60%、beta 0.85；留出段 alpha −1.01%/年、t −0.67；毛版 t −0.68。即使交易数够也过不了第一关。\n抢救：交易数不足的结构性问题，换参数也不会多出换仓；不救。\n代码：trading-ideas/backtests/2026-12-23-0445/（PRE_REGISTER_batch4.md、backtest_batch4.py、results_r881c-spy-average-correlation-binary.json、returns_r881c-spy-average-correlation-binary.csv；共用 lib.py、xs_engine.py、etf_engine.py、run_common.py）。数据：Yahoo、Ken French 官网、HuggingFace、FRED 云端仍连不上，未算 FF5+Mom 回归（只有 win 才需要）。",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 36 笔"
+   }
   },
   {
    "id": "r882-spy-correlation-neglect-timing",
@@ -98733,7 +99611,11 @@
     "cash_convention": "满仓或择时：未投资部分按 RF"
    },
    "kill_reason": "交易数 64 次 <100，按规则 blocked（探索性 t 0.23）",
-   "notes": "标签「只当组合零件」。2026-12-23 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER_batch*.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 6 个新点子 14 个版本：0 win、0 暂定、0 候选，11 killed、3 blocked（交易数 <100）；另一 agent 当天 04:15 PT 已用到 r868，本轮从 r878 起编号）。\n家族 etf-risk-adjusted-momentum-top1；亲戚 [\"r16-split-lookback\", \"r17-haa\", \"r20-vaa-g12\", \"r16-gpm\", \"r618-lazy-man-country-momentum\"]。本点子共试 2 个版本（见抢救一行）。\nSPY/QQQ/EFA/EEM 复权收盘（Johnbrick123/sp500-data）；脚本原版是巴黎上市的 S&P 500、Nasdaq-100、STOXX Europe 600、MSCI EM，这里用美国上市代理（欧洲没有 VGK 数据，用 EAFE 的 EFA 代替）。分数 = mean(R_21, R_63, R_126, R_252)/(252 日日收益年化波动)，每月末持最高 1 只、满仓，策略侧扣 RF；成本单边 5bps × 换手。持有月数：QQQ 110、SPY 75、EEM 35、EFA 20。\n窗口 2006-12-29→2026-11-30（月度评估，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +0.51%、beta 1.10、相关 0.89，t_ols 0.26、t_nw 0.23，取 t=0.23（win 门槛 3.69）；留出段 alpha 年化 -1.79%（t=-0.56）、Sharpe 0.71；10bps 下 t 0.09（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.66 对 SPY 0.65；留出段 0.71 对 0.96；熊市段 -0.07 对 -0.64；非熊市段 0.96 对 1.16；全窗口 0.68 对 0.74。累计 +787.36%（累计）对 SPY +652.20%（累计），年化 +11.53% 对 +10.62%，最大回撤 -57.9% 对 -50.8%；交易 64 次，换手 6.4 倍/年，年化成本拖累约 32bps。\n0bps 毛版：t 0.38、alpha 年化 +0.83%，留出段 alpha -1.53%（t -0.48）。\n结论：blocked：20 年只开仓 64 次，不到 100 次的下限，按规则判 blocked，下面是探索性数字。全窗口 t 0.23，alpha 年化 +0.51%、beta 1.10；留出段 alpha −1.79%/年、t −0.56；毛版 t 0.38。年化 +11.53% 对 SPY +10.62%、最大回撤 −57.9% 对 −50.8%：基本是 SPY/QQQ 二选一，超额来自 QQQ 的 beta。\n抢救：交易数不足是 4 只取 1 的结构问题；预注册变体 r883b（200 日线过滤）同样 blocked。不救。\n代码：trading-ideas/backtests/2026-12-23-0445/（PRE_REGISTER_batch6.md、backtest_batch6.py、results_r883-tv-etf-rotation-momentum-volatility.json、returns_r883-tv-etf-rotation-momentum-volatility.csv；共用 lib.py、xs_engine.py、etf_engine.py、run_common.py）。数据：Yahoo、Ken French 官网、HuggingFace、FRED 云端仍连不上，未算 FF5+Mom 回归（只有 win 才需要）。"
+   "notes": "标签「只当组合零件」。2026-12-23 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER_batch*.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 6 个新点子 14 个版本：0 win、0 暂定、0 候选，11 killed、3 blocked（交易数 <100）；另一 agent 当天 04:15 PT 已用到 r868，本轮从 r878 起编号）。\n家族 etf-risk-adjusted-momentum-top1；亲戚 [\"r16-split-lookback\", \"r17-haa\", \"r20-vaa-g12\", \"r16-gpm\", \"r618-lazy-man-country-momentum\"]。本点子共试 2 个版本（见抢救一行）。\nSPY/QQQ/EFA/EEM 复权收盘（Johnbrick123/sp500-data）；脚本原版是巴黎上市的 S&P 500、Nasdaq-100、STOXX Europe 600、MSCI EM，这里用美国上市代理（欧洲没有 VGK 数据，用 EAFE 的 EFA 代替）。分数 = mean(R_21, R_63, R_126, R_252)/(252 日日收益年化波动)，每月末持最高 1 只、满仓，策略侧扣 RF；成本单边 5bps × 换手。持有月数：QQQ 110、SPY 75、EEM 35、EFA 20。\n窗口 2006-12-29→2026-11-30（月度评估，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +0.51%、beta 1.10、相关 0.89，t_ols 0.26、t_nw 0.23，取 t=0.23（win 门槛 3.69）；留出段 alpha 年化 -1.79%（t=-0.56）、Sharpe 0.71；10bps 下 t 0.09（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.66 对 SPY 0.65；留出段 0.71 对 0.96；熊市段 -0.07 对 -0.64；非熊市段 0.96 对 1.16；全窗口 0.68 对 0.74。累计 +787.36%（累计）对 SPY +652.20%（累计），年化 +11.53% 对 +10.62%，最大回撤 -57.9% 对 -50.8%；交易 64 次，换手 6.4 倍/年，年化成本拖累约 32bps。\n0bps 毛版：t 0.38、alpha 年化 +0.83%，留出段 alpha -1.53%（t -0.48）。\n结论：blocked：20 年只开仓 64 次，不到 100 次的下限，按规则判 blocked，下面是探索性数字。全窗口 t 0.23，alpha 年化 +0.51%、beta 1.10；留出段 alpha −1.79%/年、t −0.56；毛版 t 0.38。年化 +11.53% 对 SPY +10.62%、最大回撤 −57.9% 对 −50.8%：基本是 SPY/QQQ 二选一，超额来自 QQQ 的 beta。\n抢救：交易数不足是 4 只取 1 的结构问题；预注册变体 r883b（200 日线过滤）同样 blocked。不救。\n代码：trading-ideas/backtests/2026-12-23-0445/（PRE_REGISTER_batch6.md、backtest_batch6.py、results_r883-tv-etf-rotation-momentum-volatility.json、returns_r883-tv-etf-rotation-momentum-volatility.csv；共用 lib.py、xs_engine.py、etf_engine.py、run_common.py）。数据：Yahoo、Ken French 官网、HuggingFace、FRED 云端仍连不上，未算 FF5+Mom 回归（只有 win 才需要）。",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r883b-tv-etf-rotation-momentum-volatility-200dma",
@@ -98837,7 +99719,11 @@
     "cash_convention": "满仓或择时：未投资部分按 RF"
    },
    "kill_reason": "交易数 63 次 <100，按规则 blocked（探索性 t 0.08）",
-   "notes": "标签「只当组合零件」。2026-12-23 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER_batch*.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 6 个新点子 14 个版本：0 win、0 暂定、0 候选，11 killed、3 blocked（交易数 <100）；另一 agent 当天 04:15 PT 已用到 r868，本轮从 r878 起编号）。\n家族 etf-risk-adjusted-momentum-top1；亲戚 [\"r883-tv-etf-rotation-momentum-volatility\"]。本点子共试 2 个版本（见抢救一行）。\n同 r883；每月末 SPY 收盘低于其 200 日均线时改持 SPY。持有月数：SPY 118、QQQ 90、EFA 17、EEM 15。\n窗口 2006-12-29→2026-11-30（月度评估，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +0.12%、beta 1.02、相关 0.93，t_ols 0.08、t_nw 0.09，取 t=0.08（win 门槛 3.69）；留出段 alpha 年化 -1.78%（t=-0.62）、Sharpe 0.75；10bps 下 t -0.15（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.67 对 SPY 0.65；留出段 0.75 对 0.96；熊市段 -0.64 对 -0.64；非熊市段 1.05 对 1.16；全窗口 0.69 对 0.74。累计 +662.74%（累计）对 SPY +652.20%（累计），年化 +10.69% 对 +10.62%，最大回撤 -52.9% 对 -50.8%；交易 63 次，换手 6.3 倍/年，年化成本拖累约 32bps。\n0bps 毛版：t 0.31、alpha 年化 +0.43%，留出段 alpha -1.50%（t -0.52）。\n结论：blocked：20 年只开仓 63 次（<100），探索性数字：全窗口 t 0.08，alpha 年化 +0.12%、beta 1.02；留出段 alpha −1.78%/年、t −0.62；毛版 t 0.31。过滤只是把熊市里的仓位换成同样会跌的 SPY，熊市段 Sharpe −0.64 和 SPY 一样。\n抢救：这是 r883 的预注册变体，不救。\n代码：trading-ideas/backtests/2026-12-23-0445/（PRE_REGISTER_batch6.md、backtest_batch6.py、results_r883b-tv-etf-rotation-momentum-volatility-200dma.json、returns_r883b-tv-etf-rotation-momentum-volatility-200dma.csv；共用 lib.py、xs_engine.py、etf_engine.py、run_common.py）。数据：Yahoo、Ken French 官网、HuggingFace、FRED 云端仍连不上，未算 FF5+Mom 回归（只有 win 才需要）。"
+   "notes": "标签「只当组合零件」。2026-12-23 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER_batch*.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 6 个新点子 14 个版本：0 win、0 暂定、0 候选，11 killed、3 blocked（交易数 <100）；另一 agent 当天 04:15 PT 已用到 r868，本轮从 r878 起编号）。\n家族 etf-risk-adjusted-momentum-top1；亲戚 [\"r883-tv-etf-rotation-momentum-volatility\"]。本点子共试 2 个版本（见抢救一行）。\n同 r883；每月末 SPY 收盘低于其 200 日均线时改持 SPY。持有月数：SPY 118、QQQ 90、EFA 17、EEM 15。\n窗口 2006-12-29→2026-11-30（月度评估，240 期，70/30，留出段从 2020-12-31 起）。门：全窗口 alpha 年化 +0.12%、beta 1.02、相关 0.93，t_ols 0.08、t_nw 0.09，取 t=0.08（win 门槛 3.69）；留出段 alpha 年化 -1.78%（t=-0.62）、Sharpe 0.75；10bps 下 t -0.15（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.67 对 SPY 0.65；留出段 0.75 对 0.96；熊市段 -0.64 对 -0.64；非熊市段 1.05 对 1.16；全窗口 0.69 对 0.74。累计 +662.74%（累计）对 SPY +652.20%（累计），年化 +10.69% 对 +10.62%，最大回撤 -52.9% 对 -50.8%；交易 63 次，换手 6.3 倍/年，年化成本拖累约 32bps。\n0bps 毛版：t 0.31、alpha 年化 +0.43%，留出段 alpha -1.50%（t -0.52）。\n结论：blocked：20 年只开仓 63 次（<100），探索性数字：全窗口 t 0.08，alpha 年化 +0.12%、beta 1.02；留出段 alpha −1.78%/年、t −0.62；毛版 t 0.31。过滤只是把熊市里的仓位换成同样会跌的 SPY，熊市段 Sharpe −0.64 和 SPY 一样。\n抢救：这是 r883 的预注册变体，不救。\n代码：trading-ideas/backtests/2026-12-23-0445/（PRE_REGISTER_batch6.md、backtest_batch6.py、results_r883b-tv-etf-rotation-momentum-volatility-200dma.json、returns_r883b-tv-etf-rotation-momentum-volatility-200dma.csv；共用 lib.py、xs_engine.py、etf_engine.py、run_common.py）。数据：Yahoo、Ken French 官网、HuggingFace、FRED 云端仍连不上，未算 FF5+Mom 回归（只有 win 才需要）。",
+   "wait": {
+    "group": "重新打分",
+    "why": "以前换一次只算一笔，现在进、出各算一笔，约够 100 笔了"
+   }
   },
   {
    "id": "r853b-kalman-gld-gdx-pairs-05sd",
@@ -99185,6 +100071,10 @@
      1
     ],
     "basket": 1
+   },
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 23 笔"
    }
   },
   {
@@ -99299,6 +100189,10 @@
      1
     ],
     "basket": 1
+   },
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 55 笔"
    }
   },
   {
@@ -99527,6 +100421,10 @@
     "fill": "次日开盘和次日收盘，取差的",
     "cash_like": [],
     "basket": 3
+   },
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 69 笔"
    }
   },
   {
@@ -100264,6 +101162,10 @@
      1
     ],
     "basket": 1
+   },
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 15 笔"
    }
   },
   {
@@ -100376,6 +101278,10 @@
     "fill": "次日开盘和次日收盘，取差的",
     "cash_like": [],
     "basket": 2
+   },
+   "wait": {
+    "group": "没法打分",
+    "why": "历史太短：8.9 年"
    }
   },
   {
@@ -101211,6 +102117,10 @@
     "fill": "次日开盘和次日收盘，取差的",
     "cash_like": [],
     "basket": 7
+   },
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 80 笔"
    }
   },
   {
@@ -101969,7 +102879,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-24 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r22-orgcap']。卡点：历史年度名单+时点市值权重需重构，免费数据解决不了名单层；年持有偏离波段。数据工程排队。"
+   "notes": "2026-12-24 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r22-orgcap']。卡点：历史年度名单+时点市值权重需重构，免费数据解决不了名单层；年持有偏离波段。数据工程排队。",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：最佳雇主历年名单"
+   }
   },
   {
    "id": "r910-bordonado-vix-basis-etp",
@@ -102011,7 +102925,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-24 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r895-cooper-vrp-switch', 'r273-vix9d-vix-contango-spy']。卡点：CBOE VX 期货结算历史免费口子未通（403），且 XIV 终止/SVXY 减半产品断裂。等数据。"
+   "notes": "2026-12-24 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r895-cooper-vrp-switch', 'r273-vix9d-vix-contango-spy']。卡点：CBOE VX 期货结算历史免费口子未通（403），且 XIV 终止/SVXY 减半产品断裂。等数据。",
+   "wait": {
+    "group": "能测",
+    "why": "数据：VIX 期货，今天试过能下。旧的 VXX 停了，要用 VIXY 代替。"
+   }
   },
   {
    "id": "r911-landry-bow-tie-basket",
@@ -102052,7 +102970,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-24 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r500-holy-grail']。卡点：入场为次日止损单、出场 1R 半仓+移动止损，权重型 judge 无法如实模拟订单成交；需订单级模拟器。排队。"
+   "notes": "2026-12-24 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r500-holy-grail']。卡点：入场为次日止损单、出场 1R 半仓+移动止损，权重型 judge 无法如实模拟订单成交；需订单级模拟器。排队。",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：能模拟止损单的回测工具"
+   }
   },
   {
    "id": "r912-sp-dti-futures-trend",
@@ -102093,7 +103015,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-24 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r563-all-weather']。卡点：板块内细分权重未拿到完整方法论 PDF，且期货连续合约免费口径不干净。等方法论全文。"
+   "notes": "2026-12-24 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r563-all-weather']。卡点：板块内细分权重未拿到完整方法论 PDF，且期货连续合约免费口径不干净。等方法论全文。",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：板块里面的权重没拿到"
+   }
   },
   {
    "id": "r913-tqqq-5min-orb-original",
@@ -103992,7 +104918,11 @@
     ]
    },
    "kill_reason": "只有 15 笔交易，不到 100 笔",
-   "notes": "【不评】2026-12-25 分层门 v2026-12-23 判定（judge 四对照取最小、次日开/收取差）：t=-2.22，发表后 t=-1.02，交易 15 笔，平均持有 293.5 日，只有 15 笔交易，不到 100 笔。标签「组合零件」。亲戚 ['r597-initial-claims-trend-timing', 'r25-ism-pmi-rotation', 'r4-nfci-financial-conditions']。缺陷：连续权重只调大小，交易仅 15 笔；FRED 修订值非 vintage。不评：交易 15 笔<100，t -2.22、发表后 t -1.02 本身也为负。放弃：仓位公式改动即自研。代码 backtests/2026-12-25/。\n"
+   "notes": "【不评】2026-12-25 分层门 v2026-12-23 判定（judge 四对照取最小、次日开/收取差）：t=-2.22，发表后 t=-1.02，交易 15 笔，平均持有 293.5 日，只有 15 笔交易，不到 100 笔。标签「组合零件」。亲戚 ['r597-initial-claims-trend-timing', 'r25-ism-pmi-rotation', 'r4-nfci-financial-conditions']。缺陷：连续权重只调大小，交易仅 15 笔；FRED 修订值非 vintage。不评：交易 15 笔<100，t -2.22、发表后 t -1.02 本身也为负。放弃：仓位公式改动即自研。代码 backtests/2026-12-25/。\n",
+   "wait": {
+    "group": "没法打分",
+    "why": "交易太少：记的是 15 笔"
+   }
   },
   {
    "id": "r926-investmquest-ma-rotation-qqq",
@@ -104363,7 +105293,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r671-sp500-addition-window']。卡点：历史成分名单+滚动 beta 面板需重构，用今天的名单最高只能评初筛及格。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r671-sp500-addition-window']。卡点：历史成分名单+滚动 beta 面板需重构，用今天的名单最高只能评初筛及格。数据工程排队。",
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 行业。"
+   }
   },
   {
    "id": "r930-qc-momentum-rotation-v2",
@@ -104404,7 +105338,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r13-52wh-gh']。卡点：需历史 S&P 500 名单+个股面板；作者多版本迭代 trials 高。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r13-52wh-gh']。卡点：需历史 S&P 500 名单+个股面板；作者多版本迭代 trials 高。数据工程排队。",
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 成交量。作者改过很多版。"
+   }
   },
   {
    "id": "r931-russell-reconstitution-ls",
@@ -104446,7 +105384,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r671-sp500-addition-window', 'r842-ndx-annual-reconstitution']。卡点：历史名单归档不全、小盘退市股与借券，作者自承无净成本收益。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r671-sp500-addition-window', 'r842-ndx-annual-reconstitution']。卡点：历史名单归档不全、小盘退市股与借券，作者自承无净成本收益。数据工程排队。",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：罗素每年新增和剔除的名单"
+   }
   },
   {
    "id": "r932-dividend-increase-drift",
@@ -104488,7 +105430,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r22-div-init', 'r156-divomit']。卡点：历史公告日免费重建难，ex-date 有时点偏差。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r22-div-init', 'r156-divomit']。卡点：历史公告日免费重建难，ex-date 有时点偏差。数据工程排队。",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：分红公告日"
+   }
   },
   {
    "id": "r933-innovative-efficiency-top-quintile",
@@ -104529,7 +105475,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r19-rnd-intensity']。卡点：专利 assignee→ticker 实体匹配工程最重。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r19-rnd-intensity']。卡点：专利 assignee→ticker 实体匹配工程最重。数据工程排队。",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：专利对应哪只股票"
+   }
   },
   {
    "id": "r934-spy-shares-flow-contrarian",
@@ -104570,7 +105520,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r23-putcall-fear']。卡点：State Street 份额历史起点与日内成交口径未通；发表太新。等数据。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r23-putcall-fear']。卡点：State Street 份额历史起点与日内成交口径未通；发表太新。等数据。",
+   "wait": {
+    "group": "能测",
+    "why": "数据：SPY 每日份额，今天试过能下。10 月才发表，t 要到 3。"
+   }
   },
   {
    "id": "r935-aaii-bull-jump-long",
@@ -104611,7 +105565,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r58-equity-pcr-10dma-contrarian']。卡点：AAII 官网表格被 Incapsula 挡（2026-12-25 实测 HTML 拦截页），免费口子未通。等数据。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r58-equity-pcr-10dma-contrarian']。卡点：AAII 官网表格被 Incapsula 挡（2026-12-25 实测 HTML 拦截页），免费口子未通。等数据。",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：AAII 散户调查的历史"
+   }
   },
   {
    "id": "r936-sphd-two-stage-dividend-lowvol",
@@ -104652,7 +105610,12 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r601-sdy-dividend-aristocrats-hedged']。卡点：需历史成分+股息率/波动面板。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r601-sdy-dividend-aristocrats-hedged']。卡点：需历史成分+股息率/波动面板。数据工程排队。",
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 分红 + 行业。",
+    "first": true
+   }
   },
   {
    "id": "r937-mlm-index-futures-trend",
@@ -104694,7 +105657,12 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r912-sp-dti-futures-trend', 'r433-carver-ewmac-basket']。卡点：25 期货连续合约 roll 口径免费数据不干净。等数据。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r912-sp-dti-futures-trend', 'r433-carver-ewmac-basket']。卡点：25 期货连续合约 roll 口径免费数据不干净。等数据。",
+   "wait": {
+    "group": "能测",
+    "why": "数据：公开的期货日线。数据只到 2024 年 3 月；里面有几只外汇期货。",
+    "first": true
+   }
   },
   {
    "id": "r938-russell-dividend-elite",
@@ -104735,7 +105703,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r601-sdy-dividend-aristocrats-hedged']。卡点：历史成分+35 年股息数据只能近似，幸存者偏差重。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r601-sdy-dividend-aristocrats-hedged']。卡点：历史成分+35 年股息数据只能近似，幸存者偏差重。数据工程排队。",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺数据：35 年的分红历史"
+   }
   },
   {
    "id": "r939-graham-defensive-seven",
@@ -104776,7 +105748,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r17-piotroski-fscore']。卡点：组合构建原文未写、EDGAR 早期覆盖限制起跑年、通过者数量待探针。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r17-piotroski-fscore']。卡点：组合构建原文未写、EDGAR 早期覆盖限制起跑年、通过者数量待探针。数据工程排队。",
+   "wait": {
+    "group": "不用测",
+    "why": "要 10 年财报打底，剩下的历史太短"
+   }
   },
   {
    "id": "r940-dreman-low-pe-quintile",
@@ -104817,7 +105793,12 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r21-quant-value']。卡点：需时点 P/E 面板，与价值家族收敛风险。数据工程排队。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r21-quant-value']。卡点：需时点 P/E 面板，与价值家族收敛风险。数据工程排队。",
+   "wait": {
+    "group": "能测",
+    "why": "数据：标普 500 历史名单 + 证监会财报。和别的便宜股策略可能很像。",
+    "first": true
+   }
   },
   {
    "id": "r941-cboe-bxnt-total-return",
@@ -104858,7 +105839,11 @@
    "result": null,
    "kill_reason": null,
    "tier": null,
-   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r928-cboe-bxn-buywrite']。卡点：与 r928 同规则不同口径，r928 初筛不及格，不另测；记 backlog 防重复挖。"
+   "notes": "2026-12-25 新点子（muse，分层门 v2026-12-23 下 in-scope 未测排队）。亲戚 ['r928-cboe-bxn-buywrite']。卡点：与 r928 同规则不同口径，r928 初筛不及格，不另测；记 backlog 防重复挖。",
+   "wait": {
+    "group": "不用测",
+    "why": "和 r928 是同一条规则，那条不及格"
+   }
   },
   {
    "id": "r942-hartley-schwarz-tlt-last3",
