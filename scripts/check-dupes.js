@@ -140,7 +140,7 @@ function parseCatalog(json) { const c = JSON.parse(json); return Array.isArray(c
 function parseLyra(json) { const l = JSON.parse(json); return Array.isArray(l) ? l : l.ideas; }
 
 // ---------- 检查 ----------
-const errors = [], warns = [], gateErrors = [], omsErrors = [], wordErrors = [], waitErrors = [], ruleErrors = [];
+const errors = [], warns = [], gateErrors = [], omsErrors = [], wordErrors = [], waitErrors = [], ruleErrors = [], dateErrors = [];
 const err = (s) => errors.push(s), warn = (s) => warns.push(s);
 
 function checkBlog(cards) {
@@ -175,6 +175,8 @@ function checkCatalog(ideas, lyra) {
     const tk = titleKey(it.title);
     if (tk) { if (titles.has(tk)) err('点子库标题相同：' + titles.get(tk).id + ' 和 ' + it.id + '（' + it.title + '）'); else titles.set(tk, it); }
     if (!it.updated_by) err('点子库 ' + it.id + ' 没写 updated_by');
+    // 网页默认按加入日期排，没写或写错的会掉到最后；下面按日期查门的几步也会漏掉它
+    if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(it.date_added)) dateErrors.push(it.id + ' 的 date_added 是「' + (it.date_added || '没写') + '」，要写成 YYYY-MM-DD');
   }
   // 别名撞到别人的 id 或标题
   for (const it of ideas) for (const al of it.aliases || []) {
@@ -364,6 +366,8 @@ function lookup(cards, vault, ideas, lyra) {
   for (const e of wordErrors) console.log('\n初筛成绩写法不对：' + e);
   for (const e of waitErrors) console.log('\n没写分组：' + e);
   if (waitErrors.length) console.log('\n分组怎么写，见 trading-ideas/ideas/README.md 的 wait 一行。');
+  for (const e of dateErrors) console.log('\n加入日期不对：' + e);
+  if (dateErrors.length) console.log('\n网页默认按加入日期排，写错的会掉到最后。见 AGENT.md「规则改动记录」。');
   for (const e of ruleErrors) console.log('\n网页上的初筛标准不对：' + e);
   if (ruleErrors.length) console.log('\n标准以 AGENT.md「规则改动记录」和 gate.py 为准，两边一起改。');
   const bad = [];
@@ -372,6 +376,7 @@ function lookup(cards, vault, ideas, lyra) {
   if (omsErrors.length) bad.push(omsErrors.length + ' 条 OMS 结果写法不对');
   if (wordErrors.length) bad.push(wordErrors.length + ' 处初筛成绩写法不对');
   if (waitErrors.length) bad.push(waitErrors.length + ' 条没写清分组');
+  if (dateErrors.length) bad.push(dateErrors.length + ' 条加入日期不对');
   if (ruleErrors.length) bad.push(ruleErrors.length + ' 处网页上的初筛标准不对');
   console.log('\n' + (bad.length ? '查重没过：' + bad.join('，') : '查重通过') + (warns.length ? '，' + warns.length + ' 条提醒' : '') + '。');
   process.exit(bad.length ? 1 : 0);

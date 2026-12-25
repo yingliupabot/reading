@@ -80,7 +80,7 @@
 | `source_name` | 展示名，如 TradingView / r/algotrading / 自研 |
 | `source_url` | 来源链接，去重用；自研可为空 |
 | `aliases` | 同一点子的其他名字/实现，数组 |
-| `date_added` | 入库日期 |
+| `date_added` | 必填。入库日期，写成 YYYY-MM-DD。网页默认按它排，没写或写错的，`npm run dupes` 会拦下 |
 | `date_updated` | 可选。这一条最后一次改动的日期，YYYY-MM-DD，不早于 `date_added`；新增时不用填。页面的「最后更新」读它，没有就用 `date_added`。lyra 同步时也读它，格式不对会报错 |
 | `status` | backlog 还没有成绩（分到哪一组看 `wait`）/ in_progress 正在测 / candidate 候选（初筛高分、初筛及格）/ killed 已杀（初筛不及格）/ published 已发布 |
 | `verdict` | candidate（初筛高分、初筛及格）/ fail（初筛不及格）/ blocked 没有成绩（「不打分」和测不了的都记这个，为什么看 `wait`） / null 只是文章，没有回测。`win`、`provisional`、`inconclusive` 只有旧条目有，网页不显示 |

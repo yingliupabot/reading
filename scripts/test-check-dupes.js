@@ -40,6 +40,8 @@ const cases = [
   ['高分结论还写 win，拦', { ...HIGH, status: 'published', verdict: 'win' }, 1, 'candidate / candidate'],
   ['有成绩没写版本，拦', { status: 'backlog', verdict: null, wait: { group: '不打分', why: '交易太少：34 笔' }, tier: { grade: '初筛高分' } }, 1, '没写'],
   ['状态是候选但没结论，拦', { status: 'candidate', verdict: null }, 1, '没写'],
+  ['没写加入日期，拦', { ...FAIL, date_added: undefined }, 1, '的 date_added 是「没写」'],
+  ['加入日期写成别的样子，拦', { ...FAIL, date_added: '12/26/2026' }, 1, '的 date_added 是「12/26/2026」'],
   ['不及格写对了，过', FAIL, 0, '查重通过'],
   ['及格写对了，过', { ...HIGH, tier: { grade: '初筛及格' } }, 0, '查重通过'],
   ['高分写成了研读页，过', { ...HIGH, status: 'published' }, 0, '查重通过'],

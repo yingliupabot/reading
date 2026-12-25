@@ -166,7 +166,8 @@ table.tier-t td:first-child, table.tier-t td:nth-child(2), table.tier-t td:last-
 .load-error { color: var(--red); font-size: 13px; margin-top: 10px; }
 /* 点子库每日简报 overview 卡片：表格上方的总览，不在 catalog 表格里。
    注意：每日更新脚本按原 HTML 结构整段重生成卡片，这里只改 CSS、不改结构。 */
-.digest-card { scroll-margin-top: 80px; position: relative; overflow: hidden; border-radius: 16px; padding: 20px 22px; margin-top: 14px;
+#digest { scroll-margin-top: 80px; }
+.digest-card { position: relative; overflow: hidden; border-radius: 16px; padding: 20px 22px; margin-top: 14px;
   background: var(--panel); border: 1px solid var(--border);
   box-shadow: 0 6px 24px rgba(0,0,0,0.10); }
 /* 深色：深蓝 → 墨绿柔和渐变 + 渐变边框；浅色：淡蓝 → 淡紫（见下面两条主题规则） */
@@ -304,8 +305,10 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       <p class="sub">TradingView、论文、博客、Reddit——所有点子的唯一入口，一共 <b data-n="all"></b> 条。<b>测过</b>的只有四种结论：初筛高分、初筛及格、初筛不及格、不打分。<b>还没测</b>的写清能测、缺东西还是不用测。写成研读笔记的，点表里的「笔记 →」。</p>
     </div>
 
+    <!-- 左边目录跳到这里。放在标记外面：标记里面的整块可能被 Muse 的脚本重写 -->
+    <div id="digest"></div>
     <!-- DAILY-DIGEST-CARD:START -->
-    <section class="digest-card" id="digest" aria-label="点子库每日简报">
+    <section class="digest-card" aria-label="点子库每日简报">
       <div class="digest-card-head">
         <h2><a href="meta/daily-digest/">📋 点子库每日简报 · 每天更新</a></h2>
         <a class="digest-card-more" href="meta/daily-digest/">阅读全文 →</a>
@@ -1267,9 +1270,9 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   });
 
   // 每日简报卡片的源码是 Muse 的脚本每天改写的：条数换成实时的四种结论，几个老叫法只在显示时换掉
-  var OLD_WORDS = [["待扒", "还没测"], ["已杀", "初筛不及格"], ["旧门下", ""]];
+  var OLD_WORDS = [["待扒", "还没测"], ["已杀", "初筛不及格"], ["旧门下", ""], ["<b>成功：</b>4 条 research win 都不靠预测价格（被迫对手盘 / 可观测 regime），详见全文。", "<b>t 最高的那 4 条</b>：都是论文里的多空组合，买不到，所以不打分。"], ["抢救变体按新门 v2026-12-09 重验", "改过的版本按初筛标准重测"]];
   function digestWords() {
-    var card = document.getElementById("digest"), n = { "还没测": 0 };
+    var card = document.querySelector(".digest-card"), n = { "还没测": 0 };
     if (!card) return;
     ideas.forEach(function (it) { var g = gradeOf(it) || "还没测"; n[g] = (n[g] || 0) + 1; });
     var snap = card.querySelector(".digest-card-snap");
