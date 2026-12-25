@@ -277,7 +277,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   <main class="content">
     <div class="top">
       <h1>点子库</h1>
-      <p class="sub">TradingView、论文、博客、Reddit——所有点子的唯一入口。下面分两张表：<b>还没测</b>的写清能测、缺东西还是不用测，<b>测过</b>的留成绩和死因。已发布的研读笔记在「测过」那张，点「笔记 →」进入。lyra 用自己的证据杀掉的点子也并在里面，「谁杀的 · 死因」一列写明是谁杀的、为什么。</p>
+      <p class="sub">TradingView、论文、博客、Reddit——所有点子的唯一入口。下面分两张表：<b>测过</b>的留成绩和死因，<b>还没测</b>的写清能测、缺东西还是不用测。已发布的研读笔记在「测过」那张，点「笔记 →」进入。lyra 用自己的证据杀掉的点子也并在里面，「谁杀的 · 死因」一列写明是谁杀的、为什么。</p>
     </div>
 
     <!-- DAILY-DIGEST-CARD:START -->
@@ -385,29 +385,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
         <option value="none">没写</option>
       </select>
     </div>
-    <p class="t-jump"><a href="#todo">还没测 <b id="jump-todo"></b> ↓</a><a href="#done">测过 <b id="jump-done"></b> ↓</a></p>
-
-    <h2 class="t-head" id="todo">还没测<small id="todo-n"></small></h2>
-    <p class="t-sub"><b>能测</b>：规则写全了，数据现在就有，每天从这里拿。<b>缺东西</b>：写了缺什么，补齐就能测。<b>不用测</b>：不在 lyra 的交易范围里，或者测了也没法打分。</p>
-    <div class="filter-row">
-      <div class="kill-seg" id="todo-seg" role="group" aria-label="还没测的看哪一组">
-        <button type="button" data-todo="" aria-pressed="true">全部</button>
-        <button type="button" data-todo="能测" aria-pressed="false">能测</button>
-        <button type="button" data-todo="缺东西" aria-pressed="false">缺东西</button>
-        <button type="button" data-todo="不用测" aria-pressed="false">不用测</button>
-      </div>
-    </div>
-    <p id="todo-count" class="row-count" aria-live="polite"></p>
-    <div class="table-scroll todo-scroll">
-      <table class="todo">
-        <thead>
-          <tr><th>点子</th><th>能不能测</th><th>数据从哪来 / 缺什么 / 为什么不用</th><th>来源</th><th>策略类型</th><th>频率</th><th>资产</th><th>加入</th><th>更新者</th></tr>
-        </thead>
-        <tbody id="todo-body">
-          <tr><td colspan="9" style="color:var(--muted)">加载中…</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p class="t-jump"><a href="#done">测过 <b id="jump-done"></b> ↓</a><a href="#todo">还没测 <b id="jump-todo"></b> ↓</a></p>
 
     <h2 class="t-head" id="done">测过<small id="done-n"></small></h2>
     <p class="t-sub">有成绩的、没过的都在这里。灰色的是测过但没法打分（交易太少或者历史太短），或者没有回测的资料。</p>
@@ -461,6 +439,28 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     </div>
     <p id="lyra-error" class="load-error" hidden>lyra-killed.json 没加载出来：这次表里没有 lyra 杀的点子。</p>
     <p id="no-result" class="no-result" hidden>没有匹配的点子，换个关键词试试。</p>
+
+    <h2 class="t-head" id="todo">还没测<small id="todo-n"></small></h2>
+    <p class="t-sub"><b>能测</b>：规则写全了，数据现在就有，每天从这里拿。<b>缺东西</b>：写了缺什么，补齐就能测。<b>不用测</b>：不在 lyra 的交易范围里，或者测了也没法打分。</p>
+    <div class="filter-row">
+      <div class="kill-seg" id="todo-seg" role="group" aria-label="还没测的看哪一组">
+        <button type="button" data-todo="" aria-pressed="true">全部</button>
+        <button type="button" data-todo="能测" aria-pressed="false">能测</button>
+        <button type="button" data-todo="缺东西" aria-pressed="false">缺东西</button>
+        <button type="button" data-todo="不用测" aria-pressed="false">不用测</button>
+      </div>
+    </div>
+    <p id="todo-count" class="row-count" aria-live="polite"></p>
+    <div class="table-scroll todo-scroll">
+      <table class="todo">
+        <thead>
+          <tr><th>点子</th><th>能不能测</th><th>数据从哪来 / 缺什么 / 为什么不用</th><th>来源</th><th>策略类型</th><th>频率</th><th>资产</th><th>加入</th><th>更新者</th></tr>
+        </thead>
+        <tbody id="todo-body">
+          <tr><td colspan="9" style="color:var(--muted)">加载中…</td></tr>
+        </tbody>
+      </table>
+    </div>
 
 <!-- SOURCES-CARD:START -->
     <section class="src-card" id="sources" aria-label="点子都是哪挖的">
@@ -1401,7 +1401,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       if (!has) return;
       sel.value = sel.value === k ? "" : k;
       render();
-      var tb = document.getElementById("todo");
+      var tb = document.getElementById("done");
       if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: "smooth", block: "start" });
     };
   }
