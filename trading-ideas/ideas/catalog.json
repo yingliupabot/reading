@@ -5985,6 +5985,11 @@
    ],
    "trials": 3,
    "ready_to_trade": "🔴 不建议：OMS 正式回测两条线都没过，先不登记；2027-12-28 用新数据再看一次",
+   "oms": {
+    "pass": false,
+    "on": "2026-12-24",
+    "next": "2027-12-28"
+   },
    "trade_role": "组合零件"
   },
   {
@@ -102387,6 +102392,11 @@
     "rf_source": "hybrid（Ken French 到 2021-11-30 + FRED DTB3/252，GitHub 副本）"
    },
    "ready_to_trade": "🔴 不建议：OMS 正式回测两条线都没过，先不登记；2027-12-28 用新数据再看一次",
+   "oms": {
+    "pass": false,
+    "on": "2026-12-24",
+    "next": "2027-12-28"
+   },
    "kill_reason": null,
    "gate_version": "v2026-12-23",
    "strategy_type": "动量/趋势",

@@ -58,6 +58,7 @@ table.ideas tbody tr td:last-child { background: linear-gradient(var(--row-bg, t
 .pill.v-fail { background: var(--fail-bg); border-color: var(--fail-border); color: var(--red); }
 .pill.v-inc { background: var(--neutral-bg); border-color: var(--border); color: var(--muted); }
 .pill.v-cand { background: var(--cand-bg); border-color: var(--cand-border); color: var(--cand-fg); }
+.pill.pill-oms { margin-top: 4px; }
 .num-win { color: var(--green); font-weight: 600; white-space: nowrap; }
 .num-fail { color: var(--red); font-weight: 600; white-space: nowrap; }
 .num-na { color: var(--muted); } 
@@ -295,7 +296,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
           <tr><td>4 小资金</td><td>人</td><td>人工批准</td><td>人</td></tr>
         </tbody>
       </table></div>
-      <p>本站给四种档：<span class="pill v-win">A 档</span> 免费数据上已经够第二层的线；<span class="pill v-cand">B 档</span> 过了初筛；<span class="pill v-inc">等数据</span> 历史够好，但发表不满一年，规则冻结、到日子重跑；<span class="pill v-fail">C 档</span> 没过，写明差多少。每天交 1 条给 OMS。过了初筛只说明值得正式测，不说明能赚钱。</p>
+      <p>本站给四种档：<span class="pill v-win">A 档</span> 免费数据上已经够第二层的线；<span class="pill v-cand">B 档</span> 过了初筛；<span class="pill v-inc">等数据</span> 历史够好，但发表不满一年，规则冻结、到日子重跑；<span class="pill v-fail">C 档</span> 没过，写明差多少。每天交 1 条给 OMS。过了初筛只说明值得正式测，不说明能赚钱。OMS 正式测完的，档位旁边会多写一个「OMS 过了」或「OMS 没过」。</p>
       <p>夏普照样写在每条旁边，但不当门槛。t 约等于去掉大盘之后的夏普乘以年数的平方根，比夏普多看了年数和大盘：只拿 QQQ 不动，任意一年里也有三成多的时候夏普超过 1.3。</p>
     </details>
     <div class="search-wrap">
@@ -730,6 +731,12 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   // 分层门（v2026-12-23 起）：条目级 tier 是 common/gate.py 的 judge() 原样输出，页面只显示，不再判一遍
   var TIER = { A: ["A 档", "v-win"], B: ["B 档", "v-cand"], "等数据": ["等数据", "v-inc"], C: ["C 档", "v-fail"] };
   function tierOf(it) { return it.tier && TIER[it.tier.grade] ? it.tier : null; }
+  // 档位只是初筛；lyra 的 OMS 正式测完的，旁边再写一个结果，免得绿色的 A 看着像过了
+  function omsPill(o) {
+    if (!o) return "";
+    var tip = "lyra 的 OMS 正式回测，" + o.on + (o.next ? "；" + o.next + " 再看一次" : "");
+    return ' <span class="pill pill-oms ' + (o.pass ? "v-win" : "v-fail") + '" title="' + esc(tip) + '">' + (o.pass ? "OMS 过了" : "OMS 没过") + "</span>";
+  }
   function pct(v) { return (v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + "%"; }
   function tierCell(t) {
     var o = t.report_only || {}, h = '<div class="seg"><div><span class="seg-n">全段 t</span> ' + f2(t.t) + "</div>";
@@ -1041,7 +1048,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       '<td class="col-dim">' + esc(it.frequency || "—") + "</td>" +
       '<td class="col-dim">' + esc(it.asset || "—") + "</td>" +
       '<td><span class="pill ' + st[1] + '">' + st[0] + "</span></td>" +
-      (v ? '<td><span class="pill ' + v[1] + '">' + v[0] + "</span></td>" : '<td><span class="num-na">—</span></td>') +
+      (v ? '<td><span class="pill ' + v[1] + '">' + v[0] + "</span>" + omsPill(it.oms) + "</td>" : '<td><span class="num-na">—</span></td>') +
       '<td class="kill-cell">' + killerCell(it) + "</td>" +
       '<td class="seg-cell">' + sharpe + "</td>" + '<td class="sample-cell">' + esc((it.result && it.result.sample) || "—") + "</td>" +
       "<td>" + noteLink + "</td>" +

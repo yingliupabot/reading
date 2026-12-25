@@ -134,7 +134,7 @@ function parseCatalog(json) { const c = JSON.parse(json); return Array.isArray(c
 function parseLyra(json) { const l = JSON.parse(json); return Array.isArray(l) ? l : l.ideas; }
 
 // ---------- 检查 ----------
-const errors = [], warns = [], gateErrors = [];
+const errors = [], warns = [], gateErrors = [], omsErrors = [];
 const err = (s) => errors.push(s), warn = (s) => warns.push(s);
 
 function checkBlog(cards) {
@@ -197,6 +197,17 @@ function checkCatalog(ideas, lyra) {
       const text = (it.notes || '') + ' ' + JSON.stringify(it.related || []);
       const named = older.some((o) => text.includes(o.id) || (ideaNumber(o.id) !== null && new RegExp('\\br' + ideaNumber(o.id) + '[a-z]?\\b').test(text)));
       if (!named) err('点子库 ' + it.id + ' 和 ' + older.map((o) => o.id).join('、') + ' 同一个来源（' + k + '），notes 里要点名亲戚、写清差在哪');
+    }
+  }
+}
+
+// OMS 的结果写成别的样子，页面会显示错，所以在这里拦。
+function checkOms(ideas) {
+  const day = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+  for (const it of ideas) {
+    if (it.oms == null) continue;
+    if (typeof it.oms.pass !== 'boolean' || !day(it.oms.on) || (it.oms.next != null && !day(it.oms.next))) {
+      omsErrors.push(it.id + ' 的 oms 该写成 {"pass": true 或 false, "on": "YYYY-MM-DD"}，再看的日子写 next，现在是 ' + JSON.stringify(it.oms));
     }
   }
 }
@@ -278,6 +289,7 @@ function lookup(cards, vault, ideas, lyra) {
   checkBlog(cards);
   checkCatalog(ideas, lyra);
   checkGate(ideas);
+  checkOms(ideas);
 
   const by = {}; for (const c of cards) by[c.by] = (by[c.by] || 0) + 1;
   console.log('读 Blog ' + cards.length + ' 张卡（' + Object.entries(by).map(([k, v]) => k + ' ' + v).join('，') + '）；Vault ' + vault.length + ' 条；点子库 ' + ideas.length + ' 条；lyra ' + lyra.length + ' 条。' + (opt.remote ? '（线上 main）' : ''));
@@ -286,9 +298,11 @@ function lookup(cards, vault, ideas, lyra) {
   for (const e of errors) console.log('\n重复：' + e);
   for (const e of gateErrors) console.log('\n没按现行的门判：' + e);
   if (gateErrors.length) console.log('\n旧门 2026-12-23 起作废。读 AGENT.md「规则改动记录」和「分层门」，用 gate.py 的 judge() 重判上面这几条再提交。自己存过 gate.py 副本的，先换成仓库里最新的。\n只更新读 Blog 的，上面这几条不是你加的就不用管，照常提交，在简报里写一句。');
+  for (const e of omsErrors) console.log('\nOMS 结果写法不对：' + e);
   const bad = [];
   if (errors.length) bad.push(errors.length + ' 处重复');
   if (gateErrors.length) bad.push(gateErrors.length + ' 条没按现行的门判');
+  if (omsErrors.length) bad.push(omsErrors.length + ' 条 OMS 结果写法不对');
   console.log('\n' + (bad.length ? '查重没过：' + bad.join('，') : '查重通过') + (warns.length ? '，' + warns.length + ' 条提醒' : '') + '。');
   process.exit(bad.length ? 1 : 0);
 })().catch((e) => { console.error(String(e && e.message || e)); process.exit(2); });
