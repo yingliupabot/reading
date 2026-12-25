@@ -430,7 +430,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     <div class="table-scroll">
       <table class="ideas">
         <thead>
-          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>策略类型</th><th>频率</th><th>资产</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>成绩<small>新条目看 t · 旧条目看分段 Sharpe 对门 / SPY</small></th><th>回测窗口</th><th>笔记</th></tr>
+          <tr><th>点子</th><th>加入</th><th>最后更新</th><th>更新者</th><th>来源</th><th>类型</th><th>策略类型</th><th>频率</th><th>资产</th><th>状态</th><th>结论</th><th>谁杀的 · 死因<small>哪段不过、差多少 + 为什么</small></th><th>成绩<small>先看 t · 旧条目下面还有分段 Sharpe 对门 / SPY</small></th><th>回测窗口</th><th>笔记</th></tr>
         </thead>
         <tbody id="idea-body">
           <tr><td colspan="15" style="color:var(--muted)">加载中…</td></tr>
@@ -896,8 +896,14 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   }
 
   // Sharpe 列：有分段的列筛选段 / 留出段 / 熊市段 / 全窗口；没有的保持全窗口两个数，标「无分段」
+  // 算过 t 的一律先写 t（用户 2026-12-25：t 不能看不见），后面才是分段 Sharpe
+  function scoreCell(it) {
+    if (it.tier && typeof it.tier.t === "number") return tierCell(it.tier);
+    var r = it.result || {}, rest = sharpeCell(it);
+    if (typeof r.alpha_t !== "number") return rest;
+    return '<div class="seg"><div><span class="seg-n">全段 t</span> ' + f2(r.alpha_t) + "</div>" + (typeof r.holdout_t === "number" ? '<div><span class="seg-n">留出段 t</span> ' + f2(r.holdout_t) + "</div>" : "") + "</div>" + (r.sharpe == null && !segOk(segOf(it)) ? "" : rest);
+  }
   function sharpeCell(it) {
-    if (tierOf(it)) return tierCell(it.tier);
     var r = it.result, seg = segOf(it), full = "";
     if (r && r.sharpe != null) {
       var sp = r.sharpe, bp = r.baseline_sharpe, fS = function (v) { return (typeof v === "number") ? v.toFixed(2) : '<span class="num-text">' + esc(String(v)) + "</span>"; };
@@ -1099,7 +1105,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var v = waitOf(it) ? WAIT[it.wait.group] : tierOf(it) ? TIER[it.tier.grade] : it.verdict ? (VERDICT[it.verdict] || [it.verdict, ""]) : null;
     var noteUrl = (it.note_url || "").replace(/^\.\.\//, "");
     var title = noteUrl ? '<a class="idea-title" href="' + esc(noteUrl) + '">' + esc(it.title) + "</a>" : '<span class="idea-title">' + esc(it.title) + "</span>";
-    var sharpe = sharpeCell(it);
+    var sharpe = scoreCell(it);
     var noteLink = noteUrl ? '<a href="' + esc(noteUrl) + '">笔记 →</a>' : '<span class="num-na">—</span>';
     var detail = it.notes ? '<details class="note-lazy" data-i="' + idx + '"><summary>备注 / 死因</summary></details>' : "";  // 全文点开时才放进页面，见下面的 toggle
     var rowCls = it.verdict === "win" ? "row-win" : (it.verdict === "fail" || it.lyraOnly ? "row-fail" : (it.verdict === "candidate" ? "row-cand" : "row-neutral"));

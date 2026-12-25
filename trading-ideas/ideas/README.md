@@ -86,7 +86,7 @@
 | `claim` | 一句话 claim，必须具体到可证伪 |
 | `baseline` | 对照基准，如 SPY buy-hold |
 | `result` | 回测数字：sample / strategy / baseline / excess_pp（累计，win 门槛用）/ excess_ann_pp（年化，pp/年）/ sharpe / baseline_sharpe（页面展示列：策略/基准并列）/ trades / max_dd；新门数字在 `tier` 里；下面 `result.*` 这些门字段是 v2026-12-09 那版的，旧条目才有，新条目不填 |
-| `result.alpha_t` | 全窗口 alpha t（OLS 与 Newey-West 取较小者）；win 门槛 t ≥ max(3.0, Bonferroni 单侧 5% N_eff) |
+| `result.alpha_t` | 全窗口 alpha t（OLS 与 Newey-West 取较小者），页面「成绩」一列的第一行，算过就要写进这里，不能只写在 notes；win 门槛 t ≥ max(3.0, Bonferroni 单侧 5% N_eff) |
 | `result.n_eff` | 有效试验数；过渡期用语义家族数近似 |
 | `result.bonferroni_threshold` | Bonferroni 单侧 5% 门槛（家族 ≈450 → 3.69，≈50 → 3.09，≈20 → 3.0） |
 | `result.gate_tier` | 旧门 v2026-12-09 的档位：`win` / `provisional`（3.0 ≤ t < Bonferroni 门槛）/ `candidate` / `killed`；`verdict` 取值不动，档位走这个字段 |
