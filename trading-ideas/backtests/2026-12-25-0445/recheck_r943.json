@@ -1,0 +1,46 @@
+{
+ "TLT": {
+  "t": 2.38,
+  "post_t": 0.88,
+  "cost_bps": 1.573,
+  "detail": {
+   "close_fill|full|QQQ": 3.556,
+   "close_fill|full|SPY": 3.565,
+   "close_fill|full|own": 3.349,
+   "close_fill|post|QQQ": 0.88,
+   "close_fill|post|SPY": 0.896,
+   "open_fill|full|QQQ": 2.724,
+   "open_fill|full|SPY": 2.711,
+   "open_fill|full|own": 2.38,
+   "open_fill|post|QQQ": 1.061,
+   "open_fill|post|SPY": 1.064
+  },
+  "orig_t": 2.3801,
+  "orig_post_t": 0.8798,
+  "orig_cost": [
+   1.573
+  ]
+ },
+ "IEF": {
+  "t": 2.75,
+  "post_t": 1.428,
+  "cost_bps": 1.607,
+  "detail": {
+   "close_fill|full|QQQ": 4.217,
+   "close_fill|full|SPY": 4.228,
+   "close_fill|full|own": 3.926,
+   "close_fill|post|QQQ": 1.856,
+   "close_fill|post|SPY": 1.873,
+   "open_fill|full|QQQ": 3.184,
+   "open_fill|full|SPY": 3.173,
+   "open_fill|full|own": 2.75,
+   "open_fill|post|QQQ": 1.428,
+   "open_fill|post|SPY": 1.429
+  },
+  "orig_t": 2.7559,
+  "orig_post_t": 1.4278,
+  "orig_cost": [
+   1.607
+  ]
+ }
+}

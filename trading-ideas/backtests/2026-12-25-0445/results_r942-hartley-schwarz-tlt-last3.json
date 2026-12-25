@@ -1,0 +1,88 @@
+{
+ "id": "r942-hartley-schwarz-tlt-last3",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 2.38 够了，发表后 7.3 年的 t 只有 0.88",
+  "t": 2.3801,
+  "t_by": {
+   "QQQ": 2.7269,
+   "SPY": 2.7133,
+   "拿着不动": 2.3801,
+   "拿得最多的那个标的": 2.3801
+  },
+  "t_late": 3.3465,
+  "beta_qqq": -0.02,
+  "window": [
+   "2006-01-27",
+   "2026-12-23"
+  ],
+  "published": "2019-08-31",
+  "post_years": 7.29,
+  "post_t": 0.8798,
+  "post_alpha_ann": 0.0171,
+  "recheck_on": null,
+  "hold_days": 3.0,
+  "short_buys": 1.0,
+  "short_line": true,
+  "trades": 502,
+  "cost_bps": [
+   1.573
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0437,
+   "cagr_qqq": 0.1519,
+   "win3y_vs_qqq": 0.1111,
+   "max_drawdown": -0.1126,
+   "sharpe_excess": 0.536,
+   "sharpe_excess_qqq": 0.6726
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "rf_source": "hybrid（Ken French 到 2021-11-30 + FRED DTB3/252，GitHub 副本）",
+ "cum_strategy": 1.4438435489208379,
+ "cum_qqq": 18.14168613151774,
+ "cum_spy": 7.451130778692365,
+ "sharpe_rf0": 0.8776277507573382,
+ "sharpe_rf0_spy": 0.6273570759713928,
+ "sharpe_rf0_qqq": 0.7502558031343617,
+ "bear_sharpe": 0.8865493986981327,
+ "bear_sharpe_spy": -0.4433920306834511,
+ "maxdd_spy": -0.5520142834962473,
+ "maxdd_qqq": -0.5340576892688563,
+ "yearly": {
+  "2006": 0.0204,
+  "2007": 0.0889,
+  "2008": 0.102,
+  "2009": -0.0062,
+  "2010": 0.0777,
+  "2011": 0.0119,
+  "2012": 0.0966,
+  "2013": 0.0155,
+  "2014": 0.0617,
+  "2015": 0.0094,
+  "2016": -0.0037,
+  "2017": -0.0095,
+  "2018": 0.0768,
+  "2019": 0.0494,
+  "2020": 0.0224,
+  "2021": 0.0153,
+  "2022": 0.0229,
+  "2023": 0.0594,
+  "2024": 0.1233,
+  "2025": 0.1115,
+  "2026": -0.0146
+ },
+ "tickers": [
+  "TLT"
+ ],
+ "turnover_per_year_oneway_sum": 23.97,
+ "rf_filled_days": 1,
+ "returns_file_fill": "次日开盘",
+ "median_raw_price": 108.55999755859375
+}

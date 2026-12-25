@@ -1,0 +1,69 @@
+{
+ "cost_bps_t_full_openfill": {
+  "0.5": 3.3,
+  "1.607": 2.76,
+  "2": 2.57,
+  "3": 2.08,
+  "4": 1.6,
+  "5": 1.11
+ },
+ "cost_bps_t_full_closefill": {
+  "0.5": 4.46,
+  "1.607": 3.93,
+  "2": 3.74,
+  "3": 3.25,
+  "4": 2.77,
+  "5": 2.28
+ },
+ "seg_t_openfill_vs_QQQ_SPY": {
+  "2006-2012": 2.12,
+  "2013-2019": 1.96,
+  "2020-2026": 1.4,
+  "2022-2026": 1.02
+ },
+ "seg_t_closefill_vs_QQQ_SPY": {
+  "2006-2012": 2.74,
+  "2013-2019": 2.97,
+  "2020-2026": 1.73,
+  "2022-2026": 1.28
+ },
+ "monthly_win_rate": 0.583,
+ "avg_net_per_month_bps": 12.9,
+ "best_10_months_share": 0.457,
+ "US5_futures_before_2006": {
+  "start": "1989-06-28",
+  "last3_mean_bps_per_day": 3.54,
+  "t_mean": 3.3,
+  "other_days_mean_bps": 0.75
+ },
+ "US5_futures_2006_2024": {
+  "start": "2006-01-27",
+  "last3_mean_bps_per_day": 4.42,
+  "t_mean": 5.05,
+  "other_days_mean_bps": -0.13
+ },
+ "US10_futures_before_2006": {
+  "start": "1983-01-27",
+  "last3_mean_bps_per_day": 4.91,
+  "t_mean": 3.39,
+  "other_days_mean_bps": 1.24
+ },
+ "US10_futures_2006_2024": {
+  "start": "2006-01-27",
+  "last3_mean_bps_per_day": 5.46,
+  "t_mean": 4.01,
+  "other_days_mean_bps": -0.0
+ },
+ "US20_futures_before_2006": {
+  "start": "1983-01-27",
+  "last3_mean_bps_per_day": 8.32,
+  "t_mean": 3.75,
+  "other_days_mean_bps": 1.33
+ },
+ "US20_futures_2006_2024": {
+  "start": "2006-01-27",
+  "last3_mean_bps_per_day": 8.37,
+  "t_mean": 3.51,
+  "other_days_mean_bps": -0.25
+ }
+}
