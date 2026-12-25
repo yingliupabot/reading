@@ -99,6 +99,13 @@ table.todo td:nth-child(2) .pill + .pill { margin-top: 4px; }
 .tier-card summary { cursor: pointer; }
 .tier-card p { margin: 10px 0 2px; line-height: 1.9; }
 .tier-wrap { overflow-x: auto; margin-top: 10px; }
+.rules { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin: 12px 0 14px; font-size: 14px; }
+.rules h3 { font-size: 15px; margin: 0 0 4px; }
+.rules table { border-collapse: collapse; width: 100%; margin: 0; font-size: 14px; }
+.rules td { border: 0; border-top: 1px solid var(--border); background: none; padding: 7px 0; vertical-align: top; text-align: left; line-height: 1.7; }
+.rules tr:first-child td { border-top: 0; }
+.rules td:first-child { width: 1%; white-space: nowrap; padding-right: 14px; }
+.rules ul { margin: 6px 0 0; padding-left: 20px; line-height: 1.8; }
 table.tier-t { border-collapse: collapse; width: 100%; font-size: 13px; margin: 0; }
 table.tier-t th, table.tier-t td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border: 0; border-top: 1px solid var(--border); background: none; line-height: 1.6; }
 table.tier-t thead th { border-top: 0; color: var(--muted); font-weight: 600; }
@@ -307,13 +314,13 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
         <thead><tr><th>层</th><th>谁做</th><th>过关线</th><th>谁定</th></tr></thead>
         <tbody>
           <tr><td>0 范围</td><td>本站，回测之前</td><td>美股、美国 ETF、写死规则的期货、期权收租和长期限看涨。波段优先，交易越少越好；日内也收，最快 5 分钟决策一次，成本按真实收费算。高频、外汇、加密币、海外市场不收</td><td>自动</td></tr>
-          <tr><td>1 初筛</td><td>本站，免费数据</td><td>全段 t ≥ 2，发表后 t ≥ 1。次日开盘和次日收盘各算一遍，取差的；对照 QQQ、SPY 和拿着不动，取最难的；扣成本</td><td>自动</td></tr>
+          <tr><td>1 初筛</td><td>本站，免费数据</td><td>全段 t ≥ 2，发表后 t ≥ 1（发表不到一年的不看）。全部标准在「测过」表格上方</td><td>自动</td></tr>
           <tr><td>2 正式回测</td><td>lyra 的 OMS</td><td>干净数据、必须扣真实成本、不再调参：全段 t ≥ 3，发表后 t ≥ 1，加进现有组合有增量</td><td>人</td></tr>
           <tr><td>3 模拟盘</td><td>lyra，至少 3 个月</td><td>和回测对得上，没碰止损线</td><td>人</td></tr>
           <tr><td>4 小资金</td><td>人</td><td>人工批准</td><td>人</td></tr>
         </tbody>
       </table></div>
-      <p>初筛成绩有三种：<span class="pill v-win">初筛高分</span> 免费数据上已经够第二层的线，OMS 先测；<span class="pill v-cand">初筛及格</span> 过了第一层的线；<span class="pill v-fail">初筛不及格</span> 没过，写明差多少。刚发表的、自己改的，看不到发表后的成绩，不等，当场判：全段 t 到 3 才及格。每天交 1 条给 OMS。过了初筛只说明值得正式测，不说明能赚钱。OMS 正式测完的，成绩旁边会多写一个「OMS 过了」或「OMS 没过」。</p>
+      <p>每天交 1 条给 OMS。过了初筛只说明值得正式测，不说明能赚钱。OMS 正式测完的，成绩旁边会多写一个「OMS 过了」或「OMS 没过」。</p>
       <p>夏普照样写在每条旁边，但不当门槛。t 约等于去掉大盘之后的夏普乘以年数的平方根，比夏普多看了年数和大盘：只拿 QQQ 不动，任意一年里也有三成多的时候夏普超过 1.3。</p>
     </details>
     <div class="search-wrap">
@@ -389,6 +396,22 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
 
     <h2 class="t-head" id="done">测过<small id="done-n"></small></h2>
     <p class="t-sub">有成绩的、没过的都在这里。灰色的是测过但没法打分（交易太少或者历史太短），或者没有回测的资料。</p>
+    <section class="rules" id="rules" aria-label="初筛标准">
+      <h3>初筛标准</h3>
+      <table>
+        <tbody>
+          <tr><td><span class="pill v-win">初筛高分</span></td><td>全段 t ≥ 3，发表后 t ≥ 1；成本加倍再算一遍，全段还有 2、发表后还有 1。OMS 先测这些</td></tr>
+          <tr><td><span class="pill v-cand">初筛及格</span></td><td>全段 t ≥ 2，发表后 t ≥ 1</td></tr>
+          <tr><td><span class="pill v-fail">初筛不及格</span></td><td>没到上面的线，每条旁边写明差多少</td></tr>
+          <tr><td><span class="pill v-none">没法打分</span></td><td>交易不到 100 笔（买、卖各算一笔）；或者历史太短：日内不到 3 年，日频、周频不到 10 年，月频不到 15 年；或者没经历过大跌</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>发表不到一年是好事</b>：信号还新，不看「发表后」那一项，别的线不变。</li>
+        <li>自己改过规则的，全段 t ≥ 3 才及格；选股用的是今天的名单，最高给及格。</li>
+        <li>t 取最差的那个：跟 QQQ、SPY、同样的标的拿着不动各比一次；第二天开盘买、收盘买也各算一次。成本都扣了。</li>
+      </ul>
+    </section>
     <div class="filter-row">
       <div class="kill-seg" id="kill-seg" role="group" aria-label="已杀的点子要不要显示">
         <button type="button" data-kill="hide" aria-pressed="true">不显示已杀</button>

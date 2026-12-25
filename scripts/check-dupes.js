@@ -22,6 +22,7 @@ const FILES = {
   catalog: 'trading-ideas/ideas/catalog.json',
   lyra: 'trading-ideas/ideas/lyra-killed.json',
   page: 'trading-ideas/index.html',
+  gate: 'trading-ideas/backtests/common/gate.py',
 };
 
 // 同一个链接本来就该被多张卡共用的（节目主页，不是某一期的链接）。新增前先想清楚：
@@ -136,7 +137,7 @@ function parseCatalog(json) { const c = JSON.parse(json); return Array.isArray(c
 function parseLyra(json) { const l = JSON.parse(json); return Array.isArray(l) ? l : l.ideas; }
 
 // ---------- 检查 ----------
-const errors = [], warns = [], gateErrors = [], omsErrors = [], wordErrors = [], waitErrors = [];
+const errors = [], warns = [], gateErrors = [], omsErrors = [], wordErrors = [], waitErrors = [], ruleErrors = [];
 const err = (s) => errors.push(s), warn = (s) => warns.push(s);
 
 function checkBlog(cards) {
@@ -262,6 +263,20 @@ function checkWords(ideas, page) {
   page.split('\n').forEach((line, i) => { const m = LETTER.exec(line); if (m) wordErrors.push(FILES.page + ' 第 ' + (i + 1) + ' 行写了「' + m[0] + '」'); });
 }
 
+// 用户 2026-12-25 定：初筛标准直接摆在网页「测过」表格上方，不用点开；发表不到一年不加线。网页上的数字要和 gate.py 的常数一样。
+function checkRules(page, gate) {
+  const at = page.search(/<section[^>]*id="rules"/), end = at < 0 ? -1 : page.indexOf('</section>', at);
+  if (end < 0) { ruleErrors.push('网页上没有「初筛标准」那一块（<section id="rules">），补回「测过」表格上方'); return; }
+  const before = page.slice(0, at), count = (re) => (before.match(re) || []).length;
+  if (count(/<details/g) > count(/<\/details>/g)) ruleErrors.push('「初筛标准」收进了 <details>，要点开才看得到，挪出来');
+  const text = page.slice(at, end).replace(/<[^>]+>/g, '');
+  const num = (name) => { const m = new RegExp('^' + name + ' = ([\\d.]+)', 'm').exec(gate); if (!m) throw new Error('gate.py 里找不到 ' + name); return +m[1]; };
+  const years = (f) => { const m = new RegExp('^MIN_YEARS = .*"' + f + '": (\\d+)', 'm').exec(gate); if (!m) throw new Error('gate.py 的 MIN_YEARS 里找不到 ' + f); return m[1]; };
+  for (const want of ['全段 t ≥ ' + num('T_OMS'), '全段 t ≥ ' + num('T_SITE'), '发表后 t ≥ ' + num('POST_T_MIN'), '交易不到 ' + num('MIN_TRADES') + ' 笔',
+    '日内不到 ' + years('日内') + ' 年', '周频不到 ' + years('周频') + ' 年', '月频不到 ' + years('月频') + ' 年', '发表不到一年是好事'])
+    if (!text.includes(want)) ruleErrors.push('「初筛标准」里没有「' + want + '」，和 gate.py 对不上');
+}
+
 function nextId(ideas) {
   let max = 0;
   for (const it of ideas) { const n = ideaNumber(it.id); if (n !== null && n > max) max = n; }
@@ -301,7 +316,7 @@ function lookup(cards, vault, ideas, lyra) {
 
 // ---------- 主流程 ----------
 (async () => {
-  const [blogHtml, vaultJson, catalogJson, lyraJson, page] = await Promise.all([FILES.blog, FILES.vault, FILES.catalog, FILES.lyra, FILES.page].map(load));
+  const [blogHtml, vaultJson, catalogJson, lyraJson, page, gate] = await Promise.all([FILES.blog, FILES.vault, FILES.catalog, FILES.lyra, FILES.page, FILES.gate].map(load));
   const cards = parseBlog(blogHtml);
   const vault = parseVault(vaultJson);
   const ideas = parseCatalog(catalogJson);
@@ -322,6 +337,7 @@ function lookup(cards, vault, ideas, lyra) {
   checkOms(ideas);
   checkWait(ideas);
   checkWords(ideas, page);
+  checkRules(page, gate);
 
   const by = {}; for (const c of cards) by[c.by] = (by[c.by] || 0) + 1;
   console.log('读 Blog ' + cards.length + ' 张卡（' + Object.entries(by).map(([k, v]) => k + ' ' + v).join('，') + '）；Vault ' + vault.length + ' 条；点子库 ' + ideas.length + ' 条；lyra ' + lyra.length + ' 条。' + (opt.remote ? '（线上 main）' : ''));
@@ -334,12 +350,15 @@ function lookup(cards, vault, ideas, lyra) {
   for (const e of wordErrors) console.log('\n初筛成绩写法不对：' + e);
   for (const e of waitErrors) console.log('\n没写分组：' + e);
   if (waitErrors.length) console.log('\n分组怎么写，见 trading-ideas/ideas/README.md 的 wait 一行。');
+  for (const e of ruleErrors) console.log('\n网页上的初筛标准不对：' + e);
+  if (ruleErrors.length) console.log('\n标准以 AGENT.md「规则改动记录」和 gate.py 为准，两边一起改。');
   const bad = [];
   if (errors.length) bad.push(errors.length + ' 处重复');
   if (gateErrors.length) bad.push(gateErrors.length + ' 条没按现行的门判');
   if (omsErrors.length) bad.push(omsErrors.length + ' 条 OMS 结果写法不对');
   if (wordErrors.length) bad.push(wordErrors.length + ' 处初筛成绩写法不对');
   if (waitErrors.length) bad.push(waitErrors.length + ' 条没写清分组');
+  if (ruleErrors.length) bad.push(ruleErrors.length + ' 处网页上的初筛标准不对');
   console.log('\n' + (bad.length ? '查重没过：' + bad.join('，') : '查重通过') + (warns.length ? '，' + warns.length + ' 条提醒' : '') + '。');
   process.exit(bad.length ? 1 : 0);
 })().catch((e) => { console.error(String(e && e.message || e)); process.exit(2); });

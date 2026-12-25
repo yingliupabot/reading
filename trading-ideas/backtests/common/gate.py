@@ -666,9 +666,9 @@ def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, 
 TIER_VERSION = "v2026-12-25"
 G_HIGH, G_PASS, G_FAIL = "初筛高分", "初筛及格", "初筛不及格"    # 初筛成绩就写这几个字，不用字母（用户 2026-12-25 定）
 T_SITE = 2.0              # 第一层：全段 t
-T_OMS = 3.0               # 第二层的线；看不到发表后成绩的（刚发表的、自己改过的、自研的），也要到这条线才及格
+T_OMS = 3.0               # 第二层的线；自己改过的、自研的，改完不满 1 年也要到这条线才及格。别人刚发表的不加线
 POST_T_MIN = 1.0          # 公开发表之后那一段的 t
-POST_MIN_DAYS = 250       # 发表后至少这么多个交易日（约 1 年）才看发表后的 t
+POST_MIN_DAYS = 250       # 发表后至少这么多个交易日（约 1 年）才看发表后的 t；不到的不看这一项，不算缺点
 SHORT_HOLD_DAYS = 5.0     # 平均拿不到 5 个交易日的算短线：可以收，但成本要逐个标的按真实收费填
 SHORT_BUYS = 1 / 3        # 买入金额里超过三分之一进了「平均拿不到 5 天」的标的，也算短线
 COST_BPS = 5.0            # 单边成本默认值，只给波段用；评「初筛高分」要按两倍再算一遍
@@ -802,7 +802,8 @@ def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, 
 
     grade：初筛高分 = 数字已经到第二层的线，OMS 先跑；初筛及格 = 过了第一层；初筛不及格 = 没过，why 写差在哪；
     不评 = 窗口或交易笔数不够；不收 = 不在范围里。
-    发表不满 1 年的不等，当场判：看不到发表后的成绩，全段 t 到第二层的线就及格，不到就不及格。"""
+    发表不到 1 年是好事，信号还新（用户 2026-12-25 定）：不看「发表后」那一项，别的线照旧，不加线也不封顶。
+    自己改过的（ours）不一样：是看着同一段历史改的，改完不满 1 年，全段 t 要到第二层的线，最高给「初筛及格」。"""
     arr = {k: np.asarray(v, float) for k, v in dict(strat=strat, qqq=qqq, spy=spy, own=own, rf=rf, strat_2x=strat_2x,
                                                     strat_late=strat_late, top=top).items() if v is not None}
     out_of_scope = scope(market, frequency, fixed_names)
@@ -843,7 +844,6 @@ def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, 
     if post_days >= POST_MIN_DAYS:
         p = [v for s in ("strat", "strat_late") if s in arr for v in fit(arr[s], i, ("QQQ", "SPY")).values()]
         post_t, post_a = min(v["t_gate"] for v in p), min(v["alpha_annual"] for v in p)
-    fresh = "自己改的规则" if ours else "发表只有 %.1f 年" % post_years
     thin = [] if out_of_scope else too_thin(d, arr["spy"], frequency, trades)
     if out_of_scope:
         grade, why = "不收", "；".join(out_of_scope)
@@ -853,18 +853,20 @@ def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, 
         grade, why = G_FAIL, "和%s几乎是一样东西（日收益相关 %.3f，加了杠杆也算），t 没有意义" % (twin, full[twin]["corr"])
     elif t < T_SITE:
         grade, why = G_FAIL, "全段 t %.2f，离 2 差 %.2f（卡在对%s）" % (t, T_SITE - t, weakest)
-    elif post_t is None and t < T_OMS:
-        grade, why = G_FAIL, "全段 t %.2f。%s，看不到发表后的成绩，要到 3 才及格，差 %.2f" % (t, fresh, T_OMS - t)
-    elif post_t is None:
-        grade, why = G_PASS, "全段 t %.2f，到了 3。%s，发表后的成绩还看不到" % (t, fresh)
-    elif post_a <= 0 or post_t < POST_T_MIN:
+    elif post_t is None and ours and t < T_OMS:
+        grade, why = G_FAIL, "全段 t %.2f。自己改的规则，要到 3 才及格，差 %.2f" % (t, T_OMS - t)
+    elif post_t is None and ours:
+        grade, why = G_PASS, "全段 t %.2f，到了 3。自己改的规则，最高给及格" % t
+    elif post_t is not None and (post_a <= 0 or post_t < POST_T_MIN):
         grade, why = G_FAIL, "全段 t %.2f 够了，发表后 %.1f 年的 t 只有 %.2f" % (t, post_years, post_t)
     else:
-        grade, why = G_PASS, "全段 t %.2f，发表后 %.1f 年 t %.2f" % (t, post_years, post_t)
+        grade = G_PASS
+        why = ("全段 t %.2f，发表只有 %.1f 年，信号还新" % (t, post_years) if post_t is None else
+               "全段 t %.2f，发表后 %.1f 年 t %.2f" % (t, post_years, post_t))
         if t >= T_OMS and "strat_2x" in arr:
             t2x = min(v["t_gate"] for v in fit(arr["strat_2x"]).values())
-            p2x = min(v["t_gate"] for v in fit(arr["strat_2x"], i, ("QQQ", "SPY")).values())
-            if t2x >= T_SITE and p2x >= POST_T_MIN:
+            if t2x >= T_SITE and (post_t is None or
+                                  min(v["t_gate"] for v in fit(arr["strat_2x"], i, ("QQQ", "SPY")).values()) >= POST_T_MIN):
                 if todays_list:
                     why += "；数字够高分，但用的是今天的名单，等 OMS 用历史名单重算"
                 else:

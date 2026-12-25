@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-dupes.js 里「新点子是不是按现行的门判的」「OMS 结果写法对不对」「初筛成绩有没有写成字母」「没成绩的有没有写分组」四段的测试。
+// check-dupes.js 里「新点子是不是按现行的门判的」「OMS 结果写法对不对」「初筛成绩有没有写成字母」「没成绩的有没有写分组」「网页上的初筛标准和 gate.py 对不对得上」五段的测试。
 // 造几份假的点子库，跑真的脚本，看退出码和报的话。跑法：node scripts/test-check-dupes.js
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -11,6 +11,9 @@ const NEW = 'v2026-12-25', OLD = 'v2026-12-09';
 const HIGH = { status: 'candidate', verdict: 'candidate', gate_version: NEW, tier: { grade: '初筛高分' } };
 const FAIL = { status: 'killed', verdict: 'fail', gate_version: NEW, tier: { grade: '初筛不及格' } };
 
+const GATE = fs.readFileSync(path.join(__dirname, '../trading-ideas/backtests/common/gate.py'), 'utf8');
+const RULES = (fs.readFileSync(path.join(__dirname, '../trading-ideas/index.html'), 'utf8').match(/<section[^>]*id="rules"[\s\S]*?<\/section>/) || [''])[0];
+
 function run(idea, page) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dupes-'));
   try {
@@ -19,7 +22,8 @@ function run(idea, page) {
     put('读blog/vault/vault.json', '{}');
     put('trading-ideas/ideas/catalog.json', JSON.stringify({ ideas: [{ ...base, ...idea }] }));
     put('trading-ideas/ideas/lyra-killed.json', '{"ideas":[]}');
-    put('trading-ideas/index.html', page || '<p>初筛高分</p>');
+    put('trading-ideas/index.html', page || RULES);
+    put('trading-ideas/backtests/common/gate.py', GATE);
     const r = spawnSync(process.execPath, [path.join(__dirname, 'check-dupes.js'), '--root', dir], { encoding: 'utf8' });
     return { code: r.status, out: r.stdout + r.stderr };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
@@ -62,6 +66,10 @@ const cases = [
   ['OMS 结果的 pass 写成字，拦', { ...HIGH, oms: { pass: 'false', on: '2026-12-24' } }, 1, 'OMS 结果写法不对'],
   ['OMS 结果没写哪天测完，拦', { ...HIGH, oms: { pass: false } }, 1, 'OMS 结果写法不对'],
   ['OMS 结果再看的日子写成了话，拦', { ...HIGH, oms: { pass: false, on: '2026-12-24', next: '明年底' } }, 1, 'OMS 结果写法不对'],
+  ['网页上没有初筛标准，拦', FAIL, 1, '没有「初筛标准」', '<p>初筛高分</p>'],
+  ['初筛标准收进要点开的地方，拦', FAIL, 1, '要点开才看得到', '<details>' + RULES + '</details>'],
+  ['网页上的线和 gate.py 对不上，拦', FAIL, 1, '全段 t ≥ 2', RULES.replace('全段 t ≥ 2', '全段 t ≥ 1.5')],
+  ['新发表的不加线这句被删，拦', FAIL, 1, '发表不到一年是好事', RULES.replace('发表不到一年是好事', '')],
   ['资料型的研读页，不查', { status: 'published', verdict: null }, 0, '查重通过'],
   ['换门以前的旧条目，不查', { date_added: '2026-12-23', status: 'killed', verdict: 'fail', gate_version: OLD }, 0, '查重通过'],
 ];

@@ -424,7 +424,7 @@ for _want, _grade in ((0.9, "初筛不及格"), (1.1, "初筛及格")):
         _lo, _hi = (_mid, _hi) if _g1["post_t"] < _want else (_lo, _mid)
     assert abs(_g1["post_t"] - _want) < 1e-3 and _g1["t"] >= 2 and _g1["grade"] == _grade, (_want, _g1)
 _wait = gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _new, strat_2x=_good, **_kw)
-assert _wait["grade"] == "初筛及格" and _wait["post_t"] is None and _wait["t"] >= 3 and "recheck_on" not in _wait, _wait      # 不等一年，当场判
+assert _wait["grade"] == "初筛高分" and _wait["post_t"] is None and _wait["t"] >= 3 and "recheck_on" not in _wait, _wait      # 不等一年，当场判
 _none = gate.site_tier(_good - 0.0005, _qqq, _spy, _own, _rf, _days, _old, **_kw)
 assert _none["grade"] == "初筛不及格" and "离 2 差" in _none["why"], _none
 _fade = _good.copy(); _fade[2000:] -= 0.0008                # 发表之后就不灵了
@@ -516,11 +516,14 @@ assert np.allclose(_r1[2:], _r2[2:]), abs(_r1 - _r2).max()
 _tl = gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, strat_2x=_good - 1e-5, todays_list=True,
                      **{**_kw, "market": "美股"})
 assert _tl["grade"] == "初筛及格" and "今天的名单" in _tl["why"] and _tl["t"] >= 3, _tl
-# 看不到发表后成绩的（刚发表的、自己改的）：不等一年，全段 t 到 3 就及格，不到就不及格
-for _want, _ours, _grade in ((2.9, False, "初筛不及格"), (3.1, False, "初筛及格"), (2.9, True, "初筛不及格"), (3.1, True, "初筛及格")):
+# 发表不到一年是好事（用户 2026-12-25）：不加线，也不封顶，只是不看「发表后」那一项。自己改的才要到 3，最高给及格
+for _want, _ours, _drop, _grade in ((1.9, False, 0.0, "初筛不及格"), (2.1, False, 0.0, "初筛及格"), (2.9, False, 0.0, "初筛及格"),
+                                    (3.1, False, 0.0, "初筛高分"), (3.1, False, None, "初筛及格"), (3.1, False, 5e-4, "初筛及格"),
+                                    (2.9, True, 0.0, "初筛不及格"), (3.1, True, 0.0, "初筛及格")):
     _y = _at_t(_want)["_y"]
-    _g2 = gate.site_tier(_y, _qqq, _spy, _own, _rf, _days, _new, ours=_ours, **_kw)
-    assert _g2["grade"] == _grade and ("自己改的规则" in _g2["why"]) == _ours and "发表后的成绩" in _g2["why"], (_want, _ours, _g2)
+    _g2 = gate.site_tier(_y, _qqq, _spy, _own, _rf, _days, _new, ours=_ours, strat_2x=None if _drop is None else _y - _drop, **_kw)
+    assert _g2["grade"] == _grade and _g2["post_t"] is None, (_want, _ours, _drop, _g2)
+    assert _want < 2 or ("自己改的规则" in _g2["why"]) == _ours and ("还新" in _g2["why"]) != _ours, (_want, _ours, _g2)
 # 拿着不动的篮子和自己比，算出来的 t 是舍入误差，不能给档
 _twin = gate.site_tier(_good + 1e-7, _qqq, _spy, _good, _rf, _days, _old, strat_2x=_good, **_kw)
 assert _twin["grade"] == "初筛不及格" and "一样东西" in _twin["why"], _twin
