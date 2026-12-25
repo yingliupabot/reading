@@ -542,7 +542,7 @@ _junk = np.column_stack([_px, np.full(_n, 100.0)]); _wj = np.column_stack([_wt, 
 _jj = [gate.judge(c, w, _qqq, _spy, _rf, _days, _old, market="美国ETF", frequency="日频", fixed_names=False)
        for c, w in ((_px[:, :1], _wt[:, :1]), (_junk, _wj))]
 assert _jj[0]["t_by"]["拿着不动"] == _jj[1]["t_by"]["拿着不动"] and [x["basket"] for x in _jj] == [1, 1], _jj
-# 窗口太短、没有熊市、交易太少：不评，并写出差什么
+# 窗口太短、没有熊市、交易太少：不打分，并写出差什么
 _w = np.zeros((8, 2)); _w[1:3, 0] = 1; _w[3:5, 0] = -1; _w[5:, 1] = 0.5; _w[6:, 1] = 0.7
 assert gate.count_trades(_w) == 5                           # 买、平、开空、平、买；加仓不算
 _bull = np.abs(_spy) + 1e-4
@@ -550,14 +550,14 @@ for _a0, _s0, _t0, _word in ((slice(-1500, None), _spy, 300, "窗口只有"), (s
                              (slice(None), _spy, 99, "99 笔")):
     _g3 = gate.site_tier(_good[_a0], _qqq[_a0], _s0[_a0], _own[_a0], _rf[_a0], _days[_a0], _old, strat_2x=_good[_a0],
                          **{**_kw, "trades": _t0})
-    assert _g3["grade"] == "不评" and _word in _g3["why"], (_word, _g3)
+    assert _g3["grade"] == "不打分" and _word in _g3["why"], (_word, _g3)
 # 日内：3 年就够，但里面要跌过 10%（原来定的「压力事件」）；日频同样 4 年还是不够
 _cut4 = slice(900, 1900); _bump = np.where((np.arange(_n) >= 1000) & (np.arange(_n) < 1100), 0.0035, 0.0)    # 把那次熊市改成跌 15% 左右
 _mild = _spy + _bump
 assert gate.BEAR_DD < gate.max_drawdown(_mild[_cut4]) < gate.STRESS_DD, gate.max_drawdown(_mild[_cut4])
 _iv = lambda f, s, a: gate.site_tier(_good[a], _qqq[a], s[a], _own[a], _rf[a], _days[a], str(_days[1200]), market="美国ETF", frequency=f,
                                      hold_days=1.0, trades=300, fixed_names=False, cost_bps=0.3, strat_late=_good[a] - 1e-5)
-assert _iv("日内", _mild, _cut4)["grade"] != "不评" and _iv("日频", _mild, _cut4)["grade"] == "不评"
+assert _iv("日内", _mild, _cut4)["grade"] != "不打分" and _iv("日频", _mild, _cut4)["grade"] == "不打分"
 assert "压力事件" in _iv("日内", _bull, _cut4)["why"] and "窗口只有" in _iv("日内", _spy, slice(900, 1600))["why"]
 assert gate.max_drawdown(_spy) < gate.BEAR_DD               # 合成数据自己要有熊市，上面别的测试才算数
 # 「替代 QQQ」要总收益、三年窗口、夏普三样都赢：1.6 倍 QQQ 掺一点噪声，前两样都赢，夏普不赢，还是组合零件

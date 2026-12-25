@@ -42,10 +42,12 @@ const GRADES = {
   '初筛高分': ['candidate', 'candidate'],
   '初筛及格': ['candidate', 'candidate'],
   '初筛不及格': ['killed', 'fail'],
-  '不评': ['backlog', 'blocked'],
+  '不打分': ['backlog', 'blocked'],
 };
-// 还没有成绩的（status 是 backlog）分到哪一组，写在 wait.group。前三组在网页的「还没测」表，后两组在「测过」表。
-const WAIT_GROUPS = ['能测', '缺东西', '不用测', '重新打分', '没法打分'];
+// 没有初筛成绩的分到哪一组，写在 wait.group。前三组在网页的「还没测」表；「不打分」的在「测过」表。
+const WAIT_GROUPS = ['能测', '缺东西', '不用测', '不打分'];
+// 用户 2026-12-25 定：测过的只有四种结论，一条只归一种；这些老叫法网页上不许再出现。
+const OLD_NAMES = /旧门|过门|难定论|候选|暂定|资料型|重新打分|没法打分|不评|待扒|已杀/;
 
 // ---------- 参数 ----------
 const args = process.argv.slice(2);
@@ -215,21 +217,23 @@ function checkOms(ideas) {
   }
 }
 
-// 用户 2026-12-25 定：没有成绩的要写清是能测、缺东西还是不用测，测过没法打分的另算一组。有了成绩就把 wait 删掉，不然网页会把它放错表。
+// 用户 2026-12-25 定：没有成绩的都要写 wait，写清是能测、缺东西、不用测还是不打分，加上理由。有了成绩就把 wait 删掉，不然网页会把它放错地方。
 function checkWait(ideas) {
   for (const it of ideas) {
     const w = it.wait;
-    if (it.status !== 'backlog') {
-      if (w != null && it.status !== 'in_progress') waitErrors.push(it.id + ' 已经是 ' + it.status + ' 了，把 wait 删掉');
+    if (it.status === 'in_progress') continue;
+    const grade = it.tier && it.tier.grade;
+    if ((GRADES[grade] && grade !== '不打分') || it.status === 'killed' || it.verdict === 'fail') {
+      if (w != null) waitErrors.push(it.id + ' 已经是 ' + (grade || it.status) + ' 了，把 wait 删掉');
       continue;
     }
     if (!w || !WAIT_GROUPS.includes(w.group)) waitErrors.push(it.id + ' 的 wait.group 是「' + ((w && w.group) || '没写') + '」，只能写 ' + WAIT_GROUPS.join(' / '));
-    else if (typeof w.why !== 'string' || !w.why.trim()) waitErrors.push(it.id + ' 的 wait.why 没写：能测的写数据从哪来，缺东西的写缺什么，不用测和没法打分的写为什么');
-    else if (it.tier && it.tier.grade === '不评' && w.group !== '没法打分') waitErrors.push(it.id + ' 测过了、成绩是「不评」，wait.group 该写「没法打分」，现在是「' + w.group + '」');
+    else if (typeof w.why !== 'string' || !w.why.trim()) waitErrors.push(it.id + ' 的 wait.why 没写：能测的写数据从哪来，缺东西的写缺什么，不用测和不打分的写为什么');
+    else if ((grade === '不打分' || it.status !== 'backlog') && w.group !== '不打分') waitErrors.push(it.id + ' 测过了、没有成绩，wait.group 该写「不打分」，现在是「' + w.group + '」');
   }
 }
 
-// 新点子是不是按现行的门判的。还没判的（没有成绩、正在测、资料型）不查。
+// 新点子是不是按现行的门判的。还没判的（没有成绩、正在测、只是文章）不查。
 function checkGate(ideas) {
   for (const it of ideas) {
     if (!(it.date_added >= GATE_RULE_FROM)) continue;
@@ -260,7 +264,16 @@ function checkWords(ideas, page) {
       if (m) wordErrors.push(it.id + ' 的 ' + f + ' 里写了「' + m[0] + '」，换成上面那几个字');
     }
   }
-  page.split('\n').forEach((line, i) => { const m = LETTER.exec(line); if (m) wordErrors.push(FILES.page + ' 第 ' + (i + 1) + ' 行写了「' + m[0] + '」'); });
+  // 每日简报那张卡片是脚本生成的，页面显示时自己换字；代码里只看引号中的字，注释和认老备注用的正则不算
+  let digest = false, code = false;
+  page.split('\n').forEach((line, i) => {
+    if (line.includes('DAILY-DIGEST-CARD:START')) digest = true;
+    if (line.includes('DAILY-DIGEST-CARD:END')) digest = false;
+    if (/^<script>\s*$/.test(line)) code = true;
+    const shown = code ? (line.replace(/^\s*\/\/.*/, '').match(/"[^"]*"|'[^']*'/g) || []).join('\n') : line.replace(/<!--.*?-->|\/\*.*?\*\//g, '');
+    const m = LETTER.exec(line) || (!digest && !line.includes('OLD_WORDS =') && OLD_NAMES.exec(shown));
+    if (m) wordErrors.push(FILES.page + ' 第 ' + (i + 1) + ' 行写了「' + m[0] + '」');
+  });
 }
 
 // 用户 2026-12-25 定：初筛标准直接摆在网页「测过」表格上方，不用点开；发表不到一年不加线。网页上的数字要和 gate.py 的常数一样。
@@ -272,7 +285,7 @@ function checkRules(page, gate) {
   const text = page.slice(at, end).replace(/<[^>]+>/g, '');
   const num = (name) => { const m = new RegExp('^' + name + ' = ([\\d.]+)', 'm').exec(gate); if (!m) throw new Error('gate.py 里找不到 ' + name); return +m[1]; };
   const years = (f) => { const m = new RegExp('^MIN_YEARS = .*"' + f + '": (\\d+)', 'm').exec(gate); if (!m) throw new Error('gate.py 的 MIN_YEARS 里找不到 ' + f); return m[1]; };
-  for (const want of ['全段 t ≥ ' + num('T_OMS'), '全段 t ≥ ' + num('T_SITE'), '发表后 t ≥ ' + num('POST_T_MIN'), '交易不到 ' + num('MIN_TRADES') + ' 笔',
+  for (const want of ['全段 t ≥ ' + num('T_OMS'), '全段 t ≥ ' + num('T_SITE'), '发表后 t ≥ ' + num('POST_T_MIN'), '不打分', '交易不到 ' + num('MIN_TRADES') + ' 笔',
     '日内不到 ' + years('日内') + ' 年', '周频不到 ' + years('周频') + ' 年', '月频不到 ' + years('月频') + ' 年', '发表不到一年是好事'])
     if (!text.includes(want)) ruleErrors.push('「初筛标准」里没有「' + want + '」，和 gate.py 对不上');
 }

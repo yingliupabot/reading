@@ -801,7 +801,7 @@ def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, 
     strat_2x：同一策略按两倍成本算；不传就评不了「初筛高分」。
 
     grade：初筛高分 = 数字已经到第二层的线，OMS 先跑；初筛及格 = 过了第一层；初筛不及格 = 没过，why 写差在哪；
-    不评 = 窗口或交易笔数不够；不收 = 不在范围里。
+    不打分 = 窗口或交易笔数不够；不收 = 不在范围里。
     发表不到 1 年是好事，信号还新（用户 2026-12-25 定）：不看「发表后」那一项，别的线照旧，不加线也不封顶。
     自己改过的（ours）不一样：是看着同一段历史改的，改完不满 1 年，全段 t 要到第二层的线，最高给「初筛及格」。"""
     arr = {k: np.asarray(v, float) for k, v in dict(strat=strat, qqq=qqq, spy=spy, own=own, rf=rf, strat_2x=strat_2x,
@@ -848,7 +848,7 @@ def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, 
     if out_of_scope:
         grade, why = "不收", "；".join(out_of_scope)
     elif thin:
-        grade, why = "不评", "；".join(thin)
+        grade, why = "不打分", "；".join(thin)
     elif abs(full[twin]["corr"]) >= MAX_CORR:
         grade, why = G_FAIL, "和%s几乎是一样东西（日收益相关 %.3f，加了杠杆也算），t 没有意义" % (twin, full[twin]["corr"])
     elif t < T_SITE:

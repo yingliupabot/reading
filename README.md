@@ -7,15 +7,15 @@
 ## 给贡献者（Muse、Claude 和以后来的）
 
 - 动手前先读 [`AGENT.md`](AGENT.md)，规则只有这一份正本。每天挖点子的，再读 [`trading-ideas/RULES-daily-hunt.md`](trading-ideas/RULES-daily-hunt.md)。
-- 规则改过什么，看 `AGENT.md` 开头的「规则改动记录」。最近一次是 2026-12-23：判点子换成「分层门」，旧门作废。
-- 提交前跑 `npm run dupes`，没过不许提交。重复的内容、用旧门判的新点子，都会在这里被拦下。
+- 规则改过什么，看 `AGENT.md` 开头的「规则改动记录」。最近一次是 2026-12-25：测过的点子只有四种结论，初筛高分、初筛及格、初筛不及格、不打分。
+- 提交前跑 `npm run dupes`，没过不许提交。重复的内容、没按现行标准判的新点子，都会在这里被拦下。
 
 <!-- README-INDEX:START -->
 ## 📊 统计
 
 - **已发布笔记**: 17 篇（交易研读 14 篇 + 读书笔记 3 篇）
-- **点子库**: 1383 条（已发布 14 · 已杀 1070 · 测过没法打分 98 · 还没测 147）
-- **回测结论**: 跑赢 baseline 4 条（SmileSlope：个股期权波动率微笑斜率截面多空（Yan 2011）、ShortInterest：做空比率截面多空（Dechow et al. 2001）、AQR Century 分资产因子 Intl Stock Selection Momentum 月频多空、AQR Century 分资产因子 Intl Stock Selection Multi-style 月频多空）
+- **点子库**: 1383 条（初筛高分 2 · 初筛及格 6 · 初筛不及格 1074 · 不打分 132 · 还没测 169）
+- **高分和及格**: NQ 纽约时段噪声区突破（Zarattini et al. 2024）（初筛高分，OMS 没过）、QQQ 持有 + TQQQ 5 分钟 ORB 精选版（Aziz & Zarattini）（初筛及格）、快 alpha 执行叠加的日内趋势策略 SPY（Concretum）（初筛及格）、QQQ每月第三周五开盘做空收盘平（到期日当日）（初筛及格）、QQQ 噪声区日内动量（Zarattini, Aziz & Barbon，作者 2024-08 用在 QQQ 上的同一套规则）（初筛高分，OMS 没过）、PhotonTest Classic ETF Portfolio 五规则复合（Leverage=1 版）（初筛及格）、美债月末最后 3 天 IEF（Hartley & Schwarz 2019）（初筛及格）、商品 basis-momentum 和偏度各一半（r944、r945 的抢救版）（初筛及格）
 - **读书笔记**: 《逃不开的经济周期》已发布 3 / 33 章
 - **世界地图词条**: 37 条
 - **最后更新**: 2026-12-25（以 catalog.json 为准；见下方自动同步）
@@ -50,7 +50,7 @@
 | [Volume Delta Footprint Map 研读](trading-ideas/tradingview-pine-scripts/volume-delta-footprint/) | 2026-09-17 | 交易研读 |
 | [Intrabar Profile 研读](trading-ideas/tradingview-pine-scripts/intrabar-profile/) | 2026-09-17 | 交易研读 |
 
-> 点子库全表（含已杀点子的死因）在网站的点子库页，不在上面这张表里重复：见 `trading-ideas/ideas/`（网站：Trading Ideas → 点子库）。
+> 点子库全表（含不及格的原因）在网站的点子库页，不在上面这张表里重复：见 `trading-ideas/ideas/`（网站：Trading Ideas → 点子库）。
 <!-- README-INDEX:END -->
 
 ## 🔄 自动同步

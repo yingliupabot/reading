@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-dupes.js 里「新点子是不是按现行的门判的」「OMS 结果写法对不对」「初筛成绩有没有写成字母」「没成绩的有没有写分组」「网页上的初筛标准和 gate.py 对不对得上」五段的测试。
+// check-dupes.js 里「新点子是不是按现行的门判的」「OMS 结果写法对不对」「初筛成绩有没有写成字母」「没成绩的有没有写分组」「网页上的初筛标准和 gate.py 对不对得上」五段，和「网页上有没有老叫法」的测试。
 // 造几份假的点子库，跑真的脚本，看退出码和报的话。跑法：node scripts/test-check-dupes.js
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -38,7 +38,7 @@ const cases = [
   ['成绩写成旧叫法，拦', { status: 'candidate', verdict: 'candidate', gate_version: NEW, tier: { grade: 'win' } }, 1, '没有初筛成绩'],
   ['不及格却写成候选，拦', { ...FAIL, status: 'candidate', verdict: 'candidate' }, 1, 'killed / fail'],
   ['高分结论还写 win，拦', { ...HIGH, status: 'published', verdict: 'win' }, 1, 'candidate / candidate'],
-  ['有成绩没写版本，拦', { status: 'backlog', verdict: null, wait: { group: '没法打分', why: '交易太少：34 笔' }, tier: { grade: '初筛高分' } }, 1, '没写'],
+  ['有成绩没写版本，拦', { status: 'backlog', verdict: null, wait: { group: '不打分', why: '交易太少：34 笔' }, tier: { grade: '初筛高分' } }, 1, '没写'],
   ['状态是候选但没结论，拦', { status: 'candidate', verdict: null }, 1, '没写'],
   ['不及格写对了，过', FAIL, 0, '查重通过'],
   ['及格写对了，过', { ...HIGH, tier: { grade: '初筛及格' } }, 0, '查重通过'],
@@ -50,14 +50,23 @@ const cases = [
   ['交易建议里写字母，拦', { ...FAIL, ready_to_trade: '🔴 不建议：C 档未过分层门' }, 1, '的 ready_to_trade 里写了「C 档」'],
   ['数据拿不到的备注里写「等数据」三个字，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '缺东西', why: '缺数据：木材期货' }, notes: '免费口子未通。等数据。' }, 0, '查重通过'],
   ['网页里写字母，拦', HIGH, 1, '第 2 行写了「A 档」', '<p>\n<b>A 档</b></p>'],
-  ['不评写对了，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '没法打分', why: '交易太少：34 笔' }, tier: { grade: '不评' } }, 0, '查重通过'],
+  ['不打分写对了，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '不打分', why: '交易太少：34 笔' }, tier: { grade: '不打分' } }, 0, '查重通过'],
+  ['还用老叫法「不评」，拦', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '不打分', why: '交易太少：34 笔' }, tier: { grade: '不评' } }, 1, 'grade 只能是'],
+  ['分组还用老叫法「没法打分」，拦', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '没法打分', why: '交易太少：34 笔' }, tier: { grade: '不打分' } }, 1, '的 wait.group 是「没法打分」'],
   ['拿不到数据、没跑 judge() 的 blocked，过', { status: 'backlog', verdict: 'blocked', gate_version: NEW, wait: { group: '缺东西', why: '缺数据：木材期货' } }, 0, '查重通过'],
   ['还没测、写了分组的，过', { status: 'backlog', verdict: null, wait: { group: '能测', why: '数据：SPY 日线', first: true } }, 0, '查重通过'],
   ['没成绩又没写分组，拦', { status: 'backlog', verdict: null }, 1, '的 wait.group 是「没写」'],
   ['旧条目没写分组，也拦', { date_added: '2026-12-01', status: 'backlog', verdict: 'blocked' }, 1, '的 wait.group 是「没写」'],
   ['分组写成别的词，拦', { status: 'backlog', verdict: null, wait: { group: '待扒', why: '以后再说' } }, 1, '的 wait.group 是「待扒」'],
   ['分组没写理由，拦', { status: 'backlog', verdict: null, wait: { group: '缺东西', why: ' ' } }, 1, 'wait.why 没写'],
-  ['测过没法打分的写成能测，拦', { status: 'backlog', verdict: 'blocked', gate_version: NEW, tier: { grade: '不评' }, wait: { group: '能测', why: '数据：SPY 日线' } }, 1, '该写「没法打分」'],
+  ['测过不打分的写成能测，拦', { status: 'backlog', verdict: 'blocked', gate_version: NEW, tier: { grade: '不打分' }, wait: { group: '能测', why: '数据：SPY 日线' } }, 1, '该写「不打分」'],
+  ['老条目不在范围，写了不打分和理由，过', { date_added: '2026-12-01', status: 'candidate', verdict: 'candidate', wait: { group: '不打分', why: '不在范围：加密币' } }, 0, '查重通过'],
+  ['老条目不在范围，什么都没写，拦', { date_added: '2026-12-01', status: 'candidate', verdict: 'candidate' }, 1, '的 wait.group 是「没写」'],
+  ['发了研读页、没有成绩的写成能测，拦', { status: 'published', verdict: null, wait: { group: '能测', why: '数据：SPY 日线' } }, 1, '该写「不打分」'],
+  ['网页正文里有老叫法，拦', FAIL, 1, '行写了「旧门」', RULES + '\n<option>旧门：未过门</option>'],
+  ['网页代码的字里有老叫法，拦', FAIL, 1, '行写了「没法打分」', RULES + '\n<script>\n  var x = { a: "没法打分" };\n</script>'],
+  ['老叫法只在代码注释和认备注的正则里，过', FAIL, 0, '查重通过', RULES + '\n<script>\n  // 旧门那时候的写法\n  var re = /过门|候选/;\n</script>'],
+  ['每日简报卡片是脚本生成的，不查，过', FAIL, 0, '查重通过', RULES + '\n<!-- DAILY-DIGEST-CARD:START -->\n<p>待扒 3 条</p>\n<!-- DAILY-DIGEST-CARD:END -->'],
   ['有了成绩还留着分组，拦', { ...FAIL, wait: { group: '能测', why: '数据：SPY 日线' } }, 1, '把 wait 删掉'],
   ['正在测的留着分组，过', { status: 'in_progress', verdict: null, wait: { group: '能测', why: '数据：SPY 日线' } }, 0, '查重通过'],
   ['OMS 没过，写对了，过', { ...HIGH, oms: { pass: false, on: '2026-12-24', next: '2027-12-28' } }, 0, '查重通过'],
@@ -70,14 +79,15 @@ const cases = [
   ['初筛标准收进要点开的地方，拦', FAIL, 1, '要点开才看得到', '<details>' + RULES + '</details>'],
   ['网页上的线和 gate.py 对不上，拦', FAIL, 1, '全段 t ≥ 2', RULES.replace('全段 t ≥ 2', '全段 t ≥ 1.5')],
   ['新发表的不加线这句被删，拦', FAIL, 1, '发表不到一年是好事', RULES.replace('发表不到一年是好事', '')],
-  ['资料型的研读页，不查', { status: 'published', verdict: null }, 0, '查重通过'],
+  ['只是文章的研读页，写了不打分，过', { status: 'published', verdict: null, wait: { group: '不打分', why: '只是文章，没有能测的规则' } }, 0, '查重通过'],
+  ['只是文章的研读页，没写，拦', { status: 'published', verdict: null }, 1, '的 wait.group 是「没写」'],
   ['换门以前的旧条目，不查', { date_added: '2026-12-23', status: 'killed', verdict: 'fail', gate_version: OLD }, 0, '查重通过'],
 ];
 
 let bad = 0;
 for (const [name, idea, code, text, page] of cases) {
   const r = run(idea, page);
-  const ok = r.code === code && r.out.includes(text) && (code === 0 || idea.oms != null || /写成字母|写字母|等数据/.test(name) || r.out.includes('AGENT.md「规则改动记录」') || r.out.includes('ideas/README.md 的 wait'));
+  const ok = r.code === code && r.out.includes(text) && (code === 0 || idea.oms != null || /写成字母|写字母|等数据|老叫法/.test(name) || r.out.includes('AGENT.md「规则改动记录」') || r.out.includes('ideas/README.md 的 wait'));
   if (!ok) { bad++; console.log('没过：' + name + '\n  期望退出码 ' + code + ' 且含「' + text + '」，实际 ' + r.code + '\n' + r.out.replace(/^/gm, '    ')); }
 }
 console.log(bad ? bad + ' 条没过' : 'ALL OK（' + cases.length + ' 条）');

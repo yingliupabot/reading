@@ -19,7 +19,7 @@
   `trials` 是 lyra 试过的版本数，`upstream_ids` 指向本表里的同一个点子（空表示只有 lyra 有）。
   只有新点子能绕开这个死因时才新增条目，并在 `notes` 里写明绕开的是哪个死因、
   对应 lyra 的哪个 `id`。这个文件由 lyra 生成，不要手改。
-  点子库页面把它并进了大表：「谁杀的 · 死因」一列标 lyra 的就是它，只有 lyra 有的点子另起一行。
+  点子库页面把它并进了大表：「为什么」一列标 lyra 的就是它，只有 lyra 有的点子另起一行。
 - 没搜到 → 先看在不在范围里（根目录 AGENT.md「第零层」）。不在的不进表，简报里数一条。
   在的新增一条 `backlog`，写上 `wait`（能测、缺东西还是不用测，理由是什么），字段按 schema 填：
   `claim` 必须写清楚——这个点子到底在 claim 什么，
@@ -30,7 +30,7 @@
 不要每个版本开一条；跑过几个版本，记进该条目的 `trials`。
 
 ### 3. 排队 — 库里先测哪个
-先按 `wait` 拿：「重新打分」的，再「能测」里标了 `first` 的，再其余「能测」的，
+先按 `wait` 拿：「能测」里标了 `first` 的，再其余「能测」的，
 见 `../RULES-daily-hunt.md`「先测库里的，再去找新的」。新点子之间怎么排，看下面。
 `priority`: high / medium / low，凭三条打分：
 1. **可证伪性**：claim 越具体分越高，“感觉能赚钱”直接 low。
@@ -49,7 +49,7 @@
 
 ### 6. 裁决 — 写进状态和初筛成绩
 - **published**：写成笔记，填 `note_url`，`verdict` 照实填
-  （fail/inconclusive/candidate；资料型填 null）。
+  （fail/candidate；只是文章的填 null，另写 `wait`：「不打分」）。
   2026-12-23 起新点子不再写 `win`：初筛成绩写在 `tier.grade`，高分、及格、不及格怎么对应
   `status` 和 `verdict`，见根目录 AGENT.md「写进 catalog」。
 - **killed**：不写笔记也必须留记录——`verdict` + `notes` 写清死因。
@@ -57,6 +57,16 @@
   仓库的 meta-edge 一半在“没亏出去的钱”上，点子库就是它的账本。
 - 改了一条已有点子（状态、结论、回测数字、备注），把它的 `date_updated` 写成当天。
   页面的「最后更新」列和排序都读它。
+
+## 四种结论
+
+网页「测过」那张表，一条点子只归一种：
+
+- **初筛高分、初筛及格**：`tier.grade` 写的就是它。
+- **初筛不及格**：`tier.grade` 写的是它；或者没有 `tier`、`status` 是 `killed` 或 `verdict` 是 `fail`（2026-12-23 以前没过的）；或者只在 `lyra-killed.json` 里。
+- **不打分**：`wait.group` 写的是「不打分」，原因在 `wait.why`。
+
+`wait.group` 是能测、缺东西、不用测的，还有正在测的，都算「还没测」。
 
 ## schema 速查
 
@@ -72,9 +82,9 @@
 | `date_added` | 入库日期 |
 | `date_updated` | 可选。这一条最后一次改动的日期，YYYY-MM-DD，不早于 `date_added`；新增时不用填。页面的「最后更新」读它，没有就用 `date_added`。lyra 同步时也读它，格式不对会报错 |
 | `status` | backlog 还没有成绩（分到哪一组看 `wait`）/ in_progress 正在测 / candidate 候选（初筛高分、初筛及格）/ killed 已杀（初筛不及格）/ published 已发布 |
-| `verdict` | candidate（初筛高分、初筛及格）/ inconclusive（旧条目的难定论）/ fail（初筛不及格）/ blocked 没有成绩（「不评」和测不了的都记这个，为什么看 `wait`） / null 资料型无回测。`win`、`provisional` 只有旧条目有 |
-| `wait` | `status` 是 `backlog` 的必须写，有了成绩就删掉。`group` 只有五种，前三种在网页的「还没测」表，后两种在「测过」表：`能测`（规则写全、数据现在就有）/ `缺东西`（缺数据、缺规则）/ `不用测`（不在范围，或者测了也没法打分）/ `重新打分`（测过，按现在的数法交易够了）/ `没法打分`（测过，交易太少或者历史太短）。`why`：能测的写数据从哪来、要留意什么，缺东西的写缺什么，其余写为什么。`first`：可选，true 是排最前。只补分组、没动点子本身的，不用改 `date_updated` |
-| `tier` | 2026-12-23 起。`gate.py` 的 `judge()` 输出原样存入，在条目级，不在 `result` 里：`grade`（初筛高分 / 初筛及格 / 初筛不及格 / 不评）、`why`、`t`（全段，取最差的）、`t_by`（次日开盘成交，对四个对照各多少）、`t_late`（次日收盘成交）、`published`、`post_years`、`post_t`（发表后，不满 250 个交易日的是空的）、`hold_days`、`short_buys`（多大比例的买入平均拿不到 5 天）、`short_line`（是不是短线）、`cost_bps`（短线按真实收费算的单边成本，逐个标的）、`trades`（笔数）、`ours`（是不是自己改的）、`todays_list`（选股用的是不是今天的名单）、`use`（替代 QQQ / 组合零件）、`report_only`（年化、最大回撤、超额夏普，都带同期 QQQ 的；三年窗口胜率） |
+| `verdict` | candidate（初筛高分、初筛及格）/ fail（初筛不及格）/ blocked 没有成绩（「不打分」和测不了的都记这个，为什么看 `wait`） / null 只是文章，没有回测。`win`、`provisional`、`inconclusive` 只有旧条目有，网页不显示 |
+| `wait` | 没有成绩的必须写，有了成绩就删掉。`group` 只有四种，前三种在网页的「还没测」表，最后一种在「测过」表：`能测`（规则写全、数据现在就有；`why` 开头写「要重跑」的是以前测过、要按现行标准再跑一遍）/ `缺东西`（缺数据、缺规则）/ `不用测`（不在范围，或者测了也不打分）/ `不打分`（测过或者看过，但是交易太少、历史太短、不在范围，或者只是文章）。`why`：能测的写数据从哪来、要留意什么，缺东西的写缺什么，其余写为什么。`first`：可选，true 是排最前。只补分组、没动点子本身的，不用改 `date_updated` |
+| `tier` | 2026-12-23 起。`gate.py` 的 `judge()` 输出原样存入，在条目级，不在 `result` 里：`grade`（初筛高分 / 初筛及格 / 初筛不及格 / 不打分）、`why`、`t`（全段，取最差的）、`t_by`（次日开盘成交，对四个对照各多少）、`t_late`（次日收盘成交）、`published`、`post_years`、`post_t`（发表后，不满 250 个交易日的是空的）、`hold_days`、`short_buys`（多大比例的买入平均拿不到 5 天）、`short_line`（是不是短线）、`cost_bps`（短线按真实收费算的单边成本，逐个标的）、`trades`（笔数）、`ours`（是不是自己改的）、`todays_list`（选股用的是不是今天的名单）、`use`（替代 QQQ / 组合零件）、`report_only`（年化、最大回撤、超额夏普，都带同期 QQQ 的；三年窗口胜率） |
 | `market` | 美股 / 美国ETF / 期货 / 期权收租 / 长期限看涨 |
 | `published_source` | 发表日怎么查到的：网址加一句话 |
 | `checked_by` / `checked_on` | 谁在哪天独立复核过。没有的不交给 OMS |
@@ -89,7 +99,7 @@
 | `result.alpha_t` | 全窗口 alpha t（OLS 与 Newey-West 取较小者），页面「成绩」一列的第一行，算过就要写进这里，不能只写在 notes；win 门槛 t ≥ max(3.0, Bonferroni 单侧 5% N_eff) |
 | `result.n_eff` | 有效试验数；过渡期用语义家族数近似 |
 | `result.bonferroni_threshold` | Bonferroni 单侧 5% 门槛（家族 ≈450 → 3.69，≈50 → 3.09，≈20 → 3.0） |
-| `result.gate_tier` | 旧门 v2026-12-09 的档位：`win` / `provisional`（3.0 ≤ t < Bonferroni 门槛）/ `candidate` / `killed`；`verdict` 取值不动，档位走这个字段 |
+| `result.gate_tier` | v2026-12-09 那版的档位：`win` / `provisional`（3.0 ≤ t < Bonferroni 门槛）/ `candidate` / `killed`；`verdict` 取值不动，档位走这个字段 |
 | `result.dsr` | Deflated Sharpe Ratio；≥ 0.95 为目标硬门，试验矩阵攒够之前仅报告 |
 | `result.spa_p` | Hansen SPA p 值；< 0.05 为目标硬门，试验矩阵攒够之前仅报告 |
 | `result.pbo` | CSCV 的 Probability of Backtest Overfitting；试验矩阵攒够之前仅报告，阈值另定 |
