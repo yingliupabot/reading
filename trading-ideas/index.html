@@ -187,7 +187,6 @@ table.src-t tfoot td { font-weight: 700; border-bottom: 0; }
 .src-card .src-note { font-size: 13px; line-height: 1.8; margin: 8px 0 0; max-width: 900px; }
 table.src-t td.src-tier { text-align: center; }
 table.src-t .pill { padding: 1px 8px; font-weight: 700; }
-table.src-t .src-thin { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 4px; white-space: nowrap; }
 #src-a-table td:first-child { overflow-wrap: anywhere; }
 table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 @media (max-width: 640px) { .src-card { padding: 14px; } table.src-t th, table.src-t td { padding: 6px 5px; } }
@@ -296,7 +295,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
           <tr><td>4 小资金</td><td>人</td><td>人工批准</td><td>人</td></tr>
         </tbody>
       </table></div>
-      <p>本站给四种档：<span class="pill v-win">A 档</span> 免费数据上已经够第二层的线；<span class="pill v-cand">B 档</span> 过了初筛；<span class="pill v-inc">等数据</span> 历史够好，但发表不满一年，规则冻结、到日子重跑；<span class="pill v-fail">C 档</span> 没过，写明差多少。每天交 1 条给 OMS。过了初筛只说明值得正式测，不说明能赚钱。OMS 正式测完的，档位旁边会多写一个「OMS 过了」或「OMS 没过」。</p>
+      <p>初筛成绩有三种：<span class="pill v-win">初筛高分</span> 免费数据上已经够第二层的线，OMS 先测；<span class="pill v-cand">初筛及格</span> 过了第一层的线；<span class="pill v-fail">初筛不及格</span> 没过，写明差多少。刚发表的、自己改的，看不到发表后的成绩，不等，当场判：全段 t 到 3 才及格。每天交 1 条给 OMS。过了初筛只说明值得正式测，不说明能赚钱。OMS 正式测完的，成绩旁边会多写一个「OMS 过了」或「OMS 没过」。</p>
       <p>夏普照样写在每条旁边，但不当门槛。t 约等于去掉大盘之后的夏普乘以年数的平方根，比夏普多看了年数和大盘：只拿 QQQ 不动，任意一年里也有三成多的时候夏普超过 1.3。</p>
     </details>
     <div class="search-wrap">
@@ -336,10 +335,9 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       </select>
       <select id="f-verdict">
         <option value="">全部结论</option>
-        <option value="tier:A">A 档</option>
-        <option value="tier:B">B 档</option>
-        <option value="tier:等数据">等数据</option>
-        <option value="tier:C">C 档</option>
+        <option value="tier:初筛高分">初筛高分</option>
+        <option value="tier:初筛及格">初筛及格</option>
+        <option value="tier:初筛不及格">初筛不及格</option>
         <option value="win">旧门：过门（win）</option>
         <option value="fail">旧门：未过门</option>
         <option value="inconclusive">旧门：难定论</option>
@@ -403,7 +401,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       </select>
     </div>
     <p id="row-count" class="row-count" aria-live="polite"></p>
-    <p class="legend"><b>2026-12-23 起的新条目</b>看档：A、B 值得用 OMS 正式测，等数据是发表不满一年、到日子重跑，C 没过。<br><b>更早的条目</b>按当时的门判，不重算：<span class="dot dot-win"></span>过门（win）&ensp;·&ensp;<span class="dot dot-fail"></span>未过门&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型&ensp;·&ensp;<b>筛选段</b>是回测窗口前 80%，<b>留出段</b>是后 20%&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按切分比例推到月的，备注没写确切分割日</p>
+    <p class="legend"><b>2026-12-23 起的新条目</b>看初筛成绩：高分和及格的值得用 OMS 正式测，不及格的没过。<br><b>更早的条目</b>按当时的门判，不重算：<span class="dot dot-win"></span>过门（win）&ensp;·&ensp;<span class="dot dot-fail"></span>未过门&ensp;·&ensp;<span class="dot dot-info"></span>待定 / 资料型&ensp;·&ensp;<b>筛选段</b>是回测窗口前 80%，<b>留出段</b>是后 20%&ensp;·&ensp;<span class="num-win">✓</span> 过门（或不低于 SPY）&ensp;<span class="num-fail">✗</span> 不过，后面的数是比门高 / 低多少&ensp;·&ensp;时间段前带「约」的是按切分比例推到月的，备注没写确切分割日</p>
 
     <div class="table-scroll">
       <table class="ideas">
@@ -423,21 +421,21 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       <h2>🧭 这些点子都是哪挖的</h2>
       <p class="src-lead">一句话：<b>几乎全是别人公开发表过的东西</b>，这里做的是搬运加验证，不是原创。来源这么公开，大部分死掉不奇怪：发表过的要么已经被套利掉，要么当初就是挑出来的好看数字。</p>
       <h3>来源评分：哪些地方挖出来的更经得住测</h3>
-      <p class="src-note"><b>档位怎么来的</b>：一条点子全窗口 t ≥ 2、留出段 t ≥ 1 记一次「命中」（贴线以上、后半段没塌，不等于过门）。评分 = (命中 + 3 × win 条数 + 全库命中率 × 10) ÷ (有 t 值的条数 + 10)，测得少的会被往全库平均拉；每条 win 额外算 3 个命中（2026-12-20 起），免得整批老实测、出过 win 的来源被大分母摊薄降档。<b>A</b> = 评分不低于全库命中率的 1.5 倍；<b>C</b> = 有 t 值的 8 条以上、一条没中；其余 <b>B</b>；一条 t 值都没有的记「未评」。<span id="src-score-stat"></span>这里的 A/B/C 是评分档，和下面「8 类地方」的 A–H 编号不是一回事。</p>
-      <p class="src-note"><b>怎么用</b>：评分只决定每天<b>先去哪找料</b>（A 档多翻、C 档放最后），不是过门——找到的点子不管来源哪一档都照测，门不变。两处别当真：<b>huggingface.co</b>（Open Source Asset Pricing 官方因子）库里只录了强的那批，多数还是做不了的纸面因子，分数虚高；有 t 值不到 5 条的站点分数不稳，中一条就可能上 A，表里标了「测得少」。</p>
+      <p class="src-note"><b>这几个词怎么来的</b>：一条点子全段 t ≥ 2、后面那段（老条目看留出段，新条目看发表后）t ≥ 1，算一条「好点子」，大致就是现在的初筛及格，不等于能赚钱。<b>好点子多</b> = 评分不低于全库比例的 1.5 倍；<b>好点子少</b> = 有，但不够多；<b>没有好点子</b> = 有 t 值的 8 条以上，一条都没有；<b>说不准</b> = 有 t 值的不到 5 条，或者不到 8 条而且还没有好点子。评分 = (好点子条数 + 3 × win 条数 + 全库比例 × 10) ÷ (有 t 值的条数 + 10)，测得少的会被往全库平均拉；每条 win 额外算 3 条（2026-12-20 起），免得整批老实测、出过 win 的来源被大分母摊薄。<span id="src-score-stat"></span></p>
+      <p class="src-note"><b>怎么用</b>：评分只决定每天<b>先去哪找料</b>（「好点子多」的先翻，「没有好点子」的放最后），不是过门：找到的点子不管来自哪个网站都照测，门不变。有一个别当真：<b>huggingface.co</b>（Open Source Asset Pricing 官方因子）库里只录了强的那批，多数还是做不了的纸面因子，分数虚高。</p>
       <div class="src-tables" id="src-a"></div>
       <div class="src-tables" id="src-rows"><span class="src-sub">加载中…</span></div>
       <p class="src-sub" id="src-foot">数字按 catalog.json 每条登记的 <code>source</code> 实时统计；点一行可以把上面的表筛到这个来源，再点一次取消。</p>
       <h3>每天实际去翻的 8 类地方</h3>
       <ul>
-        <li><b>A 学术与复现库</b>：<a href="https://papers.ssrn.com/" target="_blank" rel="noopener">SSRN</a>、<a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a> q-fin、NBER 和央行工作论文、期刊老文章；Open Source Asset Pricing（212 个异象组合）、Ken French 数据库、AQR 数据集、<a href="https://quantpedia.com/" target="_blank" rel="noopener">Quantpedia</a>。claude 补：RePEc / EconPapers 论文索引（claude 那条线找老期刊文章最常走这里）、大学研究中心和教授主页上的工作论文。</li>
-        <li><b>B 量化博客与聚合</b>：Quantocracy 每日聚合、Alpha Architect、Concretum、Robot Wealth、Quantified Strategies、Allocate Smartly、BestFolio 等。claude 补：CXO Advisory、EngineeredPortfolio。</li>
-        <li><b>C 规则写死的指数方法论</b>：CBOE 期权指数、标普 / Nasdaq / MSCI 的策略指数规则文件、系统化 ETF 的招募说明书。</li>
-        <li><b>D 社区与代码</b>：<a href="https://www.tradingview.com/scripts/" target="_blank" rel="noopener">TradingView 公开脚本</a>、<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> 上的交易系统仓库、QuantConnect 论坛与策略库、Quantopian 存档、Reddit、Hacker News、X、Substack。</li>
-        <li><b>E 书、播客、比赛</b>：Connors、Carver、Crabel、Clenow、Antonacci 这些写死规则的书；Flirting with Models、Top Traders Unplugged 等播客；交易比赛冠军拆解。claude 补：TASC 杂志（Stocks &amp; Commodities）每期的 Traders' Tips，TradingView 上常有作者给的开源实现。</li>
-        <li><b>F 中文圈与非美市场</b>：聚宽、米筐、果仁网、雪球、集思录的策略帖；基准仍是同期 SPY。</li>
-        <li><b>G 本站自己的素材</b>：<a href="../读blog/">读 Blog</a> 和 Knowledge Vault 里带规则的文章、差一点过门的旧条目的死因。</li>
-        <li><b>H 另类与事件数据</b>：情绪指数、VIX 期限结构、能源库存、FOMC 与宏观公布日、指数调整、crypto 链上与衍生品数据。claude 补：一开始就定的三个老方向，现在仍顺带着翻：国会议员的交易申报（参议院 / 众议院披露库，按申报日测）、Polymarket 和 Kalshi 这类预测市场的概率、个股期权的异常成交量。</li>
+        <li><b>学术与复现库</b>：<a href="https://papers.ssrn.com/" target="_blank" rel="noopener">SSRN</a>、<a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a> q-fin、NBER 和央行工作论文、期刊老文章；Open Source Asset Pricing（212 个异象组合）、Ken French 数据库、AQR 数据集、<a href="https://quantpedia.com/" target="_blank" rel="noopener">Quantpedia</a>。claude 补：RePEc / EconPapers 论文索引（claude 那条线找老期刊文章最常走这里）、大学研究中心和教授主页上的工作论文。</li>
+        <li><b>量化博客与聚合</b>：Quantocracy 每日聚合、Alpha Architect、Concretum、Robot Wealth、Quantified Strategies、Allocate Smartly、BestFolio 等。claude 补：CXO Advisory、EngineeredPortfolio。</li>
+        <li><b>规则写死的指数方法论</b>：CBOE 期权指数、标普 / Nasdaq / MSCI 的策略指数规则文件、系统化 ETF 的招募说明书。</li>
+        <li><b>社区与代码</b>：<a href="https://www.tradingview.com/scripts/" target="_blank" rel="noopener">TradingView 公开脚本</a>、<a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> 上的交易系统仓库、QuantConnect 论坛与策略库、Quantopian 存档、Reddit、Hacker News、X、Substack。</li>
+        <li><b>书、播客、比赛</b>：Connors、Carver、Crabel、Clenow、Antonacci 这些写死规则的书；Flirting with Models、Top Traders Unplugged 等播客；交易比赛冠军拆解。claude 补：TASC 杂志（Stocks &amp; Commodities）每期的 Traders' Tips，TradingView 上常有作者给的开源实现。</li>
+        <li><b>中文圈与非美市场</b>：聚宽、米筐、果仁网、雪球、集思录的策略帖；基准仍是同期 SPY。</li>
+        <li><b>本站自己的素材</b>：<a href="../读blog/">读 Blog</a> 和 Knowledge Vault 里带规则的文章、差一点过门的旧条目的死因。</li>
+        <li><b>另类与事件数据</b>：情绪指数、VIX 期限结构、能源库存、FOMC 与宏观公布日、指数调整、crypto 链上与衍生品数据。claude 补：一开始就定的三个老方向，现在仍顺带着翻：国会议员的交易申报（参议院 / 众议院披露库，按申报日测）、Polymarket 和 Kalshi 这类预测市场的概率、个股期权的异常成交量。</li>
       </ul>
       <h3>怎么挖</h3>
       <ul>
@@ -729,9 +727,9 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   }
 
   // 分层门（v2026-12-23 起）：条目级 tier 是 common/gate.py 的 judge() 原样输出，页面只显示，不再判一遍
-  var TIER = { A: ["A 档", "v-win"], B: ["B 档", "v-cand"], "等数据": ["等数据", "v-inc"], C: ["C 档", "v-fail"] };
+  var TIER = { "初筛高分": ["初筛高分", "v-win"], "初筛及格": ["初筛及格", "v-cand"], "初筛不及格": ["初筛不及格", "v-fail"] };
   function tierOf(it) { return it.tier && TIER[it.tier.grade] ? it.tier : null; }
-  // 档位只是初筛；lyra 的 OMS 正式测完的，旁边再写一个结果，免得绿色的 A 看着像过了
+  // 这只是初筛的成绩；lyra 的 OMS 正式测完的，旁边再写一个结果，免得绿色的「初筛高分」看着像过了
   function omsPill(o) {
     if (!o) return "";
     var tip = "lyra 的 OMS 正式回测，" + o.on + (o.next ? "；" + o.next + " 再看一次" : "");
@@ -743,7 +741,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     h += '<div><span class="seg-n">发表后 t</span> ' + (typeof t.post_t === "number" ? f2(t.post_t) : "—") + '</div><div class="seg-h">' + esc(t.published || "") + " 发表 · " + (typeof t.post_years === "number" ? t.post_years.toFixed(1) + " 年" : "") + "</div></div>";
     if (typeof o.cagr === "number" && typeof o.cagr_qqq === "number") h += '<div class="seg">年化 ' + pct(o.cagr) + ' <span class="num-base">/ QQQ ' + pct(o.cagr_qqq) + "</span></div>";
     if (typeof o.max_drawdown === "number") h += '<div class="seg">回撤 ' + pct(o.max_drawdown) + "</div>";
-    var x = [t.use, typeof t.hold_days === "number" ? "平均拿 " + Math.round(t.hold_days) + " 天" : "", t.recheck_on ? t.recheck_on + " 重跑" : ""].filter(Boolean).join(" · ");
+    var x = [t.use, typeof t.hold_days === "number" ? "平均拿 " + Math.round(t.hold_days) + " 天" : ""].filter(Boolean).join(" · ");
     return h + (x ? '<div class="seg-gate">' + esc(x) + "</div>" : "");
   }
 
@@ -928,7 +926,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     killMode = m;
     var st = document.getElementById("f-status");
     if (!keepStatus) {
-      // 档位和「状态」下拉不能互相打架：不显示已杀 + 状态=已杀、只显示已杀 + 状态=别的，都会是空表
+      // 「不显示已杀」这几个开关和「状态」下拉不能互相打架：不显示已杀 + 状态=已杀、只显示已杀 + 状态=别的，都会是空表
       if (m === "hide" && st.value === "killed") st.value = "";
       if (m === "only" && st.value && st.value !== "killed") st.value = "";
     }
@@ -936,7 +934,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-kill") === m ? "true" : "false");
     assetCounts();
   }
-  // 资产下拉每项后面带条数：按当前档位算（不显示已杀时只数没死的）
+  // 资产下拉每项后面带条数：按当前开关算（不显示已杀时只数没死的）
   function assetCounts() {
     var c = {}, tot = 0;
     ideas.forEach(function (it) {
@@ -1100,7 +1098,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       if (fb && fb !== "none" && updatedBy(it) !== fb) return false;
       if (fa && bucketOf(it) !== fa) return false;
       if (q && hayOf(it).indexOf(q) < 0) return false;
-      // 其余条件都符合之后才按档位分：符合但被档位挡掉的单独数出来，好在计数行里提示
+      // 其余条件都符合之后才看「不显示已杀」这几个开关：符合但被开关挡掉的单独数出来，好在计数行里提示
       var k = isKilled(it), so = scopeMode === "in" && scopeOut(it);
       if (k && !so) killedAll++;
       if (killMode === "hide" && k) { hidKilled++; return false; }
@@ -1167,7 +1165,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   });
 
   function stats() {
-    var c = { total: ideas.length, backlog: 0, in_progress: 0, published: 0, killed: 0, win: 0, lyraOnly: 0 }, g = { A: 0, B: 0, "等数据": 0 };
+    var c = { total: ideas.length, backlog: 0, in_progress: 0, published: 0, killed: 0, win: 0, lyraOnly: 0 }, g = { "初筛高分": 0, "初筛及格": 0 };
     var byLyra = {};
     ideas.forEach(function (it) {
       if (c[it.status] != null) c[it.status]++;
@@ -1181,11 +1179,11 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       "待扒 <b>" + c.backlog + "</b> · 扒取中 <b>" + c.in_progress + "</b><br>" +
       "已发布 <b>" + c.published + "</b> · 已杀 <b>" + c.killed + "</b><br>" +
       "lyra 杀的 <b>" + Object.keys(byLyra).length + "</b> · 旧门 win <b>" + c.win + "</b><br>" +
-      "A 档 <b>" + g.A + "</b> · B 档 <b>" + g.B + "</b> · 等数据 <b>" + g["等数据"] + "</b>";
+      "初筛高分 <b>" + g["初筛高分"] + "</b> · 初筛及格 <b>" + g["初筛及格"] + "</b>";
   }
 
   // 表下面「点子都是哪挖的」卡片：按 source 实时统计
-  var SRC_LABEL = { paper: "论文", blog: "量化博客", self: "自研（抢救 / 拼合）", tradingview: "TradingView 脚本", industry: "指数 / 行业资料", book: "书", github: "GitHub", reddit: "Reddit", news: "新闻", other: "其他", lyra: "lyra 杀的清单" };
+  var SRC_LABEL = { paper: "论文", blog: "量化博客", self: "自研（抢救 / 拼合）", tradingview: "TradingView 脚本", industry: "指数 / 行业资料", book: "书", github: "GitHub", reddit: "Reddit", news: "新闻", other: "其他", lyra: "lyra 杀的清单", community: "社区", forum: "论坛", index: "指数规则", academic: "学术机构", data: "数据库", altdata: "另类数据" };
   var HOST_LABEL = { "github.com": "GitHub 仓库", "bestfolio.app": "BestFolio", "quantpedia.com": "Quantpedia", "doi.org": "期刊论文（DOI）", "ideas.repec.org": "RePEc 论文库", "econpapers.repec.org": "RePEc 论文库", "papers.ssrn.com": "SSRN", "tradingview.com": "TradingView", "arxiv.org": "arXiv", "jstor.org": "JSTOR 期刊", "nber.org": "NBER", "fred.stlouisfed.org": "FRED 数据", "cxoadvisory.com": "CXO Advisory", "quantconnect.com": "QuantConnect", "cboe.com": "CBOE", "ww2.cboe.com": "CBOE", "huggingface.co": "Open Source Asset Pricing", "am.lombardodier.com": "Lombard Odier（基金公司研究）", "valuewalk.com": "ValueWalk", "concretumgroup.com": "Concretum", "youtube.com": "YouTube", "en.wikipedia.org": "Wikipedia",
     // claude 补：claude 条目里常见、原来没映射的站，按类合并
     "academic.oup.com": "期刊出版社站", "onlinelibrary.wiley.com": "期刊出版社站", "sciencedirect.com": "期刊出版社站", "link.springer.com": "期刊出版社站", "jpm.pm-research.com": "期刊出版社站", "pm-research.com": "期刊出版社站", "aeaweb.org": "期刊出版社站",
@@ -1195,11 +1193,12 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var box = document.getElementById("src-rows");
     if (!box) return;
     function blank() { return { n: 0, win: 0, cand: 0, killed: 0, backlog: 0, tn: 0, hit: 0 }; }
-    // 来源评分：口径照搬 tools/source-scores/score_sources.py（只算 catalog.json 里的条目，lyra 独有的不算）
+    // 来源评分：只算 catalog.json 里的条目，lyra 独有的不算。hit = 好点子：新条目看初筛成绩，老条目看全段 t 和留出段 t
     function tally(o, it) {
-      var r = it.result || {}, w = tierOf(it), t = w ? w.t : r.alpha_t, h = w ? w.post_t : r.holdout_t;
-      if (w && w.grade === "等数据") return;   // 发表后的数据还不够，先不算命中也不算没中
-      if (typeof t === "number") { o.tn++; if (t >= 2 && typeof h === "number" && h >= 1) o.hit++; }
+      var r = it.result || {}, w = tierOf(it), t = w ? w.t : r.alpha_t;
+      if (typeof t !== "number") return;
+      o.tn++;
+      if (w ? w.grade !== "初筛不及格" : t >= 2 && typeof r.holdout_t === "number" && r.holdout_t >= 1) o.hit++;
     }
     // 站点归并：域名小写、去掉 www.；GitHub 按 owner/repo 分；没链接的归一组
     function siteKey(it) {
@@ -1230,19 +1229,17 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     });
     var p0 = all.tn ? all.hit / all.tn : 0;
     function score(o) { return o.tn ? (o.hit + 3 * (o.win || 0) + p0 * 10) / (o.tn + 10) : null; }
-    function tier(o) {
-      var sc = score(o);
-      if (sc === null) return "未评";
-      if (sc >= p0 * 1.5) return "A";
-      if (o.tn >= 8 && o.hit === 0) return "C";
-      return "B";
+    function level(o) {
+      if (o.tn < 5 || (o.tn < 8 && !o.hit)) return "说不准";
+      if (score(o) >= p0 * 1.5) return "好点子多";
+      return o.hit ? "好点子少" : "没有好点子";
     }
-    var TIER_CLS = { A: "pill v-win", B: "pill v-inc", C: "pill v-fail", "未评": "pill" };
+    var LEVEL_CLS = { "好点子多": "pill v-win", "好点子少": "pill v-inc", "没有好点子": "pill v-fail", "说不准": "pill" };
     function scoreCells(o, noTier) {
-      if (noTier === "total") return '<td class="src-tier src-zero">—</td><td title="全库命中率">' + p0.toFixed(3) + "</td><td>" + o.hit + " / " + o.tn + "</td>";
+      if (noTier === "total") return '<td class="src-tier src-zero">—</td><td title="全库好点子的比例">' + p0.toFixed(3) + "</td><td>" + o.hit + " / " + o.tn + "</td>";
       if (noTier) return '<td class="src-tier src-zero">—</td><td class="src-zero">—</td><td class="src-zero">—</td>';
-      var sc = score(o), tr = tier(o);
-      return '<td class="src-tier"><span class="' + TIER_CLS[tr] + '">' + tr + "</span></td><td" + (sc === null ? ' class="src-zero">—' : ">" + sc.toFixed(3)) + "</td><td" + (o.tn ? ">" + o.hit + " / " + o.tn : ' class="src-zero">—') + "</td>";
+      var sc = score(o), lv = level(o);
+      return '<td class="src-tier"><span class="' + LEVEL_CLS[lv] + '">' + lv + "</span></td><td" + (sc === null ? ' class="src-zero">—' : ">" + sc.toFixed(3)) + "</td><td" + (o.tn ? ">" + o.hit + " / " + o.tn : ' class="src-zero">—') + "</td>";
     }
     function cells(o, noTier) {
       var tested = o.win + o.cand + o.killed;
@@ -1253,11 +1250,10 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       var lab = HOST_LABEL[k];
       return esc(k) + (lab && lab !== k ? ' <span class="src-host">' + esc(lab) + "</span>" : "");
     }
-    function thin(o) { return o.tn > 0 && o.tn < 5 ? '<span class="src-thin">测得少</span>' : ""; }
-    var head = "<thead><tr><th>来源</th><th>档</th><th>评分</th><th>命中 / 有 t 值</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
+    var head = "<thead><tr><th>来源</th><th>好点子多不多</th><th>评分</th><th>好点子 / 有 t 值</th><th>一共</th><th>测过</th><th>过了</th><th>候选</th><th>没过</th><th>待扒</th></tr></thead>";
     var ck = Object.keys(cat).sort(function (a, b) { return cat[b].n - cat[a].n; });
     var t1 = '<div class="src-tablewrap"><table class="src-t">' + head + "<tbody>" + ck.map(function (k) {
-      return '<tr class="src-row" data-src="' + esc(k) + '" title="点一下把上面的表筛到这个来源" data-tier="' + tier(cat[k]) + '"><td>' + esc(SRC_LABEL[k] || k) + "</td>" + cells(cat[k]) + "</tr>";
+      return '<tr class="src-row" data-src="' + esc(k) + '" title="点一下把上面的表筛到这个来源" data-level="' + level(cat[k]) + '"><td>' + esc(SRC_LABEL[k] || k) + "</td>" + cells(cat[k]) + "</tr>";
     }).join("") + "</tbody><tfoot><tr><td>合计</td>" + cells(all, "total") + "</tr></tfoot></table></div>";
     // 按网站：评分从高到低（同分的测得多的在前，再同就按名字），没评分的排最后
     var sk = Object.keys(site).sort(function (a, b) {
@@ -1267,21 +1263,21 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var top = sk.filter(function (k) { return site[k].tn > 0 || site[k].n >= 5; });
     var rest = blank();
     sk.forEach(function (k) { if (top.indexOf(k) < 0) ["n", "win", "cand", "killed", "backlog"].forEach(function (f) { rest[f] += site[k][f]; }); });
-    var aTier = sk.filter(function (k) { return tier(site[k]) === "A"; });
-    var nB = top.filter(function (k) { return tier(site[k]) === "B"; }).length, nC = top.filter(function (k) { return tier(site[k]) === "C"; }).length;
+    var best = sk.filter(function (k) { return level(site[k]) === "好点子多"; });
+    var nLv = ["好点子多", "好点子少", "没有好点子", "说不准"].map(function (lv) { return lv + " " + top.filter(function (k) { return level(site[k]) === lv; }).length + " 个"; });
     var aBox = document.getElementById("src-a");
-    if (aBox) aBox.innerHTML = '<div class="src-tablewrap"><table class="src-t" id="src-a-table"><caption>A 档来源（' + aTier.length + " 个，评分从高到低）</caption><thead><tr><th>网站</th><th>评分</th><th>命中 / 有 t 值</th><th>过了</th></tr></thead><tbody>" + aTier.map(function (k) {
+    if (aBox) aBox.innerHTML = '<div class="src-tablewrap"><table class="src-t" id="src-a-table"><caption>好点子多的网站（' + best.length + " 个，评分从高到低）</caption><thead><tr><th>网站</th><th>评分</th><th>好点子 / 有 t 值</th><th>过了</th></tr></thead><tbody>" + best.map(function (k) {
       var o = site[k];
-      return '<tr data-site="' + esc(k) + '"><td>' + siteName(k) + thin(o) + "</td><td>" + score(o).toFixed(3) + "</td><td>" + o.hit + " / " + o.tn + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td></tr>";
+      return '<tr data-site="' + esc(k) + '"><td>' + siteName(k) + "</td><td>" + score(o).toFixed(3) + "</td><td>" + o.hit + " / " + o.tn + '</td><td class="' + (o.win ? "src-win" : "src-zero") + '">' + o.win + "</td></tr>";
     }).join("") + "</tbody></table></div>";
     var stat = document.getElementById("src-score-stat");
-    if (stat) stat.textContent = "现在全库有 t 值的 " + all.tn + " 条、命中 " + all.hit + " 条，命中率 " + (p0 * 100).toFixed(1) + "%，所以评分到 " + (p0 * 1.5).toFixed(3) + " 就是 A 档。";
-    var t2 = '<details><summary>展开：全部网站的档位和评分（B 档 ' + nB + " 个、C 档 " + nC + ' 个，按评分从高到低）</summary><div class="src-tablewrap"><table class="src-t" id="src-site-table">' + head + "<tbody>" + top.map(function (k) {
-      return '<tr data-site="' + esc(k) + '" data-tier="' + tier(site[k]) + '"><td>' + siteName(k) + thin(site[k]) + "</td>" + cells(site[k]) + "</tr>";
+    if (stat) stat.textContent = "现在全库有 t 值的 " + all.tn + " 条，好点子 " + all.hit + " 条，占 " + (p0 * 100).toFixed(1) + "%，所以评分到 " + (p0 * 1.5).toFixed(3) + " 就算「好点子多」。";
+    var t2 = '<details><summary>展开：全部网站（' + nLv.join("，") + '；按评分从高到低）</summary><div class="src-tablewrap"><table class="src-t" id="src-site-table">' + head + "<tbody>" + top.map(function (k) {
+      return '<tr data-site="' + esc(k) + '" data-level="' + level(site[k]) + '"><td>' + siteName(k) + "</td>" + cells(site[k]) + "</tr>";
     }).join("") + "<tr><td>其余 " + (sk.length - top.length) + " 个站（没有 t 值、每个不到 5 条）</td>" + cells(rest, true) + "</tr></tbody></table></div></details>";
     box.innerHTML = t1 + t2;
     var foot = document.getElementById("src-foot");
-    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是过门（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但未过门或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。<b>命中 / 有 t 值</b>是评分用的：只数回测结果里记了全窗口 t 值的条目，早期按 Sharpe 判的和还没测的不算，所以会比「测过」少。按网站的表一个域名算一个站，GitHub 按仓库分开算。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
+    if (foot) foot.innerHTML = "数字读 catalog.json 实时算。<b>过了</b> = 结论是过门（win，按现行门）；<b>测过</b> = 过了 + 候选 + 没过（已杀的，加上发了笔记但未过门或难定论的）；待扒是还没测或卡在数据上的；几条没有回测的资料型条目只算进「一共」。按每条的 <code>source</code> 字段分类，「lyra 杀的清单」是只在 lyra 那边、这里没重测的。<b>好点子 / 有 t 值</b>是评分用的：只数回测结果里记了全窗口 t 值的条目，早期按 Sharpe 判的和还没测的不算，所以会比「测过」少。按网站的表一个域名算一个站，GitHub 按仓库分开算。最后经手：muse " + (by.muse || 0) + " 条 · claude " + (by.claude || 0) + " 条" + (by.none ? " · 没写 " + by.none + " 条" : "") + "。点表里一行可以把上面的大表筛到这个来源，再点一次取消。";
     box.onclick = function (e) {
       var t = e.target.closest ? e.target.closest(".src-row") : null;
       if (!t) return;
@@ -1296,7 +1292,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     };
   }
 
-  // 「状态」「谁杀的」和三态切换联动：明着要看已杀的，就自动把档位切过去，不让人对着空表发愣
+  // 「状态」「谁杀的」和三态切换联动：明着要看已杀的，就自动把开关切过去，不让人对着空表发愣
   document.getElementById("f-status").addEventListener("change", function () {
     var v = this.value;
     if (v === "killed" && killMode === "hide") setKillMode("only", true);

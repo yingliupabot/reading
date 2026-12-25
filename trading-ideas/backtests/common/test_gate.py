@@ -392,10 +392,10 @@ _old, _new = str(_days[2000]), str(_days[_n - 100])       # 发表 8 年 / 发�
 _kw = dict(market="美国ETF", frequency="月频", hold_days=21.0, trades=300, fixed_names=False)
 _good = _rf + 0.4 * (_qqq - _rf) + 0.0005 + _eps           # 年化 12.6% 的真本事
 _a = gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, strat_2x=_good - 1e-5, **_kw)
-assert _a["grade"] == "A" and _a["t"] >= 3 and _a["post_t"] >= 1, _a
-assert gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, **_kw)["grade"] == "B"      # 没测两倍成本评不了 A
-assert gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, strat_2x=_good - 5e-4, **_kw)["grade"] == "B"
-# 两条线的两边：t 1.9 是 C，2.1 和 2.9 是 B，3.1 是 A
+assert _a["grade"] == "初筛高分" and _a["t"] >= 3 and _a["post_t"] >= 1, _a
+assert gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, **_kw)["grade"] == "初筛及格"      # 没测两倍成本评不了高分
+assert gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, strat_2x=_good - 5e-4, **_kw)["grade"] == "初筛及格"
+# 两条线的两边：t 1.9 不及格，2.1 和 2.9 及格，3.1 高分
 _eps2 = _eps.copy()
 for _seg in (slice(0, 2001), slice(2001, None)):
     _eps2[_seg] -= _eps2[_seg].mean()                       # 前后两段噪声均值都归零，发表后那一段才跟着全段走
@@ -411,11 +411,11 @@ def _at_t(want):
     return g
 
 
-for _want, _grade in ((1.9, "C"), (2.1, "B"), (2.9, "B"), (3.1, "A")):
+for _want, _grade in ((1.9, "初筛不及格"), (2.1, "初筛及格"), (2.9, "初筛及格"), (3.1, "初筛高分")):
     _g1 = _at_t(_want)
     assert abs(_g1["t"] - _want) < 1e-3 and _g1["grade"] == _grade, (_want, _g1)
-# 发表后那条线的两边：全段都过 2，发表后 t 0.9 是 C，1.1 是 B
-for _want, _grade in ((0.9, "C"), (1.1, "B")):
+# 发表后那条线的两边：全段都过 2，发表后 t 0.9 不及格，1.1 及格
+for _want, _grade in ((0.9, "初筛不及格"), (1.1, "初筛及格")):
     _lo, _hi = 0.0, 0.002
     for _ in range(40):
         _mid = (_lo + _hi) / 2
@@ -424,17 +424,17 @@ for _want, _grade in ((0.9, "C"), (1.1, "B")):
         _lo, _hi = (_mid, _hi) if _g1["post_t"] < _want else (_lo, _mid)
     assert abs(_g1["post_t"] - _want) < 1e-3 and _g1["t"] >= 2 and _g1["grade"] == _grade, (_want, _g1)
 _wait = gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _new, strat_2x=_good, **_kw)
-assert _wait["grade"] == "等数据" and _wait["post_t"] is None and _wait["recheck_on"] > str(_days[-1]), _wait
+assert _wait["grade"] == "初筛及格" and _wait["post_t"] is None and _wait["t"] >= 3 and "recheck_on" not in _wait, _wait      # 不等一年，当场判
 _none = gate.site_tier(_good - 0.0005, _qqq, _spy, _own, _rf, _days, _old, **_kw)
-assert _none["grade"] == "C" and "离 2 差" in _none["why"], _none
+assert _none["grade"] == "初筛不及格" and "离 2 差" in _none["why"], _none
 _fade = _good.copy(); _fade[2000:] -= 0.0008                # 发表之后就不灵了
 _fade[:2000] += 0.0006
 _f = gate.site_tier(_fade, _qqq, _spy, _own, _rf, _days, _old, **_kw)
-assert _f["grade"] == "C" and _f["t"] >= 2 and "发表后" in _f["why"], _f
+assert _f["grade"] == "初筛不及格" and _f["t"] >= 2 and "发表后" in _f["why"], _f
 _lev = gate.site_tier(1.5 * _qqq - 0.5 * _rf + _g.normal(1e-4, 1e-4, _n), _qqq, _spy, _own, _rf, _days, _old, **_kw)
-assert _lev["grade"] == "C" and "杠杆" in _lev["why"], _lev
+assert _lev["grade"] == "初筛不及格" and "杠杆" in _lev["why"], _lev
 _same = gate.site_tier(_good, _qqq, _spy, _good + _g.normal(0, 0.002, _n), _rf, _days, _old, **_kw)
-assert _same["grade"] == "C" and "拿着不动" in _same["why"], _same      # 只是标的自己涨得好
+assert _same["grade"] == "初筛不及格" and "拿着不动" in _same["why"], _same      # 只是标的自己涨得好
 # 短线可以收，但不给成本就报错；日内还必须给「再晚一根 bar」的那一份；高频不收，给什么都不看
 _fk = dict(market="美国ETF", hold_days=2.0, trades=300, fixed_names=False)
 _raises(lambda: gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, frequency="日频", **_fk), "ib_cost_bps")
@@ -445,14 +445,14 @@ for _zero in (0.0, [0.32, 0.0], float("nan")):        # 不扣成本的回测不
     _raises(lambda: gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, frequency="日频", cost_bps=_zero, **_fk), "不扣成本")
 assert gate.ib_cost_bps(1e6) > gate.MIN_COST_BPS       # 真实公式算出来的永远过得了这条线
 _fast = gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, frequency="日频", cost_bps=[0.318, 0.356], **_fk)
-assert _fast["grade"] == "B" and _fast["short_line"] and _fast["cost_bps"] == [0.318, 0.356], _fast
+assert _fast["grade"] == "初筛及格" and _fast["short_line"] and _fast["cost_bps"] == [0.318, 0.356], _fast
 _day = gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, frequency="日内", cost_bps=0.318, strat_late=_good - 0.0005, **_fk)
-assert _day["grade"] == "C" and "晚一根 bar" in _day["why"], _day
+assert _day["grade"] == "初筛不及格" and "晚一根 bar" in _day["why"], _day
 _hft = gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, frequency="高频", **_fk)
 assert _hft["grade"] == "不收" and "高频" in _hft["why"], _hft
 _raises(lambda: gate.site_tier(_good[::21], _qqq[::21], _spy[::21], _own[::21], _rf[::21], _days[::21], _old, **_kw), "日收益")
 _raises(lambda: gate.site_tier(_good, _qqq[:-1], _spy, _own, _rf, _days, _old, **_kw), "对不上")
-for _p in (None, "", "NaT"):                               # 发表日没填要报错，不能悄悄变成「等数据」
+for _p in (None, "", "NaT"):                               # 发表日没填要报错，不能悄悄当成刚发表的
     _raises(lambda: gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _p, **_kw), "published 没填")
 
 # judge：从权重一步到档。隔夜才知道的信号，次日开盘买不到，不该有本事
@@ -462,7 +462,7 @@ _nxt = np.vstack([_px[1:] / _px[:-1] - 1, np.zeros((1, 2))])
 _sig = np.repeat((_nxt[::10, 0] > 0).astype(float), 10)[:_n]   # 偷看明天的 SPY，每 10 天看一次
 _wt = np.column_stack([_sig, np.zeros(_n)])
 _j = gate.judge(_px, _wt, _qqq, _spy, _rf, _days, _old, market="美国ETF", frequency="日频", fixed_names=False, open_=_op)
-assert _j["grade"] == "C" and _j["hold_days"] > 10, _j
+assert _j["grade"] == "初筛不及格" and _j["hold_days"] > 10, _j
 _cheat = np.vstack([np.zeros((1, 1)), _sig[:-1, None]])[:, 0] * _spy        # 同一信号，当天收盘就成交
 assert gate.alpha_test(_cheat, _spy, _rf, 252)["t_gate"] > _j["t_by"]["SPY"] + 1.5, (gate.alpha_test(_cheat, _spy, _rf, 252)["t_gate"], _j["t_by"])
 _raises(lambda: gate.judge(_px, _wt, _qqq, _spy, _rf, _days, _old, market="美国ETF", frequency="日频", fixed_names=False,
@@ -490,7 +490,7 @@ _only = gate.site_tier(_first[2:], _qqq[2:], _spy[2:], _spy[2:], _rf[2:], _days[
                        hold_days=10.0, trades=400, fixed_names=False)
 _late = gate.judge(_cx[:, None], _wx, _qqq, _spy, _rf, _days, _old, market="美国ETF", frequency="日频", fixed_names=False,
                    open_=_ox[:, None])
-assert _only["grade"] == "B" and _late["grade"] == "C" and "晚半天" in _late["why"], (_only, _late)
+assert _only["grade"] == "初筛及格" and _late["grade"] == "初筛不及格" and "晚半天" in _late["why"], (_only, _late)
 assert _late["t"] == _late["t_late"] < _only["t"] - 1, (_only["t"], _late["t"], _late["t_late"])
 
 # 反向 ETF 会把「等权拿着不动」冲淡：其实只是一直拿着一个自己会涨的标的
@@ -499,9 +499,9 @@ _pg = np.cumprod(1 + np.column_stack([_gold, -2 * _gold, _spy]), axis=0) * 100
 _wg = np.zeros((_n, 3)); _hold = np.arange(_n) % 120 < 115; _wg[_hold, 0] = 1.0; _wg[~_hold, 2] = 1.0
 _wg[115:120] = [0.0, 1.0, 0.0]                                                          # 反向 ETF 只拿过一次
 _au = gate.judge(_pg, _wg, _qqq, _spy, _rf, _days, _old, market="美国ETF", frequency="日频", fixed_names=False)
-assert _au["grade"] == "C" and "拿得最多" in _au["why"] and _au["t_by"]["拿着不动"] >= 2, _au
+assert _au["grade"] == "初筛不及格" and "拿得最多" in _au["why"] and _au["t_by"]["拿着不动"] >= 2, _au
 # ---- 独立读者照规则走一遍时钻出来的空子（2026-12-23），一条发现一条测试 ----
-# 开盘价没跟着复权：每天都多出同一个比例的假收益，以前能拿 A，现在直接报错
+# 开盘价没跟着复权：每天都多出同一个比例的假收益，以前能拿高分，现在直接报错
 _raises(lambda: gate.judge(_px, _wt, _qqq, _spy, _rf, _days, _old, market="美国ETF", open_=_op * 0.95,
                            frequency="日频", fixed_names=False), "复权口径")
 _grow = np.cumprod(1 + np.full(_n, 1e-4))[:, None]          # 期货：利息只加进收盘价，忘了开盘价
@@ -512,22 +512,22 @@ gate._check_open(_px, _op); gate._check_open(_px * _grow, _op * _grow)          
 _half = np.full((_n, 2), 0.5); _skew = _op * np.array([1.0, 1.02])
 _r1, _r2 = (gate.next_day_returns(_px, _half, _rf, o, 0.0) for o in (_op, _skew))
 assert np.allclose(_r1[2:], _r2[2:]), abs(_r1 - _r2).max()
-# 今天的名单可以用，但最高给 B
+# 今天的名单可以用，但最高给「初筛及格」
 _tl = gate.site_tier(_good, _qqq, _spy, _own, _rf, _days, _old, strat_2x=_good - 1e-5, todays_list=True,
                      **{**_kw, "market": "美股"})
-assert _tl["grade"] == "B" and "今天的名单" in _tl["why"] and _tl["t"] >= 3, _tl
-# 自己改的规则没有发表后的记录，历史上要到 3 才记「等数据」；别人发表的到 2 就行
-for _want, _ours, _grade in ((2.5, False, "等数据"), (2.5, True, "C"), (3.1, True, "等数据")):
+assert _tl["grade"] == "初筛及格" and "今天的名单" in _tl["why"] and _tl["t"] >= 3, _tl
+# 看不到发表后成绩的（刚发表的、自己改的）：不等一年，全段 t 到 3 就及格，不到就不及格
+for _want, _ours, _grade in ((2.9, False, "初筛不及格"), (3.1, False, "初筛及格"), (2.9, True, "初筛不及格"), (3.1, True, "初筛及格")):
     _y = _at_t(_want)["_y"]
     _g2 = gate.site_tier(_y, _qqq, _spy, _own, _rf, _days, _new, ours=_ours, **_kw)
-    assert _g2["grade"] == _grade, (_want, _ours, _g2)
+    assert _g2["grade"] == _grade and ("自己改的规则" in _g2["why"]) == _ours and "发表后的成绩" in _g2["why"], (_want, _ours, _g2)
 # 拿着不动的篮子和自己比，算出来的 t 是舍入误差，不能给档
 _twin = gate.site_tier(_good + 1e-7, _qqq, _spy, _good, _rf, _days, _old, strat_2x=_good, **_kw)
-assert _twin["grade"] == "C" and "一样东西" in _twin["why"], _twin
+assert _twin["grade"] == "初筛不及格" and "一样东西" in _twin["why"], _twin
 # 波动很小、和指数无关的真本事，不能当成「指数加杠杆」毙掉
 _e = _g.normal(0, 0.0009, _n); _calm = _rf + 0.03 / 252 + _e - _e.mean()
 _cm = gate.site_tier(_calm, _qqq, _spy, _own, _rf, _days, _old, strat_2x=_calm, **_kw)
-assert _cm["grade"] == "A", _cm
+assert _cm["grade"] == "初筛高分", _cm
 # 加杠杆要付利息：不涨不跌的标的拿 300%，每天亏掉两份国库券利息
 assert np.allclose(gate.next_day_returns(np.full((5, 1), 100.), np.full((5, 1), 3.0), np.full(5, 2e-4), None, 0)[2:], -4e-4)
 # 成本可以逐个标的给；个数不对要报错
@@ -565,7 +565,7 @@ assert _u1["report_only"]["sharpe_excess"] < _u1["report_only"]["sharpe_excess_q
 assert _u2["use"] == "替代 QQQ", _u2
 # 成交方式、成本、现金列都写进结果，复核的人不用猜
 assert _late["fill"].startswith("次日开盘和次日收盘") and _late["cost_bps"] == 5.0 and _late["cash_like"] == [], _late
-print("tiers v2026-12-23 OK: A t=%.2f 发表后 t=%.2f | 偷看明天的信号次日成交后 t=%.2f" % (_a["t"], _a["post_t"], _j["t"]))
+print("tiers v2026-12-25 OK: 高分 t=%.2f 发表后 t=%.2f | 偷看明天的信号次日成交后 t=%.2f" % (_a["t"], _a["post_t"], _j["t"]))
 
 # ---------- 换门的时候，几处要一起改（AGENT.md「规则改动记录」）----------
 import re, warnings

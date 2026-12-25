@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 查重：读 Blog 卡片 + 点子库。提交前跑，有重复就退出码非零。新点子不是按现行的门判的，也非零。
+// 查重：读 Blog 卡片 + 点子库。提交前跑，有重复就退出码非零。新点子不是按现行的门判的、初筛成绩写成字母的，也非零。
 // 两个 agent（Muse、Claude）都往这两处加东西，这是共用的一道闸，规则见 AGENT.md「查重」。
 //
 //   node scripts/check-dupes.js                 查仓库里现有文件（本地 checkout）
@@ -21,6 +21,7 @@ const FILES = {
   vault: '读blog/vault/vault.json',
   catalog: 'trading-ideas/ideas/catalog.json',
   lyra: 'trading-ideas/ideas/lyra-killed.json',
+  page: 'trading-ideas/index.html',
 };
 
 // 同一个链接本来就该被多张卡共用的（节目主页，不是某一期的链接）。新增前先想清楚：
@@ -33,14 +34,13 @@ const SHARED_LINK_OK = new Set([
 const RELATIVE_RULE_FROM = '2026-12-01';
 
 // 现行的门，和从哪天起新增的点子必须按它判。换门时这两行跟着改，见 AGENT.md「规则改动记录」。
-const GATE_VERSION = 'v2026-12-23';
-const GATE_RULE_FROM = '2026-12-24';
-// 档位对应的 status 和 verdict，照 AGENT.md「写进 catalog」。写成了研读页的，status 可以是 published。
+const GATE_VERSION = 'v2026-12-25';
+const GATE_RULE_FROM = '2026-12-26';
+// 初筛成绩对应的 status 和 verdict，照 AGENT.md「写进 catalog」。写成了研读页的，status 可以是 published。
 const GRADES = {
-  'A': ['candidate', 'candidate'],
-  'B': ['candidate', 'candidate'],
-  '等数据': ['candidate', 'inconclusive'],
-  'C': ['killed', 'fail'],
+  '初筛高分': ['candidate', 'candidate'],
+  '初筛及格': ['candidate', 'candidate'],
+  '初筛不及格': ['killed', 'fail'],
   '不评': ['backlog', 'blocked'],
 };
 
@@ -134,7 +134,7 @@ function parseCatalog(json) { const c = JSON.parse(json); return Array.isArray(c
 function parseLyra(json) { const l = JSON.parse(json); return Array.isArray(l) ? l : l.ideas; }
 
 // ---------- 检查 ----------
-const errors = [], warns = [], gateErrors = [], omsErrors = [];
+const errors = [], warns = [], gateErrors = [], omsErrors = [], wordErrors = [];
 const err = (s) => errors.push(s), warn = (s) => warns.push(s);
 
 function checkBlog(cards) {
@@ -225,11 +225,25 @@ function checkGate(ideas) {
     if (it.verdict === 'blocked' && it.tier == null) continue; // 数据拿不到，没法跑 judge()
     const grade = it.tier && it.tier.grade;
     const want = GRADES[grade];
-    if (!want) gateErrors.push(it.id + ' 没有档位：把 judge() 的输出整个放进 tier，grade 只能是 ' + Object.keys(GRADES).join(' / '));
+    if (!want) gateErrors.push(it.id + ' 没有初筛成绩：把 judge() 的输出整个放进 tier，grade 只能是 ' + Object.keys(GRADES).join(' / '));
     else if (it.verdict !== want[1] || (it.status !== want[0] && it.status !== 'published')) {
-      gateErrors.push(it.id + ' 是 ' + grade + ' 档，status / verdict 该写 ' + want.join(' / ') + '，现在是 ' + it.status + ' / ' + it.verdict);
+      gateErrors.push(it.id + ' 是「' + grade + '」，status / verdict 该写 ' + want.join(' / ') + '，现在是 ' + it.status + ' / ' + it.verdict);
     }
   }
+}
+
+// 用户 2026-12-25 定：初筛成绩不写字母，「等数据」删掉。所有条目的 tier.grade 都查；备注这类文字只查换字以后新增的；网页也查。
+const LETTER = /【(?:[ABC]|等数据)】|(?<![A-Za-z])[ABC] ?档/;
+function checkWords(ideas, page) {
+  for (const it of ideas) {
+    if (it.tier && it.tier.grade != null && !GRADES[it.tier.grade]) wordErrors.push(it.id + ' 的 tier.grade 是「' + it.tier.grade + '」，只能写 ' + Object.keys(GRADES).join(' / '));
+    if (!(it.date_added >= GATE_RULE_FROM)) continue;
+    for (const f of ['notes', 'kill_reason', 'ready_to_trade', 'key_flaw']) {
+      const m = LETTER.exec(String(it[f] || ''));
+      if (m) wordErrors.push(it.id + ' 的 ' + f + ' 里写了「' + m[0] + '」，换成上面那几个字');
+    }
+  }
+  page.split('\n').forEach((line, i) => { const m = LETTER.exec(line); if (m) wordErrors.push(FILES.page + ' 第 ' + (i + 1) + ' 行写了「' + m[0] + '」'); });
 }
 
 function nextId(ideas) {
@@ -271,7 +285,7 @@ function lookup(cards, vault, ideas, lyra) {
 
 // ---------- 主流程 ----------
 (async () => {
-  const [blogHtml, vaultJson, catalogJson, lyraJson] = await Promise.all([load(FILES.blog), load(FILES.vault), load(FILES.catalog), load(FILES.lyra)]);
+  const [blogHtml, vaultJson, catalogJson, lyraJson, page] = await Promise.all([FILES.blog, FILES.vault, FILES.catalog, FILES.lyra, FILES.page].map(load));
   const cards = parseBlog(blogHtml);
   const vault = parseVault(vaultJson);
   const ideas = parseCatalog(catalogJson);
@@ -290,6 +304,7 @@ function lookup(cards, vault, ideas, lyra) {
   checkCatalog(ideas, lyra);
   checkGate(ideas);
   checkOms(ideas);
+  checkWords(ideas, page);
 
   const by = {}; for (const c of cards) by[c.by] = (by[c.by] || 0) + 1;
   console.log('读 Blog ' + cards.length + ' 张卡（' + Object.entries(by).map(([k, v]) => k + ' ' + v).join('，') + '）；Vault ' + vault.length + ' 条；点子库 ' + ideas.length + ' 条；lyra ' + lyra.length + ' 条。' + (opt.remote ? '（线上 main）' : ''));
@@ -297,12 +312,14 @@ function lookup(cards, vault, ideas, lyra) {
   for (const w of warns) console.log('\n提醒：' + w);
   for (const e of errors) console.log('\n重复：' + e);
   for (const e of gateErrors) console.log('\n没按现行的门判：' + e);
-  if (gateErrors.length) console.log('\n旧门 2026-12-23 起作废。读 AGENT.md「规则改动记录」和「分层门」，用 gate.py 的 judge() 重判上面这几条再提交。自己存过 gate.py 副本的，先换成仓库里最新的。\n只更新读 Blog 的，上面这几条不是你加的就不用管，照常提交，在简报里写一句。');
+  if (gateErrors.length) console.log('\n门在 2026-12-25 换过。读 AGENT.md「规则改动记录」和「分层门」，用 gate.py 的 judge() 重判上面这几条再提交。自己存过 gate.py 副本的，先换成仓库里最新的。\n只更新读 Blog 的，上面这几条不是你加的就不用管，照常提交，在简报里写一句。');
   for (const e of omsErrors) console.log('\nOMS 结果写法不对：' + e);
+  for (const e of wordErrors) console.log('\n初筛成绩写法不对：' + e);
   const bad = [];
   if (errors.length) bad.push(errors.length + ' 处重复');
   if (gateErrors.length) bad.push(gateErrors.length + ' 条没按现行的门判');
   if (omsErrors.length) bad.push(omsErrors.length + ' 条 OMS 结果写法不对');
+  if (wordErrors.length) bad.push(wordErrors.length + ' 处初筛成绩写法不对');
   console.log('\n' + (bad.length ? '查重没过：' + bad.join('，') : '查重通过') + (warns.length ? '，' + warns.length + ' 条提醒' : '') + '。');
   process.exit(bad.length ? 1 : 0);
 })().catch((e) => { console.error(String(e && e.message || e)); process.exit(2); });

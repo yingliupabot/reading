@@ -16,7 +16,7 @@
 
 ## 清单
 
-1. **档：过。** A。全段 t 3.66（四个对照、两种成交取最小），发表后 2.3 年 t 1.40；发表日 2024-08-31（作者演讲稿把规则用在 QQQ 上，网址写 2024 年 8 月，取月底；从论文第一版 2024-05-10 算是 1.49）。平均拿 0.3 天。`site_tier()` 的输出在 `trading-ideas/backtests/2026-12-24-0445/results_r914b-qqq-noise-area-vwap-voltarget.json`。
+1. **初筛成绩：过。** 初筛高分。全段 t 3.66（四个对照、两种成交取最小），发表后 2.3 年 t 1.40；发表日 2024-08-31（作者演讲稿把规则用在 QQQ 上，网址写 2024 年 8 月，取月底；从论文第一版 2024-05-10 算是 1.49）。平均拿 0.3 天。`site_tier()` 的输出在 `trading-ideas/backtests/2026-12-24-0445/results_r914b-qqq-noise-area-vwap-voltarget.json`。
 2. **数据新鲜度：过。** QQQ 5 分钟线到 2026-12-23，GitHub bumbeishvili/tqqq.networthcast.com，免费，一直在更新。只要 QQQ 分钟线，OMS 换自己的数据源就行。
 3. **冻结代码：过。** `trading-ideas/backtests/2026-12-24-0445/`：`backtest_batch2.py` 的 `noise("QQQ", True)`，由 `backtest_batch3.py` 调用。2026-12-24 下载；sha256：qqq-5m.tsv `23acd25bb2183fb9fb78f8b1f10ee086b9a9b45be7f78915ece88c25878c753f`，prices.parquet `f0a4a3f656cd9b2e22b5b9ef2eb1b83dc1181ca9767ec7fa01fba3563b0f2a4e`，rf_daily_hybrid.csv `4f61f400bd363b1648040f7a60b62a4fe8eb0998fca9331152a9cdac19f74b13`。
 4. **独立复现：过。** `recheck_batch1_3.py` 另写、不引用原脚本和 gate.py：t 3.66、1.40，差 0.001 以内。复核时查出原脚本在 2020 年 3 月四个熔断日 bar 错位，修好重跑，t 从 3.63 变 3.66。5 分钟线和日线的开盘、收盘价也对过，中位差不到 0.02%。

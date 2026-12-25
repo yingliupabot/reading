@@ -659,18 +659,19 @@ def evaluate(strat, spy, rf, split_index, periods_per_year=252, bear_mask=None, 
             "short_available": bool(short_available), "rf_source": rf_source}
 
 
-# ---------- 分层门 v2026-12-23 ----------
+# ---------- 分层门 v2026-12-25 ----------
 # 一把尺子、五层，一层比一层严。第零层（范围）和第一层（初筛）在这里判；第二层以后由 lyra 的 OMS 复验：
-# 算法一样，数据更干净，线更高。网站只多做一件事：数字先到了第二层的线，就标 A，让 OMS 先跑。
+# 算法一样，数据更干净，线更高。网站只多做一件事：数字先到了第二层的线，就写「初筛高分」，让 OMS 先跑。
 # 规则原文在仓库根目录 AGENT.md「分层门」，本节只实现。
-TIER_VERSION = "v2026-12-23"
+TIER_VERSION = "v2026-12-25"
+G_HIGH, G_PASS, G_FAIL = "初筛高分", "初筛及格", "初筛不及格"    # 初筛成绩就写这几个字，不用字母（用户 2026-12-25 定）
 T_SITE = 2.0              # 第一层：全段 t
-T_OMS = 3.0               # 第二层的线；自己改过的、自研的规则，也要到这条线才记「等数据」
+T_OMS = 3.0               # 第二层的线；看不到发表后成绩的（刚发表的、自己改过的、自研的），也要到这条线才及格
 POST_T_MIN = 1.0          # 公开发表之后那一段的 t
-POST_MIN_DAYS = 250       # 发表后至少这么多个交易日（约 1 年）才算有新数据
+POST_MIN_DAYS = 250       # 发表后至少这么多个交易日（约 1 年）才看发表后的 t
 SHORT_HOLD_DAYS = 5.0     # 平均拿不到 5 个交易日的算短线：可以收，但成本要逐个标的按真实收费填
 SHORT_BUYS = 1 / 3        # 买入金额里超过三分之一进了「平均拿不到 5 天」的标的，也算短线
-COST_BPS = 5.0            # 单边成本默认值，只给波段用；A 档按两倍再算一遍
+COST_BPS = 5.0            # 单边成本默认值，只给波段用；评「初筛高分」要按两倍再算一遍
 MIN_COST_BPS = 0.1        # 单边成本最低也有这么多：IB 卖出时的监管费摊到买卖两边。填得比它低，等于没扣成本
 MAX_CORR = 0.99           # 和某个对照的日收益相关到这个数，就是同一样东西（加了杠杆也算），t 没有意义
 MIN_YEARS = {"日内": 3, "日频": 10, "周频": 10, "月频": 15, "季频": 15, "年频": 15}    # 窗口下限（用户 2026-10-31、11-06 定）
@@ -795,12 +796,13 @@ def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, 
     strat_late 是所有信号再晚一根 bar 成交的那份，必须传。cost_bps：用的单边成本，短线必须传，见 ib_cost_bps()。
     own：等权拿着同样的标的（或同一个股票池）不动。top：拿得最多的那个标的一直拿着。
     published：作者第一次公开的日期；查不到就用本站收录那天。ours=True：规则是我们自己改过的或自研的。
-    trades：交易笔数，见 count_trades()。short：见 short_buys()。todays_list=True：选股用的是今天的名单，最高给 B。
+    trades：交易笔数，见 count_trades()。short：见 short_buys()。todays_list=True：选股用的是今天的名单，最高给「初筛及格」。
     strat_late：同一策略晚半天（次日收盘）成交，给了就两种成交各算一次、取差的那次：晚一点就没了的，实盘抓不住。
-    strat_2x：同一策略按两倍成本算；不传就评不了 A。
+    strat_2x：同一策略按两倍成本算；不传就评不了「初筛高分」。
 
-    grade：A = 数字已经到第二层的线，OMS 先跑；B = 过了第一层；等数据 = 历史够好，但发表不满 1 年，
-    规则冻结、继续记账，满 1 年再判；C = 没过，why 写差在哪；不评 = 窗口或交易笔数不够；不收 = 不在范围里。"""
+    grade：初筛高分 = 数字已经到第二层的线，OMS 先跑；初筛及格 = 过了第一层；初筛不及格 = 没过，why 写差在哪；
+    不评 = 窗口或交易笔数不够；不收 = 不在范围里。
+    发表不满 1 年的不等，当场判：看不到发表后的成绩，全段 t 到第二层的线就及格，不到就不及格。"""
     arr = {k: np.asarray(v, float) for k, v in dict(strat=strat, qqq=qqq, spy=spy, own=own, rf=rf, strat_2x=strat_2x,
                                                     strat_late=strat_late, top=top).items() if v is not None}
     out_of_scope = scope(market, frequency, fixed_names)
@@ -841,31 +843,32 @@ def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, 
     if post_days >= POST_MIN_DAYS:
         p = [v for s in ("strat", "strat_late") if s in arr for v in fit(arr[s], i, ("QQQ", "SPY")).values()]
         post_t, post_a = min(v["t_gate"] for v in p), min(v["alpha_annual"] for v in p)
+    fresh = "自己改的规则" if ours else "发表只有 %.1f 年" % post_years
     thin = [] if out_of_scope else too_thin(d, arr["spy"], frequency, trades)
     if out_of_scope:
         grade, why = "不收", "；".join(out_of_scope)
     elif thin:
         grade, why = "不评", "；".join(thin)
     elif abs(full[twin]["corr"]) >= MAX_CORR:
-        grade, why = "C", "和%s几乎是一样东西（日收益相关 %.3f，加了杠杆也算），t 没有意义" % (twin, full[twin]["corr"])
+        grade, why = G_FAIL, "和%s几乎是一样东西（日收益相关 %.3f，加了杠杆也算），t 没有意义" % (twin, full[twin]["corr"])
     elif t < T_SITE:
-        grade, why = "C", "全段 t %.2f，离 2 差 %.2f（卡在对%s）" % (t, T_SITE - t, weakest)
-    elif post_t is None and ours and t < T_OMS:
-        grade, why = "C", "全段 t %.2f。自己改的规则要到 3 才记「等数据」，差 %.2f" % (t, T_OMS - t)
+        grade, why = G_FAIL, "全段 t %.2f，离 2 差 %.2f（卡在对%s）" % (t, T_SITE - t, weakest)
+    elif post_t is None and t < T_OMS:
+        grade, why = G_FAIL, "全段 t %.2f。%s，看不到发表后的成绩，要到 3 才及格，差 %.2f" % (t, fresh, T_OMS - t)
     elif post_t is None:
-        grade, why = "等数据", "全段 t %.2f，发表只有 %.1f 年，满 1 年再判" % (t, post_years)
+        grade, why = G_PASS, "全段 t %.2f，到了 3。%s，发表后的成绩还看不到" % (t, fresh)
     elif post_a <= 0 or post_t < POST_T_MIN:
-        grade, why = "C", "全段 t %.2f 够了，发表后 %.1f 年的 t 只有 %.2f" % (t, post_years, post_t)
+        grade, why = G_FAIL, "全段 t %.2f 够了，发表后 %.1f 年的 t 只有 %.2f" % (t, post_years, post_t)
     else:
-        grade, why = "B", "全段 t %.2f，发表后 %.1f 年 t %.2f" % (t, post_years, post_t)
+        grade, why = G_PASS, "全段 t %.2f，发表后 %.1f 年 t %.2f" % (t, post_years, post_t)
         if t >= T_OMS and "strat_2x" in arr:
             t2x = min(v["t_gate"] for v in fit(arr["strat_2x"]).values())
             p2x = min(v["t_gate"] for v in fit(arr["strat_2x"], i, ("QQQ", "SPY")).values())
             if t2x >= T_SITE and p2x >= POST_T_MIN:
                 if todays_list:
-                    why += "；数字够 A，但用的是今天的名单，等 OMS 用历史名单重算"
+                    why += "；数字够高分，但用的是今天的名单，等 OMS 用历史名单重算"
                 else:
-                    grade, why = "A", why + "，成本加倍也过"
+                    grade, why = G_HIGH, why + "，成本加倍也过"
     ly, lq = np.log1p(y), np.log1p(arr["qqq"])
     wins = [ly[a:a + 756].sum() > lq[a:a + 756].sum() for a in range(0, n - 755, 63)]
     beats = bool(ly.sum() > lq.sum())
@@ -876,7 +879,6 @@ def site_tier(strat, qqq, spy, own, rf, dates, published, *, market, frequency, 
             "t_late": r4(min(v["t_gate"] for v in late.values())) if late else None, "beta_qqq": r4(full["QQQ"]["beta"]),
             "window": [str(d[0]), str(d[-1])],
             "published": str(pub), "post_years": round(post_years, 2), "post_t": r4(post_t), "post_alpha_ann": r4(post_a),
-            "recheck_on": str(pub + np.timedelta64(370, "D")) if grade == "等数据" else None,
             "hold_days": round(float(hold_days), 1), "short_buys": r4(short), "short_line": bool(fast), "trades": int(trades),
             "cost_bps": None if cost_bps is None else np.round(np.asarray(cost_bps, float), 3).tolist(),
             "ours": bool(ours), "todays_list": bool(todays_list),

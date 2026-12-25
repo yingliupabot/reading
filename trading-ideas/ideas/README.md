@@ -45,10 +45,10 @@
 - 报告必须并列：策略收益 vs baseline 收益、超额收益、样本区间、交易次数。
 - 只报策略收益不报 baseline 的，视为未完成。
 
-### 6. 裁决 — 写进状态和档位
+### 6. 裁决 — 写进状态和初筛成绩
 - **published**：写成笔记，填 `note_url`，`verdict` 照实填
   （fail/inconclusive/candidate；资料型填 null）。
-  2026-12-23 起新点子不再写 `win`：档位写在 `tier.grade`，A、B、等数据、C 怎么对应
+  2026-12-23 起新点子不再写 `win`：初筛成绩写在 `tier.grade`，高分、及格、不及格怎么对应
   `status` 和 `verdict`，见根目录 AGENT.md「写进 catalog」。
 - **killed**：不写笔记也必须留记录——`verdict` + `notes` 写清死因。
   死因是资产：下次看到同类点子，查表就知道不用再扒。
@@ -69,15 +69,15 @@
 | `aliases` | 同一点子的其他名字/实现，数组 |
 | `date_added` | 入库日期 |
 | `date_updated` | 可选。这一条最后一次改动的日期，YYYY-MM-DD，不早于 `date_added`；新增时不用填。页面的「最后更新」读它，没有就用 `date_added`。lyra 同步时也读它，格式不对会报错 |
-| `status` | backlog 待扒 / in_progress 扒取中 / candidate 候选（A、B、等数据）/ killed 已杀（C）/ published 已发布 |
-| `verdict` | candidate（A、B）/ inconclusive（等数据，以及旧条目的难定论）/ fail（C）/ blocked 卡住测不了（新门的「不评」也记这个） / null 资料型无回测。`win`、`provisional` 只有旧条目有 |
-| `tier` | 2026-12-23 起。`gate.py` 的 `judge()` 输出原样存入，在条目级，不在 `result` 里：`grade`（A / B / 等数据 / C / 不评）、`why`、`t`（全段，取最差的）、`t_by`（次日开盘成交，对四个对照各多少）、`t_late`（次日收盘成交）、`published`、`post_years`、`post_t`（发表后）、`recheck_on`（哪天重跑）、`hold_days`、`short_buys`（多大比例的买入平均拿不到 5 天）、`short_line`（是不是短线）、`cost_bps`（短线按真实收费算的单边成本，逐个标的）、`trades`（笔数）、`ours`（是不是自己改的）、`todays_list`（选股用的是不是今天的名单）、`use`（替代 QQQ / 组合零件）、`report_only`（年化、最大回撤、超额夏普，都带同期 QQQ 的；三年窗口胜率） |
+| `status` | backlog 待扒 / in_progress 扒取中 / candidate 候选（初筛高分、初筛及格）/ killed 已杀（初筛不及格）/ published 已发布 |
+| `verdict` | candidate（初筛高分、初筛及格）/ inconclusive（旧条目的难定论）/ fail（初筛不及格）/ blocked 卡住测不了（新门的「不评」也记这个） / null 资料型无回测。`win`、`provisional` 只有旧条目有 |
+| `tier` | 2026-12-23 起。`gate.py` 的 `judge()` 输出原样存入，在条目级，不在 `result` 里：`grade`（初筛高分 / 初筛及格 / 初筛不及格 / 不评）、`why`、`t`（全段，取最差的）、`t_by`（次日开盘成交，对四个对照各多少）、`t_late`（次日收盘成交）、`published`、`post_years`、`post_t`（发表后，不满 250 个交易日的是空的）、`hold_days`、`short_buys`（多大比例的买入平均拿不到 5 天）、`short_line`（是不是短线）、`cost_bps`（短线按真实收费算的单边成本，逐个标的）、`trades`（笔数）、`ours`（是不是自己改的）、`todays_list`（选股用的是不是今天的名单）、`use`（替代 QQQ / 组合零件）、`report_only`（年化、最大回撤、超额夏普，都带同期 QQQ 的；三年窗口胜率） |
 | `market` | 美股 / 美国ETF / 期货 / 期权收租 / 长期限看涨 |
 | `published_source` | 发表日怎么查到的：网址加一句话 |
 | `checked_by` / `checked_on` | 谁在哪天独立复核过。没有的不交给 OMS |
 | `handed_on` | 可选。交给 OMS 的日期 |
-| `oms` | 可选。lyra 的 OMS 正式测完才写：`pass`（true / false）、`on`（哪天测完，YYYY-MM-DD）、`next`（可选，哪天再看一次）。页面在档位旁边显示「OMS 过了」或「OMS 没过」；`tier` 是初筛的结果，不跟着改 |
-| `gate_version` | 可选。判这一条用的门版本，如 `v2026-09` / `v2026-10-31` / `v2026-12-05` / `v2026-12-08` / `v2026-12-09` / `v2026-12-23`；旧条目只打标签、不自动重算 |
+| `oms` | 可选。lyra 的 OMS 正式测完才写：`pass`（true / false）、`on`（哪天测完，YYYY-MM-DD）、`next`（可选，哪天再看一次）。页面在成绩旁边显示「OMS 过了」或「OMS 没过」；`tier` 是初筛的结果，不跟着改 |
+| `gate_version` | 可选。判这一条用的门版本，如 `v2026-09` / `v2026-10-31` / `v2026-12-05` / `v2026-12-08` / `v2026-12-09` / `v2026-12-23` / `v2026-12-25`；旧条目只打标签、不自动重算 |
 | `family` | 可选。语义家族 ID（同来源/同数据/同一类信号聚为一个家族，如 `gtaa-allocation`），过渡期用它近似 N_eff；日收益相关 0.85 以上也算同一家族 |
 | `relatives` | 可选。同家族其他条目 id 数组，替代 notes 里自由文本的「亲戚：」点名 |
 | `claim` | 一句话 claim，必须具体到可证伪 |
@@ -115,4 +115,4 @@ python3 -c "import json; d=json.load(open('trading-ideas/ideas/catalog.json')); 
 ```
 
 然后本地开个静态服务器看 `trading-ideas/ideas/` 页面渲染是否正常，
-再按 `trading-ideas/RULES-daily-hunt.md`「每轮流程」第 11 步提交。
+再按 `trading-ideas/RULES-daily-hunt.md`「每轮流程」第 10 步提交。
