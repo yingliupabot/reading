@@ -85,6 +85,13 @@ table.todo { width: 100%; border-collapse: collapse; font-size: 14px; min-width:
 table.todo th, table.todo td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.todo th { background: var(--panel); color: var(--muted); font-weight: 600; white-space: nowrap; position: sticky; top: -1px; z-index: 2; }
 table.todo tr:last-child td { border-bottom: none; }
+/* 表头能点：点哪一列按哪一列排，再点一次反过来 */
+.th-sort { all: unset; cursor: pointer; white-space: nowrap; }
+.th-sort::after { content: "↕"; position: absolute; font-size: 10px; opacity: .45; font-weight: 400; } /* 箭头不占宽度，不然右边的列会被挤出屏幕 */
+.th-sort:hover, th[aria-sort$="cending"] .th-sort { color: var(--text); }
+th[aria-sort="ascending"] .th-sort::after { content: "▲"; font-size: 8px; opacity: 1; }
+th[aria-sort="descending"] .th-sort::after { content: "▼"; font-size: 8px; opacity: 1; }
+.th-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 table.todo td:nth-child(1) { min-width: 230px; width: 36%; }
 table.todo td.todo-why { min-width: 210px; width: 30%; font-size: 13.5px; line-height: 1.6; overflow-wrap: anywhere; }
 table.todo td.todo-src { font-size: 13px; min-width: 9em; max-width: 12em; }
@@ -442,7 +449,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     <div class="table-scroll">
       <table class="ideas">
         <thead>
-          <tr><th>点子</th><th>结论</th><th>成绩</th><th>为什么</th><th>回测窗口</th><th>来源</th><th>类型</th><th>策略类型</th><th>频率</th><th>资产</th><th>加入</th><th>最后更新</th><th>更新者</th><th>笔记</th></tr>
+          <tr><th data-sort="title" aria-sort="none"><button type="button" class="th-sort">点子</button></th><th data-sort="group" aria-sort="none"><button type="button" class="th-sort">结论</button></th><th data-sort="t" aria-sort="none"><button type="button" class="th-sort" title="按全段 t 排">成绩</button></th><th>为什么</th><th data-sort="window" aria-sort="none"><button type="button" class="th-sort">回测窗口</button></th><th data-sort="source" aria-sort="none"><button type="button" class="th-sort">来源</button></th><th data-sort="kind" aria-sort="none"><button type="button" class="th-sort">类型</button></th><th data-sort="type" aria-sort="none"><button type="button" class="th-sort">策略类型</button></th><th data-sort="freq" aria-sort="none"><button type="button" class="th-sort">频率</button></th><th data-sort="asset" aria-sort="none"><button type="button" class="th-sort">资产</button></th><th data-sort="added" aria-sort="descending"><button type="button" class="th-sort">加入</button></th><th data-sort="updated" aria-sort="none"><button type="button" class="th-sort">最后更新</button></th><th data-sort="by" aria-sort="none"><button type="button" class="th-sort">更新者</button></th><th>笔记</th></tr>
         </thead>
         <tbody id="idea-body">
           <tr><td colspan="14" style="color:var(--muted)">加载中…</td></tr>
@@ -466,7 +473,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     <div class="table-scroll todo-scroll">
       <table class="todo">
         <thead>
-          <tr><th>点子</th><th>能不能测</th><th>数据从哪来 / 缺什么 / 为什么不用</th><th>来源</th><th>策略类型</th><th>频率</th><th>资产</th><th>加入</th><th>更新者</th></tr>
+          <tr><th data-sort="title" aria-sort="none"><button type="button" class="th-sort">点子</button></th><th data-sort="group" aria-sort="none"><button type="button" class="th-sort">能不能测</button></th><th data-sort="why" aria-sort="none"><button type="button" class="th-sort">数据从哪来 / 缺什么 / 为什么不用</button></th><th data-sort="source" aria-sort="none"><button type="button" class="th-sort">来源</button></th><th data-sort="type" aria-sort="none"><button type="button" class="th-sort">策略类型</button></th><th data-sort="freq" aria-sort="none"><button type="button" class="th-sort">频率</button></th><th data-sort="asset" aria-sort="none"><button type="button" class="th-sort">资产</button></th><th data-sort="added" aria-sort="descending"><button type="button" class="th-sort">加入</button></th><th data-sort="by" aria-sort="none"><button type="button" class="th-sort">更新者</button></th></tr>
         </thead>
         <tbody id="todo-body">
           <tr><td colspan="9" style="color:var(--muted)">加载中…</td></tr>
@@ -511,7 +518,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
       <li><b>Sharpe</b> = 平均收益 / 收益标准差 × √年化周期，rf=0，策略和基准同一个算法。绿色是不低于基准，粉色是低于基准。<b>t</b> 衡量超额收益有多不像运气，2 以下基本分不清。</li>
       <li><b>标准的全文</b>在仓库 <a href="https://github.com/yingliupabot/reading/blob/main/AGENT.md" target="_blank" rel="noopener">AGENT.md</a> 的「分层门」。2026-12-23 以前测的没有重算，数字照当时的写。当时的线换过几次：2026-10-31 起 Sharpe 要比 SPY 高 0.5，2026-12-05 起改成高 0.2，2026-12-08 起改看 t（<a href="https://github.com/yingliupabot/reading/blob/main/trading-ideas/ideas/GATE-v2026-12-09.md" target="_blank" rel="noopener">原文</a>）。</li>
       <li><b>为什么</b>：<b>trading-ideas</b> 是这个仓库自己测的，先写哪一段没到、差多少，再给一句原因，全文在「备注」里；备注里有好几组数字、分不清以谁为准的，只写「见备注」。<b>lyra</b> 是私有仓库用自己的数据测的，粗体是死因，旁边是测过几个版本，点「证据」看解释。</li>
-      <li><b>排序</b>：先按结论排，同一种结论里最近改过的在前。<b>最后更新</b>和<b>更新者</b>是这一行最后一次改动的日期和是谁改的：<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude，<b>lyra</b> = 从 lyra 同步来的；没写的显示「—」。</li>
+      <li><b>排序</b>：两张表默认按加入时间，新的在前；同一天加入的，先看结论，再看 t 高低。点表头换成按那一列排，再点一次反过来，没填的排最后。<b>最后更新</b>和<b>更新者</b>是这一行最后一次改动的日期和是谁改的：<b>muse</b> = Muse 的点子挖掘，<b>claude</b> = Claude，<b>lyra</b> = 从 lyra 同步来的；没写的显示「—」。</li>
     </ul>
 
     <footer>Reading · 内容仅作学习交流，不构成投资建议</footer>
@@ -1107,6 +1114,47 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     it._row = row;
     return row;
   }
+  // 两张表的排法：默认按加入时间，新的在前（用户 2026-12-25 定）。点表头换一列，再点一次反过来；没填的一律排最后，一样的照默认的先后
+  var zh = new Intl.Collator("zh", { numeric: true });
+  var FREQ = ["日内", "小时", "4小时", "4h", "日频", "周频", "双周频", "月频", "季频", "年频"];
+  var SORT = { done: { key: "added", dir: -1 }, todo: { key: "added", dir: -1 } };
+  function tOf(it) { return it.tier && typeof it.tier.t === "number" ? it.tier.t : it.result && typeof it.result.alpha_t === "number" ? it.result.alpha_t : null; }
+  var SORT_BY = {
+    title: function (it) { return it.title; },
+    group: function (it) { var g = todoGroup(it); return g ? TODOS.indexOf(g) + (it.wait && it.wait.first ? 0 : .5) : GRADES.indexOf(gradeOf(it)); },
+    t: tOf,
+    why: function (it) { return it.wait && it.wait.why; },
+    window: function (it) { return it.result && it.result.sample; },
+    source: function (it) { return it.source_name; },
+    kind: function (it) { return KIND[it.kind] || it.kind; },
+    type: function (it) { return it.strategy_type; },
+    freq: function (it) { var i = FREQ.indexOf(it.frequency); return !it.frequency ? null : i < 0 ? FREQ.length : i; },
+    asset: function (it) { return it.asset; },
+    added: function (it) { return it.date_added; },
+    updated: lastUpdate,
+    by: updatedBy
+  };
+  function sortRows(list, how) {
+    var val = {}, of = SORT_BY[how.key];
+    list.forEach(function (i) { var v = of(ideas[i]); val[i] = v === undefined || v === "" ? null : v; });
+    return list.sort(function (x, y) {
+      var a = val[x], b = val[y];
+      if (a === null || b === null) return (a === null) - (b === null) || x - y;
+      return (typeof a === "number" ? a - b : zh.compare(a, b)) * how.dir || x - y;
+    });
+  }
+  document.querySelectorAll("th[data-sort]").forEach(function (th) {
+    th.firstChild.addEventListener("click", function () {
+      var key = th.getAttribute("data-sort"), how = SORT[th.closest("table").classList.contains("todo") ? "todo" : "done"];
+      // 第一下：日期和 t 从大到小，别的从小到大
+      how.dir = how.key === key ? -how.dir : key === "added" || key === "updated" || key === "t" ? -1 : 1;
+      how.key = key;
+      th.parentNode.querySelectorAll("th[data-sort]").forEach(function (x) { x.setAttribute("aria-sort", x !== th ? "none" : how.dir < 0 ? "descending" : "ascending"); });
+      if (how === SORT.todo) { todoRender.apply(null, lastTodo); document.getElementById("todo-body").closest(".table-scroll").scrollTop = 0; }
+      else render();
+    });
+  });
+
   // 「还没测」表的一行
   function todoHtml(it, idx) {
     if (it._row != null) return it._row;
@@ -1123,13 +1171,10 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     it._row = row;
     return row;
   }
+  var lastTodo = [[], 0, false];
   function todoRender(list, matched, filtered) {
-    list.sort(function (x, y) {
-      var a = ideas[x], b = ideas[y], ga = TODOS.indexOf(todoGroup(a)), gb = TODOS.indexOf(todoGroup(b));
-      if (ga !== gb) return ga - gb;
-      var fa = a.wait && a.wait.first ? 0 : 1, fb = b.wait && b.wait.first ? 0 : 1;
-      return fa - fb || x - y;
-    });
+    lastTodo = [list, matched, filtered];
+    sortRows(list, SORT.todo);
     document.getElementById("todo-count").innerHTML = "显示 <b>" + list.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + (todoMode && matched > list.length ? " · 别的组里还有 <b>" + (matched - list.length) + "</b> 条，<button type=\"button\" class=\"linkish\" data-todo-to=\"\">点此一起显示</button>" : "");
     document.getElementById("todo-body").innerHTML = list.length ? list.map(function (i) { return todoHtml(ideas[i], i); }).join("") : '<tr><td colspan="9" style="color:var(--muted)">没有匹配的</td></tr>';
   }
@@ -1155,7 +1200,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var fb = document.getElementById("f-by").value;
     var fa = document.getElementById("f-asset").value;
     var body = document.getElementById("idea-body");
-    var key = [q, fo, fk, ft, ff, fw, fb, fa, gradeMode, todoMode].join("\u0001");
+    var key = [q, fo, fk, ft, ff, fw, fb, fa, gradeMode, todoMode, SORT.done.key, SORT.done.dir].join("\u0001");
     if (key === lastKey) return;
     lastKey = key;
     var todo = [], todoAll = 0, shown = [], doneAll = 0;
@@ -1182,6 +1227,7 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
     var filtered = !!(q || fo || fk || ft || ff || fw || fb || fa), more1 = gradeMode && doneAll > shown.length ? "别的结论里还有 <b>" + (doneAll - shown.length) + "</b> 条，<button type=\"button\" class=\"linkish\" data-grade-to=\"\">点此一起显示</button>" : "";
     document.getElementById("row-count").innerHTML = ideas.length ? "显示 <b>" + shown.length + "</b> 条" + (filtered ? "（符合当前筛选 / 搜索的）" : "") + (more1 ? " · " + more1 : "") : "";
     document.getElementById("no-result").innerHTML = more1 ? "「" + gradeMode + "」里没有匹配的；" + more1 + "。" : "没有匹配的点子，换个关键词试试。";
+    sortRows(shown, SORT.done);
     var n = shown.length, seq = ++renderSeq, done = 0, checked = 0, first = true;
     moreRows = null;
     document.getElementById("no-result").hidden = n > 0;
@@ -1394,13 +1440,11 @@ table.src-t .src-host { color: var(--muted); font-size: 12px; overflow-wrap: any
   });
   Promise.all([load("ideas/catalog.json"), killedLoad]).then(function (got) {
     ideas = merge(got[0], got[1]).sort(function (a, b) {
-      var ga = GRADES.indexOf(gradeOf(a)), gb = GRADES.indexOf(gradeOf(b));
-      if (ga !== gb) return ga - gb;
-      var ua = lastUpdate(a), ub = lastUpdate(b);
-      if (ua !== ub) return ua < ub ? 1 : -1;
+      // 默认的先后：加入时间新的在前；同一天的看结论（没测的看分组），再看 t 高低
       var da = a.date_added || "", db = b.date_added || "";
       if (da !== db) return da < db ? 1 : -1;
-      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+      var ga = SORT_BY.group(a), gb = SORT_BY.group(b), ta = tOf(a), tb = tOf(b);
+      return ga - gb || (tb === null ? -99 : tb) - (ta === null ? -99 : ta) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     });
     digestWords();
     assetCounts();
