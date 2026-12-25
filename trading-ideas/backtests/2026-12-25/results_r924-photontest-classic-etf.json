@@ -1,0 +1,84 @@
+{
+ "id": "r924-photontest-classic-etf",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "等数据",
+  "why": "全段 t 2.67，发表只有 0.0 年，满 1 年再判",
+  "t": 2.6731,
+  "t_by": {
+   "QQQ": 2.7641,
+   "SPY": 3.0732,
+   "拿着不动": 2.7932,
+   "拿得最多的那个标的": 3.661
+  },
+  "t_late": 2.6731,
+  "beta_qqq": 0.1193,
+  "window": [
+   "2006-01-27",
+   "2026-12-23"
+  ],
+  "published": "2026-12-18",
+  "post_years": 0.01,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "recheck_on": "2027-12-23",
+  "hold_days": 25.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 1021,
+  "cost_bps": [
+   5.0,
+   5.0,
+   5.0,
+   8.0,
+   5.0,
+   5.0,
+   5.0,
+   20.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.079,
+   "cagr_qqq": 0.1519,
+   "win3y_vs_qqq": 0.125,
+   "max_drawdown": -0.1246,
+   "sharpe_excess": 0.7993,
+   "sharpe_excess_qqq": 0.6705
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   8
+  ],
+  "basket": 8
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "QQQ",
+  "EFA",
+  "EEM",
+  "TLT",
+  "IEF",
+  "GLD",
+  "DBC",
+  "SHY"
+ ],
+ "cost_bps": [
+  5.0,
+  5.0,
+  5.0,
+  8.0,
+  5.0,
+  5.0,
+  5.0,
+  20.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 13.497,
+ "cum_qqq": 17.8879,
+ "cum_spy": 7.3688
+}

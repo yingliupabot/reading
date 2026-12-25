@@ -1,0 +1,59 @@
+{
+ "id": "r916-qs-three-down-closes",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -0.27，离 2 差 2.27（卡在对QQQ，晚半天成交）",
+  "t": -0.2694,
+  "t_by": {
+   "QQQ": 0.6462,
+   "SPY": 0.7902,
+   "拿着不动": 0.7902,
+   "拿得最多的那个标的": 0.7902
+  },
+  "t_late": -0.2694,
+  "beta_qqq": 0.1302,
+  "window": [
+   "2006-01-19",
+   "2026-12-23"
+  ],
+  "published": "2025-11-20",
+  "post_years": 1.08,
+  "post_t": -0.0395,
+  "post_alpha_ann": -0.0022,
+  "recheck_on": null,
+  "hold_days": 1.7,
+  "short_buys": 1.0,
+  "short_line": true,
+  "trades": 528,
+  "cost_bps": [
+   0.672
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0452,
+   "cagr_qqq": 0.1509,
+   "win3y_vs_qqq": 0.1667,
+   "max_drawdown": -0.1717,
+   "sharpe_excess": 0.3742,
+   "sharpe_excess_qqq": 0.6662
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY"
+ ],
+ "cost_bps": [
+  0.6719718207198162
+ ],
+ "turnover_per_year_oneway": 25.219,
+ "cum_qqq": 17.7057,
+ "cum_spy": 7.3838,
+ "ib_cost_rerun": true
+}

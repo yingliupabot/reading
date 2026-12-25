@@ -1,0 +1,61 @@
+{
+ "id": "r926-investmquest-ma-rotation-qqq",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t 0.47，离 2 差 1.53（卡在对QQQ，晚半天成交）",
+  "t": 0.4698,
+  "t_by": {
+   "QQQ": 0.5896,
+   "SPY": 1.4842,
+   "拿着不动": 0.6497,
+   "拿得最多的那个标的": 0.6464
+  },
+  "t_late": 0.4698,
+  "beta_qqq": 0.9249,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2026-11-13",
+  "post_years": 0.11,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "recheck_on": null,
+  "hold_days": 23.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 403,
+  "cost_bps": [
+   20.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1509,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.4444,
+   "max_drawdown": -0.4533,
+   "sharpe_excess": 0.5956,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "QLD",
+  "QQQ"
+ ],
+ "cost_bps": [
+  20.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 19.205,
+ "cum_qqq": 17.9735,
+ "cum_spy": 7.445
+}

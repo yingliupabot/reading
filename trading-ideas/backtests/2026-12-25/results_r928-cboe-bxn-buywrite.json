@@ -1,0 +1,53 @@
+{
+ "id": "r928-cboe-bxn-buywrite",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -1.32，离 2 差 3.32（卡在对QQQ）",
+  "t": -1.3237,
+  "t_by": {
+   "QQQ": -1.3237,
+   "SPY": -0.281,
+   "拿着不动": -1.3237,
+   "拿得最多的那个标的": -1.3237
+  },
+  "t_late": null,
+  "beta_qqq": 0.4611,
+  "window": [
+   "2006-01-03",
+   "2026-12-23"
+  ],
+  "published": "2005-09-01",
+  "post_years": 20.94,
+  "post_t": -1.3237,
+  "post_alpha_ann": -0.0237,
+  "recheck_on": null,
+  "hold_days": 21.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 504,
+  "cost_bps": 10.0,
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0549,
+   "cagr_qqq": 0.1517,
+   "win3y_vs_qqq": 0.0833,
+   "max_drawdown": -0.2505,
+   "sharpe_excess": 0.3353,
+   "sharpe_excess_qqq": 0.6696
+  }
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "QQQ"
+ ],
+ "cost_bps": [
+  10.0
+ ],
+ "turnover_per_year_oneway": 12.0,
+ "cum_qqq": 18.2537,
+ "cum_spy": 7.4903
+}

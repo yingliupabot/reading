@@ -1,0 +1,53 @@
+{
+ "id": "r927-cboe-bxr-buywrite",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "C",
+  "why": "全段 t -2.29，离 2 差 4.29（卡在对QQQ）",
+  "t": -2.2865,
+  "t_by": {
+   "QQQ": -2.2865,
+   "SPY": -2.2326,
+   "拿着不动": -1.2952,
+   "拿得最多的那个标的": -1.2952
+  },
+  "t_late": null,
+  "beta_qqq": 0.6149,
+  "window": [
+   "2006-01-03",
+   "2026-12-23"
+  ],
+  "published": "2004-06-18",
+  "post_years": 20.94,
+  "post_t": -2.2865,
+  "post_alpha_ann": -0.0554,
+  "recheck_on": null,
+  "hold_days": 21.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 504,
+  "cost_bps": 10.0,
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0385,
+   "cagr_qqq": 0.1517,
+   "win3y_vs_qqq": 0.0,
+   "max_drawdown": -0.5213,
+   "sharpe_excess": 0.2027,
+   "sharpe_excess_qqq": 0.6696
+  }
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "IWM"
+ ],
+ "cost_bps": [
+  10.0
+ ],
+ "turnover_per_year_oneway": 12.0,
+ "cum_qqq": 18.2537,
+ "cum_spy": 7.4903
+}

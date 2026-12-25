@@ -1,0 +1,63 @@
+{
+ "id": "r925-joe-timing-spy",
+ "tier": {
+  "tier_version": "v2026-12-23",
+  "grade": "不评",
+  "why": "只有 15 笔交易，不到 100 笔",
+  "t": -2.2155,
+  "t_by": {
+   "QQQ": -2.2155,
+   "SPY": -2.1571,
+   "拿着不动": -2.1571,
+   "拿得最多的那个标的": -2.1571
+  },
+  "t_late": -2.1677,
+  "beta_qqq": 0.5337,
+  "window": [
+   "2010-07-02",
+   "2026-12-23"
+  ],
+  "published": "2021-01-01",
+  "post_years": 5.96,
+  "post_t": -1.017,
+  "post_alpha_ann": -0.0141,
+  "recheck_on": null,
+  "hold_days": 293.5,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 15,
+  "cost_bps": [
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0622,
+   "cagr_qqq": 0.1933,
+   "win3y_vs_qqq": 0.0,
+   "max_drawdown": -0.3532,
+   "sharpe_excess": 0.3958,
+   "sharpe_excess_qqq": 0.8773
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   1
+  ],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "BIL"
+ ],
+ "cost_bps": [
+  5.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 1.821,
+ "cum_qqq": 17.3536,
+ "cum_spy": 8.5992
+}
