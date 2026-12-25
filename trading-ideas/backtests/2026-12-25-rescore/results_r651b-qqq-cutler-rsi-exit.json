@@ -1,0 +1,55 @@
+{
+ "id": "r651b-qqq-cutler-rsi-exit",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -0.12，离 2 差 2.12（卡在对QQQ，晚半天成交）",
+  "t": -0.1196,
+  "t_by": {
+   "QQQ": 1.7333,
+   "SPY": 2.2432,
+   "拿着不动": 1.7333,
+   "拿得最多的那个标的": 1.7333
+  },
+  "t_late": -0.1196,
+  "beta_qqq": 0.4089,
+  "window": [
+   "2006-01-19",
+   "2026-12-23"
+  ],
+  "published": "2026-12-18",
+  "post_years": 0.01,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 3.8,
+  "short_buys": 1.0,
+  "short_line": true,
+  "trades": 666,
+  "cost_bps": [
+   0.99
+  ],
+  "ours": true,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1161,
+   "cagr_qqq": 0.1509,
+   "win3y_vs_qqq": 0.3611,
+   "max_drawdown": -0.1933,
+   "sharpe_excess": 0.7152,
+   "sharpe_excess_qqq": 0.6662
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "cum_qqq": 17.8431,
+ "cum_spy": 7.4159,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "QQQ"
+ ],
+ "turnover_per_year": 31.82,
+ "share_of_days_invested": 0.239
+}

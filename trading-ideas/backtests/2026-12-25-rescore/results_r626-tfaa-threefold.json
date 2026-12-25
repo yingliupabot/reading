@@ -1,0 +1,73 @@
+{
+ "id": "r626-tfaa-threefold",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛及格",
+  "why": "全段 t 2.40，发表只有 0.0 年，信号还新",
+  "t": 2.4033,
+  "t_by": {
+   "QQQ": 2.5811,
+   "SPY": 2.9439,
+   "拿着不动": 3.1454,
+   "拿得最多的那个标的": 3.7206
+  },
+  "t_late": 2.4033,
+  "beta_qqq": 0.2181,
+  "window": [
+   "2008-06-03",
+   "2026-12-23"
+  ],
+  "published": "2026-12-10",
+  "post_years": 0.04,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 72.3,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 476,
+  "cost_bps": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   8.0,
+   20.0,
+   5.0,
+   20.0,
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1007,
+   "cagr_qqq": 0.1613,
+   "win3y_vs_qqq": 0.0476,
+   "max_drawdown": -0.148,
+   "sharpe_excess": 0.8754,
+   "sharpe_excess_qqq": 0.7139
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 10
+ },
+ "cum_qqq": 14.9895,
+ "cum_spy": 6.4294,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "EFA",
+  "EEM",
+  "VNQ",
+  "GLD",
+  "DBC",
+  "IEF",
+  "TLT"
+ ],
+ "turnover_per_year": 5.57,
+ "share_of_days_invested": 0.806
+}

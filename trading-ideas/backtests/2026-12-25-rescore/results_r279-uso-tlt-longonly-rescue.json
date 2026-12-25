@@ -1,0 +1,55 @@
+{
+ "id": "r279-uso-tlt-longonly-rescue",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t 2.20。自己改的规则，要到 3 才及格，差 0.80",
+  "t": 2.1971,
+  "t_by": {
+   "QQQ": 2.9483,
+   "SPY": 2.943,
+   "拿着不动": 2.5446,
+   "拿得最多的那个标的": 2.5446
+  },
+  "t_late": 2.1971,
+  "beta_qqq": -0.0902,
+  "window": [
+   "2006-06-02",
+   "2026-12-23"
+  ],
+  "published": "2026-12-12",
+  "post_years": 0.03,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 20.4,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 229,
+  "cost_bps": [
+   5.0
+  ],
+  "ours": true,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0672,
+   "cagr_qqq": 0.1571,
+   "win3y_vs_qqq": 0.1268,
+   "max_drawdown": -0.2568,
+   "sharpe_excess": 0.508,
+   "sharpe_excess_qqq": 0.6912
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "cum_qqq": 19.0003,
+ "cum_spy": 7.3233,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "TLT"
+ ],
+ "turnover_per_year": 11.11,
+ "share_of_days_invested": 0.453
+}

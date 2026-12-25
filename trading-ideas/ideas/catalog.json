@@ -29347,7 +29347,7 @@
     "monthly"
    ],
    "note_url": null,
-   "notes": "【初筛及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t 2.50，发表只有 0.1 年，信号还新。对照的 t：QQQ 2.56、SPY 2.85、拿着不动 2.96、拿得最多的那个标的 2.56；次日收盘成交最小 2.50。窗口 2008-06-03 → 2026-12-23，342 笔，平均拿 61.0 天，单边成本 5 到 20 个基点。年化 11.1% 对 QQQ 16.1%，最大回撤 -17%，超额夏普 0.84 对 QQQ 0.71。次日开盘、次日收盘成交都过。年化比 QQQ 低，回撤小很多，适合当组合零件。另写脚本、另下一份价格复核过，t 2.50，对得上。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER.md、rescore.py）。下面是以前的记录。\n全窗口 alpha t 值 3.63 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.06；须补齐 DSR/SPA 后才能升 win。标签「可替代 SPY」。全窗口 alpha 年化 +7.32%、t_ols 3.63 / t_nw 4.17（门 3.69）、beta 0.25、相关 0.42；留出段 alpha 年化 +7.16%、t=2.11、Sharpe 1.48；10bps 档 provisional（t=3.42、留出段 t=2.00），20bps 档 candidate（t=3.00，降级标注）。\n\n2026-12-12 实测（muse，全猎场第九轮，类别 B；原 backlog r214，下轮优先条）。亲戚：r17-haa（killed，父母一）、r18-triplet（killed，父母二）、r195-haa-simple-upgrade（候选，同作者升级版）——本条是 Triplet 选股 + HAA TIP 金丝雀的组合。规则对策略页逐项核对：TIP 1/3/6/12 月收益和≤0 时持 IEF/BIL 较好者（59/222 月关仓）；否则 10 资产按 3/6/12 月均值动量胜 BIL 者取前 5、最低相关三元组各 1/3。窗口 2008-06→2026-11 共 222 月，70/30，375 腿。独立复核 recheck_r214.py（全新脚本、statsmodels OLS+HAC、独立拉 Yahoo）：alpha 年化 +7.22%、t_ols 3.59/t_nw 4.13、留出段 t 2.15，与主回测（+7.32%、t 3.63、留出段 t 2.11）接近，差为日聚合 vs 月近似口径。暂定不算 win、不写研读笔记页、不给交易建议；离门差 0.06，升 win 只能靠更长窗口/新数据，不可调参。代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 1.11 对 SPY 0.74；留出段 1.48 对 0.83；熊市段 0.57 对 -0.46；非熊市段 1.41 对 1.09；全窗口 1.22 对 0.77。\n\n累计（累计收益）+649.2% 对 SPY +631.4%，年化 +11.50% 对 +11.36%，最大回撤 -11.6% 对 SPY -41.8%。换手 8.2/年、成本拖累 41bp/年。FF6 alpha 年化 +6.69%、t=3.37，factor_tilt=false。RF 补值 1 期（dartmouth-monthly）。",
+   "notes": "【初筛及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t 2.50，发表只有 0.1 年，信号还新。对照的 t：QQQ 2.56、SPY 2.85、拿着不动 2.96、拿得最多的那个标的 2.56；次日收盘成交最小 2.50。窗口 2008-06-03 → 2026-12-23，342 笔，平均拿 61.0 天，单边成本 5 到 20 个基点。年化 11.1% 对 QQQ 16.1%，最大回撤 -17%，超额夏普 0.84 对 QQQ 0.71。次日开盘、次日收盘成交都过。年化比 QQQ 低，回撤小很多，适合当组合零件。另写脚本、另下一份价格复核过，t 2.50，对得上。和 r626（TFAA）日收益相关 0.88，算同一个家族，交给 OMS 时两条只当一个点子。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER.md、rescore.py）。下面是以前的记录。\n全窗口 alpha t 值 3.63 ≥ 3 但低于 Bonferroni 门 3.69（N_eff=450），离门差 0.06；须补齐 DSR/SPA 后才能升 win。标签「可替代 SPY」。全窗口 alpha 年化 +7.32%、t_ols 3.63 / t_nw 4.17（门 3.69）、beta 0.25、相关 0.42；留出段 alpha 年化 +7.16%、t=2.11、Sharpe 1.48；10bps 档 provisional（t=3.42、留出段 t=2.00），20bps 档 candidate（t=3.00，降级标注）。\n\n2026-12-12 实测（muse，全猎场第九轮，类别 B；原 backlog r214，下轮优先条）。亲戚：r17-haa（killed，父母一）、r18-triplet（killed，父母二）、r195-haa-simple-upgrade（候选，同作者升级版）——本条是 Triplet 选股 + HAA TIP 金丝雀的组合。规则对策略页逐项核对：TIP 1/3/6/12 月收益和≤0 时持 IEF/BIL 较好者（59/222 月关仓）；否则 10 资产按 3/6/12 月均值动量胜 BIL 者取前 5、最低相关三元组各 1/3。窗口 2008-06→2026-11 共 222 月，70/30，375 腿。独立复核 recheck_r214.py（全新脚本、statsmodels OLS+HAC、独立拉 Yahoo）：alpha 年化 +7.22%、t_ols 3.59/t_nw 4.13、留出段 t 2.15，与主回测（+7.32%、t 3.63、留出段 t 2.11）接近，差为日聚合 vs 月近似口径。暂定不算 win、不写研读笔记页、不给交易建议；离门差 0.06，升 win 只能靠更长窗口/新数据，不可调参。代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 1.11 对 SPY 0.74；留出段 1.48 对 0.83；熊市段 0.57 对 -0.46；非熊市段 1.41 对 1.09；全窗口 1.22 对 0.77。\n\n累计（累计收益）+649.2% 对 SPY +631.4%，年化 +11.50% 对 +11.36%，最大回撤 -11.6% 对 SPY -41.8%。换手 8.2/年、成本拖累 41bp/年。FF6 alpha 年化 +6.69%、t=3.37，factor_tilt=false。RF 补值 1 期（dartmouth-monthly）。",
    "ready_to_trade": "🟡 初筛及格；等 OMS 正式回测，不要直接拿去交易",
    "trade_role": null,
    "key_flaw": null,
@@ -29355,7 +29355,8 @@
    "family": "haa",
    "relatives": [
     "r17-haa-simple",
-    "r18-triplet"
+    "r18-triplet",
+    "r626-tfaa-threefold"
    ],
    "trials": null,
    "deployment": null,
@@ -36220,7 +36221,7 @@
    "source_url": "https://notfinancial.substack.com/p/crude-awakening-using-uso-to-time",
    "aliases": [],
    "date_added": "2026-12-12",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "status": "killed",
    "verdict": "fail",
    "claim": "同 r235 信号，只多/现金，不做空 TLT。",
@@ -36293,21 +36294,70 @@
     "oil-bond-timing"
    ],
    "note_url": null,
-   "notes": "全窗口 alpha t 值 2.86，在 2 到 3 之间，离 3 差 0.14；但 10bps 压力档 t=2.62 不过硬门，判 killed。标签「只当组合零件」。全窗口 alpha 年化 +6.53%、t_ols 2.86 / t_nw 2.98（门 3.69）、beta -0.12、相关 -0.23；留出段 alpha 年化 +5.17%、t=1.02、Sharpe 1.08；10bps 档 killed（t=2.62、留出段 t=0.88），20bps 档 killed（t=2.12，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r235-uso-tlt-position-timing（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-06-01→2026-11-30，5157 期，分割点 2022-10-19，229 腿。缺陷：10bps 档留出段 t<1。 抢救/放弃：放弃：抢救版仍死在 10bps 硬门，家族关闭。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.55 对 SPY 0.52；留出段 1.08 对 1.21；熊市段 0.27 对 -0.44；非熊市段 0.77 对 1.01；全窗口 0.65 对 0.63。\n\n累计（累计收益）+267.7% 对 SPY +735.8%，年化 +6.57% 对 +10.93%，最大回撤 -29.5% 对 SPY -55.2%。换手 11.2/年、成本拖累 56bp/年。FF6 alpha 年化 +6.45%、t=2.86，factor_tilt=false。RF 补值 20 期（dartmouth-daily）。",
-   "ready_to_trade": null,
+   "notes": "【初筛不及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t 2.20。自己改的规则，要到 3 才及格，差 0.80。对照的 t：QQQ 2.95、SPY 2.94、拿着不动 2.54、拿得最多的那个标的 2.54；次日收盘成交最小 2.20。窗口 2006-06-02 → 2026-12-23，229 笔，平均拿 20.4 天，单边成本 5 个基点。年化 6.7% 对 QQQ 15.7%，最大回撤 -26%，超额夏普 0.51 对 QQQ 0.69。次日开盘成交有 2.5，次日收盘 2.2，都到不了自己改的规则要的 3。因为旧成绩好才挑出来重跑的，结果本来就偏高。另写脚本、另下一份价格复核过，t 2.20，对得上。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER_batch2.md、rescore7.py）。下面是以前的记录。\n全窗口 alpha t 值 2.86，在 2 到 3 之间，离 3 差 0.14；但 10bps 压力档 t=2.62 不过硬门，判 killed。标签「只当组合零件」。全窗口 alpha 年化 +6.53%、t_ols 2.86 / t_nw 2.98（门 3.69）、beta -0.12、相关 -0.23；留出段 alpha 年化 +5.17%、t=1.02、Sharpe 1.08；10bps 档 killed（t=2.62、留出段 t=0.88），20bps 档 killed（t=2.12，降级标注）。\n\n2026-12-12 新点子实测（muse，全猎场第九轮）。亲戚：r235-uso-tlt-position-timing（区别见预注册 PRE_REGISTER_batch1/3 或 kf_regional）。窗口 2006-06-01→2026-11-30，5157 期，分割点 2022-10-19，229 腿。缺陷：10bps 档留出段 t<1。 抢救/放弃：放弃：抢救版仍死在 10bps 硬门，家族关闭。 代码 backtests/2026-12-12/。\n\n分段 Sharpe（rf=0）：筛选段 0.55 对 SPY 0.52；留出段 1.08 对 1.21；熊市段 0.27 对 -0.44；非熊市段 0.77 对 1.01；全窗口 0.65 对 0.63。\n\n累计（累计收益）+267.7% 对 SPY +735.8%，年化 +6.57% 对 +10.93%，最大回撤 -29.5% 对 SPY -55.2%。换手 11.2/年、成本拖累 56bp/年。FF6 alpha 年化 +6.45%、t=2.86，factor_tilt=false。RF 补值 20 期（dartmouth-daily）。",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
    "trade_role": null,
    "key_flaw": "10bps 档留出段 t<1。",
-   "gate_version": "v2026-12-09",
+   "gate_version": "v2026-12-25",
    "family": "oil-bond-timing",
    "relatives": [
     "r235-uso-tlt-position-timing"
    ],
    "trials": 1,
    "deployment": null,
-   "date_updated": "2026-12-12",
+   "date_updated": "2026-12-25",
    "strategy_type": "宏观择时",
    "frequency": "日频",
-   "asset": "USO/TLT"
+   "asset": "USO/TLT",
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t 2.20。自己改的规则，要到 3 才及格，差 0.80",
+    "t": 2.1971,
+    "t_by": {
+     "QQQ": 2.9483,
+     "SPY": 2.943,
+     "拿着不动": 2.5446,
+     "拿得最多的那个标的": 2.5446
+    },
+    "t_late": 2.1971,
+    "beta_qqq": -0.0902,
+    "window": [
+     "2006-06-02",
+     "2026-12-23"
+    ],
+    "published": "2026-12-12",
+    "post_years": 0.03,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 20.4,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 229,
+    "cost_bps": [
+     5.0
+    ],
+    "ours": true,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.0672,
+     "cagr_qqq": 0.1571,
+     "win3y_vs_qqq": 0.1268,
+     "max_drawdown": -0.2568,
+     "sharpe_excess": 0.508,
+     "sharpe_excess_qqq": 0.6912
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "market": "美国ETF",
+   "published": "2026-12-12",
+   "published_source": "本站 2026-12-12 去掉做空 TLT，规则算自己改的；原文 2026-12-04",
+   "kill_reason": "全段 t 2.20。自己改的规则，要到 3 才及格，差 0.80",
+   "checked_by": "claude",
+   "checked_on": "2026-12-25"
   },
   {
    "id": "r280-snapback-fullnotional-rescue",
@@ -73690,9 +73740,9 @@
    "source_url": "https://research.slackquant.com/research/rama/",
    "aliases": [],
    "date_added": "2026-12-17",
-   "updated_by": "muse",
-   "status": "killed",
-   "verdict": "fail",
+   "updated_by": "claude",
+   "status": "candidate",
+   "verdict": "candidate",
    "claim": "单金丝雀+动量选股+风险加权，防守IEF/BIL二选一",
    "baseline": "SPY buy-hold",
    "result": {
@@ -73766,24 +73816,83 @@
     "min-variance"
    ],
    "note_url": null,
-   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。A类 A1。本轮最近miss：5bps档t 3.27在暂定区、留出t 1.01过、标签可替代SPY、FF alpha t 3.00；独立复核 recheck_A1 alpha +5.55%/年 t_ols 3.18 对上；作者净10bp年化10.59%对本测年化10.41%@5bps（窗口/现金口径差）。亲戚 r17-haa/r104/r14-kda。\n窗口 2008-08-31→2026-11-30（220 期，分割点 2021-06-30）。全窗口 alpha 年化 +5.71%、beta 0.29、t_ols 3.27 / t_nw 3.60，t=3.27（门 3.69）；留出段 alpha 年化 +3.13%、t 1.01、Sharpe 1.10；10bps t 3.11。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 1.25 对 SPY 0.81；留出 1.10 对 0.83；熊市 0.72 对 -0.46；全窗 1.21 对 0.81。累计（累计口径）+514.9% 对 SPY +705.3%，年化 +10.41%/年 对 +12.05%/年，最大回撤 -7.9% 对 SPY -41.8%。腿次 897，换手 5.43/年，成本拖累约 27bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：死在10bps硬门：10bps档全窗t 3.11仍在暂定区，但留出t 0.93<1.0，差0.07；换手5.43/年成本拖累把留出t压过线。\n抢救：已抢救 r626b（只在模式/前6/防守变化时调仓），10bps留出t 0.94仍死，按预注册不再开第二抢救。\n代码：trading-ideas/backtests/2026-12-17/（results_A1.json）。",
-   "ready_to_trade": "🔴 不建议：未过门",
+   "notes": "【初筛及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t 2.40，发表只有 0.0 年，信号还新。对照的 t：QQQ 2.58、SPY 2.94、拿着不动 3.15、拿得最多的那个标的 3.72；次日收盘成交最小 2.40。窗口 2008-06-03 → 2026-12-23，476 笔，平均拿 72.3 天，单边成本 5 到 20 个基点。年化 10.1% 对 QQQ 16.1%，最大回撤 -15%，超额夏普 0.88 对 QQQ 0.71。次日开盘、次日收盘成交都过。年化比 QQQ 低，回撤小。和 r214（HAA 加三只低相关）日收益相关 0.88，算同一个家族，交给 OMS 时两条只当一个点子。参数是作者看着同一段历史定的，本来就偏高。因为旧成绩好才挑出来重跑的，结果本来就偏高。另写脚本、另下一份价格复核过，t 2.40，对得上。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER_batch2.md、rescore7.py）。下面是以前的记录。\n2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。A类 A1。本轮最近miss：5bps档t 3.27在暂定区、留出t 1.01过、标签可替代SPY、FF alpha t 3.00；独立复核 recheck_A1 alpha +5.55%/年 t_ols 3.18 对上；作者净10bp年化10.59%对本测年化10.41%@5bps（窗口/现金口径差）。亲戚 r17-haa/r104/r14-kda。\n窗口 2008-08-31→2026-11-30（220 期，分割点 2021-06-30）。全窗口 alpha 年化 +5.71%、beta 0.29、t_ols 3.27 / t_nw 3.60，t=3.27（门 3.69）；留出段 alpha 年化 +3.13%、t 1.01、Sharpe 1.10；10bps t 3.11。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 1.25 对 SPY 0.81；留出 1.10 对 0.83；熊市 0.72 对 -0.46；全窗 1.21 对 0.81。累计（累计口径）+514.9% 对 SPY +705.3%，年化 +10.41%/年 对 +12.05%/年，最大回撤 -7.9% 对 SPY -41.8%。腿次 897，换手 5.43/年，成本拖累约 27bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：死在10bps硬门：10bps档全窗t 3.11仍在暂定区，但留出t 0.93<1.0，差0.07；换手5.43/年成本拖累把留出t压过线。\n抢救：已抢救 r626b（只在模式/前6/防守变化时调仓），10bps留出t 0.94仍死，按预注册不再开第二抢救。\n代码：trading-ideas/backtests/2026-12-17/（results_A1.json）。",
+   "ready_to_trade": "🟡 初筛及格；等 OMS 正式回测，不要直接拿去交易",
    "trade_role": "只当组合零件",
    "key_flaw": "作者参数样本内开发、无样本外；10bps硬门读法（含留出）与往轮harness一致，r129同类读法问题待用户定。",
-   "gate_version": "v2026-12-09",
+   "gate_version": "v2026-12-25",
    "family": "tfaa",
    "relatives": [
     "r17-haa",
     "r104-adaptive-asset-allocation",
     "r14-kda",
-    "r626b-tfaa-low-turnover-rescue"
+    "r626b-tfaa-low-turnover-rescue",
+    "r214-haa-gated-triplet"
    ],
    "trials": 2,
    "deployment": null,
-   "date_updated": "2026-12-17",
+   "date_updated": "2026-12-25",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛及格",
+    "why": "全段 t 2.40，发表只有 0.0 年，信号还新",
+    "t": 2.4033,
+    "t_by": {
+     "QQQ": 2.5811,
+     "SPY": 2.9439,
+     "拿着不动": 3.1454,
+     "拿得最多的那个标的": 3.7206
+    },
+    "t_late": 2.4033,
+    "beta_qqq": 0.2181,
+    "window": [
+     "2008-06-03",
+     "2026-12-23"
+    ],
+    "published": "2026-12-10",
+    "post_years": 0.04,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 72.3,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 476,
+    "cost_bps": [
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     8.0,
+     20.0,
+     5.0,
+     20.0,
+     5.0,
+     5.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1007,
+     "cagr_qqq": 0.1613,
+     "win3y_vs_qqq": 0.0476,
+     "max_drawdown": -0.148,
+     "sharpe_excess": 0.8754,
+     "sharpe_excess_qqq": 0.7139
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 10
+   },
+   "market": "美国ETF",
+   "published": "2026-12-10",
+   "published_source": "作者页面（research.slackquant.com/research/rama）只写 2026-12-10 修订，第一版更早，都不满一年",
+   "kill_reason": null,
+   "checked_by": "claude",
+   "checked_on": "2026-12-25"
   },
   {
    "id": "r626b-tfaa-low-turnover-rescue",
@@ -73794,7 +73903,7 @@
    "source_url": "https://research.slackquant.com/research/rama/",
    "aliases": [],
    "date_added": "2026-12-17",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "status": "killed",
    "verdict": "fail",
    "claim": "针对r626成本拖累死因的低换手执行版",
@@ -73869,21 +73978,79 @@
     "rescue"
    ],
    "note_url": null,
-   "notes": "2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。r626一次抢救，信号参数不变只改执行。\n窗口 2008-08-31→2026-11-30（220 期，分割点 2021-06-30）。全窗口 alpha 年化 +5.72%、beta 0.29、t_ols 3.26 / t_nw 3.59，t=3.26（门 3.69）；留出段 alpha 年化 +3.20%、t 1.02、Sharpe 1.10；10bps t 3.11。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 1.25 对 SPY 0.81；留出 1.10 对 0.83；熊市 0.72 对 -0.46；全窗 1.21 对 0.81。累计（累计口径）+516.1% 对 SPY +705.3%，年化 +10.43%/年 对 +12.05%/年，最大回撤 -7.9% 对 SPY -41.8%。腿次 760，换手 5.40/年，成本拖累约 27bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t 3.26，10bps留出t 0.94<1.0仍死硬门；前6集合多数月份变化，换手没降下来。\n抢救：放弃：加no-trade band宽度即网格拟合。\n代码：trading-ideas/backtests/2026-12-17/（results_A1b.json）。",
-   "ready_to_trade": "🔴 不建议：未过门",
+   "notes": "【初筛不及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t 2.38。自己改的规则，要到 3 才及格，差 0.62。对照的 t：QQQ 2.56、SPY 2.92、拿着不动 3.12、拿得最多的那个标的 3.70；次日收盘成交最小 2.38。窗口 2008-06-03 → 2026-12-23，476 笔，平均拿 73.2 天，单边成本 5 到 20 个基点。年化 10.0% 对 QQQ 16.1%，最大回撤 -15%，超额夏普 0.87 对 QQQ 0.71。和原版 r626 几乎一样（日收益相关 1.00），省下来的换手很少；原版及格了，看原版就行。因为旧成绩好才挑出来重跑的，结果本来就偏高。另写脚本、另下一份价格复核过，t 2.38，对得上。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER_batch2.md、rescore7.py）。下面是以前的记录。\n2026-12-17 全猎场第十四轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-17/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。r626一次抢救，信号参数不变只改执行。\n窗口 2008-08-31→2026-11-30（220 期，分割点 2021-06-30）。全窗口 alpha 年化 +5.72%、beta 0.29、t_ols 3.26 / t_nw 3.59，t=3.26（门 3.69）；留出段 alpha 年化 +3.20%、t 1.02、Sharpe 1.10；10bps t 3.11。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 1.25 对 SPY 0.81；留出 1.10 对 0.83；熊市 0.72 对 -0.46；全窗 1.21 对 0.81。累计（累计口径）+516.1% 对 SPY +705.3%，年化 +10.43%/年 对 +12.05%/年，最大回撤 -7.9% 对 SPY -41.8%。腿次 760，换手 5.40/年，成本拖累约 27bps/年。现金口径：CASH=max(0,1-long_exposure); short rebate=0。\n死因：t 3.26，10bps留出t 0.94<1.0仍死硬门；前6集合多数月份变化，换手没降下来。\n抢救：放弃：加no-trade band宽度即网格拟合。\n代码：trading-ideas/backtests/2026-12-17/（results_A1b.json）。",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
    "trade_role": "只当组合零件",
    "key_flaw": "同 r626。",
-   "gate_version": "v2026-12-09",
+   "gate_version": "v2026-12-25",
    "family": "tfaa",
    "relatives": [
     "r626-tfaa-threefold"
    ],
    "trials": 2,
    "deployment": null,
-   "date_updated": "2026-12-17",
+   "date_updated": "2026-12-25",
    "strategy_type": "配置轮动",
    "frequency": "月频",
-   "asset": "多资产ETF"
+   "asset": "多资产ETF",
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t 2.38。自己改的规则，要到 3 才及格，差 0.62",
+    "t": 2.3799,
+    "t_by": {
+     "QQQ": 2.555,
+     "SPY": 2.9174,
+     "拿着不动": 3.1166,
+     "拿得最多的那个标的": 3.6964
+    },
+    "t_late": 2.3799,
+    "beta_qqq": 0.2182,
+    "window": [
+     "2008-06-03",
+     "2026-12-23"
+    ],
+    "published": "2026-12-17",
+    "post_years": 0.02,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 73.2,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 476,
+    "cost_bps": [
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     8.0,
+     20.0,
+     5.0,
+     20.0,
+     5.0,
+     5.0
+    ],
+    "ours": true,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1003,
+     "cagr_qqq": 0.1613,
+     "win3y_vs_qqq": 0.0476,
+     "max_drawdown": -0.148,
+     "sharpe_excess": 0.8698,
+     "sharpe_excess_qqq": 0.7139
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 10
+   },
+   "market": "美国ETF",
+   "published": "2026-12-17",
+   "published_source": "本站 2026-12-17 改成前 6 名换人才调仓，规则算自己改的",
+   "kill_reason": "全段 t 2.38。自己改的规则，要到 3 才及格，差 0.62",
+   "checked_by": "claude",
+   "checked_on": "2026-12-25"
   },
   {
    "id": "r627-dxj-ewj-hedged-pair",
@@ -75743,7 +75910,7 @@
    "baseline": "SPY buy-hold",
    "date_added": "2026-12-17",
    "updated_by": "claude",
-   "date_updated": "2026-12-17",
+   "date_updated": "2026-12-25",
    "kind": "strategy",
    "note_url": null,
    "priority": null,
@@ -75818,11 +75985,11 @@
     "turnover_per_year": 6.1,
     "cost_drag_bps_per_year": 30.4
    },
-   "notes": "2026-12-17 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER_batch*.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 8 个新点子 15 个版本：0 win、0 暂定、0 候选，15 killed；muse 当天已用到 r638，本轮从 r639 起编号）。\n家族 sp500-higher-moment；亲戚 [\"r101-sp500-downside-beta\", \"r582-sp500-realized-skewness-weekly\", \"r226-cross-asset-etf-skewness\"]。本点子共试 3 个版本（见抢救一行）。\n时点 S&P 500 成分（剔除 SPY）、Johnbrick123/sp500-data 复权日价；每月末等权建仓、持有期漂移；零成本多空（self_financing），空头借券 GC 0.5%/年；成本单边 5bps × 换手。信号：过去 60 个月（缺 ≤6 个月）月超额收益对 SPY 超额 r_m 和 (r_m − 均值)² 回归，取平方项系数；做多最低 1/5、做空最高 1/5。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +4.44%、beta 0.02、相关 0.03，t_ols 2.04、t_nw 2.26，取 t=2.04；留出段 alpha 年化 +4.32%（t=1.26）、Sharpe 0.62；10bps 下 t 1.90（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.43 对 SPY 0.65；留出段 0.62 对 0.96；熊市段 -0.19 对 -0.64；非熊市段 0.67 对 1.16；全窗口 0.48 对 0.74。累计 +129.13%（累计）对 SPY +652.20%（累计），年化 +4.23% 对 +10.62%，最大回撤 -25.5% 对 -50.8%；交易 4875 次，换手 6.1 倍/年，年化成本拖累约 30bps。\n0bps 毛版：t 2.41、alpha 年化 +5.26%，留出段 alpha +5.07%（t 1.48）。\n死因：10bps 压力测试硬门。5bps 下全窗口 t 2.04（候选档，离 3 差 0.96），alpha 年化 +4.44%、beta 0.02；留出段 alpha +4.32%/年、t 1.26、Sharpe 0.62，第二关过；但 10bps 下全窗口 t 1.90 < 2，按规则判 killed。年换手 6.1 倍、成本拖累 0.30%/年。毛版 t 2.41。机制：alpha 高度集中在危机年（2008 +43.2%、2020 +27.5%），平常年份正负交替，像是做多崩盘对冲而不是稳定溢价；熊市段 Sharpe −0.19（SPY −0.64）。\n抢救：预注册救援 r643b（只做多）t 0.36，killed；看了结果后按死因（成本）加救援 r643c（季度调仓降换手）t 1.82，killed，季度持有让信号衰减得比省下的成本还多。本条是本轮最接近的一条，家族 sp500-higher-moment 另试 r644/r644b/r645/r646 都 killed，不再追加。\n代码：trading-ideas/backtests/2026-12-17-0445/（PRE_REGISTER_batch3.md、backtest_batch3.py、results_r643-sp500-coskewness.json、returns_r643-sp500-coskewness.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。数据：Yahoo、Ken French 官网、HuggingFace 云端仍连不上，未算 FF5+Mom 回归。",
-   "ready_to_trade": null,
+   "notes": "【初筛不及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t 1.07，离 2 差 0.93（卡在对拿着不动，晚半天成交）。对照的 t：QQQ 1.53、SPY 1.24、拿着不动 1.10、拿得最多的那个标的 1.48；次日收盘成交最小 1.07。窗口 2006-01-05 → 2026-12-23，10000 笔，平均拿 199.1 天，单边成本 5 个基点。年化 4.8% 对 QQQ 15.1%，最大回撤 -28%，超额夏普 0.31 对 QQQ 0.67。规则没抄错：照旧口径和原来的月收益相关 0.998。旧成绩没把做空拿回来的钱不计息算进去，也没和等权拿着全部成分股比。就算这笔钱也给利息，t 是 1.79，还是不够。因为旧成绩好才挑出来重跑的，结果本来就偏高。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER_batch2.md、rescore7.py）。下面是以前的记录。\n2026-12-17 新点子（claude 每日挖掘，无人值守；完整流程，规则跑前写进 PRE_REGISTER_batch*.md；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69；本轮 8 个新点子 15 个版本：0 win、0 暂定、0 候选，15 killed；muse 当天已用到 r638，本轮从 r639 起编号）。\n家族 sp500-higher-moment；亲戚 [\"r101-sp500-downside-beta\", \"r582-sp500-realized-skewness-weekly\", \"r226-cross-asset-etf-skewness\"]。本点子共试 3 个版本（见抢救一行）。\n时点 S&P 500 成分（剔除 SPY）、Johnbrick123/sp500-data 复权日价；每月末等权建仓、持有期漂移；零成本多空（self_financing），空头借券 GC 0.5%/年；成本单边 5bps × 换手。信号：过去 60 个月（缺 ≤6 个月）月超额收益对 SPY 超额 r_m 和 (r_m − 均值)² 回归，取平方项系数；做多最低 1/5、做空最高 1/5。\n窗口 2006-12→2026-11（月度评估，240 个月，70/30，留出段从 2020-12 起）。门：全窗口 alpha 年化 +4.44%、beta 0.02、相关 0.03，t_ols 2.04、t_nw 2.26，取 t=2.04；留出段 alpha 年化 +4.32%（t=1.26）、Sharpe 0.62；10bps 下 t 1.90（tier killed）。\n分段 Sharpe（rf=0）：筛选段 0.43 对 SPY 0.65；留出段 0.62 对 0.96；熊市段 -0.19 对 -0.64；非熊市段 0.67 对 1.16；全窗口 0.48 对 0.74。累计 +129.13%（累计）对 SPY +652.20%（累计），年化 +4.23% 对 +10.62%，最大回撤 -25.5% 对 -50.8%；交易 4875 次，换手 6.1 倍/年，年化成本拖累约 30bps。\n0bps 毛版：t 2.41、alpha 年化 +5.26%，留出段 alpha +5.07%（t 1.48）。\n死因：10bps 压力测试硬门。5bps 下全窗口 t 2.04（候选档，离 3 差 0.96），alpha 年化 +4.44%、beta 0.02；留出段 alpha +4.32%/年、t 1.26、Sharpe 0.62，第二关过；但 10bps 下全窗口 t 1.90 < 2，按规则判 killed。年换手 6.1 倍、成本拖累 0.30%/年。毛版 t 2.41。机制：alpha 高度集中在危机年（2008 +43.2%、2020 +27.5%），平常年份正负交替，像是做多崩盘对冲而不是稳定溢价；熊市段 Sharpe −0.19（SPY −0.64）。\n抢救：预注册救援 r643b（只做多）t 0.36，killed；看了结果后按死因（成本）加救援 r643c（季度调仓降换手）t 1.82，killed，季度持有让信号衰减得比省下的成本还多。本条是本轮最接近的一条，家族 sp500-higher-moment 另试 r644/r644b/r645/r646 都 killed，不再追加。\n代码：trading-ideas/backtests/2026-12-17-0445/（PRE_REGISTER_batch3.md、backtest_batch3.py、results_r643-sp500-coskewness.json、returns_r643-sp500-coskewness.csv；共用 lib.py、etf_engine.py、xs_engine.py、common_run.py）。数据：Yahoo、Ken French 官网、HuggingFace 云端仍连不上，未算 FF5+Mom 回归。",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
    "trade_role": null,
    "key_flaw": null,
-   "gate_version": "v2026-12-09",
+   "gate_version": "v2026-12-25",
    "family": "sp500-higher-moment",
    "relatives": [
     "r101-sp500-downside-beta",
@@ -75833,7 +76000,54 @@
    "deployment": null,
    "strategy_type": "截面因子",
    "frequency": "月频",
-   "asset": "S&P 500截面"
+   "asset": "S&P 500截面",
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t 1.07，离 2 差 0.93（卡在对拿着不动，晚半天成交）",
+    "t": 1.072,
+    "t_by": {
+     "QQQ": 1.5337,
+     "SPY": 1.2353,
+     "拿着不动": 1.1021,
+     "拿得最多的那个标的": 1.4761
+    },
+    "t_late": 1.072,
+    "beta_qqq": -0.0194,
+    "window": [
+     "2006-01-05",
+     "2026-12-23"
+    ],
+    "published": "2000-06-30",
+    "post_years": 20.93,
+    "post_t": 1.2035,
+    "post_alpha_ann": 0.0299,
+    "hold_days": 199.1,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 10000,
+    "cost_bps": [
+     5.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.0476,
+     "cagr_qqq": 0.1512,
+     "win3y_vs_qqq": 0.125,
+     "max_drawdown": -0.2834,
+     "sharpe_excess": 0.31,
+     "sharpe_excess_qqq": 0.6676
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 957
+   },
+   "market": "美股",
+   "published": "2000-06-30",
+   "published_source": "Harvey & Siddique，Journal of Finance 55(3)，2000 年 6 月，填月底",
+   "kill_reason": "全段 t 1.07，离 2 差 0.93（卡在对拿着不动，晚半天成交）"
   },
   {
    "aliases": [],
@@ -76865,7 +77079,7 @@
    "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
    "aliases": [],
    "date_added": "2026-12-18",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "status": "killed",
    "verdict": "fail",
    "claim": "极端超卖反转",
@@ -76938,11 +77152,11 @@
    "priority": null,
    "tags": [],
    "note_url": null,
-   "notes": "2026-12-18 全猎场第十五轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-18/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 sweep-rsi2-connors、r650-qqq-rsi3-vwap-dip。\n窗口 2006-01-03→2026-12-16（5272 期，分割点 2022-10-04）。全窗口 alpha 年化 +5.68%、beta 0.06、相关 0.11、t_ols 2.49 / t_nw 2.86，t=2.49（门 3.69）；留出段 alpha 年化 +10.37%、t 1.95、Sharpe 1.49；10bps t 1.67、20bps t 0.03。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.61 对 SPY 0.52；留出 1.49 对 SPY 1.11；熊市 0.87 对 SPY -0.44；非熊市 0.78 对 SPY 0.98；全窗 0.77 对 SPY 0.62。累计（累计口径）+382.3% 对 SPY +716.3%，年化 +7.81%/年 对 +10.56%/年，最大回撤 -15.5% 对 SPY -55.2%。腿次 826，换手 39.48/年。现金口径：CASH=max(0,1-long); short rebate 0, borrow 0.5%/yr。\n死因：t2.49候选区、留出过，但10bps t1.67死硬门。\n抢救：抢救r651b改RSI>55出场降换手。\n代码：trading-ideas/backtests/2026-12-18/（results_r651.json）。\n同源亲戚（同source_url，规则区别见各自claim/notes）：r647-qqq-opex-friday-short、r650-qqq-rsi3-vwap-dip、r650b-qqq-dip-combined、r651b-qqq-cutler-rsi-exit。",
-   "ready_to_trade": "🔴 不建议：未过门",
+   "notes": "【初筛不及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t -0.42，离 2 差 2.42（卡在对QQQ，晚半天成交）。对照的 t：QQQ 2.38、SPY 2.67、拿着不动 2.38、拿得最多的那个标的 2.38；次日收盘成交最小 -0.42。窗口 2006-01-19 → 2026-12-23，784 笔，平均拿 1.7 天，单边成本 0.99 个基点。年化 9.4% 对 QQQ 15.1%，最大回撤 -15%，超额夏普 0.76 对 QQQ 0.67。次日开盘就买有 2.4，晚到收盘就没了：赚的全在开盘那半天，成交稍晚就抓不住。因为旧成绩好才挑出来重跑的，结果本来就偏高。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER_batch2.md、rescore7.py）。下面是以前的记录。\n2026-12-18 全猎场第十五轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-18/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 sweep-rsi2-connors、r650-qqq-rsi3-vwap-dip。\n窗口 2006-01-03→2026-12-16（5272 期，分割点 2022-10-04）。全窗口 alpha 年化 +5.68%、beta 0.06、相关 0.11、t_ols 2.49 / t_nw 2.86，t=2.49（门 3.69）；留出段 alpha 年化 +10.37%、t 1.95、Sharpe 1.49；10bps t 1.67、20bps t 0.03。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.61 对 SPY 0.52；留出 1.49 对 SPY 1.11；熊市 0.87 对 SPY -0.44；非熊市 0.78 对 SPY 0.98；全窗 0.77 对 SPY 0.62。累计（累计口径）+382.3% 对 SPY +716.3%，年化 +7.81%/年 对 +10.56%/年，最大回撤 -15.5% 对 SPY -55.2%。腿次 826，换手 39.48/年。现金口径：CASH=max(0,1-long); short rebate 0, borrow 0.5%/yr。\n死因：t2.49候选区、留出过，但10bps t1.67死硬门。\n抢救：抢救r651b改RSI>55出场降换手。\n代码：trading-ideas/backtests/2026-12-18/（results_r651.json）。\n同源亲戚（同source_url，规则区别见各自claim/notes）：r647-qqq-opex-friday-short、r650-qqq-rsi3-vwap-dip、r650b-qqq-dip-combined、r651b-qqq-cutler-rsi-exit。",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
    "trade_role": "只当组合零件",
    "key_flaw": "换手高",
-   "gate_version": "v2026-12-09",
+   "gate_version": "v2026-12-25",
    "family": "qs-qqq-rsi",
    "relatives": [
     "sweep-rsi2-connors",
@@ -76950,10 +77164,57 @@
    ],
    "trials": 3,
    "deployment": null,
-   "date_updated": "2026-12-18",
+   "date_updated": "2026-12-25",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "QQQ"
+   "asset": "QQQ",
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t -0.42，离 2 差 2.42（卡在对QQQ，晚半天成交）",
+    "t": -0.4183,
+    "t_by": {
+     "QQQ": 2.3831,
+     "SPY": 2.6707,
+     "拿着不动": 2.3831,
+     "拿得最多的那个标的": 2.3831
+    },
+    "t_late": -0.4183,
+    "beta_qqq": 0.1991,
+    "window": [
+     "2006-01-19",
+     "2026-12-23"
+    ],
+    "published": "2026-11-12",
+    "post_years": 0.11,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 1.7,
+    "short_buys": 1.0,
+    "short_line": true,
+    "trades": 784,
+    "cost_bps": [
+     0.99
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.0936,
+     "cagr_qqq": 0.1509,
+     "win3y_vs_qqq": 0.2361,
+     "max_drawdown": -0.1469,
+     "sharpe_excess": 0.7599,
+     "sharpe_excess_qqq": 0.6662
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "market": "美国ETF",
+   "published": "2026-11-12",
+   "published_source": "Quantified Strategies 文章日期 2026-11-12",
+   "kill_reason": "全段 t -0.42，离 2 差 2.42（卡在对QQQ，晚半天成交）"
   },
   {
    "id": "r650b-qqq-dip-combined",
@@ -76964,7 +77225,7 @@
    "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
    "aliases": [],
    "date_added": "2026-12-18",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "status": "killed",
    "verdict": "fail",
    "claim": "双信号合并抄底",
@@ -77037,11 +77298,11 @@
    "priority": null,
    "tags": [],
    "note_url": null,
-   "notes": "2026-12-18 全猎场第十五轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-18/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r650-qqq-rsi3-vwap-dip、r651-qqq-cutler-rsi3。独立复核 recheck_r650b 手写OLS/NW alpha/t与主回测精确对上。\n窗口 2006-01-03→2026-12-16（5272 期，分割点 2022-10-04）。全窗口 alpha 年化 +8.44%、beta 0.13、相关 0.18、t_ols 2.79 / t_nw 3.57，t=2.79（门 3.69）；留出段 alpha 年化 +8.26%、t 1.27、Sharpe 0.98；10bps t 2.23、20bps t 1.11。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 0.78 对 SPY 0.52；留出 0.98 对 SPY 1.11；熊市 0.29 对 SPY -0.44；非熊市 0.97 对 SPY 0.98；全窗 0.82 对 SPY 0.62。累计（累计口径）+805.0% 对 SPY +716.3%，年化 +11.10%/年 对 +10.56%/年，最大回撤 -17.2% 对 SPY -55.2%。腿次 744，换手 35.56/年。现金口径：CASH=max(0,1-long); short rebate 0, borrow 0.5%/yr。\n死因：t2.79候选区、留出过，10bps档留出t0.996差0.004死硬门（读法与r626/r129同题待定）。\n抢救：已是抢救版，不再救；只能靠新数据延长。\n代码：trading-ideas/backtests/2026-12-18/（results_r650b.json）。\n同源亲戚（同source_url，规则区别见各自claim/notes）：r647-qqq-opex-friday-short、r650-qqq-rsi3-vwap-dip、r651-qqq-cutler-rsi3、r651b-qqq-cutler-rsi-exit。",
-   "ready_to_trade": "🔴 不建议：未过门",
+   "notes": "【初筛不及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t 0.18，离 2 差 1.82（卡在对QQQ，晚半天成交）。对照的 t：QQQ 2.02、SPY 2.54、拿着不动 2.02、拿得最多的那个标的 2.02；次日收盘成交最小 0.18。窗口 2006-01-19 → 2026-12-23，708 笔，平均拿 3.8 天，单边成本 0.99 个基点。年化 12.6% 对 QQQ 15.1%，最大回撤 -18%，超额夏普 0.77 对 QQQ 0.67。次日开盘就买有 2.0，晚到收盘就没了；自己改的规则还要到 3。因为旧成绩好才挑出来重跑的，结果本来就偏高。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER_batch2.md、rescore7.py）。下面是以前的记录。\n2026-12-18 全猎场第十五轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-18/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r650-qqq-rsi3-vwap-dip、r651-qqq-cutler-rsi3。独立复核 recheck_r650b 手写OLS/NW alpha/t与主回测精确对上。\n窗口 2006-01-03→2026-12-16（5272 期，分割点 2022-10-04）。全窗口 alpha 年化 +8.44%、beta 0.13、相关 0.18、t_ols 2.79 / t_nw 3.57，t=2.79（门 3.69）；留出段 alpha 年化 +8.26%、t 1.27、Sharpe 0.98；10bps t 2.23、20bps t 1.11。标签「可替代 SPY」。\n分段 Sharpe（rf=0）：筛选 0.78 对 SPY 0.52；留出 0.98 对 SPY 1.11；熊市 0.29 对 SPY -0.44；非熊市 0.97 对 SPY 0.98；全窗 0.82 对 SPY 0.62。累计（累计口径）+805.0% 对 SPY +716.3%，年化 +11.10%/年 对 +10.56%/年，最大回撤 -17.2% 对 SPY -55.2%。腿次 744，换手 35.56/年。现金口径：CASH=max(0,1-long); short rebate 0, borrow 0.5%/yr。\n死因：t2.79候选区、留出过，10bps档留出t0.996差0.004死硬门（读法与r626/r129同题待定）。\n抢救：已是抢救版，不再救；只能靠新数据延长。\n代码：trading-ideas/backtests/2026-12-18/（results_r650b.json）。\n同源亲戚（同source_url，规则区别见各自claim/notes）：r647-qqq-opex-friday-short、r650-qqq-rsi3-vwap-dip、r651-qqq-cutler-rsi3、r651b-qqq-cutler-rsi-exit。",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
    "trade_role": "可替代 SPY",
    "key_flaw": "同家族第3版",
-   "gate_version": "v2026-12-09",
+   "gate_version": "v2026-12-25",
    "family": "qs-qqq-rsi",
    "relatives": [
     "r650-qqq-rsi3-vwap-dip",
@@ -77049,10 +77310,57 @@
    ],
    "trials": 3,
    "deployment": null,
-   "date_updated": "2026-12-18",
+   "date_updated": "2026-12-25",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "QQQ"
+   "asset": "QQQ",
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t 0.18，离 2 差 1.82（卡在对QQQ，晚半天成交）",
+    "t": 0.179,
+    "t_by": {
+     "QQQ": 2.017,
+     "SPY": 2.5355,
+     "拿着不动": 2.017,
+     "拿得最多的那个标的": 2.017
+    },
+    "t_late": 0.179,
+    "beta_qqq": 0.4218,
+    "window": [
+     "2006-01-19",
+     "2026-12-23"
+    ],
+    "published": "2026-12-18",
+    "post_years": 0.01,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 3.8,
+    "short_buys": 1.0,
+    "short_line": true,
+    "trades": 708,
+    "cost_bps": [
+     0.99
+    ],
+    "ours": true,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1256,
+     "cagr_qqq": 0.1509,
+     "win3y_vs_qqq": 0.3472,
+     "max_drawdown": -0.1754,
+     "sharpe_excess": 0.7668,
+     "sharpe_excess_qqq": 0.6662
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "market": "美国ETF",
+   "published": "2026-12-18",
+   "published_source": "本站 2026-12-18 把两个信号合并，规则算自己改的；原文 2026-11-12",
+   "kill_reason": "全段 t 0.18，离 2 差 1.82（卡在对QQQ，晚半天成交）"
   },
   {
    "id": "r651b-qqq-cutler-rsi-exit",
@@ -77063,7 +77371,7 @@
    "source_url": "https://quantifiedstrategies.substack.com/p/qqq-trading-strategies",
    "aliases": [],
    "date_added": "2026-12-18",
-   "updated_by": "muse",
+   "updated_by": "claude",
    "status": "killed",
    "verdict": "fail",
    "claim": "延长持有降换手",
@@ -77136,11 +77444,11 @@
    "priority": null,
    "tags": [],
    "note_url": null,
-   "notes": "2026-12-18 全猎场第十五轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-18/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r651-qqq-cutler-rsi3、r650b-qqq-dip-combined。\n窗口 2006-01-03→2026-12-16（5272 期，分割点 2022-10-04）。全窗口 alpha 年化 +7.66%、beta 0.13、相关 0.18、t_ols 2.58 / t_nw 3.28，t=2.58（门 3.69）；留出段 alpha 年化 +7.98%、t 1.26、Sharpe 0.98；10bps t 2.04、20bps t 0.97。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.73 对 SPY 0.52；留出 0.98 对 SPY 1.11；熊市 0.17 对 SPY -0.44；非熊市 0.95 对 SPY 0.98；全窗 0.78 对 SPY 0.62。累计（累计口径）+670.0% 对 SPY +716.3%，年化 +10.25%/年 对 +10.56%/年，最大回撤 -19.5% 对 SPY -55.2%。腿次 702，换手 33.56/年。现金口径：CASH=max(0,1-long); short rebate 0, borrow 0.5%/yr。\n死因：t2.58候选区、留出过，10bps档留出t0.999差0.001死硬门（同r650b注）。\n抢救：已是抢救版。\n代码：trading-ideas/backtests/2026-12-18/（results_r651b.json）。\n同源亲戚（同source_url，规则区别见各自claim/notes）：r647-qqq-opex-friday-short、r650-qqq-rsi3-vwap-dip、r651-qqq-cutler-rsi3、r650b-qqq-dip-combined。",
-   "ready_to_trade": "🔴 不建议：未过门",
+   "notes": "【初筛不及格】2026-12-25 claude 照原规则重跑（标准 v2026-12-25）：全段 t -0.12，离 2 差 2.12（卡在对QQQ，晚半天成交）。对照的 t：QQQ 1.73、SPY 2.24、拿着不动 1.73、拿得最多的那个标的 1.73；次日收盘成交最小 -0.12。窗口 2006-01-19 → 2026-12-23，666 笔，平均拿 3.8 天，单边成本 0.99 个基点。年化 11.6% 对 QQQ 15.1%，最大回撤 -19%，超额夏普 0.72 对 QQQ 0.67。次日开盘就买也只有 1.7，晚到收盘就没了。因为旧成绩好才挑出来重跑的，结果本来就偏高。代码 trading-ideas/backtests/2026-12-25-rescore/（PRE_REGISTER_batch2.md、rescore7.py）。下面是以前的记录。\n2026-12-18 全猎场第十五轮（muse；规则跑前写进 PRE_REGISTER，见 backtests/2026-12-18/；现行门 v2026-12-09，gate.py evaluate(n_eff=450)，win 门槛 3.69）。亲戚 r651-qqq-cutler-rsi3、r650b-qqq-dip-combined。\n窗口 2006-01-03→2026-12-16（5272 期，分割点 2022-10-04）。全窗口 alpha 年化 +7.66%、beta 0.13、相关 0.18、t_ols 2.58 / t_nw 3.28，t=2.58（门 3.69）；留出段 alpha 年化 +7.98%、t 1.26、Sharpe 0.98；10bps t 2.04、20bps t 0.97。标签「只当组合零件」。\n分段 Sharpe（rf=0）：筛选 0.73 对 SPY 0.52；留出 0.98 对 SPY 1.11；熊市 0.17 对 SPY -0.44；非熊市 0.95 对 SPY 0.98；全窗 0.78 对 SPY 0.62。累计（累计口径）+670.0% 对 SPY +716.3%，年化 +10.25%/年 对 +10.56%/年，最大回撤 -19.5% 对 SPY -55.2%。腿次 702，换手 33.56/年。现金口径：CASH=max(0,1-long); short rebate 0, borrow 0.5%/yr。\n死因：t2.58候选区、留出过，10bps档留出t0.999差0.001死硬门（同r650b注）。\n抢救：已是抢救版。\n代码：trading-ideas/backtests/2026-12-18/（results_r651b.json）。\n同源亲戚（同source_url，规则区别见各自claim/notes）：r647-qqq-opex-friday-short、r650-qqq-rsi3-vwap-dip、r651-qqq-cutler-rsi3、r650b-qqq-dip-combined。",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
    "trade_role": "只当组合零件",
    "key_flaw": "同家族",
-   "gate_version": "v2026-12-09",
+   "gate_version": "v2026-12-25",
    "family": "qs-qqq-rsi",
    "relatives": [
     "r651-qqq-cutler-rsi3",
@@ -77148,10 +77456,57 @@
    ],
    "trials": 3,
    "deployment": null,
-   "date_updated": "2026-12-18",
+   "date_updated": "2026-12-25",
    "strategy_type": "均值回归",
    "frequency": "日频",
-   "asset": "QQQ"
+   "asset": "QQQ",
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t -0.12，离 2 差 2.12（卡在对QQQ，晚半天成交）",
+    "t": -0.1196,
+    "t_by": {
+     "QQQ": 1.7333,
+     "SPY": 2.2432,
+     "拿着不动": 1.7333,
+     "拿得最多的那个标的": 1.7333
+    },
+    "t_late": -0.1196,
+    "beta_qqq": 0.4089,
+    "window": [
+     "2006-01-19",
+     "2026-12-23"
+    ],
+    "published": "2026-12-18",
+    "post_years": 0.01,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 3.8,
+    "short_buys": 1.0,
+    "short_line": true,
+    "trades": 666,
+    "cost_bps": [
+     0.99
+    ],
+    "ours": true,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1161,
+     "cagr_qqq": 0.1509,
+     "win3y_vs_qqq": 0.3611,
+     "max_drawdown": -0.1933,
+     "sharpe_excess": 0.7152,
+     "sharpe_excess_qqq": 0.6662
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "market": "美国ETF",
+   "published": "2026-12-18",
+   "published_source": "本站 2026-12-18 改了出场，规则算自己改的；原文 2026-11-12",
+   "kill_reason": "全段 t -0.12，离 2 差 2.12（卡在对QQQ，晚半天成交）"
   },
   {
    "id": "r652-markov-regime-spy",
