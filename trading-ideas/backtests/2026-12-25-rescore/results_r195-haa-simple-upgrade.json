@@ -1,0 +1,65 @@
+{
+ "id": "r195-haa-simple-upgrade",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t 1.84，离 2 差 0.16（卡在对QQQ，晚半天成交）",
+  "t": 1.8354,
+  "t_by": {
+   "QQQ": 2.0019,
+   "SPY": 2.4256,
+   "拿着不动": 2.4808,
+   "拿得最多的那个标的": 2.4256
+  },
+  "t_late": 1.8354,
+  "beta_qqq": 0.3236,
+  "window": [
+   "2008-08-04",
+   "2026-12-23"
+  ],
+  "published": "2026-10-31",
+  "post_years": 0.15,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 38.4,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 192,
+  "cost_bps": [
+   5.0,
+   8.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1234,
+   "cagr_qqq": 0.169,
+   "win3y_vs_qqq": 0.1774,
+   "max_drawdown": -0.2067,
+   "sharpe_excess": 0.7783,
+   "sharpe_excess_qqq": 0.7442
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   2
+  ],
+  "basket": 4
+ },
+ "cum_qqq": 16.5876,
+ "cum_spy": 7.1389,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "IEF",
+  "EEM",
+  "BIL",
+  "SPY",
+  "QQQ"
+ ],
+ "turnover_per_year": 12.2,
+ "share_of_days_invested": 1.0
+}

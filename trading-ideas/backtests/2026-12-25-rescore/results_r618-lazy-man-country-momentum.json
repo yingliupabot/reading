@@ -1,0 +1,69 @@
+{
+ "id": "r618-lazy-man-country-momentum",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -1.85，离 2 差 3.85（卡在对SPY）",
+  "t": -1.8508,
+  "t_by": {
+   "QQQ": -1.7945,
+   "SPY": -1.8508,
+   "拿着不动": -0.6842,
+   "拿得最多的那个标的": -1.8508
+  },
+  "t_late": -1.8193,
+  "beta_qqq": 0.7584,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2025-10-31",
+  "post_years": 1.14,
+  "post_t": 0.1171,
+  "post_alpha_ann": 0.0082,
+  "hold_days": 239.9,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 172,
+  "cost_bps": [
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0619,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.0417,
+   "max_drawdown": -0.623,
+   "sharpe_excess": 0.3071,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 8
+ },
+ "cum_qqq": 18.0553,
+ "cum_spy": 7.4503,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "EWJ",
+  "EWC",
+  "EWG",
+  "EWA",
+  "EWU",
+  "EWS",
+  "EWH",
+  "SPY"
+ ],
+ "turnover_per_year": 2.01,
+ "share_of_days_invested": 1.0
+}

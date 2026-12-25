@@ -1,0 +1,61 @@
+{
+ "id": "r297-regime-optimal-exposure-spy",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -1.21，离 2 差 3.21（卡在对QQQ，晚半天成交）",
+  "t": -1.2149,
+  "t_by": {
+   "QQQ": -0.7235,
+   "SPY": -0.1581,
+   "拿着不动": -0.1581,
+   "拿得最多的那个标的": -0.1581
+  },
+  "t_late": -1.2149,
+  "beta_qqq": 0.3128,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2026-03-31",
+  "post_years": 0.73,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 16.3,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 125,
+  "cost_bps": [
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.051,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.0278,
+   "max_drawdown": -0.2242,
+   "sharpe_excess": 0.3915,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "cum_qqq": 18.0553,
+ "cum_spy": 7.4503,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY"
+ ],
+ "last_weights": {
+  "bear": 0.23,
+  "bull": 0.58,
+  "corr": 1.0,
+  "reb": 0.07
+ },
+ "turnover_per_year": 14.39,
+ "share_of_days_invested": 0.928
+}

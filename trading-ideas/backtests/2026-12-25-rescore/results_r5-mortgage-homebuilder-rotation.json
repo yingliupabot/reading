@@ -1,0 +1,57 @@
+{
+ "id": "r5-mortgage-homebuilder-rotation",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -1.65，离 2 差 3.65（卡在对拿着不动，晚半天成交）",
+  "t": -1.65,
+  "t_by": {
+   "QQQ": -1.404,
+   "SPY": -1.2941,
+   "拿着不动": -1.617,
+   "拿得最多的那个标的": 0.1013
+  },
+  "t_late": -1.65,
+  "beta_qqq": 0.912,
+  "window": [
+   "2006-02-14",
+   "2026-12-23"
+  ],
+  "published": "2026-05-31",
+  "post_years": 0.57,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 73.9,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 141,
+  "cost_bps": [
+   5.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0478,
+   "cagr_qqq": 0.1537,
+   "win3y_vs_qqq": 0.1944,
+   "max_drawdown": -0.7478,
+   "sharpe_excess": 0.2464,
+   "sharpe_excess_qqq": 0.6777
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "cum_qqq": 18.6436,
+ "cum_spy": 7.5098,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "XHB"
+ ],
+ "turnover_per_year": 6.72,
+ "share_of_days_invested": 1.0
+}

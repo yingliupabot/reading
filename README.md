@@ -14,8 +14,8 @@
 ## 📊 统计
 
 - **已发布笔记**: 17 篇（交易研读 14 篇 + 读书笔记 3 篇）
-- **点子库**: 1383 条（初筛高分 2 · 初筛及格 6 · 初筛不及格 1074 · 不打分 132 · 还没测 169）
-- **高分和及格**: NQ 纽约时段噪声区突破（Zarattini et al. 2024）（初筛高分，OMS 没过）、QQQ 持有 + TQQQ 5 分钟 ORB 精选版（Aziz & Zarattini）（初筛及格）、快 alpha 执行叠加的日内趋势策略 SPY（Concretum）（初筛及格）、QQQ每月第三周五开盘做空收盘平（到期日当日）（初筛及格）、QQQ 噪声区日内动量（Zarattini, Aziz & Barbon，作者 2024-08 用在 QQQ 上的同一套规则）（初筛高分，OMS 没过）、PhotonTest Classic ETF Portfolio 五规则复合（Leverage=1 版）（初筛及格）、美债月末最后 3 天 IEF（Hartley & Schwarz 2019）（初筛及格）、商品 basis-momentum 和偏度各一半（r944、r945 的抢救版）（初筛及格）
+- **点子库**: 1383 条（初筛高分 2 · 初筛及格 8 · 初筛不及格 1094 · 不打分 132 · 还没测 147）
+- **高分和及格**: NQ 纽约时段噪声区突破（Zarattini et al. 2024）（初筛高分，OMS 没过）、QQQ 持有 + TQQQ 5 分钟 ORB 精选版（Aziz & Zarattini）（初筛及格）、快 alpha 执行叠加的日内趋势策略 SPY（Concretum）（初筛及格）、HAA-Gated Triplet（BestFolio / Baltassar）（初筛及格）、QQQ每月第三周五开盘做空收盘平（到期日当日）（初筛及格）、KH-002 TIP 门控跨资产轮动（Tactfolio @koryhoang）（初筛及格）、QQQ 噪声区日内动量（Zarattini, Aziz & Barbon，作者 2024-08 用在 QQQ 上的同一套规则）（初筛高分，OMS 没过）、PhotonTest Classic ETF Portfolio 五规则复合（Leverage=1 版）（初筛及格）、美债月末最后 3 天 IEF（Hartley & Schwarz 2019）（初筛及格）、商品 basis-momentum 和偏度各一半（r944、r945 的抢救版）（初筛及格）
 - **读书笔记**: 《逃不开的经济周期》已发布 3 / 33 章
 - **世界地图词条**: 37 条
 - **最后更新**: 2026-12-25（以 catalog.json 为准；见下方自动同步）

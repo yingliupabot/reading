@@ -1,0 +1,80 @@
+{
+ "id": "r834-extreme-tsmom-reversal",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -0.30，离 2 差 2.30（卡在对拿着不动）",
+  "t": -0.299,
+  "t_by": {
+   "QQQ": -0.1401,
+   "SPY": -0.1953,
+   "拿着不动": -0.299,
+   "拿得最多的那个标的": -0.1401
+  },
+  "t_late": -0.1279,
+  "beta_qqq": -0.0085,
+  "window": [
+   "2006-04-10",
+   "2026-12-23"
+  ],
+  "published": "2026-11-11",
+  "post_years": 0.12,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 22.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 184,
+  "cost_bps": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   8.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   5.0,
+   5.0,
+   20.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0157,
+   "cagr_qqq": 0.1524,
+   "win3y_vs_qqq": 0.0845,
+   "max_drawdown": -0.0542,
+   "sharpe_excess": -0.1202,
+   "sharpe_excess_qqq": 0.6726
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 13
+ },
+ "cum_qqq": 17.781,
+ "cum_spy": 7.2713,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "QQQ",
+  "IWM",
+  "EFA",
+  "EEM",
+  "EWJ",
+  "EWG",
+  "EWU",
+  "FXI",
+  "TLT",
+  "IEF",
+  "TIP",
+  "LQD"
+ ],
+ "events": 152,
+ "turnover_per_year": 0.89,
+ "share_of_days_invested": 0.261
+}

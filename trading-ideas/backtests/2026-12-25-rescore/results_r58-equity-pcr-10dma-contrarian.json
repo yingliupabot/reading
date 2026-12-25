@@ -1,0 +1,55 @@
+{
+ "id": "r58-equity-pcr-10dma-contrarian",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -2.16，离 2 差 4.16（卡在对QQQ）",
+  "t": -2.1606,
+  "t_by": {
+   "QQQ": -2.1606,
+   "SPY": -1.703,
+   "拿着不动": -1.703,
+   "拿得最多的那个标的": -1.703
+  },
+  "t_late": -1.6493,
+  "beta_qqq": 0.611,
+  "window": [
+   "2007-11-16",
+   "2019-10-04"
+  ],
+  "published": "2001-05-31",
+  "post_years": 11.87,
+  "post_t": -2.1606,
+  "post_alpha_ann": -0.0565,
+  "hold_days": 15.5,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 177,
+  "cost_bps": [
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.02,
+   "cagr_qqq": 0.1295,
+   "win3y_vs_qqq": 0.0,
+   "max_drawdown": -0.395,
+   "sharpe_excess": 0.1679,
+   "sharpe_excess_qqq": 0.6564
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "cum_qqq": 3.2417,
+ "cum_spy": 1.5892,
+ "rf_source": "cache",
+ "rf_filled_days": 0,
+ "tickers": [
+  "SPY"
+ ],
+ "turnover_per_year": 14.83,
+ "share_of_days_invested": 0.461
+}

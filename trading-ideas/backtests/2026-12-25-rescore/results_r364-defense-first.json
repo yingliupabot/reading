@@ -1,0 +1,63 @@
+{
+ "id": "r364-defense-first",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t 1.92，离 2 差 0.08（卡在对拿着不动，晚半天成交）",
+  "t": 1.9234,
+  "t_by": {
+   "QQQ": 2.4059,
+   "SPY": 2.6177,
+   "拿着不动": 2.217,
+   "拿得最多的那个标的": 2.6177
+  },
+  "t_late": 1.9234,
+  "beta_qqq": 0.1508,
+  "window": [
+   "2008-06-03",
+   "2026-12-23"
+  ],
+  "published": "2025-07-20",
+  "post_years": 1.43,
+  "post_t": 0.8919,
+  "post_alpha_ann": 0.0911,
+  "hold_days": 94.8,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 191,
+  "cost_bps": [
+   5.0,
+   5.0,
+   20.0,
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0906,
+   "cagr_qqq": 0.1613,
+   "win3y_vs_qqq": 0.1587,
+   "max_drawdown": -0.2257,
+   "sharpe_excess": 0.7667,
+   "sharpe_excess_qqq": 0.7139
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 5
+ },
+ "cum_qqq": 14.9895,
+ "cum_spy": 6.4294,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "TLT",
+  "GLD",
+  "DBC",
+  "UUP",
+  "SPY"
+ ],
+ "turnover_per_year": 5.21,
+ "share_of_days_invested": 1.0
+}

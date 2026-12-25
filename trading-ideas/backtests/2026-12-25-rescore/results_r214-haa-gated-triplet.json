@@ -1,0 +1,77 @@
+{
+ "id": "r214-haa-gated-triplet",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛及格",
+  "why": "全段 t 2.50，发表只有 0.1 年，信号还新",
+  "t": 2.5023,
+  "t_by": {
+   "QQQ": 2.5585,
+   "SPY": 2.8549,
+   "拿着不动": 2.9628,
+   "拿得最多的那个标的": 2.5585
+  },
+  "t_late": 2.5023,
+  "beta_qqq": 0.215,
+  "window": [
+   "2008-06-03",
+   "2026-12-23"
+  ],
+  "published": "2026-11-24",
+  "post_years": 0.08,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 61.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 342,
+  "cost_bps": [
+   20.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   8.0,
+   5.0,
+   5.0,
+   20.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1113,
+   "cagr_qqq": 0.1613,
+   "win3y_vs_qqq": 0.1587,
+   "max_drawdown": -0.1653,
+   "sharpe_excess": 0.8363,
+   "sharpe_excess_qqq": 0.7139
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   5
+  ],
+  "basket": 10
+ },
+ "cum_qqq": 14.9895,
+ "cum_spy": 6.4294,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "DBC",
+  "QQQ",
+  "IEF",
+  "GLD",
+  "TLT",
+  "BIL",
+  "EEM",
+  "EFA",
+  "IWM",
+  "VNQ",
+  "SPY"
+ ],
+ "turnover_per_year": 8.2,
+ "share_of_days_invested": 1.0
+}

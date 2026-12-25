@@ -1,0 +1,61 @@
+{
+ "id": "r883b-tv-etf-rotation-momentum-volatility-200dma",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -1.14，离 2 差 3.14（卡在对QQQ）",
+  "t": -1.137,
+  "t_by": {
+   "QQQ": -1.137,
+   "SPY": 0.2294,
+   "拿着不动": 1.3255,
+   "拿得最多的那个标的": 0.2294
+  },
+  "t_late": -1.0983,
+  "beta_qqq": 0.8869,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2026-12-23",
+  "post_years": 0.0,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 78.8,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 133,
+  "cost_bps": [
+   8.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1117,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.0417,
+   "max_drawdown": -0.5642,
+   "sharpe_excess": 0.5191,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 4
+ },
+ "cum_qqq": 18.0553,
+ "cum_spy": 7.4503,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "EEM",
+  "EFA",
+  "SPY",
+  "QQQ"
+ ],
+ "turnover_per_year": 6.31,
+ "share_of_days_invested": 1.0
+}

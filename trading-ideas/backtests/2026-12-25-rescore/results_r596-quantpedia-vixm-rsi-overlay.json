@@ -1,0 +1,58 @@
+{
+ "id": "r596-quantpedia-vixm-rsi-overlay",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -0.93，离 2 差 2.93（卡在对QQQ）",
+  "t": -0.9331,
+  "t_by": {
+   "QQQ": -0.9331,
+   "SPY": -0.7756,
+   "拿着不动": 2.0601,
+   "拿得最多的那个标的": -0.7756
+  },
+  "t_late": -0.6005,
+  "beta_qqq": 0.6938,
+  "window": [
+   "2011-01-06",
+   "2026-12-23"
+  ],
+  "published": "2026-12-16",
+  "post_years": 0.02,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 66.8,
+  "short_buys": 0.9836,
+  "short_line": true,
+  "trades": 121,
+  "cost_bps": [
+   0.579,
+   10.88
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1008,
+   "cagr_qqq": 0.1797,
+   "win3y_vs_qqq": 0.2115,
+   "max_drawdown": -0.3414,
+   "sharpe_excess": 0.5359,
+   "sharpe_excess_qqq": 0.8161
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "cum_qqq": 12.9239,
+ "cum_spy": 6.6051,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "VIXM"
+ ],
+ "signals": 60,
+ "turnover_per_year": 7.53,
+ "share_of_days_invested": 1.0
+}

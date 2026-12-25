@@ -1,0 +1,71 @@
+{
+ "id": "r681-kh002-tip-gate-rotation",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛及格",
+  "why": "全段 t 2.30，发表只有 0.0 年，信号还新",
+  "t": 2.2973,
+  "t_by": {
+   "QQQ": 2.366,
+   "SPY": 2.6476,
+   "拿着不动": 2.717,
+   "拿得最多的那个标的": 3.3784
+  },
+  "t_late": 2.2973,
+  "beta_qqq": 0.2338,
+  "window": [
+   "2007-03-06",
+   "2026-12-23"
+  ],
+  "published": "2026-12-19",
+  "post_years": 0.01,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 24.1,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 703,
+  "cost_bps": [
+   20.0,
+   5.0,
+   5.0,
+   8.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1152,
+   "cagr_qqq": 0.1599,
+   "win3y_vs_qqq": 0.1324,
+   "max_drawdown": -0.2017,
+   "sharpe_excess": 0.7663,
+   "sharpe_excess_qqq": 0.7035
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 9
+ },
+ "cum_qqq": 17.8103,
+ "cum_spy": 6.6898,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "VNQ",
+  "EFA",
+  "GLD",
+  "EEM",
+  "SPY",
+  "TLT",
+  "UUP",
+  "IEF",
+  "DBC"
+ ],
+ "turnover_per_year": 20.86,
+ "share_of_days_invested": 1.0
+}

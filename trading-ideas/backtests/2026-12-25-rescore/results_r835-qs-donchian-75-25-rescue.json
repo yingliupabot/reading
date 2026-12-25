@@ -1,0 +1,59 @@
+{
+ "id": "r835-qs-donchian-75-25-rescue",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t 1.13，离 2 差 0.87（卡在对拿着不动）",
+  "t": 1.1291,
+  "t_by": {
+   "QQQ": 2.3665,
+   "SPY": 2.4721,
+   "拿着不动": 1.1291,
+   "拿得最多的那个标的": 2.4721
+  },
+  "t_late": 1.1678,
+  "beta_qqq": 0.0186,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2026-12-22",
+  "post_years": 0.0,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 51.8,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 249,
+  "cost_bps": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "ours": true,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0505,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.125,
+   "max_drawdown": -0.0966,
+   "sharpe_excess": 0.5629,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 3
+ },
+ "cum_qqq": 18.0553,
+ "cum_spy": 7.4503,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "TLT",
+  "GLD"
+ ],
+ "turnover_per_year": 3.93,
+ "share_of_days_invested": 0.803
+}

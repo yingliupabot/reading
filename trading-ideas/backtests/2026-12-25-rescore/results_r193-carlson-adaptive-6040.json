@@ -1,0 +1,61 @@
+{
+ "id": "r193-carlson-adaptive-6040",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t 1.78，离 2 差 0.22（卡在对QQQ，晚半天成交）",
+  "t": 1.7841,
+  "t_by": {
+   "QQQ": 1.7972,
+   "SPY": 2.8227,
+   "拿着不动": 2.5619,
+   "拿得最多的那个标的": 2.8227
+  },
+  "t_late": 1.7841,
+  "beta_qqq": 0.4665,
+  "window": [
+   "2007-03-02",
+   "2026-12-23"
+  ],
+  "published": "2026-12-11",
+  "post_years": 0.03,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 220.7,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 110,
+  "cost_bps": [
+   5.0,
+   5.0,
+   20.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.121,
+   "cagr_qqq": 0.1585,
+   "win3y_vs_qqq": 0.2647,
+   "max_drawdown": -0.3557,
+   "sharpe_excess": 0.7965,
+   "sharpe_excess_qqq": 0.698
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 4
+ },
+ "cum_qqq": 17.3829,
+ "cum_spy": 6.5168,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "GLD",
+  "DBC",
+  "TLT"
+ ],
+ "turnover_per_year": 2.18,
+ "share_of_days_invested": 1.0
+}

@@ -1,0 +1,75 @@
+{
+ "id": "r233-country-dividend-carry",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -1.33，离 2 差 3.33（卡在对拿着不动，晚半天成交）",
+  "t": -1.3254,
+  "t_by": {
+   "QQQ": -0.8938,
+   "SPY": -1.125,
+   "拿着不动": -1.3159,
+   "拿得最多的那个标的": -0.9608
+  },
+  "t_late": -1.3254,
+  "beta_qqq": -0.024,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2013-08-31",
+  "post_years": 13.29,
+  "post_t": -1.0056,
+  "post_alpha_ann": -0.0322,
+  "hold_days": 307.4,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 200,
+  "cost_bps": [
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   5.0,
+   20.0,
+   20.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": -0.0143,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.0972,
+   "max_drawdown": -0.4721,
+   "sharpe_excess": -0.2102,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 11
+ },
+ "cum_qqq": 18.0553,
+ "cum_spy": 7.4503,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "EWU",
+  "EWA",
+  "EWS",
+  "EWJ",
+  "EWG",
+  "EWY",
+  "EWC",
+  "SPY",
+  "EWT",
+  "EWZ",
+  "EWH"
+ ],
+ "turnover_per_year": 3.09,
+ "share_of_days_invested": 1.0
+}

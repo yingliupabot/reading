@@ -1,0 +1,59 @@
+{
+ "id": "r295b-dow-theory-confirmation-weekly",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t 0.63，离 2 差 1.37（卡在对QQQ）",
+  "t": 0.6272,
+  "t_by": {
+   "QQQ": 0.6272,
+   "SPY": 1.0606,
+   "拿着不动": 1.0606,
+   "拿得最多的那个标的": 1.0606
+  },
+  "t_late": 0.9728,
+  "beta_qqq": 0.2664,
+  "window": [
+   "2006-01-05",
+   "2026-12-23"
+  ],
+  "published": "2026-12-12",
+  "post_years": 0.03,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 68.9,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 104,
+  "cost_bps": [
+   5.0,
+   5.0
+  ],
+  "ours": true,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.066,
+   "cagr_qqq": 0.1512,
+   "win3y_vs_qqq": 0.1528,
+   "max_drawdown": -0.1739,
+   "sharpe_excess": 0.481,
+   "sharpe_excess_qqq": 0.6676
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [
+   1
+  ],
+  "basket": 1
+ },
+ "cum_qqq": 18.0553,
+ "cum_spy": 7.4503,
+ "rf_source": "cache",
+ "rf_filled_days": 37,
+ "tickers": [
+  "SPY",
+  "SHY"
+ ],
+ "turnover_per_year": 9.84,
+ "share_of_days_invested": 1.0
+}

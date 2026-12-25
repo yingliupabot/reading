@@ -20,7 +20,7 @@ function run(idea, page) {
     const put = (rel, text) => { const p = path.join(dir, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); };
     put('读blog/index.html', BLOG);
     put('读blog/vault/vault.json', '{}');
-    put('trading-ideas/ideas/catalog.json', JSON.stringify({ ideas: [{ ...base, ...idea }] }));
+    put('trading-ideas/ideas/catalog.json', JSON.stringify({ ideas: [{ ...base, ...idea, twin: undefined }, ...(idea.twin ? [{ ...base, ...idea, ...idea.twin, twin: undefined }] : [])] }));
     put('trading-ideas/ideas/lyra-killed.json', '{"ideas":[]}');
     put('trading-ideas/index.html', page || RULES);
     put('trading-ideas/backtests/common/gate.py', GATE);
@@ -81,13 +81,15 @@ const cases = [
   ['新发表的不加线这句被删，拦', FAIL, 1, '发表不到一年是好事', RULES.replace('发表不到一年是好事', '')],
   ['只是文章的研读页，写了不打分，过', { status: 'published', verdict: null, wait: { group: '不打分', why: '只是文章，没有能测的规则' } }, 0, '查重通过'],
   ['只是文章的研读页，没写，拦', { status: 'published', verdict: null }, 1, '的 wait.group 是「没写」'],
+  ['同一个 TradingView 脚本换个国家域名又收一次，没点名，拦（写成两条）', { ...FAIL, source_url: 'https://www.tradingview.com/script/bA9UFcgj-SPY-Bear', twin: { id: 'r9002-y', title: '另一个标题', date_added: '2026-12-27', source_url: 'https://in.tradingview.com/script/bA9UFcgj-x/' } }, 1, '同一个来源（tradingview:bA9UFcgj）'],
+  ['两个不同的 TradingView 脚本，过', { ...FAIL, source_url: 'https://www.tradingview.com/script/bA9UFcgj-SPY-Bear', twin: { id: 'r9002-y', title: '另一个标题', date_added: '2026-12-27', source_url: 'https://www.tradingview.com/script/DV1Y6awM-SPY-Bear' } }, 0, '查重通过'],
   ['换门以前的旧条目，不查', { date_added: '2026-12-23', status: 'killed', verdict: 'fail', gate_version: OLD }, 0, '查重通过'],
 ];
 
 let bad = 0;
 for (const [name, idea, code, text, page] of cases) {
   const r = run(idea, page);
-  const ok = r.code === code && r.out.includes(text) && (code === 0 || idea.oms != null || /写成字母|写字母|等数据|老叫法/.test(name) || r.out.includes('AGENT.md「规则改动记录」') || r.out.includes('ideas/README.md 的 wait'));
+  const ok = r.code === code && r.out.includes(text) && (code === 0 || idea.oms != null || idea.twin || /写成字母|写字母|等数据|老叫法/.test(name) || r.out.includes('AGENT.md「规则改动记录」') || r.out.includes('ideas/README.md 的 wait'));
   if (!ok) { bad++; console.log('没过：' + name + '\n  期望退出码 ' + code + ' 且含「' + text + '」，实际 ' + r.code + '\n' + r.out.replace(/^/gm, '    ')); }
 }
 console.log(bad ? bad + ' 条没过' : 'ALL OK（' + cases.length + ' 条）');

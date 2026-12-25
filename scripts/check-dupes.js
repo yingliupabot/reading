@@ -90,6 +90,7 @@ function linkKey(raw) {
   if ((m = u.match(/abstract(?:_id)?=(\d{5,})/i)) && /ssrn/i.test(u)) return 'ssrn:' + m[1];
   if ((m = u.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/(?:shorts|live)\/)([\w-]{11})/i))) return 'youtube:' + m[1];
   if ((m = u.match(/doi\.org\/(10\.[^\s?#]+)/i))) return 'doi:' + m[1].toLowerCase();
+  if ((m = u.match(/tradingview\.com\/script\/([\w]{6,})/i))) return 'tradingview:' + m[1];    // in.、www. 和后面的标题都不算，编号一样就是同一个脚本
   u = u.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/#.*$/, '');
   u = u.replace(/[?&](utm_[^=&]+|ref|source|fbclid|gclid|si)=[^&]*/gi, '').replace(/\?$/, '');
   u = u.replace(/\/+$/, '');
