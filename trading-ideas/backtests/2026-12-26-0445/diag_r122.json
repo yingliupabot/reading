@@ -1,0 +1,28 @@
+{
+ "bear_days": 56,
+ "bear_cum_pct": -13.28,
+ "bear_2020": [
+  19,
+  -9.58
+ ],
+ "maxdd_pct": {
+  "准点": -20.14,
+  "晚一根": -25.11
+ },
+ "round_trips_per_year": 149.0,
+ "traded_days_share": 0.531,
+ "months_negative_share": 0.455,
+ "cost_drag_pp_per_year": 3.55,
+ "turnover_x_per_year": 838.0,
+ "t_by_cost_bps": {
+  "0.6": 2.08,
+  "0.85": 1.64,
+  "1.0": 1.38
+ },
+ "corr": {
+  "r13-noise-area-nq": 0.527,
+  "r914b-qqq-noise-area-vwap-voltarget": 0.589,
+  "r94-concretum-atr-breakout-baseline": 0.283,
+  "r91-tqqq-5min-orb": 0.144
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "t": 2.387,
+ "trades": 2978,
+ "t_late": 2.464,
+ "t_2x": 1.646,
+ "t_gross": 3.127,
+ "t_cost_plus_1bp": 0.639,
+ "t_cost_plus_2bp": -1.226,
+ "cost_bps": 0.424,
+ "window": [
+  "2016-12-16",
+  "2026-12-24"
+ ],
+ "by_period": {
+  "2016-12 到 2019（作者没用过）": {
+   "t_qqq": 1.89,
+   "ann_excess_pct": 15.33
+  },
+  "2020 到 2023（作者挑参数用的）": {
+   "t_qqq": 0.8,
+   "ann_excess_pct": 6.12
+  },
+  "2024 到 2025": {
+   "t_qqq": 0.84,
+   "ann_excess_pct": 9.83
+  },
+  "2026": {
+   "t_qqq": 1.54,
+   "ann_excess_pct": 24.7
+  }
+ },
+ "t_without_best_20_days": 0.4,
+ "corr_with_r914b": {
+  "strat": 0.589,
+  "late": 0.557,
+  "qqq": -0.002,
+  "spy": 0.005
+ },
+ "original": {
+  "t": 2.3865,
+  "t_late": 2.4932,
+  "trades": 2978
+ },
+ "match": true
+}

@@ -1,0 +1,66 @@
+{
+ "id": "r122-nas100-5min-trend",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛及格",
+  "why": "全段 t 2.39，发表只有 0.1 年，信号还新",
+  "t": 2.3865,
+  "t_by": {
+   "QQQ": 2.4018,
+   "SPY": 2.3865,
+   "拿着不动": 2.4018,
+   "拿得最多的那个标的": 2.4018
+  },
+  "t_late": 2.4932,
+  "beta_qqq": -0.0017,
+  "window": [
+   "2016-12-16",
+   "2026-12-24"
+  ],
+  "published": "2026-12-07",
+  "post_years": 0.05,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 0.3,
+  "short_buys": 0.0,
+  "short_line": true,
+  "trades": 2978,
+  "cost_bps": 0.424,
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1369,
+   "cagr_qqq": 0.1975,
+   "win3y_vs_qqq": 0.2857,
+   "max_drawdown": -0.2014,
+   "sharpe_excess": 0.7587,
+   "sharpe_excess_qqq": 0.7894
+  }
+ },
+ "rf_source": "hybrid（Ken French 到 2021-11-30 + FRED DTB3/252，GitHub 副本）",
+ "cum_strategy": 2.6058196269895975,
+ "cum_qqq": 5.061319149520952,
+ "cum_spy": 2.8364852486139265,
+ "sharpe_rf0": 0.9230517372765207,
+ "sharpe_rf0_spy": 0.8300539940612238,
+ "sharpe_rf0_qqq": 0.8973739145145601,
+ "bear_sharpe": -4.66411016951866,
+ "bear_sharpe_spy": -1.0770327196930702,
+ "maxdd_spy": -0.3369981365621446,
+ "maxdd_qqq": -0.35122466729154544,
+ "yearly": {
+  "2016": 0.0282,
+  "2017": 0.0466,
+  "2018": 0.1646,
+  "2019": 0.2871,
+  "2020": -0.0674,
+  "2021": -0.0404,
+  "2022": 0.1374,
+  "2023": 0.2936,
+  "2024": 0.2377,
+  "2025": 0.0509,
+  "2026": 0.3054
+ },
+ "t_gross_qqq_spy": 3.127
+}
