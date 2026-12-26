@@ -1,0 +1,60 @@
+{
+ "id": "r20-breakeven-tip",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -0.48，离 2 差 2.48（卡在对拿着不动，晚半天成交）",
+  "t": -0.4778,
+  "t_by": {
+   "QQQ": 1.5475,
+   "SPY": 1.5293,
+   "拿着不动": -0.4625,
+   "拿得最多的那个标的": -0.1051
+  },
+  "t_late": -0.4778,
+  "beta_qqq": -0.0551,
+  "window": [
+   "2006-02-02",
+   "2026-12-24"
+  ],
+  "published": "2026-11-16",
+  "post_years": 0.11,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 68.3,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 153,
+  "cost_bps": [
+   20.0,
+   5.0
+  ],
+  "ours": true,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0289,
+   "cagr_qqq": 0.1515,
+   "win3y_vs_qqq": 0.1389,
+   "max_drawdown": -0.2255,
+   "sharpe_excess": 0.2036,
+   "sharpe_excess_qqq": 0.6689
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 38,
+ "tickers": [
+  "TIP",
+  "IEF"
+ ],
+ "cost_bps": [
+  20.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 7.286,
+ "cum_qqq": 18.2994,
+ "cum_spy": 7.5438
+}

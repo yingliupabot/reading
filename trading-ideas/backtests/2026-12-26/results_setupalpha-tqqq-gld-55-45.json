@@ -1,0 +1,60 @@
+{
+ "id": "setupalpha-tqqq-gld-55-45",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "不打分",
+  "why": "只有 2 笔交易，不到 100 笔",
+  "t": -0.4175,
+  "t_by": {
+   "QQQ": 0.7379,
+   "SPY": 1.7285,
+   "拿着不动": -0.4175,
+   "拿得最多的那个标的": 1.2926
+  },
+  "t_late": -0.4175,
+  "beta_qqq": 1.6571,
+  "window": [
+   "2010-04-05",
+   "2026-12-24"
+  ],
+  "published": "2026-12-02",
+  "post_years": 0.06,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 4211.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 2,
+  "cost_bps": [
+   5.0,
+   5.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "替代 QQQ",
+  "report_only": {
+   "cagr": 0.289,
+   "cagr_qqq": 0.182,
+   "win3y_vs_qqq": 0.9455,
+   "max_drawdown": -0.5743,
+   "sharpe_excess": 0.8493,
+   "sharpe_excess_qqq": 0.8299
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 38,
+ "tickers": [
+  "TQQQ",
+  "GLD"
+ ],
+ "cost_bps": [
+  5.0,
+  5.0
+ ],
+ "turnover_per_year_oneway": 0.0,
+ "cum_qqq": 15.1824,
+ "cum_spy": 7.3654
+}

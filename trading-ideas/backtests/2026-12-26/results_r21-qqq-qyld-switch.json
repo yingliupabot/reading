@@ -1,0 +1,60 @@
+{
+ "id": "r21-qqq-qyld-switch",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -1.15，离 2 差 3.15（卡在对QQQ）",
+  "t": -1.1511,
+  "t_by": {
+   "QQQ": -1.1511,
+   "SPY": 0.3628,
+   "拿着不动": 0.2196,
+   "拿得最多的那个标的": -1.1511
+  },
+  "t_late": -0.9947,
+  "beta_qqq": 0.8573,
+  "window": [
+   "2014-01-06",
+   "2026-12-24"
+  ],
+  "published": "2026-11-17",
+  "post_years": 0.1,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 52.7,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 123,
+  "cost_bps": [
+   5.0,
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1382,
+   "cagr_qqq": 0.1819,
+   "win3y_vs_qqq": 0.225,
+   "max_drawdown": -0.3318,
+   "sharpe_excess": 0.6604,
+   "sharpe_excess_qqq": 0.7886
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 2
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 38,
+ "tickers": [
+  "QQQ",
+  "QYLD"
+ ],
+ "cost_bps": [
+  5.0,
+  20.0
+ ],
+ "turnover_per_year_oneway": 9.422,
+ "cum_qqq": 7.7422,
+ "cum_spy": 4.039
+}

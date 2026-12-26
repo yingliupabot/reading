@@ -1,0 +1,57 @@
+{
+ "id": "msci-usa-minvol-usmv",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "不打分",
+  "why": "只有 1 笔交易，不到 100 笔",
+  "t": 0.466,
+  "t_by": {
+   "QQQ": 0.6533,
+   "SPY": 0.466,
+   "拿着不动": 8.634,
+   "拿得最多的那个标的": 8.634
+  },
+  "t_late": 0.466,
+  "beta_qqq": 0.4817,
+  "window": [
+   "2011-12-02",
+   "2026-12-24"
+  ],
+  "published": "2008-05-30",
+  "post_years": 15.03,
+  "post_t": 0.466,
+  "post_alpha_ann": 0.0075,
+  "hold_days": 3789.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 1,
+  "cost_bps": [
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1164,
+   "cagr_qqq": 0.1901,
+   "win3y_vs_qqq": 0.0,
+   "max_drawdown": -0.331,
+   "sharpe_excess": 0.7644,
+   "sharpe_excess_qqq": 0.8593
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 38,
+ "tickers": [
+  "USMV"
+ ],
+ "cost_bps": [
+  20.0
+ ],
+ "turnover_per_year_oneway": 0.0,
+ "cum_qqq": 12.7043,
+ "cum_spy": 6.7233
+}

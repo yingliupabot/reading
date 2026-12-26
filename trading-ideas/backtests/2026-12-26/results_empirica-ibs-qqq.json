@@ -1,0 +1,57 @@
+{
+ "id": "empirica-ibs-qqq",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t 0.79，离 2 差 1.21（卡在对QQQ，晚半天成交）",
+  "t": 0.7899,
+  "t_by": {
+   "QQQ": 1.5757,
+   "SPY": 2.2137,
+   "拿着不动": 1.5757,
+   "拿得最多的那个标的": 1.5757
+  },
+  "t_late": 0.7899,
+  "beta_qqq": 0.5042,
+  "window": [
+   "2006-01-24",
+   "2026-12-24"
+  ],
+  "published": "2014-01-01",
+  "post_years": 12.96,
+  "post_t": 0.7854,
+  "post_alpha_ann": 0.0237,
+  "hold_days": 3.2,
+  "short_buys": 1.0,
+  "short_line": true,
+  "trades": 1196,
+  "cost_bps": [
+   1.093
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1254,
+   "cagr_qqq": 0.1525,
+   "win3y_vs_qqq": 0.3056,
+   "max_drawdown": -0.3013,
+   "sharpe_excess": 0.7222,
+   "sharpe_excess_qqq": 0.6727
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 38,
+ "tickers": [
+  "QQQ"
+ ],
+ "cost_bps": [
+  1.093
+ ],
+ "turnover_per_year_oneway": 57.207,
+ "cum_qqq": 18.2947,
+ "cum_spy": 7.5674
+}

@@ -1,0 +1,54 @@
+{
+ "id": "openfamilyoffice-prefomc-overlay",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "初筛不及格",
+  "why": "全段 t -3.04，离 2 差 5.04（卡在对SPY，晚半天成交）",
+  "t": -3.0352,
+  "t_by": {
+   "QQQ": -0.2357,
+   "SPY": 1.5151,
+   "拿着不动": 1.5151,
+   "拿得最多的那个标的": 1.5151
+  },
+  "t_late": -3.0352,
+  "beta_qqq": 0.832,
+  "window": [
+   "2006-01-03",
+   "2026-12-24"
+  ],
+  "published": "2026-12-10",
+  "post_years": 0.04,
+  "post_t": null,
+  "post_alpha_ann": null,
+  "hold_days": 31.3,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 347,
+  "cost_bps": 5.0,
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.1234,
+   "cagr_qqq": 0.152,
+   "win3y_vs_qqq": 0.1528,
+   "max_drawdown": -0.5017,
+   "sharpe_excess": 0.5878,
+   "sharpe_excess_qqq": 0.6706
+  }
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 38,
+ "tickers": [
+  "SPY",
+  "IVV"
+ ],
+ "cost_bps": [
+  5.0,
+  5.0
+ ],
+ "cum_qqq": 18.3554,
+ "cum_spy": 7.5572,
+ "note": "site_tier faithful execution; judge weight-lag version t=-3.06 discarded as execution artifact"
+}

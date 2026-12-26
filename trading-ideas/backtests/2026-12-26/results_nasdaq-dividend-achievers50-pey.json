@@ -1,0 +1,57 @@
+{
+ "id": "nasdaq-dividend-achievers50-pey",
+ "tier": {
+  "tier_version": "v2026-12-25",
+  "grade": "不打分",
+  "why": "只有 1 笔交易，不到 100 笔",
+  "t": -1.3869,
+  "t_by": {
+   "QQQ": -0.6316,
+   "SPY": -0.9039,
+   "拿着不动": -1.3869,
+   "拿得最多的那个标的": -1.3869
+  },
+  "t_late": -1.3869,
+  "beta_qqq": 0.6394,
+  "window": [
+   "2006-02-02",
+   "2026-12-24"
+  ],
+  "published": "2005-11-05",
+  "post_years": 20.86,
+  "post_t": -0.9039,
+  "post_alpha_ann": -0.0254,
+  "hold_days": 5259.0,
+  "short_buys": 0.0,
+  "short_line": false,
+  "trades": 1,
+  "cost_bps": [
+   20.0
+  ],
+  "ours": false,
+  "todays_list": false,
+  "use": "组合零件",
+  "report_only": {
+   "cagr": 0.0648,
+   "cagr_qqq": 0.1515,
+   "win3y_vs_qqq": 0.0833,
+   "max_drawdown": -0.7281,
+   "sharpe_excess": 0.3128,
+   "sharpe_excess_qqq": 0.6689
+  },
+  "fill": "次日开盘和次日收盘，取差的",
+  "cash_like": [],
+  "basket": 1
+ },
+ "rf_source": "dartmouth",
+ "rf_filled_days": 38,
+ "tickers": [
+  "PEY"
+ ],
+ "cost_bps": [
+  20.0
+ ],
+ "turnover_per_year_oneway": 0.0,
+ "cum_qqq": 18.2994,
+ "cum_spy": 7.5438
+}
