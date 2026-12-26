@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "readme": "点子挖掘机的真相源。加新点子前先全文搜索本文件：已存在的点子直接跳过，不存在的才新增。status: backlog=还没有成绩(分到哪一组看 wait) in_progress=扒取中(一次只允许一个) published=已发布笔记 killed=已测/已放弃(留死因)。updated_by=这一条最后一次是谁改的(muse / claude，谁改谁写；2026-11-30 前按 git 历史回填)。verdict: win=跑赢baseline fail=没跑赢 inconclusive= inconclusive null=资料型无回测。",
  "ideas": [
   {
@@ -9928,7 +9928,7 @@
    "baseline": "SPY buy-hold",
    "date_added": "2026-11-16",
    "updated_by": "muse",
-   "date_updated": "2026-11-16",
+   "date_updated": "2026-12-26",
    "kind": "strategy",
    "note_url": null,
    "priority": null,
@@ -9938,8 +9938,8 @@
    "source_name": "自研组合（信号源 FRED T10YIE，10-Year Breakeven Inflation Rate）",
    "source_url": "https://fred.stlouisfed.org/series/T10YIE",
    "claim": "FRED T10YIE 的 63 日变化 >0 → 持有 TIP（通胀保值债），≤0 → 持有 IEF（名义中久期国债）；月末重估、次月首个交易日执行；Sharpe 跑赢同期 SPY buy-and-hold +0.5。",
-   "status": "backlog",
-   "verdict": "blocked",
+   "status": "killed",
+   "verdict": "fail",
    "tags": [
     "breakeven-inflation",
     "tips",
@@ -9947,16 +9947,93 @@
     "rotation",
     "monthly"
    ],
-   "result": null,
-   "notes": "2026-11-16 新点子 hunting，未测，翻转次数门 blocked：T10YIE 63 日变化月频信号，240 个月（2006-11→2026-10）中 TIP 130 月 / IEF 110 月，仅 87 次翻转 → legs 88 <100，直接 blocked，未跑回测。FRED T10YIE 数据已验证可拉（2003-01-02 起）。与已杀亲戚区别：r4-inflation-hedge-rotation 是通胀冲击事件切换防守腿（TLT vs GLD/短债），本条用盈亏平衡通胀率的动量轮动 TIP/IEF。产物：goals/idea-catalog/hidden_files/2026-11-16-daily-digging/（PRE_REGISTER.md §3h）。",
+   "result": {
+    "sample": "2006-02-02->2026-12-24",
+    "trades": 153,
+    "alpha_t": -0.4778,
+    "alpha_t_by": {
+     "QQQ": 1.5475,
+     "SPY": 1.5293,
+     "拿着不动": -0.4625,
+     "拿得最多的那个标的": -0.1051
+    },
+    "t_late": -0.4778,
+    "cagr_ann_pct": 2.89,
+    "cagr_qqq_ann_pct": 15.15,
+    "max_dd_pct": -22.55,
+    "win3y_vs_qqq": 0.1389,
+    "sharpe_excess": 0.2036,
+    "sharpe_excess_qqq": 0.6689,
+    "gate_tier": "初筛不及格",
+    "label": "组合零件",
+    "cost_bps": [
+     20.0,
+     5.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1829.9,
+    "cum_spy_pct": 754.4
+   },
+   "notes": "【初筛不及格】2026-12-26 muse 按分层门 v2026-12-25 判（judge，库里「能测」第一顺位先测）：全段 t -0.48，卡在对拿着不动（TIP/IEF 等权），离 2 差 2.48；自研规则（ours）及格线是 t 到 3。窗口 2006-01→2026-12-24，153 笔，平均拿 68 天。年化 2.89%/年对 QQQ 15.15%/年，最大回撤 -22.6%。盈亏平衡通胀率 63 日动量对 TIP/IEF 相对收益没有预测力，信号本身是负的，放弃抢救（改窗口属事后挑参）。亲戚 r4-inflation-hedge-rotation 是通胀冲击事件切换，机制不同。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch1.md、backtest_batch1.py）。",
    "strategy_type": "配置轮动",
    "frequency": "月频",
    "asset": "TIP/IEF/SPY",
-   "wait": {
-    "group": "能测",
-    "why": "数据：美国财政部的利率。以前说交易太少，按现在的数法约 174 笔，够了。",
-    "first": true
-   }
+   "published": "2026-11-16",
+   "published_source": "本站收录日（自研组合）",
+   "family": "breakeven-inflation-rotation",
+   "relatives": [
+    "r4-inflation-hedge-rotation"
+   ],
+   "trials": 1,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t -0.48，离 2 差 2.48（卡在对拿着不动，晚半天成交）",
+    "t": -0.4778,
+    "t_by": {
+     "QQQ": 1.5475,
+     "SPY": 1.5293,
+     "拿着不动": -0.4625,
+     "拿得最多的那个标的": -0.1051
+    },
+    "t_late": -0.4778,
+    "beta_qqq": -0.0551,
+    "window": [
+     "2006-02-02",
+     "2026-12-24"
+    ],
+    "published": "2026-11-16",
+    "post_years": 0.11,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 68.3,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 153,
+    "cost_bps": [
+     20.0,
+     5.0
+    ],
+    "ours": true,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.0289,
+     "cagr_qqq": 0.1515,
+     "win3y_vs_qqq": 0.1389,
+     "max_drawdown": -0.2255,
+     "sharpe_excess": 0.2036,
+     "sharpe_excess_qqq": 0.6689
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 2
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "信号为负：对等权篮子 t -0.48",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
+   "kill_reason": "全段 t -0.48，离 2 差 2.48（卡在对拿着不动，晚半天成交）"
   },
   {
    "aliases": [],
@@ -10461,7 +10538,7 @@
    "baseline": "SPY buy-hold",
    "date_added": "2026-11-17",
    "updated_by": "muse",
-   "date_updated": "2026-11-17",
+   "date_updated": "2026-12-26",
    "kind": "strategy",
    "note_url": null,
    "priority": null,
@@ -10471,8 +10548,8 @@
    "source_name": "FinLab, “Covered Call ETF, Mag 7 and Dividend Stock Backtests vs QQQ”，2026-11（更新 2026-11-03）",
    "source_url": "https://finlab.finance/en/blog/covered-call-etf-mag-7-dividend-backtest",
    "claim": "QQQ 高于 200 日均线持 QQQ、否则持 QYLD（纳斯达克 100 备兑看涨 ETF），次日收盘执行；Sharpe 跑赢同期 SPY buy-and-hold +0.5。",
-   "status": "backlog",
-   "verdict": "blocked",
+   "status": "killed",
+   "verdict": "fail",
    "tags": [
     "qqq",
     "qyld",
@@ -10480,15 +10557,94 @@
     "trend-switch",
     "200-day-ma"
    ],
-   "result": null,
-   "notes": "2026-11-17 新点子 hunting，交易数门 blocked，记 backlog，未硬测。Blocked 理由（本轮实数）：QQQ 日线 2014→2026，200 日均线穿越 62 次 → 约 62 腿 <100 下限（与 r6-spy-tlt-relmom、r12-tqqq-qqq-band 同一 legs 口径：切换次数计腿）。FinLab 自测亦 Fails（Sharpe 0.89 vs QQQ 0.93）。与已杀亲戚区别：防守腿是备兑 ETF（卖出看涨期权收权利金、平滑收益）而非 TLT/现金/BIL，库内尚无以备兑 ETF 作防守腿的条目。产物：goals/idea-catalog/hidden_files/2026-11-17-daily-digging/（PRE_REGISTER.md §3c）。",
+   "result": {
+    "sample": "2014-01-06->2026-12-24",
+    "trades": 123,
+    "alpha_t": -1.1511,
+    "alpha_t_by": {
+     "QQQ": -1.1511,
+     "SPY": 0.3628,
+     "拿着不动": 0.2196,
+     "拿得最多的那个标的": -1.1511
+    },
+    "t_late": -0.9947,
+    "cagr_ann_pct": 13.82,
+    "cagr_qqq_ann_pct": 18.19,
+    "max_dd_pct": -33.18,
+    "win3y_vs_qqq": 0.225,
+    "sharpe_excess": 0.6604,
+    "sharpe_excess_qqq": 0.7886,
+    "gate_tier": "初筛不及格",
+    "label": "组合零件",
+    "cost_bps": [
+     5.0,
+     20.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 774.2,
+    "cum_spy_pct": 403.9
+   },
+   "notes": "【初筛不及格】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：全段 t -1.15，卡在对 QQQ，离 2 差 3.15。窗口 2014-01→2026-12-24（QYLD 2013-12 上市），123 笔。年化 13.82%/年对 QQQ 18.19%/年，最大回撤 -33.2%。备兑防守腿在牛市里持续拖累、熊市里也挡不住，放弃抢救。亲戚 r6/r12 防守腿是 TLT/现金。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch1.md、backtest_batch1.py）。",
    "strategy_type": "动量/趋势",
    "frequency": "日频",
    "asset": "QQQ/SPY",
-   "wait": {
-    "group": "能测",
-    "why": "数据：Yahoo 价格。以前说交易太少，按现在的数法约 124 笔，够了。"
-   }
+   "published": "2026-11-17",
+   "published_source": "本站收录日（原文日期查不到）",
+   "family": "ma200-switch",
+   "relatives": [
+    "r6-spy-tlt-relmom",
+    "r12-tqqq-qqq-band"
+   ],
+   "trials": 1,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t -1.15，离 2 差 3.15（卡在对QQQ）",
+    "t": -1.1511,
+    "t_by": {
+     "QQQ": -1.1511,
+     "SPY": 0.3628,
+     "拿着不动": 0.2196,
+     "拿得最多的那个标的": -1.1511
+    },
+    "t_late": -0.9947,
+    "beta_qqq": 0.8573,
+    "window": [
+     "2014-01-06",
+     "2026-12-24"
+    ],
+    "published": "2026-11-17",
+    "post_years": 0.1,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 52.7,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 123,
+    "cost_bps": [
+     5.0,
+     20.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1382,
+     "cagr_qqq": 0.1819,
+     "win3y_vs_qqq": 0.225,
+     "max_drawdown": -0.3318,
+     "sharpe_excess": 0.6604,
+     "sharpe_excess_qqq": 0.7886
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 2
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "备兑防守腿拖累：对 QQQ t -1.15",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
+   "kill_reason": "全段 t -1.15，离 2 差 3.15（卡在对QQQ）"
   },
   {
    "aliases": [],
@@ -29271,7 +29427,7 @@
    "source_url": "https://bestfolio.app/blog/new-strategies-december-2026",
    "aliases": [],
    "date_added": "2026-12-11",
-   "updated_by": "claude",
+   "updated_by": "muse",
    "status": "candidate",
    "verdict": "candidate",
    "claim": "10 只资产中取 3/6/12 月动量胜过国库券者、取前 5 名、再取过去 1 年彼此相关性最低的 3 只、各 1/3；HAA 的 TIPS 金丝雀决定是否投资。",
@@ -29360,7 +29516,7 @@
    ],
    "trials": null,
    "deployment": null,
-   "date_updated": "2026-12-25",
+   "date_updated": "2026-12-26",
    "strategy_type": "配置轮动",
    "frequency": "月频",
    "asset": "多资产ETF",
@@ -29424,7 +29580,13 @@
    "published_source": "bestfolio.app 博客日期 2026-11-24",
    "kill_reason": null,
    "checked_by": "claude",
-   "checked_on": "2026-12-25"
+   "checked_on": "2026-12-25",
+   "handed_on": "2026-12-26",
+   "handoff": {
+    "status": "ready",
+    "checklist": "trading-ideas/backtests/handoff/r214-haa-gated-triplet/HANDOFF.md",
+    "reason": "第 1 到 8 项核对过，等 lyra 的 OMS 来取"
+   }
   },
   {
    "id": "r215-cpavlov-insider-opportunistic",
@@ -108977,6 +109139,1367 @@
     "r120-basis-momentum-asymmetry"
    ],
    "claim": "r944 和 r945 的权重各乘一半，其余不变，月调。"
+  },
+  {
+   "id": "r949-setupalpha-qld-gld-shy-roc126",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "momentum",
+    "rotation"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "SetupAlpha QLD/GLD/SHY 126 日动量 Top-1 月频轮动",
+   "source": "blog",
+   "source_name": "SetupAlpha",
+   "source_url": "https://setupalpha.com/blogs/learn/realtest-leveraged-3-etf-rotation-tqqq-qld-gld-shy-code",
+   "claim": "月末对 QLD/GLD/SHY 算 126 日 ROC，全仓持有排名第 1，下月再排。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "etf-momentum-rotation",
+   "relatives": [
+    "r635-spy-gld-tlt-momentum-rotation",
+    "r926-investmquest-ma-rotation-qqq"
+   ],
+   "trials": 2,
+   "strategy_type": "配置轮动",
+   "frequency": "月频",
+   "asset": "QLD/GLD/SHY",
+   "market": "美国ETF",
+   "published": "2026-12-02",
+   "published_source": "页面标注 December 02, 2026",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "不打分",
+    "why": "只有 97 笔交易，不到 100 笔",
+    "t": 0.4024,
+    "t_by": {
+     "QQQ": 1.0791,
+     "SPY": 1.8097,
+     "拿着不动": 0.668,
+     "拿得最多的那个标的": 1.1915
+    },
+    "t_late": 0.4024,
+    "beta_qqq": 0.9493,
+    "window": [
+     "2007-02-02",
+     "2026-12-24"
+    ],
+    "published": "2026-12-02",
+    "post_years": 0.06,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 102.2,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 97,
+    "cost_bps": [
+     20.0,
+     5.0,
+     5.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1843,
+     "cagr_qqq": 0.157,
+     "win3y_vs_qqq": 0.5441,
+     "max_drawdown": -0.527,
+     "sharpe_excess": 0.634,
+     "sharpe_excess_qqq": 0.6918
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 3
+   },
+   "result": {
+    "sample": "2007-02-02->2026-12-24",
+    "trades": 97,
+    "alpha_t": 0.4024,
+    "alpha_t_by": {
+     "QQQ": 1.0791,
+     "SPY": 1.8097,
+     "拿着不动": 0.668,
+     "拿得最多的那个标的": 1.1915
+    },
+    "t_late": 0.4024,
+    "cagr_ann_pct": 18.43,
+    "cagr_qqq_ann_pct": 15.7,
+    "max_dd_pct": -52.7,
+    "win3y_vs_qqq": 0.5441,
+    "sharpe_excess": 0.634,
+    "sharpe_excess_qqq": 0.6918,
+    "gate_tier": "不打分",
+    "label": "组合零件",
+    "cost_bps": [
+     20.0,
+     5.0,
+     5.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1704.9,
+    "cum_spy_pct": 635.1
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "交易 97 笔不到 100；回撤 -52.7%",
+   "notes": "【不打分】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：只有 97 笔交易，不到 100 笔。全段 t 0.40（不打分，数字仅供参考），年化 18.43%/年对 QQQ 15.70%/年，最大回撤 -52.7%。作者自报 40 笔、年化 15.35%/年。亲戚 r950-setupalpha-spy-gld-shy-roc126 是同文无杠杆版，r635 是三周期复合动量+TLT 腿，r926 是均线开关。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch2.md、backtest_batch2.py）。",
+   "status": "backlog",
+   "verdict": "blocked",
+   "ready_to_trade": "🔴 不建议：不打分（交易数/窗口不足）",
+   "kill_reason": null,
+   "wait": {
+    "group": "不打分",
+    "why": "只有 97 笔交易，不到 100 笔"
+   }
+  },
+  {
+   "id": "r950-setupalpha-spy-gld-shy-roc126",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "momentum",
+    "rotation"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "SetupAlpha SPY/GLD/SHY 126 日动量 Top-1 月频轮动",
+   "source": "blog",
+   "source_name": "SetupAlpha",
+   "source_url": "https://setupalpha.com/blogs/learn/realtest-leveraged-3-etf-rotation-tqqq-qld-gld-shy-code",
+   "claim": "月末对 SPY/GLD/SHY 算 126 日 ROC，全仓持有排名第 1（r949 无杠杆版）。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "etf-momentum-rotation",
+   "relatives": [
+    "r949-setupalpha-qld-gld-shy-roc126",
+    "r635-spy-gld-tlt-momentum-rotation"
+   ],
+   "trials": 2,
+   "strategy_type": "配置轮动",
+   "frequency": "月频",
+   "asset": "SPY/GLD/SHY",
+   "market": "美国ETF",
+   "published": "2026-12-02",
+   "published_source": "页面标注 December 02, 2026",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t 0.82，离 2 差 1.18（卡在对拿着不动，晚半天成交）",
+    "t": 0.8163,
+    "t_by": {
+     "QQQ": 1.4939,
+     "SPY": 1.8278,
+     "拿着不动": 0.8837,
+     "拿得最多的那个标的": 1.8278
+    },
+    "t_late": 0.8163,
+    "beta_qqq": 0.316,
+    "window": [
+     "2007-02-02",
+     "2026-12-24"
+    ],
+    "published": "2026-12-02",
+    "post_years": 0.06,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 94.5,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 105,
+    "cost_bps": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1074,
+     "cagr_qqq": 0.157,
+     "win3y_vs_qqq": 0.1618,
+     "max_drawdown": -0.4476,
+     "sharpe_excess": 0.5948,
+     "sharpe_excess_qqq": 0.6918
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 3
+   },
+   "result": {
+    "sample": "2007-02-02->2026-12-24",
+    "trades": 105,
+    "alpha_t": 0.8163,
+    "alpha_t_by": {
+     "QQQ": 1.4939,
+     "SPY": 1.8278,
+     "拿着不动": 0.8837,
+     "拿得最多的那个标的": 1.8278
+    },
+    "t_late": 0.8163,
+    "cagr_ann_pct": 10.74,
+    "cagr_qqq_ann_pct": 15.7,
+    "max_dd_pct": -44.76,
+    "win3y_vs_qqq": 0.1618,
+    "sharpe_excess": 0.5948,
+    "sharpe_excess_qqq": 0.6918,
+    "gate_tier": "初筛不及格",
+    "label": "组合零件",
+    "cost_bps": [
+     5.0,
+     5.0,
+     5.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1704.9,
+    "cum_spy_pct": 635.1
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "对等权篮子 t 0.82，轮动无增量",
+   "notes": "【初筛不及格】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：全段 t 0.82，卡在对拿着不动，离 2 差 1.18。105 笔，年化 10.74%/年对 QQQ 15.70%/年，最大回撤 -44.8%。同文杠杆版 r949-setupalpha-qld-gld-shy-roc126 交易笔数不够不打分。纯相对排名对等权篮子没有增量，放弃抢救。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch2.md、backtest_batch2.py）。",
+   "status": "killed",
+   "verdict": "fail",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
+   "kill_reason": "全段 t 0.82，离 2 差 1.18（卡在对拿着不动，晚半天成交）"
+  },
+  {
+   "id": "r951-setupalpha-tqqq-gld-55-45",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "leveraged",
+    "rebalance"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "SetupAlpha 55% TQQQ / 45% GLD 月频再平衡",
+   "source": "blog",
+   "source_name": "SetupAlpha",
+   "source_url": "https://setupalpha.com/blogs/learn/realtest-tqqq-tmf-gld-leveraged-rebalancing-hfea-backtest-code",
+   "claim": "月末再平衡到 TQQQ 55%/GLD 45% 固定权重，无信号。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "hfea",
+   "relatives": [
+    "r10-hfea-quarterly",
+    "r219-letf-baseline-upro-zroz-gld-kmlm"
+   ],
+   "trials": 1,
+   "strategy_type": "静态配置",
+   "frequency": "月频",
+   "asset": "TQQQ/GLD",
+   "market": "美国ETF",
+   "published": "2026-12-02",
+   "published_source": "页面标注 December 02, 2026",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "不打分",
+    "why": "只有 2 笔交易，不到 100 笔",
+    "t": -0.4175,
+    "t_by": {
+     "QQQ": 0.7379,
+     "SPY": 1.7285,
+     "拿着不动": -0.4175,
+     "拿得最多的那个标的": 1.2926
+    },
+    "t_late": -0.4175,
+    "beta_qqq": 1.6571,
+    "window": [
+     "2010-04-05",
+     "2026-12-24"
+    ],
+    "published": "2026-12-02",
+    "post_years": 0.06,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 4211.0,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 2,
+    "cost_bps": [
+     5.0,
+     5.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "替代 QQQ",
+    "report_only": {
+     "cagr": 0.289,
+     "cagr_qqq": 0.182,
+     "win3y_vs_qqq": 0.9455,
+     "max_drawdown": -0.5743,
+     "sharpe_excess": 0.8493,
+     "sharpe_excess_qqq": 0.8299
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 2
+   },
+   "result": {
+    "sample": "2010-04-05->2026-12-24",
+    "trades": 2,
+    "alpha_t": -0.4175,
+    "alpha_t_by": {
+     "QQQ": 0.7379,
+     "SPY": 1.7285,
+     "拿着不动": -0.4175,
+     "拿得最多的那个标的": 1.2926
+    },
+    "t_late": -0.4175,
+    "cagr_ann_pct": 28.9,
+    "cagr_qqq_ann_pct": 18.2,
+    "max_dd_pct": -57.43,
+    "win3y_vs_qqq": 0.9455,
+    "sharpe_excess": 0.8493,
+    "sharpe_excess_qqq": 0.8299,
+    "gate_tier": "不打分",
+    "label": "替代 QQQ",
+    "cost_bps": [
+     5.0,
+     5.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1518.2,
+    "cum_spy_pct": 736.5
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "替代 QQQ",
+   "key_flaw": "静态权重交易 2 笔；回撤 -57.4%",
+   "notes": "【不打分】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：只有 2 笔交易（只调大小不算笔数），不到 100 笔。全段 t -0.42，年化 28.90%/年对 QQQ 18.20%/年，最大回撤 -57.4%。年化高是 3 倍杠杆 beta 不是 alpha。亲戚 r952-setupalpha-regime-hfea 是同文加趋势门版，r10 HFEA 是 UPRO/TMF 季频。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch2.md、backtest_batch2.py）。",
+   "status": "backlog",
+   "verdict": "blocked",
+   "ready_to_trade": "🔴 不建议：不打分（交易数/窗口不足）",
+   "kill_reason": null,
+   "wait": {
+    "group": "不打分",
+    "why": "只有 2 笔交易，不到 100 笔"
+   }
+  },
+  {
+   "id": "r952-setupalpha-regime-hfea",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "leveraged",
+    "trend"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "SetupAlpha Regime-Protected HFEA（SPY 200 日门）",
+   "source": "blog",
+   "source_name": "SetupAlpha",
+   "source_url": "https://setupalpha.com/blogs/learn/realtest-tqqq-tmf-gld-leveraged-rebalancing-hfea-backtest-code",
+   "claim": "月末 SPY 在 200 日线上持 TQQQ55/GLD25/TMF20，否则 GLD50/SHY50。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "hfea",
+   "relatives": [
+    "r951-setupalpha-tqqq-gld-55-45",
+    "r10-hfea-quarterly"
+   ],
+   "trials": 1,
+   "strategy_type": "配置轮动",
+   "frequency": "月频",
+   "asset": "TQQQ/GLD/TMF/SHY",
+   "market": "美国ETF",
+   "published": "2026-12-02",
+   "published_source": "页面标注 December 02, 2026",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "不打分",
+    "why": "只有 59 笔交易，不到 100 笔",
+    "t": 0.1769,
+    "t_by": {
+     "QQQ": 0.245,
+     "SPY": 1.0321,
+     "拿着不动": 0.2201,
+     "拿得最多的那个标的": 0.3738
+    },
+    "t_late": 0.1769,
+    "beta_qqq": 1.0048,
+    "window": [
+     "2010-04-05",
+     "2026-12-24"
+    ],
+    "published": "2026-12-02",
+    "post_years": 0.06,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 257.6,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 59,
+    "cost_bps": [
+     5.0,
+     5.0,
+     20.0,
+     5.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1758,
+     "cagr_qqq": 0.182,
+     "win3y_vs_qqq": 0.6545,
+     "max_drawdown": -0.5799,
+     "sharpe_excess": 0.6652,
+     "sharpe_excess_qqq": 0.8299
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [
+     3
+    ],
+    "basket": 3
+   },
+   "result": {
+    "sample": "2010-04-05->2026-12-24",
+    "trades": 59,
+    "alpha_t": 0.1769,
+    "alpha_t_by": {
+     "QQQ": 0.245,
+     "SPY": 1.0321,
+     "拿着不动": 0.2201,
+     "拿得最多的那个标的": 0.3738
+    },
+    "t_late": 0.1769,
+    "cagr_ann_pct": 17.58,
+    "cagr_qqq_ann_pct": 18.2,
+    "max_dd_pct": -57.99,
+    "win3y_vs_qqq": 0.6545,
+    "sharpe_excess": 0.6652,
+    "sharpe_excess_qqq": 0.8299,
+    "gate_tier": "不打分",
+    "label": "组合零件",
+    "cost_bps": [
+     5.0,
+     5.0,
+     20.0,
+     5.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1518.2,
+    "cum_spy_pct": 736.5
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "交易 59 笔不到 100；回撤 -57.9%",
+   "notes": "【不打分】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：只有 59 笔交易，不到 100 笔。全段 t 0.18，年化 17.58%/年对 QQQ 18.20%/年，最大回撤 -57.9%。同文无门版 r951-setupalpha-tqqq-gld-55-45 也不打分。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch2.md、backtest_batch2.py）。",
+   "status": "backlog",
+   "verdict": "blocked",
+   "ready_to_trade": "🔴 不建议：不打分（交易数/窗口不足）",
+   "kill_reason": null,
+   "wait": {
+    "group": "不打分",
+    "why": "只有 59 笔交易，不到 100 笔"
+   }
+  },
+  {
+   "id": "r953-setupalpha-spy-trend-dip",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "mean-reversion",
+    "ibs"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "SetupAlpha SPY 上升趋势均值回归（IBS/RSI2）",
+   "source": "blog",
+   "source_name": "SetupAlpha",
+   "source_url": "https://setupalpha.com/blogs/learn/realtest-spy-etf-mean-reversion-vs-buy-and-hold-code",
+   "claim": "SPY>200 日线且 (IBS<0.25 或 RSI2<15) 入场，收盘>昨高或持有≥7 日出场，空仓现金。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "dip-buying",
+   "relatives": [
+    "r777-qs-spy-rsi3-dip",
+    "r196-quant100-033-ibs-spy"
+   ],
+   "trials": 2,
+   "strategy_type": "均值回归",
+   "frequency": "日频",
+   "asset": "SPY",
+   "market": "美国ETF",
+   "published": "2026-12-02",
+   "published_source": "页面标注 December 02, 2026",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t 1.00，离 2 差 1.00（卡在对QQQ，晚半天成交）",
+    "t": 0.9985,
+    "t_by": {
+     "QQQ": 1.2622,
+     "SPY": 1.6278,
+     "拿着不动": 1.6278,
+     "拿得最多的那个标的": 1.6278
+    },
+    "t_late": 0.9985,
+    "beta_qqq": 0.1875,
+    "window": [
+     "2006-03-23",
+     "2026-12-24"
+    ],
+    "published": "2026-12-02",
+    "post_years": 0.06,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 3.4,
+    "short_buys": 1.0,
+    "short_line": true,
+    "trades": 1020,
+    "cost_bps": [
+     0.685
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.0654,
+     "cagr_qqq": 0.1538,
+     "win3y_vs_qqq": 0.0704,
+     "max_drawdown": -0.2034,
+     "sharpe_excess": 0.5635,
+     "sharpe_excess_qqq": 0.6779
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "result": {
+    "sample": "2006-03-23->2026-12-24",
+    "trades": 1020,
+    "alpha_t": 0.9985,
+    "alpha_t_by": {
+     "QQQ": 1.2622,
+     "SPY": 1.6278,
+     "拿着不动": 1.6278,
+     "拿得最多的那个标的": 1.6278
+    },
+    "t_late": 0.9985,
+    "cagr_ann_pct": 6.54,
+    "cagr_qqq_ann_pct": 15.38,
+    "max_dd_pct": -20.34,
+    "win3y_vs_qqq": 0.0704,
+    "sharpe_excess": 0.5635,
+    "sharpe_excess_qqq": 0.6779,
+    "gate_tier": "初筛不及格",
+    "label": "组合零件",
+    "cost_bps": [
+     0.685
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1844.5,
+    "cum_spy_pct": 730.0
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "次日成交后 t 只剩 1.00",
+   "notes": "【初筛不及格】2026-12-26 muse 按分层门 v2026-12-25 判（judge，短线成本 ib 0.69bps）：全段 t 1.00，卡在对 QQQ（晚半天成交那份），离 2 差 1.00。1020 笔，平均拿 3.4 天，年化 6.54%/年对 QQQ 15.38%/年。本轮最接近的一条，但边际一半死在次日成交；改参数属事后挑参且 ours 线要 t 到 3，同文深跌版 r954-setupalpha-spy-deep-dip 更差。放弃抢救。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch2.md、backtest_batch2.py）。",
+   "status": "killed",
+   "verdict": "fail",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
+   "kill_reason": "全段 t 1.00，离 2 差 1.00（卡在对QQQ，晚半天成交）"
+  },
+  {
+   "id": "r954-setupalpha-spy-deep-dip",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "mean-reversion",
+    "ibs"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "SetupAlpha SPY 深跌抄底（IBS<0.20 且 RSI2<10）",
+   "source": "blog",
+   "source_name": "SetupAlpha",
+   "source_url": "https://setupalpha.com/blogs/learn/realtest-spy-etf-mean-reversion-vs-buy-and-hold-code",
+   "claim": "IBS<0.20 且 RSI2<10 入场（无趋势门），收盘>昨高或持有≥7 日出场。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "dip-buying",
+   "relatives": [
+    "r953-setupalpha-spy-trend-dip",
+    "r196-quant100-033-ibs-spy"
+   ],
+   "trials": 2,
+   "strategy_type": "均值回归",
+   "frequency": "日频",
+   "asset": "SPY",
+   "market": "美国ETF",
+   "published": "2026-12-02",
+   "published_source": "页面标注 December 02, 2026",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t -0.73，离 2 差 2.73（卡在对QQQ，晚半天成交）",
+    "t": -0.7273,
+    "t_by": {
+     "QQQ": 1.2562,
+     "SPY": 1.4968,
+     "拿着不动": 1.4968,
+     "拿得最多的那个标的": 1.4968
+    },
+    "t_late": -0.7273,
+    "beta_qqq": 0.1946,
+    "window": [
+     "2006-01-24",
+     "2026-12-24"
+    ],
+    "published": "2026-12-02",
+    "post_years": 0.06,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 3.4,
+    "short_buys": 1.0,
+    "short_line": true,
+    "trades": 354,
+    "cost_bps": [
+     0.685
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.0675,
+     "cagr_qqq": 0.1525,
+     "win3y_vs_qqq": 0.1528,
+     "max_drawdown": -0.1808,
+     "sharpe_excess": 0.552,
+     "sharpe_excess_qqq": 0.6727
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "result": {
+    "sample": "2006-01-24->2026-12-24",
+    "trades": 354,
+    "alpha_t": -0.7273,
+    "alpha_t_by": {
+     "QQQ": 1.2562,
+     "SPY": 1.4968,
+     "拿着不动": 1.4968,
+     "拿得最多的那个标的": 1.4968
+    },
+    "t_late": -0.7273,
+    "cagr_ann_pct": 6.75,
+    "cagr_qqq_ann_pct": 15.25,
+    "max_dd_pct": -18.08,
+    "win3y_vs_qqq": 0.1528,
+    "sharpe_excess": 0.552,
+    "sharpe_excess_qqq": 0.6727,
+    "gate_tier": "初筛不及格",
+    "label": "组合零件",
+    "cost_bps": [
+     0.685
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1829.5,
+    "cum_spy_pct": 756.7
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "t -0.73，无信号",
+   "notes": "【初筛不及格】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：全段 t -0.73，离 2 差 2.73。354 笔，年化 6.75%/年。深跌无趋势门版比 r953-setupalpha-spy-trend-dip 更差，放弃抢救。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch2.md、backtest_batch2.py）。",
+   "status": "killed",
+   "verdict": "fail",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
+   "kill_reason": "全段 t -0.73，离 2 差 2.73（卡在对QQQ，晚半天成交）"
+  },
+  {
+   "id": "r955-mdpi-quarterly-losers-country",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "country",
+    "reversal"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "Quarterly Losers 单一国家 ETF 季度反转",
+   "source": "paper",
+   "source_name": "MDPI JRFM 2026",
+   "source_url": "https://www.mdpi.com/2227-7072/14/12/345",
+   "claim": "15 只美上市单一国家 ETF 季末按上季收益取最差 5 只等权持有下季。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "country-rotation",
+   "relatives": [
+    "r24-country-momentum",
+    "r225-country-long-term-reversal"
+   ],
+   "trials": 15,
+   "strategy_type": "配置轮动",
+   "frequency": "季频",
+   "asset": "国家ETF",
+   "market": "美国ETF",
+   "published": "2026-12-04",
+   "published_source": "MDPI 发表日 2026-12-04",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "不打分",
+    "why": "窗口只有 13.7 年，季频要 15 年",
+    "t": -0.835,
+    "t_by": {
+     "QQQ": -0.7603,
+     "SPY": -0.8312,
+     "拿着不动": 0.7364,
+     "拿得最多的那个标的": 1.7241
+    },
+    "t_late": -0.835,
+    "beta_qqq": 0.6402,
+    "window": [
+     "2013-04-02",
+     "2026-12-24"
+    ],
+    "published": "2026-12-04",
+    "post_years": 0.06,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 87.3,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 391,
+    "cost_bps": [
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.0903,
+     "cagr_qqq": 0.192,
+     "win3y_vs_qqq": 0.1395,
+     "max_drawdown": -0.3859,
+     "sharpe_excess": 0.4471,
+     "sharpe_excess_qqq": 0.845
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 15
+   },
+   "result": {
+    "sample": "2013-04-02->2026-12-24",
+    "trades": 391,
+    "alpha_t": -0.835,
+    "alpha_t_by": {
+     "QQQ": -0.7603,
+     "SPY": -0.8312,
+     "拿着不动": 0.7364,
+     "拿得最多的那个标的": 1.7241
+    },
+    "t_late": -0.835,
+    "cagr_ann_pct": 9.03,
+    "cagr_qqq_ann_pct": 19.2,
+    "max_dd_pct": -38.59,
+    "win3y_vs_qqq": 0.1395,
+    "sharpe_excess": 0.4471,
+    "sharpe_excess_qqq": 0.845,
+    "gate_tier": "不打分",
+    "label": "组合零件",
+    "cost_bps": [
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     20.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1003.3,
+    "cum_spy_pct": 495.2
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "窗口 13.7 年不够季频 15 年；t -0.84",
+   "notes": "【不打分】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：窗口只有 13.7 年，季频要 15 年（INDA 2012 上市卡住起点，原样测不改池）。全段 t -0.84，年化 9.03%/年对 QQQ 19.20%/年。原文 15 组里自报最好的一组，作者自曝多重比较校正后不显著。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch3.md、backtest_batch3.py）。",
+   "status": "backlog",
+   "verdict": "blocked",
+   "ready_to_trade": "🔴 不建议：不打分（交易数/窗口不足）",
+   "kill_reason": null,
+   "wait": {
+    "group": "不打分",
+    "why": "窗口只有 13.7 年，季频要 15 年"
+   }
+  },
+  {
+   "id": "r956-openfamilyoffice-prefomc-overlay",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "fomc",
+    "event"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "Pre-FOMC Drift Overlay（常持 SPY + 声明日加一倍 IVV）",
+   "source": "blog",
+   "source_name": "Open Family Office",
+   "source_url": "https://open-familyoffice.com/research/pre-fomc-drift-overlay/index.html",
+   "claim": "常持 SPY 1.0，FOMC 声明日额外借钱持 IVV 1.0，其余日子只有 SPY。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "fomc-drift",
+   "relatives": [
+    "r18-fomc-drift",
+    "r3-announcement-day-premium"
+   ],
+   "trials": 4,
+   "strategy_type": "事件驱动",
+   "frequency": "日频",
+   "asset": "SPY/IVV",
+   "market": "美国ETF",
+   "published": "2026-12-10",
+   "published_source": "研究页发表日 2026-12-10",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "初筛不及格",
+    "why": "全段 t -3.04，离 2 差 5.04（卡在对SPY，晚半天成交）",
+    "t": -3.0352,
+    "t_by": {
+     "QQQ": -0.2357,
+     "SPY": 1.5151,
+     "拿着不动": 1.5151,
+     "拿得最多的那个标的": 1.5151
+    },
+    "t_late": -3.0352,
+    "beta_qqq": 0.832,
+    "window": [
+     "2006-01-03",
+     "2026-12-24"
+    ],
+    "published": "2026-12-10",
+    "post_years": 0.04,
+    "post_t": null,
+    "post_alpha_ann": null,
+    "hold_days": 31.3,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 347,
+    "cost_bps": 5.0,
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1234,
+     "cagr_qqq": 0.152,
+     "win3y_vs_qqq": 0.1528,
+     "max_drawdown": -0.5017,
+     "sharpe_excess": 0.5878,
+     "sharpe_excess_qqq": 0.6706
+    }
+   },
+   "result": {
+    "sample": "2006-01-03->2026-12-24",
+    "trades": 347,
+    "alpha_t": -3.0352,
+    "alpha_t_by": {
+     "QQQ": -0.2357,
+     "SPY": 1.5151,
+     "拿着不动": 1.5151,
+     "拿得最多的那个标的": 1.5151
+    },
+    "t_late": -3.0352,
+    "cagr_ann_pct": 12.34,
+    "cagr_qqq_ann_pct": 15.2,
+    "max_dd_pct": -50.17,
+    "win3y_vs_qqq": 0.1528,
+    "sharpe_excess": 0.5878,
+    "sharpe_excess_qqq": 0.6706,
+    "gate_tier": "初筛不及格",
+    "label": "组合零件",
+    "cost_bps": 5.0,
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1835.5,
+    "cum_spy_pct": 755.7
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "晚一天成交 t -3.04；声明日增量近年约零",
+   "notes": "【初筛不及格】2026-12-26 muse 按分层门 v2026-12-25 判（site_tier，原文 t-1 收盘到 t 收盘口径，晚一份取声明次日）：准时那份对 SPY t 1.52，晚一天加杠杆 t -3.04，取差的判不及格，离 2 差 5.04。年化 12.34%/年对 QQQ 15.20%/年，最大回撤 -50.2%。作者自曝声明日贡献 2016 年起约零。融资只扣 RF 未加作者的 +1.5% 溢价，已偏宽容。放弃抢救。代码 trading-ideas/backtests/2026-12-26/（PRE_REGISTER_batch3.md、backtest_batch3b.py）。",
+   "status": "killed",
+   "verdict": "fail",
+   "ready_to_trade": "🔴 不建议：初筛不及格",
+   "kill_reason": "全段 t -3.04，离 2 差 5.04（卡在对SPY，晚半天成交）"
+  },
+  {
+   "id": "r957-nasdaq-dividend-achievers50-pey",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "dividend",
+    "index"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "Nasdaq Dividend Achievers 50 / PEY 长持",
+   "source": "index",
+   "source_name": "Nasdaq Index Methodology",
+   "source_url": "https://indexes.nasdaq.com/docs/methodology_DAY.pdf",
+   "claim": "连续 10 年增息股中按股息率取前 50，股息率加权；落地 PEY 长持。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "dividend-index",
+   "relatives": [
+    "r830-pfm-dividend-achievers-long",
+    "r936-sphd-two-stage-dividend-lowvol"
+   ],
+   "trials": 1,
+   "strategy_type": "静态配置",
+   "frequency": "年频",
+   "asset": "PEY",
+   "market": "美国ETF",
+   "published": "2005-11-05",
+   "published_source": "指数启动日 2005-11-05",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "不打分",
+    "why": "只有 1 笔交易，不到 100 笔",
+    "t": -1.3869,
+    "t_by": {
+     "QQQ": -0.6316,
+     "SPY": -0.9039,
+     "拿着不动": -1.3869,
+     "拿得最多的那个标的": -1.3869
+    },
+    "t_late": -1.3869,
+    "beta_qqq": 0.6394,
+    "window": [
+     "2006-02-02",
+     "2026-12-24"
+    ],
+    "published": "2005-11-05",
+    "post_years": 20.86,
+    "post_t": -0.9039,
+    "post_alpha_ann": -0.0254,
+    "hold_days": 5259.0,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 1,
+    "cost_bps": [
+     20.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.0648,
+     "cagr_qqq": 0.1515,
+     "win3y_vs_qqq": 0.0833,
+     "max_drawdown": -0.7281,
+     "sharpe_excess": 0.3128,
+     "sharpe_excess_qqq": 0.6689
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "result": {
+    "sample": "2006-02-02->2026-12-24",
+    "trades": 1,
+    "alpha_t": -1.3869,
+    "alpha_t_by": {
+     "QQQ": -0.6316,
+     "SPY": -0.9039,
+     "拿着不动": -1.3869,
+     "拿得最多的那个标的": -1.3869
+    },
+    "t_late": -1.3869,
+    "post_t": -0.9039,
+    "post_alpha_ann_pct": -2.54,
+    "cagr_ann_pct": 6.48,
+    "cagr_qqq_ann_pct": 15.15,
+    "max_dd_pct": -72.81,
+    "win3y_vs_qqq": 0.0833,
+    "sharpe_excess": 0.3128,
+    "sharpe_excess_qqq": 0.6689,
+    "gate_tier": "不打分",
+    "label": "组合零件",
+    "cost_bps": [
+     20.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1829.9,
+    "cum_spy_pct": 754.4
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "长持 1 笔交易",
+   "notes": "【不打分】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：只有 1 笔交易，不到 100 笔。全段 t -1.39，发表后 t -0.90。单 ETF 长持不算可打分策略。代码 trading-ideas/backtests/2026-12-26/（backtest_batch4.py）。",
+   "status": "backlog",
+   "verdict": "blocked",
+   "ready_to_trade": "🔴 不建议：不打分（交易数/窗口不足）",
+   "kill_reason": null,
+   "wait": {
+    "group": "不打分",
+    "why": "只有 1 笔交易，不到 100 笔"
+   }
+  },
+  {
+   "id": "r958-nasdaq-buyback-achievers-pkw",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "buyback",
+    "index"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "Nasdaq Buyback Achievers / PKW 长持",
+   "source": "index",
+   "source_name": "Nasdaq Index Methodology",
+   "source_url": "https://indexes.nasdaq.com/docs/Buyback%20Achievers%20Methodology%20Update.pdf",
+   "claim": "过去 12 月流通股净减少≥5% 的美股入选，市值加权；落地 PKW 长持。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "buyback-index",
+   "relatives": [
+    "r600-pkw-buyback-hedged"
+   ],
+   "trials": 1,
+   "strategy_type": "静态配置",
+   "frequency": "年频",
+   "asset": "PKW",
+   "market": "美国ETF",
+   "published": "2006-12-01",
+   "published_source": "PKW 上市月 2006-12（指数更早）",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "不打分",
+    "why": "只有 1 笔交易，不到 100 笔",
+    "t": -0.2978,
+    "t_by": {
+     "QQQ": -0.2978,
+     "SPY": 0.3458,
+     "拿着不动": 14.1679,
+     "拿得最多的那个标的": 14.1679
+    },
+    "t_late": -0.2978,
+    "beta_qqq": 0.7049,
+    "window": [
+     "2007-02-02",
+     "2026-12-24"
+    ],
+    "published": "2006-12-01",
+    "post_years": 19.87,
+    "post_t": -0.2978,
+    "post_alpha_ann": -0.0079,
+    "hold_days": 5008.0,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 1,
+    "cost_bps": [
+     20.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1025,
+     "cagr_qqq": 0.157,
+     "win3y_vs_qqq": 0.1765,
+     "max_drawdown": -0.5458,
+     "sharpe_excess": 0.5109,
+     "sharpe_excess_qqq": 0.6918
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "result": {
+    "sample": "2007-02-02->2026-12-24",
+    "trades": 1,
+    "alpha_t": -0.2978,
+    "alpha_t_by": {
+     "QQQ": -0.2978,
+     "SPY": 0.3458,
+     "拿着不动": 14.1679,
+     "拿得最多的那个标的": 14.1679
+    },
+    "t_late": -0.2978,
+    "post_t": -0.2978,
+    "post_alpha_ann_pct": -0.79,
+    "cagr_ann_pct": 10.25,
+    "cagr_qqq_ann_pct": 15.7,
+    "max_dd_pct": -54.58,
+    "win3y_vs_qqq": 0.1765,
+    "sharpe_excess": 0.5109,
+    "sharpe_excess_qqq": 0.6918,
+    "gate_tier": "不打分",
+    "label": "组合零件",
+    "cost_bps": [
+     20.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1704.9,
+    "cum_spy_pct": 635.1
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "长持 1 笔交易",
+   "notes": "【不打分】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：只有 1 笔交易，不到 100 笔。全段 t -0.30。亲戚 r600 是 PKW 多/SPY 空对冲版。代码 trading-ideas/backtests/2026-12-26/（backtest_batch4.py）。",
+   "status": "backlog",
+   "verdict": "blocked",
+   "ready_to_trade": "🔴 不建议：不打分（交易数/窗口不足）",
+   "kill_reason": null,
+   "wait": {
+    "group": "不打分",
+    "why": "只有 1 笔交易，不到 100 笔"
+   }
+  },
+  {
+   "id": "r959-msci-usa-minvol-usmv",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "low-vol",
+    "index"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "MSCI USA Minimum Volatility / USMV 长持",
+   "source": "index",
+   "source_name": "MSCI",
+   "source_url": "https://www.msci.com/documents/10199/242721/MSCI_USA_Min_Vol_Factsheet.pdf/f4cff6a3-17c4-4b54-9941-f1ac0ea40229",
+   "claim": "Barra 协方差优化最低波动组合，半年重优化；落地 USMV 长持。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "low-vol-index",
+   "relatives": [
+    "r782-usmv-spy-hedge"
+   ],
+   "trials": 1,
+   "strategy_type": "静态配置",
+   "frequency": "年频",
+   "asset": "USMV",
+   "market": "美国ETF",
+   "published": "2008-05-30",
+   "published_source": "指数启动日 2008-05-30",
+   "checked_by": null,
+   "checked_on": null,
+   "tier": {
+    "tier_version": "v2026-12-25",
+    "grade": "不打分",
+    "why": "只有 1 笔交易，不到 100 笔",
+    "t": 0.466,
+    "t_by": {
+     "QQQ": 0.6533,
+     "SPY": 0.466,
+     "拿着不动": 8.634,
+     "拿得最多的那个标的": 8.634
+    },
+    "t_late": 0.466,
+    "beta_qqq": 0.4817,
+    "window": [
+     "2011-12-02",
+     "2026-12-24"
+    ],
+    "published": "2008-05-30",
+    "post_years": 15.03,
+    "post_t": 0.466,
+    "post_alpha_ann": 0.0075,
+    "hold_days": 3789.0,
+    "short_buys": 0.0,
+    "short_line": false,
+    "trades": 1,
+    "cost_bps": [
+     20.0
+    ],
+    "ours": false,
+    "todays_list": false,
+    "use": "组合零件",
+    "report_only": {
+     "cagr": 0.1164,
+     "cagr_qqq": 0.1901,
+     "win3y_vs_qqq": 0.0,
+     "max_drawdown": -0.331,
+     "sharpe_excess": 0.7644,
+     "sharpe_excess_qqq": 0.8593
+    },
+    "fill": "次日开盘和次日收盘，取差的",
+    "cash_like": [],
+    "basket": 1
+   },
+   "result": {
+    "sample": "2011-12-02->2026-12-24",
+    "trades": 1,
+    "alpha_t": 0.466,
+    "alpha_t_by": {
+     "QQQ": 0.6533,
+     "SPY": 0.466,
+     "拿着不动": 8.634,
+     "拿得最多的那个标的": 8.634
+    },
+    "t_late": 0.466,
+    "post_t": 0.466,
+    "post_alpha_ann_pct": 0.75,
+    "cagr_ann_pct": 11.64,
+    "cagr_qqq_ann_pct": 19.01,
+    "max_dd_pct": -33.1,
+    "win3y_vs_qqq": 0.0,
+    "sharpe_excess": 0.7644,
+    "sharpe_excess_qqq": 0.8593,
+    "gate_tier": "不打分",
+    "label": "组合零件",
+    "cost_bps": [
+     20.0
+    ],
+    "rf_source": "dartmouth",
+    "cum_qqq_pct": 1270.4,
+    "cum_spy_pct": 672.3
+   },
+   "gate_version": "v2026-12-25",
+   "trade_role": "组合零件",
+   "key_flaw": "长持 1 笔交易",
+   "notes": "【不打分】2026-12-26 muse 按分层门 v2026-12-25 判（judge）：只有 1 笔交易，不到 100 笔。全段 t 0.47。亲戚 r782 是 USMV 多/SPY 空对冲版。代码 trading-ideas/backtests/2026-12-26/（backtest_batch4.py）。",
+   "status": "backlog",
+   "verdict": "blocked",
+   "ready_to_trade": "🔴 不建议：不打分（交易数/窗口不足）",
+   "kill_reason": null,
+   "wait": {
+    "group": "不打分",
+    "why": "只有 1 笔交易，不到 100 笔"
+   }
+  },
+  {
+   "id": "r960-movement-capital-composite",
+   "kind": "strategy",
+   "aliases": [],
+   "date_added": "2026-12-26",
+   "updated_by": "muse",
+   "date_updated": "2026-12-26",
+   "priority": null,
+   "tags": [
+    "etf",
+    "taa",
+    "macro"
+   ],
+   "note_url": null,
+   "deployment": null,
+   "title": "Movement Capital Composite 四袖月频",
+   "source": "blog",
+   "source_name": "Allocate Smartly / Movement Capital",
+   "source_url": "https://allocatesmartly.com/movement-capitals-composite-strategy-balancing-strategy-and-asset-risk/",
+   "claim": "四袖各 25%：趋势双动量、宏观三指标、被动股、被动债，月频再平衡。",
+   "baseline": "QQQ / SPY / 拿着不动 / 拿得最多的那个（四个对照取最小）",
+   "family": "taa-composite",
+   "relatives": [
+    "r556-philosophical-economics-growth-trend-timing",
+    "r16-trinity"
+   ],
+   "trials": 1,
+   "strategy_type": "配置轮动",
+   "frequency": "月频",
+   "asset": "SPY/EFA/IEF/TIP",
+   "market": "美国ETF",
+   "published": "2019-01-01",
+   "published_source": "Allocate Smartly 介绍文年份约 2019，确切日期未核",
+   "checked_by": null,
+   "checked_on": null,
+   "status": "backlog",
+   "verdict": "blocked",
+   "trade_role": "组合零件",
+   "ready_to_trade": "🔴 不建议：还没测",
+   "key_flaw": "宏观袖衰退信号定义原文未写死",
+   "gate_version": "v2026-12-25",
+   "wait": {
+    "group": "缺东西",
+    "why": "缺规则：宏观袖三指标怎么判衰退，原文没写死（同比转负还是比 12 月均线），拿到定义再测。"
+   },
+   "notes": "2026-12-26 muse 找料新增，未测：趋势袖与被动袖规则完整，宏观袖只说三指标（真实零售销售、工业生产、失业率）2 个以上报衰退就持 IEF，没写每个指标的判定公式，规则写不死，记缺东西。FRED 三序列今天能下。亲戚 r556 是同名不同规则的增长趋势择时。"
   }
  ]
 }
